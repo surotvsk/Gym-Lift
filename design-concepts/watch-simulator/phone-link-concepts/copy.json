@@ -1,0 +1,30 @@
+{
+  "title": "Phone link",
+  "status": {
+    "unlinked": {"heading": "Not linked", "body": "Timer works here. Link your phone for more.", "next": "Set up on your phone"},
+    "fresh": {"heading": "Phone connected", "body": "Your phone is available now.", "next": "Connection ready"},
+    "unavailable": {"heading": "Phone unavailable", "body": "Saved work stays on this watch while your phone is away.", "next": "Open GymLift on your phone"}
+  },
+  "pending": "2 workouts not yet imported into phone history",
+  "empty": "",
+  "timer": "Timer",
+  "workouts": "Offline workouts",
+  "cached": "Available",
+  "noCache": "Need offline access + saved plan",
+  "calendar": "Calendar",
+  "messages": "Messages",
+  "available": "Available",
+  "hidden": "Unavailable",
+  "messagesOff": "Off · enable on phone",
+  "helpTitle": "Help & unlink",
+  "stepsTitle": "How to link",
+  "steps": ["Pair watch in Android settings.", "On your phone, open GymLift → Settings → Watch.", "Choose this watch and allow access."],
+  "reconnect": "Keep Bluetooth on and open GymLift on your phone.",
+  "offlineHelp": "Workouts without your phone require offline access and an unexpired saved plan.",
+  "permissions": "Manage sharing in GymLift → Settings → Watch on your phone.",
+  "unlink": "Unlink watch",
+  "confirmTitle": "Unlink watch?",
+  "confirmBody": "Calendar and messages will stop. Link again from your phone.",
+  "confirmPending": "Unlinking deletes these 2 pending workouts from this watch. Cancel to keep them.",
+  "previewOnly": "Preview only. No account or workout data changes."
+}

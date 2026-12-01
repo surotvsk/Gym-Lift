@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GymLift Demo</string>
+    <string name="home">GymLift Demo</string>
+    <string name="not_linked">Cuenta demo · solo local</string>
+    <string name="unlinked_help">Solo demostración local. Sin cuenta real ni sincronización con el teléfono.</string>
+    <string name="mode_offline">Vista demo · sin sincronización de cuenta</string>
+    <string name="cached_note">Entrenamientos de ejemplo incluidos. Los resultados demo quedan en esta aplicación.</string>
+    <string name="status_local_open">Entrenamiento demo · guardado localmente</string>
+    <string name="status_local_finished">Entrenamiento demo · finalizado localmente</string>
+    <string name="unsynced_workouts">Entrenamientos demo locales: %1$d</string>
+    <string name="finish_message">Guardar este entrenamiento demo localmente. Sin cuenta real ni sincronización con el teléfono.</string>
+    <string name="cache_expired">Vuelve a abrir la aplicación demo para actualizar los entrenamientos predeterminados.</string>
+    <string name="disconnected">Cuenta demo · solo local</string>
+    <string name="status_provisional">Vista demo · sin sincronización de cuenta</string>
+    <string name="status_waiting_open">Entrenamiento demo · guardado localmente</string>
+    <string name="review_kept">Entrenamiento demo · guardado localmente</string>
+</resources>

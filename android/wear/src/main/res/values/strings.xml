@@ -131,5 +131,17 @@
     <string name="message_sent">Phone confirmed: reply sent.</string>
     <string name="message_not_sent">Reply was not sent. Nothing was delivered.</string>
     <string name="message_unknown">Reply status unknown. Check the chat on your phone before sending again. It is never resent automatically.</string>
-    <string name="unlink_unsynced_message">Workouts not yet saved on the phone: %1$d. They will be removed from this watch.</string>
+    <plurals name="unlink_unsynced_message">
+        <item quantity="one">Unlinking deletes this %1$d pending workout from this watch. Cancel to keep it.</item>
+        <item quantity="other">Unlinking deletes these %1$d pending workouts from this watch. Cancel to keep them.</item>
+    </plurals>
+    <string name="phone_link_connected">Phone connected</string>
+    <string name="phone_link_ready">Your phone is available now.</string>
+    <string name="phone_link_offline">Saved work stays on this watch.</string>
+    <string name="phone_link_timer">Timer works on this watch.</string>
+    <string name="phone_link_help">Help &amp; unlink</string>
+    <plurals name="phone_link_pending">
+        <item quantity="one">%1$d workout not yet imported into phone history</item>
+        <item quantity="other">%1$d workouts not yet imported into phone history</item>
+    </plurals>
 </resources>

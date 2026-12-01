@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Loopback viewer for an actual Android emulator; never controls physical devices."""
+"""Loopback watch simulator, with an optional live Android emulator viewer at /native."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -10,13 +10,31 @@ import struct
 import subprocess
 import threading
 import time
+from urllib.parse import urlsplit
+
+
+ROOT = Path(__file__).resolve().parent.parent
+SIMULATOR = ROOT / "design-concepts" / "watch-simulator"
+STATIC_ROUTES = {
+    "/": (SIMULATOR / "index.html", "text/html; charset=utf-8"),
+    "/simulator.js": (SIMULATOR / "simulator.js", "application/javascript; charset=utf-8"),
+    "/simulator.css": (SIMULATOR / "simulator.css", "text/css; charset=utf-8"),
+    "/demo-default-workouts.json": (
+        ROOT / "android/wear/src/demo/assets/demo-default-workouts.json", "application/json; charset=utf-8"),
+    "/space-grotesk.woff2": (ROOT / "fonts/space-grotesk-latin.woff2", "font/woff2"),
+    "/phone-link-options/": (SIMULATOR / "phone-link-concepts/index.html", "text/html; charset=utf-8"),
+    "/phone-link-options/gallery.css": (SIMULATOR / "phone-link-concepts/gallery.css", "text/css; charset=utf-8"),
+    "/phone-link-options/copy.json": (SIMULATOR / "phone-link-concepts/copy.json", "application/json; charset=utf-8"),
+    **{"/phone-link-options/" + name: (SIMULATOR / "phone-link-concepts" / name, "application/javascript; charset=utf-8")
+       for name in ("gallery.js", "concept-a.js", "concept-b.js", "concept-c.js")},
+}
 
 
 HTML = r"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GymLift · Watch</title>
 <style>
-:root{--d:min(80vw,62vh,400px);--lime:#d6f35a}
+:root{--d:min(76vw,calc((100svh - 160px)/1.98),400px);--lime:#d6f35a}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
 background:radial-gradient(circle at 50% 38%,#2a2c27 0,#10110f 70%);color:#f4f3ef;font:15px system-ui,sans-serif;overflow:hidden}
@@ -45,7 +63,7 @@ background:repeating-linear-gradient(0deg,#6a6b65 0 3px,#c8c9c2 3px 6px)}
 .tools button{border:1px solid #3a3b37;border-radius:22px;padding:0 16px;min-height:44px;background:#1a1a1c;color:var(--lime);font:inherit;cursor:pointer}
 .tools button:focus-visible{outline:3px solid var(--lime)}
 #status{min-height:36px;max-width:min(92vw,520px);margin:8px 12px 0;text-align:center;color:#a6a5a0;font-size:13px}
-.hint{color:#6f706b;font-size:12px;margin-top:2px}
+.hint{color:#6f706b;font-size:12px;margin:4px 12px 0;max-width:520px;text-align:center}
 </style>
 <main class="wrist">
 <div class="strap top" aria-hidden="true"></div>
@@ -59,7 +77,7 @@ background:repeating-linear-gradient(0deg,#6a6b65 0 3px,#c8c9c2 3px 6px)}
 </main>
 <div class="tools"><button data-action="down">Scroll up</button><button data-action="up">Scroll down</button><button data-action="wake">Wake</button></div>
 <p id="status" role="status" aria-live="polite">Connecting…</p>
-<p class="hint">Mouse wheel = rotary crown · arrow keys scroll · Esc = Back · live Wear OS emulator, not a mockup.</p>
+<p class="hint">Mouse wheel = rotary crown · arrow keys scroll · Esc = Back · live Wear OS emulator. <a href="/">Open the instant browser simulator</a>.</p>
 <script>
 const token = __TOKEN__, screen = document.querySelector('#screen'), status = document.querySelector('#status');
 let imageUrl, working = false, connected = false;
@@ -117,6 +135,19 @@ document.addEventListener('keydown', event => {
 });
 (async function poll(){if (!working) await frame();setTimeout(poll,1000);})();
 </script></html>"""
+
+
+# Port 8127 previously hosted the offline app. Retire its worker, not its data.
+RETIRE_WORKER = r"""
+self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  await self.clients.claim();
+  await self.registration.unregister();
+  for (const client of await self.clients.matchAll({type:'window'})) {
+    await client.navigate('/');
+  }
+})()));
+"""
 
 
 class Viewer(ThreadingHTTPServer):
@@ -183,16 +214,27 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():
             return
-        if self.path == "/":
+        path = urlsplit(self.path).path
+        if path in STATIC_ROUTES:
+            file, content_type = STATIC_ROUTES[path]
+            try:
+                body = file.read_bytes()
+            except OSError:
+                self.respond(404, "Preview asset unavailable")
+                return
+            self.respond(200, body, content_type)
+        elif path == "/native":
             self.respond(200, HTML.replace("__TOKEN__", json.dumps(self.server.token)), "text/html; charset=utf-8")
-        elif self.path == "/screen" and self.authenticated():
+        elif path == "/sw.js":
+            self.respond(200, RETIRE_WORKER, "application/javascript; charset=utf-8")
+        elif path == "/screen" and self.authenticated():
             try:
                 with self.server.lock:
                     image = self.server.capture()
                 self.respond(200, image, "image/png")
             except (OSError, RuntimeError, subprocess.SubprocessError):
                 self.respond(503, "Start the selected emulator and open GymLift.")
-        elif self.path != "/screen":
+        elif path != "/screen":
             self.respond(404, "Not found")
 
     def do_POST(self):

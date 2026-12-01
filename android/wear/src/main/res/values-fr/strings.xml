@@ -131,5 +131,19 @@
     <string name="message_sent">Le téléphone a confirmé : réponse envoyée.</string>
     <string name="message_not_sent">La réponse n’a pas été envoyée. Rien n’a été remis.</string>
     <string name="message_unknown">État de la réponse inconnu. Vérifie la discussion sur le téléphone avant de renvoyer. Jamais renvoyée automatiquement.</string>
-    <string name="unlink_unsynced_message">Séances pas encore enregistrées sur le téléphone : %1$d. Elles seront supprimées de cette montre.</string>
+    <plurals name="unlink_unsynced_message">
+        <item quantity="one">La dissociation supprime cette séance en attente (%1$d) de cette montre. Appuie sur Annuler pour la conserver.</item>
+        <item quantity="many">La dissociation supprime ces %1$d séances en attente de cette montre. Appuie sur Annuler pour les conserver.</item>
+        <item quantity="other">La dissociation supprime ces %1$d séances en attente de cette montre. Appuie sur Annuler pour les conserver.</item>
+    </plurals>
+    <string name="phone_link_connected">Téléphone connecté</string>
+    <string name="phone_link_ready">Ton téléphone est disponible.</string>
+    <string name="phone_link_offline">Les données enregistrées restent sur cette montre.</string>
+    <string name="phone_link_timer">Le minuteur fonctionne sur cette montre.</string>
+    <string name="phone_link_help">Aide et dissociation</string>
+    <plurals name="phone_link_pending">
+        <item quantity="one">%1$d séance pas encore importée dans l\'historique du téléphone</item>
+        <item quantity="many">%1$d de séances pas encore importées dans l\'historique du téléphone</item>
+        <item quantity="other">%1$d séances pas encore importées dans l\'historique du téléphone</item>
+    </plurals>
 </resources>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>GymLift · Watch simulator</title>
+<link rel="stylesheet" href="simulator.css">
+<script src="simulator.js" defer></script>
+</head>
+<body data-ready="false">
+<header class="banner">
+  <p id="sim-label" class="sim-label">Browser simulation · sample data · no real account or messages</p>
+</header>
+
+<main class="stage">
+  <section class="watch-wrap" aria-label="Simulated Wear OS watch">
+    <div class="watch" id="watch" data-connected="true">
+      <div class="strap strap-top" aria-hidden="true"></div>
+      <div class="strap strap-bottom" aria-hidden="true"></div>
+      <div class="case">
+        <div class="screen">
+          <div class="status-bar" aria-hidden="true">
+            <span id="watch-clock">--:--</span>
+            <span class="link-dot"></span>
+          </div>
+          <div id="screen-body" tabindex="0" role="region" aria-label="Watch screen" data-page="home">
+            <p class="muted">Loading demo workouts…</p>
+          </div>
+        </div>
+      </div>
+      <button id="sim-home" class="hw hw-crown" type="button" aria-label="Home (crown)" title="Home (crown)"><span aria-hidden="true"></span></button>
+      <button id="sim-back" class="hw hw-side" type="button" aria-label="Back (side button)" title="Back (side button)"><span aria-hidden="true"></span></button>
+    </div>
+  </section>
+
+  <aside class="tools" aria-label="Simulation controls">
+    <h1 class="tools-title">GymLift watch simulator</h1>
+    <p id="connection-state" class="tools-state" role="status">Demo phone: connected (simulated)</p>
+    <button id="connection-toggle" class="tool primary" type="button">Disconnect demo phone</button>
+    <div class="tool-row">
+      <button id="scroll-up" class="tool" type="button">Scroll up</button>
+      <button id="scroll-down" class="tool" type="button">Scroll down</button>
+    </div>
+    <button id="reset-demo" class="tool danger" type="button">Reset demo data</button>
+    <a id="native-link" class="tool" href="/native">Live Android emulator (slower)</a>
+    <p id="sim-status" class="tools-status" role="status" aria-live="polite"></p>
+    <p class="tools-note">Mouse wheel or ↑ / ↓ scrolls the watch screen. Crown = Home, side button or Esc = Back. Data stays in this browser only.</p>
+  </aside>
+</main>
+
+<dialog id="confirmation" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-message"></p>
+  <div class="dialog-actions">
+    <button id="cancel-action" class="tool" type="button">Cancel</button>
+    <button id="confirm-action" class="tool primary" type="button">Confirm</button>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GymLift Demo</string>
+    <string name="home">GymLift Demo</string>
+    <string name="not_linked">حساب تجريبي · محلي فقط</string>
+    <string name="unlinked_help">عرض محلي فقط. لا يوجد حساب حقيقي أو مزامنة مع الهاتف.</string>
+    <string name="mode_offline">معاينة تجريبية · دون مزامنة الحساب</string>
+    <string name="cached_note">تمارين افتراضية توضيحية. تبقى النتائج التجريبية في هذا التطبيق.</string>
+    <string name="status_local_open">تمرين تجريبي · محفوظ محليًا</string>
+    <string name="status_local_finished">تمرين تجريبي · مكتمل محليًا</string>
+    <string name="unsynced_workouts">التمارين التجريبية المحلية: %1$d</string>
+    <string name="finish_message">احفظ هذا التمرين التجريبي محليًا. لا يوجد حساب حقيقي أو مزامنة مع الهاتف.</string>
+    <string name="cache_expired">أعد فتح التطبيق التجريبي لتحديث التمارين الافتراضية.</string>
+    <string name="disconnected">حساب تجريبي · محلي فقط</string>
+    <string name="status_provisional">معاينة تجريبية · دون مزامنة الحساب</string>
+    <string name="status_waiting_open">تمرين تجريبي · محفوظ محليًا</string>
+    <string name="review_kept">تمرين تجريبي · محفوظ محليًا</string>
+</resources>

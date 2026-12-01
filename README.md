@@ -283,11 +283,60 @@ in *Settings → Watch*; this also removes workouts still waiting on the watch, 
 phone rejected can be discarded on the watch after a confirmation; temporary rejections (full or unreadable phone inbox) are
 retried instead.
 
-For a live native emulator preview, start the emulator and run `python3 tools/watch-preview.py --serial emulator-5554 --port 8127`.
-Open `http://localhost:8127/`: a smartwatch frame (round case, crown, side button) around the live Wear OS screen.
-Click the screen to tap, use the mouse wheel or arrow keys as the rotary crown, the crown for Home, the side button
-or Esc for Back. The page is also embedded at `http://localhost:8126/app/design-concepts/watch-offline/`.
-It does not touch 8124.
+**Fast local watch simulator:** run `python3 tools/watch-preview.py --port 8127`, then open
+`http://localhost:8127/`. This is a browser-rendered, clearly labelled simulation; no emulator is needed.
+It starts with a simulated linked phone and demo account, default Push / Pull / Legs workouts,
+a month calendar with example completed/planned sessions, and fictional message threads with quick
+and custom replies. Replies stay inside the simulation and are never sent to anyone.
+The phone-link toggle demonstrates disconnect/reconnect: calendar and chats are hidden offline,
+finished watch workouts queue locally, and reconnect adds them to the simulated phone calendar once.
+Phone/watch rest timers remain independent. Progress, replies and timer deadlines use only the
+`gymquest_watch_simulator_v1` localStorage key; Reset demo data confirms before clearing that key.
+**Watch Phone link screen:** it shows one status (Phone connected, Phone unavailable or Not linked),
+how many watch workouts are not yet imported into phone history (only while linked), and a collapsed
+*Help & unlink* section with the setup steps and the confirmed Unlink button. The browser simulator
+shows the same screen; its unlink is preview-only. The earlier layout comparison (options A/B/C, fictional
+states, no data changes) stays at `http://localhost:8127/phone-link-options/`; option A was chosen.
+
+The round screen is actual scrollable browser DOM, not the old one-frame-per-second ADB screenshot
+feed. Crown = Home, side button/Esc = Back, wheel/arrow keys scroll. The controls fit phone-sized windows.
+The same preview is embedded at `http://localhost:8126/app/design-concepts/watch-offline/`.
+Port 8124 and the phone preview servers are unchanged. The server retires an old service worker on
+8127 when the browser checks for an update, without deleting saved browser data or caches.
+
+**Optional native viewer:** `http://localhost:8127/native` still shows the actual Wear OS emulator
+screen and sends inputs through ADB. Start an emulator first, and pass `--serial emulator-5554` to
+the preview server if needed. This slower view is for native verification, not the instant simulation.
+For a memory-constrained Linux preview with working host OpenGL, start the saved watch AVD with:
+
+```bash
+~/Android/Sdk/emulator/emulator -avd GymLift_Wear5 -port 5554 \
+  -no-window -no-audio -no-snapshot -gpu host -feature -Vulkan \
+  -memory 1536 -cores 2 -vsync-rate 30 -camera-back none -camera-front none \
+  -qemu -m 1024
+~/Android/Sdk/platform-tools/adb -s emulator-5554 wait-for-device
+# After Android finishes booting:
+~/Android/Sdk/platform-tools/adb -s emulator-5554 shell input keyevent 224
+~/Android/Sdk/platform-tools/adb -s emulator-5554 shell am start \
+  -n surotvsk.gymapp.preview/surotvsk.gymapp.wear.WatchActivity
+```
+
+The final QEMU memory argument limits guest RAM to 1 GB even when the emulator raises its configured
+minimum to 2 GB. This preserves the AVD's app data and uses the installed debug app; no wipe or reinstall.
+Press Wake in the native viewer if Wear OS puts its display to sleep. `node tests/app/watch-preview.js`
+checks stale-worker migration without deleting saved data and native-control visibility.
+`node tests/app/watch-simulator.js` exercises the browser simulator without an emulator.
+
+**Optional native offline demo APK:** `cd android && bash ./gradlew :wear:assembleDemo` builds a separate, debug-signed
+`wear/build/outputs/apk/demo/wear-demo.apk` (`surotvsk.gymapp.demo`). Install it on the emulator, then launch
+`adb -s emulator-5554 shell am start -n surotvsk.gymapp.demo/surotvsk.gymapp.wear.WatchActivity`.
+It shows a labelled local demo account and the built-in Push / Pull / Legs example workouts. The demo
+fixture is in `wear/src/demo/assets/`; the app renews its seven-day validity on process startup without
+resetting recorded sets. Workouts use the normal durable watch journal and its offline queue limits.
+The demo keeps its foreground screen awake for the localhost viewer; release battery behavior is unchanged.
+There is no real account, phone pairing or sync: the demo has separate app storage and no wearable
+message listener. Its code, fixture and localized demo labels are excluded from debug/release builds.
+
 
 Build both after `npm run android:sync` with `cd android && sh ./gradlew :app:bundleRelease :wear:bundleRelease`.
 Phone and watch use the same signing certificate and application id; debug builds add `.preview` so

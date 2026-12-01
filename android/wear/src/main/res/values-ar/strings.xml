@@ -131,5 +131,25 @@
     <string name="message_sent">أكّد الهاتف: أُرسل الرد.</string>
     <string name="message_not_sent">لم يُرسل الرد. لم يُسلَّم شيء.</string>
     <string name="message_unknown">حالة الرد غير معروفة. تحقق من المحادثة على الهاتف قبل إعادة الإرسال. لا تُعاد تلقائياً.</string>
-    <string name="unlink_unsynced_message">تمارين لم تُحفظ على الهاتف بعد: %1$d. ستُزال من هذه الساعة.</string>
+    <plurals name="unlink_unsynced_message">
+        <item quantity="zero">سيؤدي إلغاء الربط إلى حذف %1$d تمرين معلّق من هذه الساعة. اضغط إلغاء للإبقاء عليها.</item>
+        <item quantity="one">سيؤدي إلغاء الربط إلى حذف تمرين معلّق واحد (%1$d) من هذه الساعة. اضغط إلغاء للإبقاء عليه.</item>
+        <item quantity="two">سيؤدي إلغاء الربط إلى حذف تمرينين معلّقين (%1$d) من هذه الساعة. اضغط إلغاء للإبقاء عليهما.</item>
+        <item quantity="few">سيؤدي إلغاء الربط إلى حذف %1$d تمارين معلّقة من هذه الساعة. اضغط إلغاء للإبقاء عليها.</item>
+        <item quantity="many">سيؤدي إلغاء الربط إلى حذف %1$d تمرينًا معلّقًا من هذه الساعة. اضغط إلغاء للإبقاء عليها.</item>
+        <item quantity="other">سيؤدي إلغاء الربط إلى حذف %1$d تمرين معلّق من هذه الساعة. اضغط إلغاء للإبقاء عليها.</item>
+    </plurals>
+    <string name="phone_link_connected">الهاتف متصل</string>
+    <string name="phone_link_ready">هاتفك متاح الآن.</string>
+    <string name="phone_link_offline">ما تم حفظه يبقى على هذه الساعة.</string>
+    <string name="phone_link_timer">يعمل المؤقت على هذه الساعة.</string>
+    <string name="phone_link_help">المساعدة وإلغاء الربط</string>
+    <plurals name="phone_link_pending">
+        <item quantity="zero">%1$d تمرين لم يُستورد بعد إلى سجل الهاتف</item>
+        <item quantity="one">تمرين واحد (%1$d) لم يُستورد بعد إلى سجل الهاتف</item>
+        <item quantity="two">تمرينان (%1$d) لم يُستوردا بعد إلى سجل الهاتف</item>
+        <item quantity="few">%1$d تمارين لم تُستورد بعد إلى سجل الهاتف</item>
+        <item quantity="many">%1$d تمرينًا لم تُستورد بعد إلى سجل الهاتف</item>
+        <item quantity="other">%1$d تمرين لم يُستورد بعد إلى سجل الهاتف</item>
+    </plurals>
 </resources>

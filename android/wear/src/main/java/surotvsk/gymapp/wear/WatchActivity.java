@@ -39,6 +39,7 @@ public final class WatchActivity extends Activity {
     private LinearLayout column;
     private TextView countdown, commandStatus;
     private String page = "home", language = "";
+    private boolean linkHelpOpen;
     /** Vybraná relácia (UUID, nie súkromný obsah). ID konverzácie žije len v poli, nikdy v uloženom stave okna. */
     private String sessionId = "", chatId = "";
     /** Dialóg s textom odpovede/potvrdením: sleduje sa, aby sa pri strate čerstvého pripojenia, súhlasu alebo väzby zatvoril. */
@@ -142,7 +143,7 @@ public final class WatchActivity extends Activity {
         column.addView(button, params); button.setOnClickListener(v -> action.run()); return button;
     }
     private void button(int label, Runnable action) { button(getString(label), true, action); }
-    private void go(String next) { if (!next.equals("chat")) dismissPrivate(); page = next; render(false); scroll.scrollTo(0, 0); }
+    private void go(String next) { if (!next.equals("chat")) dismissPrivate(); if (!next.equals(page)) linkHelpOpen = false; page = next; render(false); scroll.scrollTo(0, 0); }
     private void render(boolean preserveScroll) {
         int oldY = preserveScroll ? scroll.getScrollY() : 0;
         column.removeAllViews(); countdown = null; commandStatus = null; clockSeconds = -1;
@@ -563,14 +564,20 @@ public final class WatchActivity extends Activity {
         }
     }
     private void linking(JSONObject snapshot) {
-        title(R.string.connect_phone);
-        if (snapshot != null) text(getString(R.string.linked_to, snapshot.optJSONObject("binding").optString("label")), 15, LIME);
-        else note(link.linkedGeneration() ? R.string.unavailable : R.string.not_linked);
+        boolean linked = link.linkedGeneration();
+        int pending = link.unsynced();
+        note(R.string.connect_phone);
+        TextView status = text(getString(snapshot != null ? R.string.phone_link_connected : linked ? R.string.disconnected : R.string.not_linked), 20, snapshot != null ? LIME : linked ? WARN : MUTED);
+        status.setTypeface(null, Typeface.BOLD);
+        if (linked && pending > 0) text(getResources().getQuantityString(R.plurals.phone_link_pending, pending, pending), 13, WARN);
+        note(snapshot != null ? R.string.phone_link_ready : linked ? R.string.phone_link_offline : R.string.phone_link_timer);
+        button(R.string.phone_link_help, () -> { linkHelpOpen = !linkHelpOpen; render(true); });
+        if (!linkHelpOpen) return;
         note(R.string.unlinked_help);
-        if (link.linkedGeneration() || link.journal().unreadable()) button(R.string.unlink, () -> {
-            int pending = link.unsynced();
+        if (linked || link.journal().unreadable()) button(R.string.unlink, () -> {
+            int outstanding = link.unsynced();
             String message = getString(R.string.unlink_message);
-            if (pending > 0) message = message + "\n\n" + getString(R.string.unlink_unsynced_message, pending);
+            if (outstanding > 0) message = message + "\n\n" + getResources().getQuantityString(R.plurals.unlink_unsynced_message, outstanding, outstanding);
             new AlertDialog.Builder(this).setTitle(R.string.unlink_title)
                 .setMessage(message).setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.unlink, (d, w) -> {

@@ -131,5 +131,19 @@
     <string name="message_sent">El teléfono confirmó: respuesta enviada.</string>
     <string name="message_not_sent">La respuesta no se envió. No se entregó nada.</string>
     <string name="message_unknown">Estado de la respuesta desconocido. Revisa el chat en el teléfono antes de reenviar. Nunca se reenvía automáticamente.</string>
-    <string name="unlink_unsynced_message">Entrenamientos aún no guardados en el teléfono: %1$d. Se eliminarán de este reloj.</string>
+    <plurals name="unlink_unsynced_message">
+        <item quantity="one">Al desvincular se eliminará este entrenamiento pendiente (%1$d) de este reloj. Cancela para conservarlo.</item>
+        <item quantity="many">Al desvincular se eliminarán estos %1$d entrenamientos pendientes de este reloj. Cancela para conservarlos.</item>
+        <item quantity="other">Al desvincular se eliminarán estos %1$d entrenamientos pendientes de este reloj. Cancela para conservarlos.</item>
+    </plurals>
+    <string name="phone_link_connected">Teléfono conectado</string>
+    <string name="phone_link_ready">Tu teléfono está disponible ahora.</string>
+    <string name="phone_link_offline">Lo guardado se queda en este reloj.</string>
+    <string name="phone_link_timer">El temporizador funciona en este reloj.</string>
+    <string name="phone_link_help">Ayuda y desvincular</string>
+    <plurals name="phone_link_pending">
+        <item quantity="one">%1$d entrenamiento aún no importado al historial del teléfono</item>
+        <item quantity="many">%1$d de entrenamientos aún no importados al historial del teléfono</item>
+        <item quantity="other">%1$d entrenamientos aún no importados al historial del teléfono</item>
+    </plurals>
 </resources>

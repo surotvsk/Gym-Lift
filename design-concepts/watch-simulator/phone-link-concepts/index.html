@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GymLift · Phone link choices</title>
+<link rel="stylesheet" href="gallery.css">
+<script type="module" src="gallery.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="prototype">Design concepts · sample data · no real phone link</p>
+    <h1>A simpler Phone link</h1>
+    <p>Compare the same state on three watch layouts. No app, account or workout data changes.</p>
+    <a href="/">Back to watch simulator</a>
+  </header>
+  <form id="controls" aria-label="Compare sample connection states">
+    <label>Phone state <select id="link"><option value="fresh">Connected</option><option value="unavailable">Phone away</option><option value="unlinked">Not linked</option></select></label>
+    <label>Watch screen <select id="size"><option value="300">300 px preview</option><option value="192">192 px small watch</option><option value="454">454 px large preview</option></select></label>
+    <label><input id="pending" type="checkbox"> 2 workouts awaiting phone import</label>
+    <label><input id="calendar" type="checkbox" checked> Calendar access</label>
+    <label><input id="messages" type="checkbox" checked> Messages access</label>
+    <label><input id="offline" type="checkbox" checked> Offline workout access</label>
+    <label><input id="cache" type="checkbox" checked> Saved plan still valid</label>
+  </form>
+  <section id="gallery" class="gallery" aria-label="Phone link design options"></section>
+  <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  <p class="footnote">Scroll inside each watch to see help. A connection is not proof that workouts have reached phone history. These are design choices, not a Google Play build.</p>
+</main>
+<dialog id="confirmation" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Unlink watch?</h2>
+  <div id="confirm-body"></div>
+  <div class="dialog-actions"><button id="cancel" type="button" autofocus>Cancel</button><button id="confirm" type="button" class="danger">Unlink preview</button></div>
+</dialog>
+</body>
+</html>

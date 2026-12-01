@@ -131,5 +131,21 @@
     <string name="message_sent">Telefón potvrdil: odpoveď odoslaná.</string>
     <string name="message_not_sent">Odpoveď sa neodoslala. Nič sa nedoručilo.</string>
     <string name="message_unknown">Stav odpovede je neznámy. Pred ďalším odoslaním skontroluj konverzáciu v telefóne. Automaticky sa neodosiela znova.</string>
-    <string name="unlink_unsynced_message">Tréningy ešte neuložené v telefóne: %1$d. Z hodiniek sa odstránia.</string>
+    <plurals name="unlink_unsynced_message">
+        <item quantity="one">Zrušením prepojenia sa z hodiniek odstráni %1$d čakajúci tréning. Ak ho chceš zachovať, zvoľ Zrušiť.</item>
+        <item quantity="few">Zrušením prepojenia sa z hodiniek odstránia %1$d čakajúce tréningy. Ak ich chceš zachovať, zvoľ Zrušiť.</item>
+        <item quantity="many">Zrušením prepojenia sa z hodiniek odstráni %1$d čakajúceho tréningu. Ak ho chceš zachovať, zvoľ Zrušiť.</item>
+        <item quantity="other">Zrušením prepojenia sa z hodiniek odstráni %1$d čakajúcich tréningov. Ak ich chceš zachovať, zvoľ Zrušiť.</item>
+    </plurals>
+    <string name="phone_link_connected">Telefón je pripojený</string>
+    <string name="phone_link_ready">Tvoj telefón je teraz dostupný.</string>
+    <string name="phone_link_offline">Uložené tréningy zostávajú v týchto hodinkách.</string>
+    <string name="phone_link_timer">Časovač funguje v týchto hodinkách.</string>
+    <string name="phone_link_help">Pomoc a odpojenie</string>
+    <plurals name="phone_link_pending">
+        <item quantity="one">%1$d tréning ešte nie je importovaný do histórie v telefóne</item>
+        <item quantity="few">%1$d tréningy ešte nie sú importované do histórie v telefóne</item>
+        <item quantity="many">%1$d tréningu ešte nie je importovaných do histórie v telefóne</item>
+        <item quantity="other">%1$d tréningov ešte nie je importovaných do histórie v telefóne</item>
+    </plurals>
 </resources>

@@ -1,0 +1,382 @@
+{
+  "v": 1,
+  "epoch": "local-demo-v1",
+  "workspace": "local-demo",
+  "packRev": "local-demo-defaults-v1",
+  "createdAt": 1796070033269,
+  "expiresAt": 1796674833269,
+  "plans": [
+    {
+      "planId": "push",
+      "planRev": "0f5fa2d2d793656d4e2ae89e68b3bcf23e77a71b52312a57a3f8c5044de5b649",
+      "name": "Push",
+      "slots": [
+        {
+          "slotKey": "daa27128da2dba1bbd4a8ad659377273e4b6a87c41f36458a8ab531c177e3c57",
+          "name": "Bench press",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 40,
+              "reps": 8,
+              "setKey": "6ca0c596506de03d0af8457471d29971b5da5248e7a962462dde980db47ea529"
+            },
+            {
+              "index": 1,
+              "weight": 40,
+              "reps": 8,
+              "setKey": "6d11adc3778ff7be1e6268828c1578c7958941b3362d783b1614fe9368eb9dba"
+            },
+            {
+              "index": 2,
+              "weight": 40,
+              "reps": 8,
+              "setKey": "5031ebddb45d5787c7cac502f7ac930d4bd1fa40d8240b5a89125063d6ed3c84"
+            },
+            {
+              "index": 3,
+              "weight": 40,
+              "reps": 8,
+              "setKey": "1f550a25f79c1d9e9447fd7414af635de5ecc0db06a9b4bbf23e57c6ddbe859b"
+            }
+          ]
+        },
+        {
+          "slotKey": "614086f934df295ac9d59b0f72f8a8a1674f12c437a3d0352056ecdebb9e3b6c",
+          "name": "Overhead press",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 25,
+              "reps": 10,
+              "setKey": "c686df4a83feb176c9f500b25b4e4dcca9ade910bc153ee32d6780cea02755c7"
+            },
+            {
+              "index": 1,
+              "weight": 25,
+              "reps": 10,
+              "setKey": "e8373c3c125edb3145d1eae313fb813fe8e1c5cf1f08a533165b560e734193c3"
+            },
+            {
+              "index": 2,
+              "weight": 25,
+              "reps": 10,
+              "setKey": "4ec61cbbfb2181d33e21f6481efa1be86a07a730f0141404f33fc6da38b87585"
+            }
+          ]
+        },
+        {
+          "slotKey": "047cea0b53c6d3c0cd90dc2ac36299b3da259793af412227ff8e67896ee3aa5d",
+          "name": "Dips",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 0,
+              "reps": 10,
+              "setKey": "13086f11c76bed45641147e9e7a6701179fd2ae6310e8788b6958d626589bf97"
+            },
+            {
+              "index": 1,
+              "weight": 0,
+              "reps": 10,
+              "setKey": "fa71053c13d8edc83880b151eccc40308cf50928d5d84470691d16925775cae5"
+            },
+            {
+              "index": 2,
+              "weight": 0,
+              "reps": 10,
+              "setKey": "649170d2de4446da22d8b0d9ca04150a50672bdf1d0cde8ee8bb2f0086d7addf"
+            }
+          ]
+        },
+        {
+          "slotKey": "218b5d7c0f42610e93cf8c0c8e685f2df8f727accb47d5c0ed2ac0f50a1ced64",
+          "name": "Lateral raises",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 8,
+              "reps": 12,
+              "setKey": "b5894727e5081cc7776df78b474e6ef04769859f2ae74a0e7712d3aa9d0e39cc"
+            },
+            {
+              "index": 1,
+              "weight": 8,
+              "reps": 12,
+              "setKey": "37dfd29467c6c91e5d912717a3770828a44338c10ffbe08c1f3ac77b8f126f39"
+            },
+            {
+              "index": 2,
+              "weight": 8,
+              "reps": 12,
+              "setKey": "2023f06c9c79929ed721fa152567b92b63c34780194105ff44e2c0322d7b1efe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "planId": "pull",
+      "planRev": "ad603251919d60e40f2c9309544544f36d8db9449baea283fb775775fc04242a",
+      "name": "Pull",
+      "slots": [
+        {
+          "slotKey": "a18d20212e77e5eea87dbe9f50c08c40e3f3d297d0ecfed855fffcdc21798ffd",
+          "name": "Pull-ups",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 0,
+              "reps": 8,
+              "setKey": "42c3ac958d7eeb38035859199f90bdfc815c7095b3678fcdd192421d3937c119"
+            },
+            {
+              "index": 1,
+              "weight": 0,
+              "reps": 8,
+              "setKey": "958b4351b17eff2ea07a6729daf179377a66af379b9f56a7e038301921d29ca6"
+            },
+            {
+              "index": 2,
+              "weight": 0,
+              "reps": 8,
+              "setKey": "7922bdd3c1481d286ff7c1ab53b73e5ffc925c74408d046dcc674aa25fcbaab2"
+            },
+            {
+              "index": 3,
+              "weight": 0,
+              "reps": 8,
+              "setKey": "e464919297e3946383b1f1c82c1c25f65ccf1c919128ee32541a06fadbf3e1b2"
+            }
+          ]
+        },
+        {
+          "slotKey": "b2d4b44f4c5005aa3b399c62b4e53cdb6623a004df29872c0e19b599fb4ea2c3",
+          "name": "Bent-over rows",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 40,
+              "reps": 10,
+              "setKey": "8c35b64f5f8b4ee2fc8793b43ce180952f5ef317ac9b531aef02c55a432ca621"
+            },
+            {
+              "index": 1,
+              "weight": 40,
+              "reps": 10,
+              "setKey": "2df8c7605f21201158d0d2a7e0e582824b83ff1c607632e52953cba6046b29bf"
+            },
+            {
+              "index": 2,
+              "weight": 40,
+              "reps": 10,
+              "setKey": "76539af1184fe54f69d1c044ce30f1513bf01dbdcecb64928dc1d58b8ad3dd2c"
+            }
+          ]
+        },
+        {
+          "slotKey": "cef5feae63db7b07d129071e72a7095949ec148ad926c2491adb12aacaf9b18d",
+          "name": "Cable rows",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 35,
+              "reps": 10,
+              "setKey": "7d883f4f5297457e01dcc57b5dabc720017ffb626c4d156019fd0073886c2788"
+            },
+            {
+              "index": 1,
+              "weight": 35,
+              "reps": 10,
+              "setKey": "ef8e4381f6f54b8965da8c478c8df962b7cc82ff21efc0849fdd2362c1a579cc"
+            },
+            {
+              "index": 2,
+              "weight": 35,
+              "reps": 10,
+              "setKey": "f4ca9620c3ceb4c61d2d81e2c598ebf150bf2f7cd9ca723d349cdfb6cb5aa02f"
+            }
+          ]
+        },
+        {
+          "slotKey": "08703f4ce353ea59d70fe391c9ac376e83df7e14ce82861cdf309807492ce9ad",
+          "name": "Bicep curls",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 12,
+              "reps": 12,
+              "setKey": "b4662de73128302208df3d428f949f6cbdaaa41f52686b96ccec31081d3a18f0"
+            },
+            {
+              "index": 1,
+              "weight": 12,
+              "reps": 12,
+              "setKey": "82f30877807d7d12e20f41f7fb154144b67051f11b23f99ac30d00e9daebf6bd"
+            },
+            {
+              "index": 2,
+              "weight": 12,
+              "reps": 12,
+              "setKey": "ea92211003fa66e3f0147b68023a39580a70644d1eb78ae3bc932bcec08937db"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "planId": "legs",
+      "planRev": "d9044192c0430866d706546ffcc52deed71573e4c8ee318bd211fa1b475e7718",
+      "name": "Legs",
+      "slots": [
+        {
+          "slotKey": "0bba4f88b93b89c0844621d985f78699568b49ba7889404d6f3792b89dec96b7",
+          "name": "Squats",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 50,
+              "reps": 8,
+              "setKey": "1de98256755c63753107059f35a91634becc352d600762f91bf8e48a24390636"
+            },
+            {
+              "index": 1,
+              "weight": 50,
+              "reps": 8,
+              "setKey": "0ee3e08ec009222c31207bf8b207da5d68ada417213bb492c2e7af0ddfb48541"
+            },
+            {
+              "index": 2,
+              "weight": 50,
+              "reps": 8,
+              "setKey": "6a3ced762973a0c06aa3231d67e0dd71201c4301df9b4f2f8e2c659b9514eff9"
+            },
+            {
+              "index": 3,
+              "weight": 50,
+              "reps": 8,
+              "setKey": "7a8c37a48f7074dfde9475dc0a0b3c9a114c1ac49e5a9422427e1929984b5b72"
+            }
+          ]
+        },
+        {
+          "slotKey": "65e205447af25c98381264e8c363f2f330c459a3e33acfa49b1d1350d9b03463",
+          "name": "Leg press",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 80,
+              "reps": 12,
+              "setKey": "1ac024735d3fbe6ad1173e56fe3f6b545df8b2bf9c7c05ada74626d77b05ceca"
+            },
+            {
+              "index": 1,
+              "weight": 80,
+              "reps": 12,
+              "setKey": "9bd803be42a34fbbfebd17ad3c03464968eb9662e5bef8c16a585b6239db9b0b"
+            },
+            {
+              "index": 2,
+              "weight": 80,
+              "reps": 12,
+              "setKey": "f24891303266587534155a13cd135ef6de919c8cda562fe8a474c95997afcf4d"
+            }
+          ]
+        },
+        {
+          "slotKey": "28924cbaf8124eaa7c71e169d2145a11cc6b0ee65f237d931c6f6db98d9c7e57",
+          "name": "Lunges",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 10,
+              "reps": 12,
+              "setKey": "e5912f65e0682790b13e3ff1de95255a7b8876c25e1d865741833fa1d868ffd2"
+            },
+            {
+              "index": 1,
+              "weight": 10,
+              "reps": 12,
+              "setKey": "96204bdda5effb0940d4295c4649f4e5326d07bafa49640675b02dd82b3f0e6a"
+            },
+            {
+              "index": 2,
+              "weight": 10,
+              "reps": 12,
+              "setKey": "c8ad4633a7cac8696d415ad262ffc0400af1ab84a833d0fcf54cc87e3e390928"
+            }
+          ]
+        },
+        {
+          "slotKey": "5a5420593d2b44fbfce6d8ba2a951be5e6cc19a7e5616045ef83ad80c374a2e4",
+          "name": "Leg curls",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 25,
+              "reps": 12,
+              "setKey": "1a4892a9ac87897f436709e05721b988815e93af3e00c896035a6bd3ab4769cf"
+            },
+            {
+              "index": 1,
+              "weight": 25,
+              "reps": 12,
+              "setKey": "9149d0afeea1b0eb18931013a8d086765f6ddd3af8b1c3df10d9da284487f06b"
+            },
+            {
+              "index": 2,
+              "weight": 25,
+              "reps": 12,
+              "setKey": "174a3b9c54dec06785307fe6b22d2b17691eda40a6618dd51b33650ad92aab80"
+            }
+          ]
+        },
+        {
+          "slotKey": "8d1ad40ebe884fc7df12d701a03209ffd6dc19f18275f85e8f74e1cd23f920e0",
+          "name": "Calf raises",
+          "sides": null,
+          "sets": [
+            {
+              "index": 0,
+              "weight": 40,
+              "reps": 15,
+              "setKey": "4eaa8c60dd182e4cdf9160c7ed4aecffcf7a0c17b5c6507fd8ffe0a8c59f20d1"
+            },
+            {
+              "index": 1,
+              "weight": 40,
+              "reps": 15,
+              "setKey": "a96d2a231e054d745dc715e5c81d0b679cd01f9dd079952035addcd8df8fcabf"
+            },
+            {
+              "index": 2,
+              "weight": 40,
+              "reps": 15,
+              "setKey": "ff7fddf54f7a62f5dd745a09b3dee8c32be6c2db8a937b3c22775334a862ea33"
+            },
+            {
+              "index": 3,
+              "weight": 40,
+              "reps": 15,
+              "setKey": "6530cd75456b0ad61d8a909a76f11fd24e123669cea4a1713d46841f93a40c17"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "active": null,
+  "truncated": false
+}

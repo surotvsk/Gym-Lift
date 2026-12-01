@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GymLift Demo</string>
+    <string name="home">GymLift Demo</string>
+    <string name="not_linked">Demo účet · iba lokálne</string>
+    <string name="unlinked_help">Iba lokálna ukážka. Bez skutočného účtu a synchronizácie s telefónom.</string>
+    <string name="mode_offline">Demo ukážka · bez synchronizácie účtu</string>
+    <string name="cached_note">Vstavané vzorové tréningy. Demo výsledky zostávajú v tejto aplikácii.</string>
+    <string name="status_local_open">Demo tréning · uložený lokálne</string>
+    <string name="status_local_finished">Demo tréning · dokončený lokálne</string>
+    <string name="unsynced_workouts">Lokálne demo tréningy: %1$d</string>
+    <string name="finish_message">Uložiť demo tréning lokálne. Bez skutočného účtu a synchronizácie s telefónom.</string>
+    <string name="cache_expired">Znova otvor demo aplikáciu a obnov predvolené tréningy.</string>
+    <string name="disconnected">Demo účet · iba lokálne</string>
+    <string name="status_provisional">Demo ukážka · bez synchronizácie účtu</string>
+    <string name="status_waiting_open">Demo tréning · uložený lokálne</string>
+    <string name="review_kept">Demo tréning · uložený lokálne</string>
+</resources>

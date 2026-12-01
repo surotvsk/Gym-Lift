@@ -29,6 +29,12 @@ android {
     }
     buildTypes {
         debug { applicationIdSuffix '.preview' }
+        // Samostatná lokálna ukážka; nikdy nezdieľa dáta ani identitu s reálnou aplikáciou.
+        demo {
+            initWith debug
+            applicationIdSuffix '.demo'
+            matchingFallbacks = ['debug']
+        }
         release {
             if (gqSigningFile.exists()) signingConfig signingConfigs.release
             minifyEnabled false
