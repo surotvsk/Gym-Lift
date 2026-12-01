@@ -1,6 +1,7 @@
 package surotvsk.gymapp;
 
 import android.os.Bundle;
+import androidx.core.view.WindowCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -13,5 +14,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(GymGooglePlugin.class);   // Google účet cez Credential Manager
         registerPlugin(GymWearPlugin.class);     // schválené hodinky cez Data Layer
         super.onCreate(savedInstanceState);
+        // SystemBars vlastní odsadenie pre lišty, výrez aj klávesnicu; nepridávať ďalší inset listener.
+        WindowCompat.enableEdgeToEdge(getWindow());
     }
 }

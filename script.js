@@ -37151,17 +37151,10 @@ function applyTheme() {
   nativeThemeBars(t);
   renderThemeChips();
 }
-/* Android appka: stavová lišta má farbu pozadia appky a ikony čitateľné na nej
-   (DARK = svetlé ikony na tmavom pozadí, LIGHT = tmavé ikony na svetlom).
-   GymBars (vlastný plugin v appke) zafarbí okno pod OBOMA systémovými lištami – Capacitor 8 dáva
-   WebView medzi lišty, takže inak tam presvitá systémové pozadie podľa režimu telefónu
-   (sivé/čierne lišty vo svetlej téme, keď je telefón v tmavom režime). */
+/* Android appka: GymBars zafarbí pozadie pod oboma priehľadnými systémovými lištami
+   a nastaví kontrast ikon podľa témy appky (dark = svetlé ikony).
+   Odsadenie WebView pre lišty, výrez a klávesnicu vlastní iba Capacitor SystemBars. */
 function nativeThemeBars(t) {
-  const bar = nativePlugin('StatusBar');
-  if (bar) {
-    bar.setStyle({ style: t === 'dark' ? 'DARK' : 'LIGHT' }).catch(() => {});
-    bar.setBackgroundColor({ color: THEME_COLORS[t] }).catch(() => {});
-  }
   const bars = nativePlugin('GymBars');
   if (bars) bars.setColors({ color: THEME_COLORS[t], dark: t === 'dark' }).catch(() => {});
 }

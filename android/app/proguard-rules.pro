@@ -1,21 +1,16 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
+# GymQuest phone release (R8 full mode, shrinkResources).
 #
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Already covered elsewhere, so NOT repeated here:
+#  - Capacitor consumer rules keep every @CapacitorPlugin public class (Gym*Plugin) with its
+#    @PluginMethod / @ActivityCallback / @PermissionCallback / @Permission methods, and all Plugin subclasses.
+#  - AAPT2 generates keep rules for every class named in AndroidManifest.xml (MainActivity, HealthPrivacyActivity,
+#    GymWearListenerService, GymRest*/GymPhase* receivers and services).
+#  - proguard-android-optimize.txt keeps @JavascriptInterface methods; Health Connect, Credentials, Firebase,
+#    play-services and coroutines ship their own consumer rules.
+# The app has no reflection of its own and its JSON contracts (Wear protocol, plugin payloads) use string keys,
+# so nothing else needs to be kept.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
-
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Capacitor reads @CapacitorPlugin(name = ...) and the @PluginMethod annotations at run time.
+# SourceFile/LineNumberTable + renamed source file: readable crash stack traces via the mapping.txt in the AAB.
+-keepattributes *Annotation*,SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

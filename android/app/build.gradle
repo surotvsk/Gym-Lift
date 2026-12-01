@@ -45,8 +45,12 @@ android {
         }
         release {
             if (gqSigningFile.exists()) signingConfig signingConfigs.release
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // R8 (optimalizovaný režim) + zmenšenie zdrojov len pre vydanie; mapping.txt sa vkladá do AAB.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Natívne symboly do AAB (BUNDLE-METADATA/...debugsymbols); dostupné len pre knižnice, ktoré symboly majú.
+            ndk { debugSymbolLevel 'FULL' }
         }
     }
     sourceSets.main.java.srcDir '../wear-common/src/main/java'

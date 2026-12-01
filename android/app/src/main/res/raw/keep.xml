@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikonu vyberá LocalNotifications podľa mena z konfigurácie a webového skriptu, nie cez R.drawable. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@drawable/ic_stat_gq" />

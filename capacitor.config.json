@@ -6,6 +6,9 @@
     "allowMixedContent": false
   },
   "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native"
+    },
     "SplashScreen": {
       "launchAutoHide": false,
       "backgroundColor": "#D6F35A",

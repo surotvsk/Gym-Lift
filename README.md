@@ -345,7 +345,8 @@ code, keeping the artifacts distinct.
 
 **Android navigation bar.** With the system's 3-button navigation (back, home, recents) the tab bar is
 docked full-width above the system buttons instead of floating, so nothing is covered; with gesture
-navigation the floating bar is unchanged.
+navigation the floating bar is unchanged. Android uses the same inset handling on older phones and
+Android 15+, with system-bar backgrounds and icon contrast following the app's chosen theme.
 
 **Heart-rate chart (Android, Health Connect).** When Health Connect is on, the detail of a finished workout
 (Calendar -> day) draws a heart-rate chart for the workout's time span, with the average and the maximum

@@ -10,12 +10,12 @@
 | `native-google.js` (headless) | Chrome | cancellation, nonce forwarding, safe identity linking, session races, six languages |
 | `google-workspace.js` | local Supabase + synthetic A/B credentials | explicit guest ownership and account/workout isolation through the Google flow |
 | `native-back.js` (headless) | Chrome | hardware Back for every sheet (table complete), stacked sheets, sub-views, tabs, Today → background, running workout kept |
-| `native-theme.js` (headless) | Chrome | status bar follows light / dark / system, live system switch |
+| `native-theme.js` (headless) | Chrome | both system bars follow light / dark / system through GymBars, live system switch |
 | `native-share.js` (headless) | Chrome | export, auto backup and progress photo go through Filesystem + share sheet |
 | `native-reminders.js` (headless) | Chrome | on-phone reminder schedule (water / meals / workout days), apply / cancel / permission |
 | `native-push.js` (headless) | Chrome | FCM registration, token refresh, sign-out, tap → chat, server without 0016 |
 | `native-health.js` (headless) | Chrome | Health Connect switch, write + read on finish, refresh, retry, undo / delete, never in Community |
-| `release-check.js` | JDK 21, SDK, upload key | signed release AAB ≤ 40 MB, not debuggable, version, privacy page, nothing secret in git |
+| `release-check.js` | JDK 21, SDK, upload key | signed phone/watch AABs, embedded R8 mappings, retained native plugins and manifest components, symbols availability, versions, privacy page |
 | `emulator-smoke.js` | one phone / emulator in `adb devices` + debug APK | real start-up, tabs, airplane-mode workout + video, real Back key, share sheet, a reminder firing, Health Connect, size, screenshots |
 | `../social/push-fcm.js` | local Supabase stack | migration 0016 (FCM tokens), rollback, leaves the stack as found |
 | `../social/push-fcm-ef.js` | — | FCM sender of the `push` function against a mock Google server |
@@ -42,7 +42,7 @@ The "headless" tests run the real app in headless Chrome with a fake `window.Cap
 
 ## Device checklist (with emulator-smoke.js, from the final review)
 
-- Status bar: app theme dark on a phone in light mode (and the reverse) — icons readable? On Android 15+ `StatusBar.setBackgroundColor` has no effect (edge-to-edge); if unreadable, set the window background per theme.
+- System bars: app theme dark on a phone in light mode (and the reverse) — both bars and icons readable? Check gesture and 3-button navigation, rotation/cutouts and the keyboard. Capacitor SystemBars owns native insets; GymBars supplies the app background and icon contrast.
 - A chat message arriving while the app is open on Today: does a system notification appear? If not, set `PushNotifications.presentationOptions` in `capacitor.config.json`.
 - Health Connect on a real phone: permission screen, heart rate after a workout with a watch, the GymQuest session visible in Health Connect, undo removes it.
 - Reminders: one fires at its time with the phone locked (inexact alarm, may be a few minutes late).

@@ -62,6 +62,12 @@ GQ_SKIP_BUILD=1 node tests/android/release-check.js
 - Before every upload, raise `tools/android/version.txt` by 1 (Play refuses a repeated versionCode).
 - `versionName` is generated as `1.0.0 (vNN)` from `CACHE_VERSION` in `sw.js`, so you can always
   see which web version the store build contains.
+- Phone and watch release builds use R8 code/resource shrinking. Keep each release's `mapping.txt`
+  from `android/{app,wear}/build/outputs/mapping/release/`; the AAB embeds its mapping for Play crash
+  reports. Do not mix mappings between versions or between the phone and watch.
+- Native debug metadata is included when available. Pre-stripped third-party native libraries cannot
+  regain missing debugging information just by enabling symbol generation; request unstripped
+  binaries from their publisher if Play still reports missing native symbols.
 - Build only from committed `main` (web and Android release independently).
 
 ## 5. Play Console: create the app (you)

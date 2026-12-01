@@ -16,12 +16,11 @@ import com.getcapacitor.annotation.CapacitorPlugin
  *  setColors({ color: "#E9E8E4", dark: false }) → {}
  *  navMode() → { mode: "buttons" | "gesture" }   (3-button navigation = the tab bar docks on the buttons)
  *
- * Capacitor 8 (SystemBars) pads the WebView inside the status and navigation bars, so what shows
- * behind both bars is the window's background, which follows the PHONE's light/dark mode, not the
- * theme chosen in the app (grey/black bars in the light theme on a phone in dark mode). This sets
- * that background to the app's colour and the icons of both bars to match (dark = light icons).
- * SystemBars resets the background on every configuration change (phone dark mode, rotation…),
- * so the last colours are re-applied right after it.
+ * MainActivity enables edge-to-edge with transparent system bars. Capacitor SystemBars owns the
+ * native insets (including cutouts and the keyboard); no inset listener belongs in this plugin.
+ * The padded decor background supplies both bar colours, independently of the phone's theme.
+ * WindowCompat controls icon contrast, including on older Android versions.
+ * SystemBars resets the background and icons on configuration changes, so re-apply after it.
  */
 @CapacitorPlugin(name = "GymBars")
 class GymBarsPlugin : Plugin() {
@@ -60,7 +59,7 @@ class GymBarsPlugin : Plugin() {
 
     override fun handleOnConfigurationChanged(newConfig: Configuration?) {
         super.handleOnConfigurationChanged(newConfig)
-        // after SystemBars' own handler (same pass) has put the default background back
+        // Po handleri SystemBars sa obnoví farba aj kontrast podľa témy appky.
         if (color != null) activity.window.decorView.post { apply() }
     }
 

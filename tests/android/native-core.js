@@ -38,7 +38,7 @@ async function videoSources(p) {
     const an = await openApp({ name: 'ncore-android', debugPort: 9932, native: true });
     await wait(1500);
     check('android: isNativeApp() is true', await an.p.eval(`isNativeApp() === true`));
-    check('android: nativePlugin returns the plugin', await an.p.eval(`!!nativePlugin('StatusBar') && nativePlugin('Nope') !== undefined`));
+    check('android: nativePlugin returns the plugin', await an.p.eval(`!!nativePlugin('GymBars') && nativePlugin('Nope') !== undefined`));
     check('android: no service worker', await an.p.eval(`navigator.serviceWorker.getRegistrations().then((r) => r.length === 0)`));
     await an.p.eval(`(swUpdateReady = true, refreshUpdateBanner(), true)`);
     check('android: update banner stays hidden', await an.p.eval(`document.getElementById('update-banner').hidden`));
