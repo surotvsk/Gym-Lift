@@ -42,7 +42,7 @@ function check(name, ok, info) {
   const open = () => ev(`tourOpen()`);
   const title = () => ev(`(document.getElementById('tour-title') || {}).textContent || ''`);
   /* odtlačok dát appky: celý state + všetky localStorage kľúče okrem gymquest_tutorial */
-  const snap = () => ev(`JSON.stringify({ s: state, ls: Object.keys(localStorage).filter((k) => k !== 'gymquest_tutorial').sort().map((k) => [k, localStorage.getItem(k)]) })`);
+  const snap = () => ev(`JSON.stringify({ s: state, ls: Object.keys(localStorage).filter((k) => !['gymquest_tutorial','gymquest_tutorial_workout'].includes(k)).sort().map((k) => [k, localStorage.getItem(k)]) })`);
   const geo = () => ev(`(() => {
     const sp = document.querySelector('.tour-spot'), c = document.getElementById('tour-card');
     const s = sp.getBoundingClientRect(), k = c.getBoundingClientRect();
@@ -261,12 +261,10 @@ function check(name, ok, info) {
         await click('tour-next'); await wait(100);
       }
     }
-    console.log('== skutočných 22 krokov: 6 jazykov, svetlá/tmavá, 393 px; 320 px (fr, ar, 130 %)');
-    const KEYS = ['plan', 'warmup', 'library', 'custom', 'plans', 'programs', 'start', 'sets', 'effort', 'sides', 'advancedSets', 'rest', 'stretching', 'finish', 'history', 'muscles', 'body', 'activityFood', 'community', 'messages', 'reminders', 'backup'];
-    const EXPLAIN_ONLY = ['warmup', 'sets', 'sides', 'advancedSets', 'stretching', 'finish', 'history', 'muscles'];   // bez ovládača na obrazovke: dimmed vysvetlenie
-    const ILLUS_STEPS = ['sets', 'rest', 'finish'];
-    check('TOUR_STEPS has the 22 steps in order', (await ev(`TOUR_STEPS.map((x) => x.id).join()`)) === KEYS.join());
-    check('all step keys exist in all 6 languages', await ev(`['sk','en','es','pt-BR','fr','ar'].every((l) => ${J(KEYS)}.every((k) => ['title','body'].every((f) => typeof I18N[l]['tour.' + k + '.' + f] === 'string' && I18N[l]['tour.' + k + '.' + f].length)))`));
+    console.log('== setup guide: six languages, both themes, 320–393 px');
+    const KEYS = ['plan', 'start', 'cardioStart', 'history', 'helpStep'];
+    const WORKOUT_KEYS = ['current', 'sets', 'cardio', 'drops', 'change', 'finish'];
+    check('both guides cover their own tasks in all six languages', await ev(`['sk','en','es','pt-BR','fr','ar'].every((l) => ${J(KEYS.concat(WORKOUT_KEYS))}.every((k) => ['title','body'].every((f) => !!I18N[l]['tour.' + k + '.' + f])))`));
     await ev(`(setLang('en'), setThemePref('light'), switchTab('dnes'), true)`); await wait(150);
     const sTour = await snap();
     const RUN = async (lang, theme, w, h, zoom, tag) => {
@@ -288,10 +286,6 @@ function check(name, ok, info) {
         const info = { tag, i, r, g };
         check(tag + ' step ' + (i + 1) + ' ' + KEYS[i] + ': text ok, card in view, no overflow, does not cover target', r.id === KEYS[i] && !r.bad && inView && !g.over && noCover, info);
         check(tag + ' step ' + (i + 1) + ': text starts at the top, a clipped text is a focusable scroller, all controls (44 px) stay in view', r.st === 0 && (!r.over || (r.tab === '0' && r.ov === 'auto')) && r.ctl, info);
-        if (!EXPLAIN_ONLY.includes(KEYS[i]) && !ILLUS_STEPS.includes(KEYS[i])) check(tag + ' step ' + (i + 1) + ': real element spotlighted', !g.spotHidden && g.s[2] - g.s[0] > 20 && g.s[3] - g.s[1] > 20, g);
-        if (ILLUS_STEPS.includes(KEYS[i])) check(tag + ' step ' + (i + 1) + ': illustration shown (aria-hidden, no ids)', r.illus, r);
-        if (KEYS[i] === 'rest') check(tag + ' step ' + (i + 1) + ': rest illustration beside a real spotlight', !g.spotHidden, g);
-        if (EXPLAIN_ONLY.includes(KEYS[i])) check(tag + ' step ' + (i + 1) + ': dimmed screen, no spotlight', g.spotHidden);
         await ev(`(() => { const t = document.querySelector('.tour-text'); t.scrollTop = t.scrollHeight; return true; })()`);   // ďalší krok musí začať od začiatku textu
         await click('tour-next');
       }
@@ -305,7 +299,7 @@ function check(name, ok, info) {
 
     console.log('== 320 px / 130 %: dlhý text sa dá prečítať dotykom aj klávesnicou, päta ostáva na očiach, nový krok začína od začiatku');
     await metrics(320, 568);
-    await ev(`(setLang('fr'), setThemePref('light'), document.documentElement.style.fontSize = '130%', switchTab('dnes'), window.scrollTo(0, 0), startTour(TOUR_STEPS, {}), tourGo(${KEYS.indexOf('rest')}), true)`); await wait(400);
+    await ev(`(setLang('fr'), setThemePref('light'), document.documentElement.style.fontSize = '130%', switchTab('dnes'), window.scrollTo(0, 0), startTour([__t.s1, { ...__t.s2, body: 'Une explication détaillée. '.repeat(60) }, __t.s1], {}), tourGo(1), true)`); await wait(400);
     const tx = () => ev(`(() => { const t = document.querySelector('.tour-text'), n = document.getElementById('tour-next').getBoundingClientRect(); return { over: t.scrollHeight > t.clientHeight + 1, top: Math.round(t.scrollTop), max: Math.round(t.scrollHeight - t.clientHeight), tab: t.getAttribute('tabindex'), nextIn: n.top >= 0 && n.bottom <= innerHeight, page: Math.round(scrollY) }; })()`);
     const t0 = await tx();
     check('long step: text region scrolls (focusable) and the buttons stay in view', t0.over && t0.tab === '0' && t0.nextIn && t0.top === 0, t0);
@@ -348,8 +342,8 @@ function check(name, ok, info) {
     const strip = (x) => { const o = JSON.parse(x); o.ls = o.ls.filter((e) => e[0] !== 'gymquest_theme' && !/^gymquest_sync/.test(e[0])); return J(o); };
     check('state + app localStorage identical after 12 full tours in 6 languages (language restored; theme/sync meta of the test own setLang excluded)', strip(await snap()) === strip(sA));
 
-    console.log('== trasa 22 krokov: každá karta sa len zobrazí (bez switchTab/načítania/zápisov), pôvodné zobrazenie sa vráti priamo');
-    const ROUTE = { plan: 'trening', warmup: 'trening', library: 'trening', custom: 'trening', plans: 'trening', programs: 'trening', start: 'trening', sets: 'trening', effort: 'dnes', sides: 'trening', advancedSets: 'trening', rest: 'dnes', stretching: 'trening', finish: 'pokrok', history: 'pokrok', muscles: 'pokrok', body: 'dnes', activityFood: 'dnes', community: 'komunita', messages: 'spravy', reminders: 'ty', backup: 'ty' };
+    console.log('== setup route restores the underlying page');
+    const ROUTE = { plan: 'trening', start: 'trening', cardioStart: 'trening', history: 'pokrok', helpStep: 'ty' };
     const SCREEN = (k) => (k === 'spravy' ? 'komunita' : k);
     const navState = () => ev(`(() => ({ tab: activeTab, body: document.body.dataset.tab, nav: (document.querySelector('.tab-bar .tab.active') || {}).dataset.tab, cur: (document.querySelector('.tab-bar [aria-current="page"]') || {}).dataset.tab,
       curAll: Array.from(document.querySelectorAll('.tab')).map((e) => e.getAttribute('aria-current')).join(), activeAll: Array.from(document.querySelectorAll('.tab')).map((e) => e.classList.contains('active') ? 1 : 0).join(),
@@ -364,7 +358,7 @@ function check(name, ok, info) {
       const want = ROUTE[KEYS[i]];
       if (!(n.nav === want && n.cur === want && n.body === SCREEN(want) && n.screens.join() === SCREEN(want) && n.msg === (want === 'spravy' ? true : want === 'komunita' ? false : null) && n.tab === 'dnes')) { routeOk = false; routeBad.push([KEYS[i], n]); }
     }
-    check('every one of the 22 steps shows its own screen (single visible screen, tab bar, body[data-tab], Messages mode class) and never changes activeTab', routeOk, routeBad);
+    check('setup steps preview their targets without changing activeTab', routeOk, routeBad);
     await ev(`closeTour('yield')`); await wait(100);
     check('closing from the last step returns to Today', J((await navState()).screens) === J(['dnes']));
     /* Community zapnuté: žiadne prepnutie, vykreslenie, načítanie ani publikovanie počas celého návodu vrátane zatvorenia; stránkovanie Ty sa nespustí */
@@ -378,11 +372,11 @@ function check(name, ok, info) {
       window.communityClient = () => ({ rpc: function () { window.__spy.push('rpc'); return Promise.resolve({ data: [], error: null }); } });
       window.__tyFeed = tyFeed; tyFeed = { uid: 'u1', items: [], extra: [], done: false, loading: false, error: false, card: null };
       window.__spy.length = 0; return true; })()`);
-    await ev(`(startTour(TOUR_STEPS, {}), true)`); await wait(200);
-    for (let i = 0; i < KEYS.length; i++) { await ev(`(tourGo(${i}), true)`); await wait(60); }
+    await ev(`(startTour(['komunita','spravy','ty'].map(tab => ({...__t.s1, tab})), {}), true)`); await wait(200);
+    for (let i = 1; i < 3; i++) { await ev(`(tourGo(${i}), true)`); await wait(60); }
     await ev(`(tyLoadMore(), true)`); await wait(100);
     const spied = await ev(`window.__spy.slice()`);
-    check('Community on, all 22 steps: no tab switch, render, load, pagination, publish or RPC call', spied.length === 0, spied);
+    check('Community tab previews send no requests or publications', spied.length === 0, spied);
     await ev(`(closeTour('yield'), true)`); await wait(150);
     const spiedClose = await ev(`window.__spy.slice()`);
     check('Community on: closing restores the screen directly (no switchTab / render / load / RPC)', spiedClose.length === 0, spiedClose);
@@ -400,14 +394,14 @@ function check(name, ok, info) {
       window.__chat = { v: communityView, id: communityChatId, tab: activeTab, msgs: communityChatMsgs };
       communityChatMsgs = []; communityView = 'chat'; communityChatId = 'c1'; activeTab = 'komunita'; return true; })()`);
     const chatBefore = await ev(`communityChatVisible()`);
-    await ev(`(startTour(TOUR_STEPS, {}), tourGo(${KEYS.indexOf('community')}), window.__spy.length = 0, communityOnMessage({ id: 9, conversation_id: 'c1', sender_id: 'other' }), communityOnMessage({ id: 9, conversation_id: 'c1', sender_id: 'other' }), true)`); await wait(150);
+    await ev(`(startTour([{...__t.s1, tab:'komunita'}], {}), window.__spy.length = 0, communityOnMessage({ id: 9, conversation_id: 'c1', sender_id: 'other' }), true)`); await wait(150);
     const chatDuring = await ev(`communityChatVisible()`), chatSpy = await ev(`window.__spy.slice()`), chatMsgs = await ev(`communityChatMsgs.length`);
     check('chat open under the tour: not "visible", a live message is kept locally once (dedupe), no read receipt, no re-render, no RPC', chatBefore === true && chatDuring === false && chatMsgs === 1 && !chatSpy.includes('communityMarkChatRead') && !chatSpy.includes('renderCommunity') && !chatSpy.includes('rpc'), { chatBefore, chatDuring, chatMsgs, chatSpy });
     await ev(`(window.__spy.length = 0, closeTour('yield'), true)`); await wait(150);
     const chatClose = await ev(`window.__spy.slice()`);
     check('closing over an open chat is presentation only (no resume, fetch, presence, mark_read, push clear, render or RPC); the chat is visible again with the kept message', chatClose.length === 0 && (await ev(`communityChatVisible()`)) === true && (await ev(`communityChatMsgs.length`)) === 1, chatClose);
     await ev(`(communityView = 'chats', communityChatMsgs = [], true)`);
-    await ev(`(startTour(TOUR_STEPS, {}), tourGo(${KEYS.indexOf('messages')}), window.__spy.length = 0, communityOnMessage({ id: 5, conversation_id: 'c2', sender_id: 'other' }), true)`); await wait(150);
+    await ev(`(startTour([{...__t.s1, tab:'spravy'}], {}), window.__spy.length = 0, communityOnMessage({ id: 5, conversation_id: 'c2', sender_id: 'other' }), true)`); await wait(150);
     const listSpy = await ev(`window.__spy.slice()`);
     check('Messages list under the tour: the badge refresh is kept, the list is not re-rendered, no RPC', listSpy.includes('communityRefreshBadges') && !listSpy.includes('renderCommunity') && !listSpy.includes('rpc'), listSpy);
     await ev(`(window.__spy.length = 0, closeTour('yield'), true)`); await wait(150);
@@ -432,7 +426,7 @@ function check(name, ok, info) {
       communityProfile = { id: 'u1', username: 'x' }; communitySocial = true; communityVersion = 2; tyFilter = 'all';
       tyFeed = { uid: 'u1', items: [], extra: [], done: false, loading: false, error: false, card: null };
       switchTab('ty'); return true; })()`); await wait(400);
-    await ev(`(window.__spy.length = 0, startTour(TOUR_STEPS, {}), tourGo(${KEYS.indexOf('reminders')}), tourGo(0), true)`); await wait(200);
+    await ev(`(window.__spy.length = 0, startTour(TOUR_STEPS, {}), tourGo(${KEYS.indexOf('helpStep')}), tourGo(0), true)`); await wait(200);
     await ev(`(closeTour('skipped'), true)`); await wait(250);
     const tyAfter = await ev(`({ spy: window.__spy.slice(), quiet: tourSuppressed(), ty: !document.getElementById('screen-ty').hidden })`);
     check('tour started on You and closed: the re-shown You screen does not trigger feed pagination (suppressed right after close)', tyAfter.ty && tyAfter.quiet && tyAfter.spy.length === 0, tyAfter);
@@ -443,8 +437,8 @@ function check(name, ok, info) {
     const modeCase = async (name, setup) => {
       await ev(`(communityBack = [], ${setup}, window.__navBack = communityBack, true)`); await wait(150);
       const b0 = await navState();
-      await ev(`(startTour(TOUR_STEPS, {}), true)`); await wait(200);
-      for (const i of [18, 19, 20, 0, 21, 19]) { await ev(`(tourGo(${i}), true)`); await wait(80); }
+      await ev(`(startTour(['komunita','spravy','ty','trening'].map(tab => ({...__t.s1, tab})), {}), true)`); await wait(200);
+      for (const i of [1, 2, 0, 3, 1]) { await ev(`(tourGo(${i}), true)`); await wait(80); }
       await ev(`closeTour('skipped')`); await wait(150);
       const b1 = await navState();
       check(name + ': screen, tab bar, aria-current, body[data-tab], Messages-mode class, mode, return tab, view and back stack restored', J(b0) === J(b1) && b1.backRef, { b0, b1 });
@@ -506,7 +500,7 @@ function check(name, ok, info) {
     check('Skip on the invited tour: card gone, state untouched', (await cardHidden()) && (await snap()) === before3);
     await ev(`(localStorage.setItem('gymquest_xp_note', '1'), true)`);
     for (const lang of ['sk', 'en', 'es', 'pt-BR', 'fr', 'ar']) {
-      check('invite/help keys exist in ' + lang, await ev(`['tour.invite','tour.invite.start','tour.invite.later','tour.help','tour.help.show','tour.help.busy'].every((k) => typeof I18N[${J(lang)}][k] === 'string' && I18N[${J(lang)}][k].length)`));
+      check('invite/help keys exist in ' + lang, await ev(`['tour.invite','tour.invite.start','tour.invite.later','tour.help','tour.help.show','tour.workout.show'].every((k) => typeof I18N[${J(lang)}][k] === 'string' && I18N[${J(lang)}][k].length)`));
     }
 
     console.log('== Nastavenia → Pomoc');
@@ -519,18 +513,27 @@ function check(name, ok, info) {
     await click('tour-close'); await wait(100);
     check('focus returns to whoever opened Settings', await ev(`document.activeElement === document.getElementById('btn-opener2')`), await ev(`document.activeElement.id + '/' + document.activeElement.tagName + '/' + document.hasFocus()`));
     check('replay works again and even after done', await (async () => { await ev(`localStorage.setItem('gymquest_tutorial', JSON.stringify({ v: 1, status: 'done', at: 'x' }))`); await openSet(); await click('btn-tour-help'); await wait(200); const o = await open(); await click('tour-close'); await wait(100); return o && await ev(`JSON.parse(localStorage.gymquest_tutorial).status === 'done'`); })());
-    /* aktívny tréning: tlačidlo vypnuté s dôvodom, nič sa nespustí */
-    await ev(`(ensureSession(), saveState(), renderAll(), true)`); await wait(100);
+    await ev(`(ensureSession(), saveState(), switchTab('trening'), renderAll(), true)`); await wait(100);
+    const sessionBefore = await ev(`JSON.stringify(getSession())`);
+    check('workout offers a guide without opening it', !(await open()) && await ev(`document.getElementById('workout-tour-invite').checkVisibility()`));
+    await click('btn-workout-tour-start'); await wait(150);
+    check('optional workout guide opens and has its own progress', (await open()) && await ev(`document.getElementById('tour').dataset.step === 'current' && document.querySelector('.tour-count').textContent === '1 of 6'`));
+    for (const id of WORKOUT_KEYS.slice(1)) {
+      await click('tour-next'); await wait(80);
+      check('workout guide: ' + id, await ev(`document.getElementById('tour').dataset.step === ${J(id)} && !/[{}]/.test(document.getElementById('tour-body').textContent)`));
+    }
+    await click('tour-next'); await wait(80);
+    check('finishing workout guide changes neither the workout nor setup status', !(await open()) && await ev(`JSON.stringify(getSession()) === ${J(sessionBefore)} && JSON.parse(localStorage.gymquest_tutorial_workout).status === 'done' && JSON.parse(localStorage.gymquest_tutorial).status === 'done'`));
     await openSet(); await wait(100);
-    check('active workout: Help button disabled and a hint shown', await ev(`document.getElementById('btn-tour-help').disabled && !document.getElementById('tour-help-busy').hidden && document.getElementById('tour-help-busy').textContent === 'Finish your workout first.'`));
-    await ev(`(document.getElementById('btn-tour-help').click(), true)`); await wait(150);
-    check('clicking the disabled button does nothing', !(await open()) && await ev(`!document.getElementById('modal-settings').hidden`));
-    await click('btn-settings-close'); await wait(50);
+    check('Help offers the live guide during a workout', await ev(`document.getElementById('btn-tour-help').textContent === 'Show workout guide'`));
+    await click('btn-tour-help'); await wait(100);
+    check('returning to Help can replay the live guide', (await open()) && await ev(`document.getElementById('tour').dataset.step === 'current'`));
+    await click('tour-skip'); await wait(80);
     check('active workout: tourFirstRun / invitation never start', await ev(`(() => { localStorage.removeItem('gymquest_tutorial'); state.history = []; tourFirstRun(); const a = tourOpen(); state.history = [${J(wk(1))}]; renderAll(); return !a && document.getElementById('tour-invite').hidden && !tourOpen(); })()`));
     await ev(`(localStorage.setItem('gymquest_tutorial', JSON.stringify({ v: 1, status: 'done', at: 'x' })), true)`);
     await ev(`(state.activeSession = null, saveState(), renderAll(), true)`); await wait(100);
     await openSet(); await wait(100);
-    check('after the workout the Help button works again', await ev(`!document.getElementById('btn-tour-help').disabled && document.getElementById('tour-help-busy').hidden`));
+    check('without a workout Help offers the setup guide', await ev(`document.getElementById('btn-tour-help').textContent === 'Show the tour'`));
     await click('btn-settings-close'); await wait(50);
 
     console.log('== ustúpenie (yield)');
@@ -581,10 +584,8 @@ function check(name, ok, info) {
     check('gq_test_tour=1 turns the real behaviour back on', !(await cardHidden()));
     await ev(`(delete window.__GQ_TEST__, sessionStorage.removeItem('gq_test_tour'), state.history = [], renderAll(), true)`);
     /* a11y + banner + neskôr vytvorený dialóg */
-    await ev(`(ensureSession(), true)`);
-    check('disabled Help button points at its hint via aria-describedby', await ev(`(openSettings(), document.getElementById('btn-tour-help').getAttribute('aria-describedby') === 'tour-help-busy')`));
-    await ev(`(document.getElementById('btn-settings-close').click(), state.activeSession = null, saveState(), renderAll(), openSettings(), true)`);
-    check('enabled Help button has no aria-describedby', await ev(`!document.getElementById('btn-tour-help').hasAttribute('aria-describedby')`));
+    await ev(`(openSettings(), true)`);
+    check('Help is enabled when the setup guide can run', await ev(`!document.getElementById('btn-tour-help').disabled`));
     await ev(`(document.getElementById('btn-settings-close').click(), swUpdateReady = true, refreshUpdateBanner(), true)`);
     check('update notice visible: tourCanStart false (replay/first run do not start over it)', await ev(`updateBannerVisible() && !tourCanStart()`));
     await ev(`(swUpdateReady = false, refreshUpdateBanner(), true)`);

@@ -95,7 +95,7 @@ function check(name, ok, info) {
       for (const ph of (I18N.en[k].match(/\\{\\w+\\}/g) || [])) if (!I18N[l][k].includes(ph)) out.push(l + ':' + k + ph); } return out; })()`);
     check('every exsettings.* key exists in all six languages with the same placeholders', miss.length === 0, miss);
     await openActions(0);
-    check('⋯ sheet offers Exercise settings after Replace and before Progress (leg press: no Plates)', await p.eval(`Array.from(document.querySelectorAll('#ex-actions-list button:not([hidden])')).map((x) => x.className.split(' ').find((c) => /^(btn-|exercise-swap)/.test(c))).join()`) === 'btn-add-drop,exercise-swap,btn-ex-settings,btn-ex-progress');
+    check('sheet retains visible Settings and Progress, no card-level swap/drop or Plates for leg press', await p.eval(`document.querySelector('#ex-actions-list .btn-ex-settings').checkVisibility() && document.querySelector('#ex-actions-list .btn-ex-progress').checkVisibility() && !document.querySelector('#ex-actions-list .exercise-swap, #ex-actions-list .btn-add-drop, #ex-actions-list .btn-plates')`));
     await p.eval(`(closeExerciseActions(), true)`);
 
     console.log('== sheet: languages, RTL, themes');
@@ -175,9 +175,8 @@ function check(name, ok, info) {
       check('blocked (' + label + '): reason pair, nothing written', r.ok === false && r.reason === 'pair' && JSON.stringify(r.sets) === '[1]' && await sessJson() === frozen2, r);
     }
     check('the draft reps are kept and nothing else changed by the attempts', frozen2 !== frozen && JSON.parse(frozen2).setReps && Object.keys(JSON.parse(frozen2).setReps).length === 1);
-    await openActions(0);
-    await p.eval(`(document.querySelector('#modal-ex-actions .exercise-swap').click(), true)`); await wait(150);
-    check('Replace from the ⋯ sheet explains the block and does not open the library', await p.eval(`!document.getElementById('modal-generic').hidden && document.getElementById('modal-library').hidden && /left\\/right pair first/.test(document.getElementById('generic-text').textContent)`));
+    await p.eval(`(${active(0)}.querySelector('.exercise-swap').click(), true)`); await wait(150);
+    check('Change exercise explains the half-pair block without opening the library', await p.eval(`!document.getElementById('modal-generic').hidden && document.getElementById('modal-library').hidden && /left\\/right pair first/.test(document.getElementById('generic-text').textContent)`));
     await p.eval(`(closeGeneric(), true)`);
     await p.eval(`(openLibrary('replace', { slot: ${J(SL[0])}, base: 'leg-press', ex: ${exOf(0)} }), applySubstitution('hammer-curl'), true)`); await wait(100);
     check('library replacement is blocked too: no step added, nothing changed', await sessJson() === frozen2 && await p.eval(`!document.getElementById('modal-generic').hidden`));
@@ -287,10 +286,11 @@ function check(name, ok, info) {
     await p.eval(`(ensureSession(getPlan('xtest')), saveState(), switchTab('trening'), renderTrening(), true)`); await wait(200);
     await mark(0, 0, null);
     await p.eval(`(renderTrening(), true)`); await wait(100);
-    await openActions(0);
-    await p.eval(`(document.querySelector('#modal-ex-actions .exercise-swap').click(), true)`); await wait(150);
+    await p.eval(`(${active(0)}.querySelector('.exercise-swap').click(), true)`); await wait(150);
     check('Replace opens the library in replace mode (no pair is half done)', await p.eval(`!document.getElementById('modal-library').hidden && document.getElementById('modal-generic').hidden`));
-    await p.eval(`(applySubstitution('hammer-curl'), true)`); await wait(150);
+    await p.eval(`(() => { const i = document.getElementById('lib-search'); i.value = 'Hammer curl'; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`); await wait(200);
+    await p.eval(`(Array.from(document.querySelectorAll('#modal-library [data-exercise-id="hammer-curl"]')).find((e) => e.checkVisibility()).click(), true)`); await wait(100);
+    await press('btn-generic-ok'); await wait(150);
     const slotsE = await slotsOf();
     const e1 = await stepsOf(slotsE[0]);
     check('replacement is a normal step without kind', e1.length === 1 && e1[0].kind === undefined && e1[0].ex.id === 'hammer-curl', e1);
@@ -357,7 +357,7 @@ function check(name, ok, info) {
       return JSON.stringify(out); })()`);
     const pred0 = await predecessor();
     await p.eval(`(() => { const ex = ${exOf(1)}; setSetWeight(ex, 0, 40); setSetReps(ex, 1, 8); toggleSetMark('done', ex, 0, true); toggleSetMark('done', ex, 1, true);
-      addWarmup(ex); updateWarmup(ex, 0, { done: true }); addDrop(ex); updateDrop(ex, 0, { done: true }); return true; })()`);
+      addWarmup(ex); updateWarmup(ex, 0, { done: true }); addDrop(ex, 0); updateDrop(ex, 0, { w: 30, r: 8, done: true }); return true; })()`);
     check('the closed predecessor of one duplicate is byte-identical while the other duplicate marks and edits', g1.ok === true && await predecessor() === pred0 && JSON.parse(pred0).completedSets.length === 1);
     check('the other duplicate holds its own values, warm-up and drop; the predecessor keeps 30 kg and no extras', await p.eval(`(() => { const orig = exerciseSlots(currentPlan())[0].ex, other = ${exOf(1)};
       return effectiveSetWeight(other, 0) === 40 && effectiveSetReps(other, 1) === 8 && sessionWarmups(other).length === 1 && sessionDrops(other).length === 1
@@ -390,12 +390,12 @@ function check(name, ok, info) {
     const lim = await p.eval(`({ w: WARMUP_MAX, d: DROP_MAX })`);
     await setupPlan('xextra', [{ id: 'leg-press', name: 'Leg press', sets: 3, reps: 10, weight: 100 }]);
     const extrasOf = (kind, base) => p.eval(`(() => { const ex = ${exOf(0)}, add = ${kind === 'warm' ? 'addWarmup' : 'addDrop'}, upd = ${kind === 'warm' ? 'updateWarmup' : 'updateDrop'}; let made = 0;
-      for (let k = 0; k < ${lim.w + lim.d + 2}; k++) if (add(ex)) made++;
+      for (let k = 0; k < ${lim.w + lim.d + 2}; k++) if (${kind === 'warm' ? 'add(ex)' : 'add(ex, 0)'}) made++;
       for (let k = 0; k < made; k++) upd(ex, k, { w: ${base} + k, r: 5 + k, done: true }); return made; })()`);
     const madeWarm1 = await extrasOf('warm', 10), madeDrop1 = await extrasOf('drop', 30);
     const h1 = await applyTo(0, { unilateral: true, assisted: true, remaining: 2 });
     await mark(0, 0, 'left'); await mark(0, 0, 'right');
-    await p.eval(`(() => { const ex = ${exOf(0)}; addDrop(ex); updateDrop(ex, 0, { w: 60, r: 5, done: true }); return true; })()`);
+    await p.eval(`(() => { const ex = ${exOf(0)}; addDrop(ex, 0, 'left'); updateDrop(ex, 0, { w: 60, r: 5, done: true }); return true; })()`);
     const h2 = await applyTo(0, { unilateral: false, assisted: false, remaining: 1 });
     const madeWarm3 = await extrasOf('warm', 70);
     await mark(0, 0, null);

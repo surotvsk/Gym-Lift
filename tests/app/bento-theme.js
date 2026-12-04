@@ -329,24 +329,31 @@ const CONTRAST_JS = `(() => {
     }
     await p.eval(`(document.documentElement.style.zoom = '', setLang('en'), localStorage.removeItem('gymquest_theme'), applyTheme(), true)`);
     check('every set row of a running workout shows Weight and Reps captions once per exercise, rows ≤ 64 px (72 at 130 %), inputs ≥ 16 px and ≥ 44 px tall, ✓ and 🔥 ≥ 44 px, nothing overflows (light/dark × 320/360/393 × 100/130 % × 6 languages, ' + rowCount + ' rows)', rowBad.length === 0 && rowCount > 0, rowBad.slice(0, 6));
-    /* Drop séria (riadok .drop-item) nesmie dostať mriežku riadka série: štítok na jednom riadku, ovládače v jednom rade, nič nepreteká. */
-    await p.eval(`(() => { selectedPlan = 'rowtest'; if (getSession()) getSession().planId = 'rowtest'; const ex = getPlan('rowtest').exercises[0]; addDrop(ex); addDrop(ex); renderTrening(); return true; })()`);
+    /* Drop columns keep their own layout and accessible inline controls. */
+    await p.eval(`(() => { selectedPlan = 'rowtest'; if (getSession()) getSession().planId = 'rowtest'; const ex = getPlan('rowtest').exercises[0]; addDrop(ex, 0, null, 2); renderTrening(); return true; })()`);
     const dropBad = [];
     for (const mode of ['light', 'dark']) {
       await p.eval(`(localStorage.setItem('gymquest_theme', ${J(mode)}), applyTheme(), true)`);
-      for (const w of [360, 393]) {
+      for (const w of [320, 390]) {
         await p.c.send('Emulation.setDeviceMetricsOverride', { width: w, height: 800, deviceScaleFactor: 1, mobile: true });
-        for (const lang of ['en', 'ar']) {
+        for (const lang of ['sk', 'en', 'es', 'pt-BR', 'fr', 'ar']) {
           const r = await p.eval(`(setLang(${J(lang)}), switchTab('trening'), renderTrening(), (() => {
             const out = []; const rows = [...document.querySelectorAll('#exercise-list .drop-item')].filter((e) => e.offsetParent);
             if (rows.length < 2) out.push(['rows', rows.length]);
             for (const row of rows) {
-              const rr = row.getBoundingClientRect(), lab = row.querySelector('.drop-label'), lr = lab.getBoundingClientRect();
-              if (rr.height > 40 || lr.height > 34) out.push(['label wraps / row too tall', Math.round(rr.height), Math.round(lr.height)]);
-              const kids = [...row.children].map((c) => c.getBoundingClientRect());
-              if (kids.some((k) => Math.abs((k.top + k.bottom) / 2 - (kids[0].top + kids[0].bottom) / 2) > 20)) out.push(['not one line']);
-              if (kids.some((k) => k.right > rr.right + 1 || k.left < rr.left - 1)) out.push(['child overflow']);
-              if (rr.right > innerWidth + 1) out.push(['row beyond screen']);
+              const rr = row.getBoundingClientRect();
+              for (const c of row.querySelectorAll('input, button')) {
+                const r = c.getBoundingClientRect();
+                if (r.height < 43.5) out.push(['small control', c.className, r.height]);
+                if (c.matches('input') && (!c.getAttribute('aria-label') || parseFloat(getComputedStyle(c).fontSize) < 16)) out.push(['input accessibility', c.className]);
+                if (r.right > rr.right + 1 || r.left < rr.left - 1) out.push(['control overflow', c.className]);
+              }
+              if (rr.left < 0 || rr.right > innerWidth + 1) out.push(['column beyond screen']);
+            }
+            if (rows.length === 2) {
+              const a = rows[0].getBoundingClientRect(), b = rows[1].getBoundingClientRect();
+              if (innerWidth === 320 && b.top < a.bottom - 1) out.push(['columns not stacked']);
+              if (innerWidth === 390 && Math.abs(a.top - b.top) > 1) out.push(['columns not side by side']);
             }
             if (document.documentElement.scrollWidth > innerWidth + 1) out.push(['page overflow']);
             return out; })())`);
@@ -355,7 +362,7 @@ const CONTRAST_JS = `(() => {
       }
     }
     await p.eval(`(localStorage.removeItem('gymquest_theme'), applyTheme(), setLang('en'), true)`);
-    check('drop-set rows keep their own layout: label on one line, controls in one row, no overflow (en/ar × 360/393 × light/dark)', dropBad.length === 0, dropBad.slice(0, 5));
+    check('drop columns stack at 320 px, share a row at 390 px, have accessible 44 px controls and no overflow (six locales × light/dark)', dropBad.length === 0, dropBad.slice(0, 5));
     await p.eval(`(clearSession(), saveState(), renderAll(), true)`);
 
     check('no exceptions', p.errors.length === 0, p.errors);

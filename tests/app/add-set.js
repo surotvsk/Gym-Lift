@@ -8,7 +8,7 @@
    (aj keď mala vlastné výnimky), ostatné série sa nezmenia; plán zostane 3; po obnovení stránky 4 riadky;
    Finish uloží 4 série; Remove last set bez dialógu pri nedotknutej sérii, s potvrdením pri hotovej
    (Cancel ponechá, Confirm zmaže len jej značky a výnimky); nikdy pod 1 sériu; jednostranný cvik pridá
-   sériu pre obe strany; drop série ostanú za poslednou sériou; stará session bez `setDelta` funguje; 6 jazykov. */
+   sériu pre obe strany; drop skupina ostane pri zvolenej sérii; stará session bez `setDelta` funguje; 6 jazykov. */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -134,15 +134,11 @@ function check(name, ok, info) {
     check('Curl: removed, 4 rows, left/right marks of set 3 cleared', (await rows(1)) === 4 && (await p.eval(`Object.keys(state.activeSession.completedSets).filter((k) => k.indexOf('cx-a2:2') === 0).length`)) === 0);
     check('Curl: set 2 right mark kept', (await p.eval(`state.activeSession.completedSets['cx-a2:1:R']`)) === true);
 
-    console.log('== drop sets stay after the last set');
-    await p.eval(`(setSetWeight(getPlan('atest').exercises[0], 2, 70), setSetReps(getPlan('atest').exercises[0], 2, 6), renderTrening(), true)`);
+    console.log('== drop group stays with its nonlast parent when adding a set');
+    await p.eval(`(setSetWeight(getPlan('atest').exercises[0], 2, 70), setSetReps(getPlan('atest').exercises[0], 2, 6), addDrop(getPlan('atest').exercises[0], 0), renderTrening(), true)`);
     await click(0, '.set-add'); await wait(100);
-    await p.eval(`(addDrop(getPlan('atest').exercises[0]), renderTrening(), true)`);
-    const drop = await p.eval(`(() => { const e = document.querySelectorAll('#exercise-list .exercise')[0]; const d = state.activeSession.drops['cx-a1'][0];
-      const items = e.querySelectorAll('.set-item:not(.drop-item)'); const pos = (a, c) => !!(a.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING);
-      return { w: d.w, r: d.r, after: pos(items[items.length - 1], e.querySelector('.drop-item')) }; })()`);
-    check('drop starts from the 4th (last) set (6 reps, 70*0.8 → 55)', drop.r === 6 && drop.w === 55 && drop.after, drop);
-
+    check('adding set 4 leaves the blank drop group after set 1, before set 2', await p.eval(`(() => { const e = ${ex(0)}, g = e.querySelector('.drop-group[data-parent="1"]'), rows = e.querySelectorAll('.sets .set-item'); const before = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return rows.length === 4 && !!g && before(rows[0], g) && before(g, rows[1]) && g.querySelector('.drop-weight').value === '' && g.querySelector('.drop-reps').value === ''; })()`));
     console.log('== finish: history has 4 sets');
     await click(0, '.set-btn.sq', 3);
     await click(0, '.set-btn.sq', 0);

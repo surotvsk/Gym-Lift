@@ -181,9 +181,11 @@ function check(name, ok, info) {
     await tickSet(ex0, 0);
     await p.eval(`(renderTrening(), true)`);   // session started by the tick → the swap button needs a render
     await pick(ex0, 0, '7');
-    await p.eval(`(${ex0}.querySelector('.btn-ex-more').click(), document.querySelector('#modal-ex-actions .exercise-swap').click(), true)`);
+    await p.eval(`(${ex0}.querySelector('.exercise-swap').click(), true)`);
     await wait(200);
-    await p.eval(`(applySubstitution('hammer-curl'), true)`);
+    await p.eval(`(() => { const i = document.getElementById('lib-search'); i.value = 'Hammer curl'; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`); await wait(200);
+    await p.eval(`(Array.from(document.querySelectorAll('#modal-library [data-exercise-id="hammer-curl"]')).find((e) => e.checkVisibility()).click(), true)`); await wait(100);
+    await p.eval(`(document.getElementById('btn-generic-ok').click(), true)`);
     await wait(300);
     const slot = await p.eval(`exerciseSlots(getPlan('etest'))[0].slot`);
     const subKey = await p.eval(`(() => { const st = substitutionSteps(${J(slot)}); return st.length ? String(st[st.length - 1].key) : null; })()`);

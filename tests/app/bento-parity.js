@@ -60,8 +60,8 @@ const ENTRY = [
   ['Session: per-set weight', SESSION, '#exercise-list .set-weight'],
   ['Session: failure mark', SESSION, '#exercise-list .set-fail'],
   ['Session: exercise actions (⋯)', SESSION, '#exercise-list .btn-ex-more'],
-  ['Session: add drop set (inside the exercise ⋯ sheet)', `(${SESSION.slice(1, -1)}, document.querySelector('#exercise-list .btn-ex-more').click())`, '#modal-ex-actions .btn-add-drop'],
-  ['Session: replace exercise (inside the exercise ⋯ sheet)', `(${SESSION.slice(1, -1)}, document.querySelector('#exercise-list .btn-ex-more').click())`, '#modal-ex-actions .exercise-swap'],
+  ['Session: add drop group beside a set', SESSION, '#exercise-list .btn-add-drop'],
+  ['Session: change exercise on the card', SESSION, '#exercise-list .exercise-swap'],
   ['Session: exercise details', SESSION, '#exercise-list .exercise-info'],
   ['Session: finish workout', `(${SESSION.slice(1, -1)}, document.querySelector('#exercise-list .set-btn').click())`, '#btn-finish-workout'],
   ['Rest sheet: preset', `openRestSheet()`, '#timer-presets .timer-chip:not(.timer-chip-custom)'],
@@ -145,8 +145,9 @@ const REACH_JS = (sel) => `(() => {
   const REMOVED_D8 = new Set(['btn-excuse', 'bt-excuse-l', 'bt-excuse-line', 'excuse-note', 'modal-excuse', 'excuse-title', 'excuse-weeks', 'excuse-past', 'btn-excuse-done']);
   /* v99: druhé tlačidlo Dokončiť pod cvikmi odstránené na žiadosť majiteľa (2026-11-03) – ostáva jediné v lepivej lište. */
   const REMOVED_V99 = new Set(['btn-finish-workout-end']);
-  const missing = [...oldIds].filter((x) => !newIds.has(x) && !REMOVED.has(x) && !REMOVED_V80.has(x) && !REMOVED_D8.has(x) && !REMOVED_V99.has(x));
-  check('all ' + oldIds.size + ' element ids of the previous release are present, except the removed Design previews (' + newIds.size + ' now)', missing.length === 0, missing);
+  const replacedHelpMessage = 'tour-help-busy'; // Help now offers the separate workout guide during a session.
+  const missing = [...oldIds].filter((x) => !newIds.has(x) && !REMOVED.has(x) && !REMOVED_V80.has(x) && !REMOVED_D8.has(x) && !REMOVED_V99.has(x) && x !== replacedHelpMessage);
+  check('previous release controls remain available except intentional removals (' + newIds.size + ' now)', missing.length === 0, missing);
   check('week excuses are gone from the app, removed by owner decision D8 (2026-10-30)', [...REMOVED_D8].every((x) => !newIds.has(x)));
   check('Design previews are gone from the app (no entry point, no dialog)', [...REMOVED].every((x) => !newIds.has(x)) && !/designs\.open|design-concepts\/app/.test(newHtml));
 

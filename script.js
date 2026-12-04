@@ -20682,6 +20682,309 @@ const WORKOUT_PHASE_SUGGESTIONS = [
   }
 ];
 for (const [lang, copy] of Object.entries(WORKOUT_PHASE_I18N)) Object.assign(I18N[lang], copy);
+/* Kardio v tréningu: texty listu, karty, histórie a prehľadu (všetkých 6 jazykov). */
+const WORKOUT_CARDIO_I18N = {
+  "en": {
+    "cardio.start": "Start cardio workout",
+    "cardio.add": "+ Add cardio",
+    "cardio.title": "Add cardio",
+    "cardio.editTitle": "Edit cardio",
+    "cardio.label": "Cardio",
+    "cardio.kind": "Activity",
+    "cardio.kind.run": "Run",
+    "cardio.kind.walk": "Walk",
+    "cardio.kind.cycle": "Cycling",
+    "cardio.kind.row": "Rowing",
+    "cardio.kind.elliptical": "Elliptical",
+    "cardio.kind.stairs": "Stair climber",
+    "cardio.kind.custom": "Custom cardio",
+    "cardio.customName": "Activity name",
+    "cardio.more": "More details",
+    "cardio.calories": "Calories (kcal, optional)",
+    "cardio.hr": "Average heart rate (bpm, optional)",
+    "cardio.speed": "Average speed ({unit}, optional)",
+    "cardio.incline": "Incline (%, optional)",
+    "cardio.bpm": "bpm",
+    "cardio.inclineShort": "incline {v}%",
+    "cardio.errDuration": "Enter a duration of at least 1 second (seconds 0–59).",
+    "cardio.errCalories": "Calories must be a whole number from 1 to 20000.",
+    "cardio.errHr": "Heart rate must be a whole number from 30 to 250.",
+    "cardio.errSpeed": "Enter a realistic average speed, or leave it empty.",
+    "cardio.errIncline": "Incline must be between 0 and 40 %.",
+    "cardio.errLimit": "A workout can hold up to {n} cardio entries.",
+    "cardio.errSave": "Could not save. Try again.",
+    "cardio.up": "Move cardio earlier",
+    "cardio.down": "Move cardio later",
+    "cardio.edit": "Edit cardio",
+    "cardio.remove": "Remove cardio",
+    "cardio.removeTitle": "Remove cardio?",
+    "cardio.removeConfirm": "{name} · {summary} will be removed from this workout.",
+    "cardio.removeLast": "{name} · {summary} is the only item in this workout. Removing it ends the workout without saving.",
+    "cardio.subtotal": "Cardio: {entries} · {time}",
+    "cardio.entriesOne": "{n} cardio entry",
+    "cardio.entriesOther": "{n} cardio entries",
+    "cardio.historyEdit": "Cardio entries",
+    "cardio.progress.title": "Cardio in workouts",
+    "cardio.progress.all": "All",
+    "cardio.progress.entries": "Entries",
+    "cardio.progress.time": "Total time",
+    "cardio.progress.distance": "Distance",
+    "cardio.progress.filterAria": "Filter workout cardio by activity",
+    "cardio.progress.byActivity": "Totals by activity",
+    "cardio.progress.latest": "Showing the latest {n} entries."
+  },
+  "sk": {
+    "cardio.start": "Začať kardio tréning",
+    "cardio.add": "+ Pridať kardio",
+    "cardio.title": "Pridať kardio",
+    "cardio.editTitle": "Upraviť kardio",
+    "cardio.label": "Kardio",
+    "cardio.kind": "Aktivita",
+    "cardio.kind.run": "Beh",
+    "cardio.kind.walk": "Chôdza",
+    "cardio.kind.cycle": "Bicykel",
+    "cardio.kind.row": "Veslovanie",
+    "cardio.kind.elliptical": "Eliptický trenažér",
+    "cardio.kind.stairs": "Stairmaster (schody)",
+    "cardio.kind.custom": "Vlastné kardio",
+    "cardio.customName": "Názov aktivity",
+    "cardio.more": "Ďalšie údaje",
+    "cardio.calories": "Kalórie (kcal, voliteľné)",
+    "cardio.hr": "Priemerný tep (úd./min, voliteľné)",
+    "cardio.speed": "Priemerná rýchlosť ({unit}, voliteľné)",
+    "cardio.incline": "Sklon (%, voliteľné)",
+    "cardio.bpm": "úd./min",
+    "cardio.inclineShort": "sklon {v} %",
+    "cardio.errDuration": "Zadaj trvanie aspoň 1 sekundu (sekundy 0–59).",
+    "cardio.errCalories": "Kalórie musia byť celé číslo od 1 do 20000.",
+    "cardio.errHr": "Tep musí byť celé číslo od 30 do 250.",
+    "cardio.errSpeed": "Zadaj reálnu priemernú rýchlosť alebo nechaj pole prázdne.",
+    "cardio.errIncline": "Sklon musí byť od 0 do 40 %.",
+    "cardio.errLimit": "Tréning môže mať najviac {n} kardio záznamov.",
+    "cardio.errSave": "Uloženie sa nepodarilo. Skús to znova.",
+    "cardio.up": "Posunúť kardio skôr",
+    "cardio.down": "Posunúť kardio neskôr",
+    "cardio.edit": "Upraviť kardio",
+    "cardio.remove": "Odstrániť kardio",
+    "cardio.removeTitle": "Odstrániť kardio?",
+    "cardio.removeConfirm": "{name} · {summary} sa odstráni z tohto tréningu.",
+    "cardio.removeLast": "{name} · {summary} je jediná položka tohto tréningu. Odstránením sa tréning ukončí bez uloženia.",
+    "cardio.subtotal": "Kardio: {entries} · {time}",
+    "cardio.entriesOne": "{n} kardio záznam",
+    "cardio.entriesFew": "{n} kardio záznamy",
+    "cardio.entriesOther": "{n} kardio záznamov",
+    "cardio.historyEdit": "Kardio záznamy",
+    "cardio.progress.title": "Kardio v tréningoch",
+    "cardio.progress.all": "Všetko",
+    "cardio.progress.entries": "Záznamy",
+    "cardio.progress.time": "Celkový čas",
+    "cardio.progress.distance": "Vzdialenosť",
+    "cardio.progress.filterAria": "Filtrovať kardio z tréningov podľa aktivity",
+    "cardio.progress.byActivity": "Súčty podľa aktivity",
+    "cardio.progress.latest": "Zobrazuje sa posledných {n} záznamov."
+  },
+  "es": {
+    "cardio.start": "Iniciar entrenamiento de cardio",
+    "cardio.add": "+ Añadir cardio",
+    "cardio.title": "Añadir cardio",
+    "cardio.editTitle": "Editar cardio",
+    "cardio.label": "Cardio",
+    "cardio.kind": "Actividad",
+    "cardio.kind.run": "Correr",
+    "cardio.kind.walk": "Caminar",
+    "cardio.kind.cycle": "Bici",
+    "cardio.kind.row": "Remo",
+    "cardio.kind.elliptical": "Elíptica",
+    "cardio.kind.stairs": "Escaladora",
+    "cardio.kind.custom": "Cardio personalizado",
+    "cardio.customName": "Nombre de la actividad",
+    "cardio.more": "Más detalles",
+    "cardio.calories": "Calorías (kcal, opcional)",
+    "cardio.hr": "Frecuencia cardíaca media (lpm, opcional)",
+    "cardio.speed": "Velocidad media ({unit}, opcional)",
+    "cardio.incline": "Inclinación (%, opcional)",
+    "cardio.bpm": "lpm",
+    "cardio.inclineShort": "inclinación {v} %",
+    "cardio.errDuration": "Introduce una duración de al menos 1 segundo (segundos de 0 a 59).",
+    "cardio.errCalories": "Las calorías deben ser un número entero de 1 a 20000.",
+    "cardio.errHr": "La frecuencia cardíaca debe ser un número entero de 30 a 250.",
+    "cardio.errSpeed": "Introduce una velocidad media realista o déjala vacía.",
+    "cardio.errIncline": "La inclinación debe estar entre 0 y 40 %.",
+    "cardio.errLimit": "Un entrenamiento admite hasta {n} registros de cardio.",
+    "cardio.errSave": "No se pudo guardar. Inténtalo de nuevo.",
+    "cardio.up": "Mover el cardio antes",
+    "cardio.down": "Mover el cardio después",
+    "cardio.edit": "Editar cardio",
+    "cardio.remove": "Quitar cardio",
+    "cardio.removeTitle": "¿Quitar el cardio?",
+    "cardio.removeConfirm": "{name} · {summary} se quitará de este entrenamiento.",
+    "cardio.removeLast": "{name} · {summary} es lo único de este entrenamiento. Quitarlo termina el entrenamiento sin guardarlo.",
+    "cardio.subtotal": "Cardio: {entries} · {time}",
+    "cardio.entriesOne": "{n} registro de cardio",
+    "cardio.entriesOther": "{n} registros de cardio",
+    "cardio.historyEdit": "Registros de cardio",
+    "cardio.progress.title": "Cardio en entrenamientos",
+    "cardio.progress.all": "Todo",
+    "cardio.progress.entries": "Registros",
+    "cardio.progress.time": "Tiempo total",
+    "cardio.progress.distance": "Distancia",
+    "cardio.progress.filterAria": "Filtrar el cardio de los entrenamientos por actividad",
+    "cardio.progress.byActivity": "Totales por actividad",
+    "cardio.progress.latest": "Se muestran los últimos {n} registros."
+  },
+  "pt-BR": {
+    "cardio.start": "Iniciar treino de cardio",
+    "cardio.add": "+ Adicionar cardio",
+    "cardio.title": "Adicionar cardio",
+    "cardio.editTitle": "Editar cardio",
+    "cardio.label": "Cardio",
+    "cardio.kind": "Atividade",
+    "cardio.kind.run": "Corrida",
+    "cardio.kind.walk": "Caminhada",
+    "cardio.kind.cycle": "Bicicleta",
+    "cardio.kind.row": "Remo",
+    "cardio.kind.elliptical": "Elíptico",
+    "cardio.kind.stairs": "Simulador de escada",
+    "cardio.kind.custom": "Cardio personalizado",
+    "cardio.customName": "Nome da atividade",
+    "cardio.more": "Mais detalhes",
+    "cardio.calories": "Calorias (kcal, opcional)",
+    "cardio.hr": "Frequência cardíaca média (bpm, opcional)",
+    "cardio.speed": "Velocidade média ({unit}, opcional)",
+    "cardio.incline": "Inclinação (%, opcional)",
+    "cardio.bpm": "bpm",
+    "cardio.inclineShort": "inclinação {v} %",
+    "cardio.errDuration": "Informe uma duração de pelo menos 1 segundo (segundos de 0 a 59).",
+    "cardio.errCalories": "As calorias devem ser um número inteiro de 1 a 20000.",
+    "cardio.errHr": "A frequência cardíaca deve ser um número inteiro de 30 a 250.",
+    "cardio.errSpeed": "Informe uma velocidade média realista ou deixe em branco.",
+    "cardio.errIncline": "A inclinação deve ficar entre 0 e 40 %.",
+    "cardio.errLimit": "Um treino comporta até {n} registros de cardio.",
+    "cardio.errSave": "Não foi possível salvar. Tente novamente.",
+    "cardio.up": "Mover o cardio para antes",
+    "cardio.down": "Mover o cardio para depois",
+    "cardio.edit": "Editar cardio",
+    "cardio.remove": "Remover cardio",
+    "cardio.removeTitle": "Remover o cardio?",
+    "cardio.removeConfirm": "{name} · {summary} será removido deste treino.",
+    "cardio.removeLast": "{name} · {summary} é o único item deste treino. Removê-lo encerra o treino sem salvar.",
+    "cardio.subtotal": "Cardio: {entries} · {time}",
+    "cardio.entriesOne": "{n} registro de cardio",
+    "cardio.entriesOther": "{n} registros de cardio",
+    "cardio.historyEdit": "Registros de cardio",
+    "cardio.progress.title": "Cardio nos treinos",
+    "cardio.progress.all": "Tudo",
+    "cardio.progress.entries": "Registros",
+    "cardio.progress.time": "Tempo total",
+    "cardio.progress.distance": "Distância",
+    "cardio.progress.filterAria": "Filtrar o cardio dos treinos por atividade",
+    "cardio.progress.byActivity": "Totais por atividade",
+    "cardio.progress.latest": "Mostrando os últimos {n} registros."
+  },
+  "fr": {
+    "cardio.start": "Démarrer une séance de cardio",
+    "cardio.add": "+ Ajouter du cardio",
+    "cardio.title": "Ajouter du cardio",
+    "cardio.editTitle": "Modifier le cardio",
+    "cardio.label": "Cardio",
+    "cardio.kind": "Activité",
+    "cardio.kind.run": "Course",
+    "cardio.kind.walk": "Marche",
+    "cardio.kind.cycle": "Vélo",
+    "cardio.kind.row": "Rameur",
+    "cardio.kind.elliptical": "Elliptique",
+    "cardio.kind.stairs": "Simulateur d’escaliers",
+    "cardio.kind.custom": "Cardio personnalisé",
+    "cardio.customName": "Nom de l’activité",
+    "cardio.more": "Plus de détails",
+    "cardio.calories": "Calories (kcal, facultatif)",
+    "cardio.hr": "Fréquence cardiaque moyenne (bpm, facultatif)",
+    "cardio.speed": "Vitesse moyenne ({unit}, facultatif)",
+    "cardio.incline": "Inclinaison (%, facultatif)",
+    "cardio.bpm": "bpm",
+    "cardio.inclineShort": "inclinaison {v} %",
+    "cardio.errDuration": "Saisissez une durée d’au moins 1 seconde (secondes de 0 à 59).",
+    "cardio.errCalories": "Les calories doivent être un nombre entier de 1 à 20000.",
+    "cardio.errHr": "La fréquence cardiaque doit être un nombre entier de 30 à 250.",
+    "cardio.errSpeed": "Saisissez une vitesse moyenne réaliste ou laissez le champ vide.",
+    "cardio.errIncline": "L’inclinaison doit être comprise entre 0 et 40 %.",
+    "cardio.errLimit": "Une séance peut contenir jusqu’à {n} entrées de cardio.",
+    "cardio.errSave": "Enregistrement impossible. Réessayez.",
+    "cardio.up": "Déplacer le cardio plus tôt",
+    "cardio.down": "Déplacer le cardio plus tard",
+    "cardio.edit": "Modifier le cardio",
+    "cardio.remove": "Supprimer le cardio",
+    "cardio.removeTitle": "Supprimer le cardio ?",
+    "cardio.removeConfirm": "{name} · {summary} sera retiré de cette séance.",
+    "cardio.removeLast": "{name} · {summary} est le seul élément de cette séance. Le supprimer termine la séance sans l’enregistrer.",
+    "cardio.subtotal": "Cardio : {entries} · {time}",
+    "cardio.entriesOne": "{n} entrée de cardio",
+    "cardio.entriesOther": "{n} entrées de cardio",
+    "cardio.historyEdit": "Entrées de cardio",
+    "cardio.progress.title": "Cardio dans les séances",
+    "cardio.progress.all": "Tout",
+    "cardio.progress.entries": "Entrées",
+    "cardio.progress.time": "Temps total",
+    "cardio.progress.distance": "Distance",
+    "cardio.progress.filterAria": "Filtrer le cardio des séances par activité",
+    "cardio.progress.byActivity": "Totaux par activité",
+    "cardio.progress.latest": "Affichage des {n} dernières entrées."
+  },
+  "ar": {
+    "cardio.start": "بدء تمرين كارديو",
+    "cardio.add": "+ إضافة كارديو",
+    "cardio.title": "إضافة كارديو",
+    "cardio.editTitle": "تعديل الكارديو",
+    "cardio.label": "كارديو",
+    "cardio.kind": "النشاط",
+    "cardio.kind.run": "الجري",
+    "cardio.kind.walk": "المشي",
+    "cardio.kind.cycle": "الدراجة",
+    "cardio.kind.row": "التجديف",
+    "cardio.kind.elliptical": "الإهليلجي",
+    "cardio.kind.stairs": "جهاز صعود السلالم",
+    "cardio.kind.custom": "كارديو مخصص",
+    "cardio.customName": "اسم النشاط",
+    "cardio.more": "مزيد من التفاصيل",
+    "cardio.calories": "السعرات (kcal، اختياري)",
+    "cardio.hr": "متوسط معدل النبض (نبضة/د، اختياري)",
+    "cardio.speed": "متوسط السرعة ({unit}، اختياري)",
+    "cardio.incline": "الميل (%، اختياري)",
+    "cardio.bpm": "نبضة/د",
+    "cardio.inclineShort": "الميل {v}%",
+    "cardio.errDuration": "أدخل مدة لا تقل عن ثانية واحدة (الثواني من 0 إلى 59).",
+    "cardio.errCalories": "يجب أن تكون السعرات عددًا صحيحًا من 1 إلى 20000.",
+    "cardio.errHr": "يجب أن يكون معدل النبض عددًا صحيحًا من 30 إلى 250.",
+    "cardio.errSpeed": "أدخل متوسط سرعة واقعيًا أو اترك الحقل فارغًا.",
+    "cardio.errIncline": "يجب أن يكون الميل بين 0 و40 %.",
+    "cardio.errLimit": "يتسع التمرين لما يصل إلى {n} من سجلات الكارديو.",
+    "cardio.errSave": "تعذّر الحفظ. حاول مرة أخرى.",
+    "cardio.up": "تقديم الكارديو",
+    "cardio.down": "تأخير الكارديو",
+    "cardio.edit": "تعديل الكارديو",
+    "cardio.remove": "إزالة الكارديو",
+    "cardio.removeTitle": "إزالة الكارديو؟",
+    "cardio.removeConfirm": "ستتم إزالة {name} · {summary} من هذا التمرين.",
+    "cardio.removeLast": "{name} · {summary} هو العنصر الوحيد في هذا التمرين. إزالته تنهي التمرين دون حفظ.",
+    "cardio.subtotal": "الكارديو: {entries} · {time}",
+    "cardio.entriesZero": "لا سجلات كارديو",
+    "cardio.entriesOne": "سجل كارديو واحد",
+    "cardio.entriesTwo": "سجلا كارديو",
+    "cardio.entriesFew": "{n} سجلات كارديو",
+    "cardio.entriesMany": "{n} سجلًا للكارديو",
+    "cardio.entriesOther": "{n} سجل كارديو",
+    "cardio.historyEdit": "سجلات الكارديو",
+    "cardio.progress.title": "الكارديو في التمارين",
+    "cardio.progress.all": "الكل",
+    "cardio.progress.entries": "السجلات",
+    "cardio.progress.time": "إجمالي الوقت",
+    "cardio.progress.distance": "المسافة",
+    "cardio.progress.filterAria": "تصفية كارديو التمارين حسب النشاط",
+    "cardio.progress.byActivity": "الإجماليات حسب النشاط",
+    "cardio.progress.latest": "عرض آخر {n} سجلًا."
+  }
+};
+for (const [lang, copy] of Object.entries(WORKOUT_CARDIO_I18N)) Object.assign(I18N[lang], copy);
 /* ---------- Rozcvička a strečing: samostatné časti tréningu, nie pracovné série ---------- */
 const WORKOUT_PHASE_KINDS = ['warmup', 'stretching'];
 const WORKOUT_PHASE_BONUS = 5;
@@ -21758,9 +22061,11 @@ function normalizeActiveSession(raw) {
   if (extras.length) out.extraExercises = extras;
   const programPlan = cleanProgramSessionPlan(raw.programPlan, planId, out.planName);
   if (programPlan) out.programPlan = programPlan;
+  const cardio = cleanWorkoutCardio(raw.cardio, CARDIO_SESSION_MAX_BEFORE);
+  if (cardio.length) out.cardio = cardio;
   if (planId === 'quick') {
     const quick = cleanExercises(raw.quick && raw.quick.exercises);
-    if (!quick.length) return null;   // rýchly tréning bez cvikov nemá čo zobraziť
+    if (!quick.length && !cardio.length) return null;   // rýchly tréning bez cvikov a bez kardia nemá čo zobraziť
     out.quick = { exercises: quick };
   }
   const wear = raw.wearJournal;
@@ -21958,6 +22263,12 @@ function backfillState() {
       const clean = cleanMemoryTrail(out[field], field);
       if (!clean) { out = Object.assign({}, out); delete out[field]; }
       else if (JSON.stringify(clean) !== JSON.stringify(out[field])) out = Object.assign({}, out, { [field]: clean });
+    }
+    /* Kardio v tréningu: platný záznam zostáva bajt po bajte, poškodený sa opraví (alebo pole zmizne). Pole sa nikdy nepridáva. */
+    if (Object.prototype.hasOwnProperty.call(out, 'cardio')) {
+      const cardioClean = cleanWorkoutCardio(out.cardio, Array.isArray(out.exercises) ? out.exercises.length : 0);
+      if (!cardioClean.length) { out = Object.assign({}, out); delete out.cardio; }
+      else if (JSON.stringify(cardioClean) !== JSON.stringify(out.cardio)) out = Object.assign({}, out, { cardio: cardioClean });
     }
     if (!Array.isArray(out.exercises)) return out;
     const exercises = out.exercises.map(e => {
@@ -23892,13 +24203,13 @@ function exerciseSegments(info) {
     return seg;
   };
   const segs = [];
-  if (countDoneSets(info.ex) > 0) segs.push(closed(info.ex, null, steps[0]));
+  if (countDoneSets(info.ex) > 0 || sessionExtrasDone(info.ex)) segs.push(closed(info.ex, null, steps[0]));
   for (let i = 0; i < steps.length; i++) {
     const step = steps[i];
     const last = i === steps.length - 1;
     if (last) {
       segs.push({ ex: step.ex, kind: step.kind === 'settings' ? 'settings' : 'substitute', readOnly: false, active: true, step, nextName: '' });
-    } else if (countDoneSets(step.ex) > 0) {
+    } else if (countDoneSets(step.ex) > 0 || sessionExtrasDone(step.ex)) {
       segs.push(closed(step.ex, step, steps[i + 1]));
     }
   }
@@ -24065,6 +24376,7 @@ function exSettingsDoneExtent(ex) {
   for (let i = 0; i < sessionSetCount(ex); i++) {
     if (sides ? sides.some((side) => setMark('done', ex, i, side)) : setMark('done', ex, i)) extent = i + 1;
   }
+  for (const drop of sessionDrops(ex)) if (drop.done && drop.p !== undefined) extent = Math.max(extent, drop.p + 1);
   return extent;
 }
 
@@ -24685,6 +24997,12 @@ function removeLastSessionSet(ex) {
     for (const k of keys) delete sess[f][k];
     if (!Object.keys(sess[f]).length && f !== 'completedSets' && f !== 'actualFailureSets') delete sess[f];
   }
+  const drops = sessionDrops(ex);
+  for (let i = drops.length - 1; i >= 0; i--) if (drops[i].p === count - 1) drops.splice(i, 1);
+  if (!drops.length && sess.drops) {
+    delete sess.drops[exerciseSessionKey(ex)];
+    if (!Object.keys(sess.drops).length) delete sess.drops;
+  }
   writeSetDelta(sess, ex, count - 1);
   saveState();
   return true;
@@ -24694,14 +25012,13 @@ function requestRemoveLastSet(ex) {
   const count = sessionSetCount(ex);
   if (count <= 1) return;
   const doRemove = () => { if (removeLastSessionSet(ex)) { setSessionNote(null, 0); renderTrening(); } };
-  if (!lastSetTouched(ex)) { doRemove(); return; }
-  showGeneric(t('session.removeSet'), t('session.removeSet'), doRemove, esc(t('session.removeSetConfirm', { n: count })));
+  const linked = sessionDrops(ex).some(d => d.p === count - 1 && (d.w !== null || d.r !== null));
+  if (!lastSetTouched(ex) && !linked) { doRemove(); return; }
+  showGeneric(t('session.removeSet'), t('session.removeSet'), doRemove,
+    esc(t('session.removeSetConfirm', { n: count }) + (linked ? ' ' + t('drop.setRemoved') : '')));
 }
 
-/* ---------- Drop séria (po poslednej sérii znížiš váhu a pokračuješ bez pauzy) ----------
-   Drop série žijú v session pri cviku (sess.drops[kľúč cviku] = [{ w, r, done }]), plán sa
-   nemení. Do histórie idú len dokončené drop série ({ weight, reps }). Nepočítajú sa do
-   "x z y sérií" ani do XP – sú navyše k plánovaným sériám. */
+/* Drop sets belong to an exercise segment and, when recorded, its exact set and side. */
 function sessionDrops(ex) {
   const sess = getSession();
   const list = sess && sess.drops ? sess.drops[exerciseSessionKey(ex)] : null;
@@ -24709,22 +25026,26 @@ function sessionDrops(ex) {
 }
 function cleanDropEntry(d) {
   if (!d || typeof d !== 'object') return null;
-  const w = Number(d.w), r = Number(d.r);
-  if (!Number.isFinite(w) || w < 0 || w > 999 || !Number.isInteger(r) || r < 1 || r > 999) return null;
-  return { w, r, done: d.done === true };
+  if (d.p === undefined) return d.w == null || d.r == null ? null : cleanWarmupEntry(d);
+  if (!Number.isInteger(d.p) || d.p < 0 || d.p >= 99 || (d.side != null && d.side !== 'left' && d.side !== 'right')) return null;
+  const w = d.w, r = d.r;
+  if (w !== null && (!Number.isFinite(w) || w < 0 || w > 999)) return null;
+  if (r !== null && (!Number.isInteger(r) || r < 1 || r > 999)) return null;
+  const out = { w, r, done: d.done === true && w !== null && r !== null, p: d.p };
+  if (d.side) out.side = d.side;
+  return out;
 }
-function addDrop(ex) {
-  const list = sessionDrops(ex);
-  if (list.length >= DROP_MAX) return false;
+function addDrop(ex, index, side, columns = 1) {
+  if (!Number.isInteger(index) || index < 0 || index >= sessionSetCount(ex)) return false;
+  if (side && !exerciseSideOrder(ex)?.includes(side)) return false;
+  const n = Math.min(columns, DROP_MAX - sessionDrops(ex).length);
+  if (n <= 0) return false;
   const sess = ensureSession();
   if (!sess) return false;
-  const last = sessionSetCount(ex) - 1;
-  const prevW = list.length ? list[list.length - 1].w : effectiveSetWeight(ex, last);
-  const prevR = list.length ? list[list.length - 1].r : effectiveSetReps(ex, last);
-  /* Predvolene o ~20 % ľahšie (zaokrúhlené na 2,5 kg), opakovania ako posledná séria. */
-  const w = Math.max(0, Math.round(prevW * 0.8 / 2.5) * 2.5);
   if (!sess.drops) sess.drops = {};
-  sess.drops[exerciseSessionKey(ex)] = list.concat([{ w, r: Math.max(1, prevR || 1), done: false }]);
+  const key = exerciseSessionKey(ex);
+  if (!sess.drops[key]) sess.drops[key] = [];
+  for (let i = 0; i < n; i++) sess.drops[key].push({ w: null, r: null, done: false, p: index, ...(side ? { side } : {}) });
   saveState();
   return true;
 }
@@ -24782,6 +25103,657 @@ function totalSetsDone() {
     for (const seg of exerciseSegments(info)) n += countDoneSets(seg.ex);
   }
   return n;
+}
+
+/* ---------- Kardio v tréningu (ručný záznam, bez časovača) ----------
+   Kardio je nezávislé od cvikov a sérií: v rozbehnutom tréningu žije v state.activeSession.cardio a po uložení
+   v histórii ako workout.cardio. Záznam: { id, kind, name?, seconds, distanceKm?, calories?, heartRate?, speedKmh?,
+   incline?, before }. `before` je hranica v poradí cvikov (0..n): kardio stojí PRED cvikom s týmto indexom
+   (v session je to index slotu, v histórii index záznamu cviku). Pole je vždy stabilne zoradené podľa `before`,
+   takže poradie záznamov s rovnakou hranicou je ich skutočné poradie. Supersérie sa nikdy nerozdelí.
+   Kardio nikdy nevstupuje do sérií, XP za cviky, fáz ani verejného zdieľania. */
+const CARDIO_KINDS = ['run', 'walk', 'cycle', 'row', 'elliptical', 'stairs', 'custom'];
+const CARDIO_MAX_ENTRIES = 40;
+const CARDIO_MAX_SECONDS = 86400;
+const CARDIO_SESSION_MAX_BEFORE = 500;
+/* Voliteľné údaje podľa druhu: kalórie a tep platia pre všetky, ostatné len tam, kde dávajú zmysel. */
+const CARDIO_KIND_FIELDS = {
+  run: ['distanceKm', 'speedKmh', 'incline'], walk: ['distanceKm', 'speedKmh', 'incline'],
+  cycle: ['distanceKm', 'speedKmh'], row: ['distanceKm'], elliptical: ['distanceKm', 'incline'],
+  stairs: [], custom: ['distanceKm'],
+};
+/* [pole, min, max, desatinné miesta] v poradí, v akom sa zapisujú do záznamu. */
+const CARDIO_METRICS = [['distanceKm', 0.001, 500, 3], ['calories', 1, 20000, 0], ['heartRate', 30, 250, 0],
+  ['speedKmh', 0.1, 100, 2], ['incline', 0.1, 40, 1]];
+
+function cardioHasField(kind, field) {
+  return field === 'calories' || field === 'heartRate' || (CARDIO_KIND_FIELDS[kind] || []).indexOf(field) >= 0;
+}
+
+/* Číslo v rozsahu zaokrúhlené na `digits` miest, inak null (len skutočné čísla, nikdy text). */
+function cardioMetric(v, min, max, digits) {
+  if (typeof v !== 'number' || !Number.isFinite(v)) return null;
+  const k = Math.pow(10, digits);
+  const n = Math.round(v * k) / k;
+  return n >= min && n <= max ? n : null;
+}
+
+function cardioCleanName(v) {
+  return typeof v === 'string' ? v.normalize('NFC').trim().replace(/\s+/g, ' ').slice(0, 40).trim() : '';
+}
+
+/* Platné záznamy kardia (najviac CARDIO_MAX_ENTRIES), vždy nové pole, nikdy null. Neplatný záznam sa zahodí, neplatná
+   hranica sa orezá na 0..maxBefore (chýbajúca = na koniec), chýbajúce alebo opakované id sa odvodí deterministicky.
+   Výsledok je stabilne zoradený podľa `before` a čistenie je idempotentné. */
+function cleanWorkoutCardio(raw, maxBefore) {
+  if (!Array.isArray(raw)) return [];
+  const max = Number.isInteger(maxBefore) && maxBefore > 0 ? maxBefore : 0;
+  const used = new Set();
+  const out = [];
+  for (let i = 0; i < raw.length && out.length < CARDIO_MAX_ENTRIES; i++) {
+    const r = raw[i];
+    if (!r || typeof r !== 'object' || Array.isArray(r) || CARDIO_KINDS.indexOf(r.kind) < 0) continue;
+    const seconds = cardioMetric(r.seconds, 1, CARDIO_MAX_SECONDS, 0);
+    if (seconds === null) continue;
+    const e = { id: '', kind: r.kind };
+    if (r.kind === 'custom') {
+      const name = cardioCleanName(r.name);
+      if (name) e.name = name;
+    }
+    e.seconds = seconds;
+    for (const [field, min, hi, digits] of CARDIO_METRICS) {
+      if (!cardioHasField(r.kind, field)) continue;
+      const v = cardioMetric(r[field], min, hi, digits);
+      if (v !== null) e[field] = v;
+    }
+    e.before = typeof r.before === 'number' && Number.isFinite(r.before) ? Math.min(max, Math.max(0, Math.round(r.before))) : max;
+    let id = typeof r.id === 'string' && /^[A-Za-z0-9_.:-]{1,64}$/.test(r.id) ? r.id : '';
+    if (!id || used.has(id)) {
+      const seed = 'c' + stableHash(JSON.stringify([i, e.kind, e.name || '', e.seconds, e.before]));
+      id = seed;
+      for (let n = 2; used.has(id); n++) id = seed + '-' + n;
+    }
+    used.add(id);
+    e.id = id;
+    out.push(e);
+  }
+  return out.map((e, i) => [e, i]).sort((a, b) => a[0].before - b[0].before || a[1] - b[1]).map((x) => x[0]);
+}
+
+/* Súčet trvania platných záznamov v sekundách (aj nad nečisteným zoznamom). */
+function workoutCardioSeconds(list) {
+  return Array.isArray(list) ? list.reduce((n, c) => n + (c && Number.isFinite(c.seconds) && c.seconds > 0 ? c.seconds : 0), 0) : 0;
+}
+function workoutCardioDistanceKm(list) {
+  return Array.isArray(list) ? list.reduce((n, c) => n + (c && Number.isFinite(c.distanceKm) && c.distanceKm > 0 ? c.distanceKm : 0), 0) : 0;
+}
+
+function sessionCardio() {
+  const sess = getSession();
+  return sess && Array.isArray(sess.cardio) ? sess.cardio : [];
+}
+
+/* Dá sa rozbehnutý tréning uložiť? Aspoň jedna hotová séria alebo kardio s kladným trvaním. */
+function hasWorkoutWork() {
+  return totalSetsDone() > 0 || workoutCardioSeconds(sessionCardio()) > 0;
+}
+
+/* Hranice v poradí cvikov rozbehnutého tréningu: n = počet slotov, groups = supersérie (kardio ich nerozdelí). */
+function cardioLayout(plan) {
+  return { n: plan ? exerciseSlots(plan).length : 0, groups: plan ? supersetInfo(plan) : new Map() };
+}
+function cardioBoundaryOk(layout, b) {
+  const g = layout.groups.get(b);
+  return b <= 0 || b >= layout.n || !(g && g.pos > 0);
+}
+/* Najbližšia bezpečná hranica >= before (hranica vnútri supersérie sa posunie za ňu). */
+function cardioSafeBoundary(layout, before) {
+  let b = Math.min(layout.n, Math.max(0, Number(before) || 0));
+  while (b < layout.n && !cardioBoundaryOk(layout, b)) b++;
+  return b;
+}
+function cardioGroupByBoundary(list, layout) {
+  const out = Array.from({ length: layout.n + 1 }, () => []);
+  for (const c of list) out[cardioSafeBoundary(layout, c.before)].push(c);
+  return out;
+}
+
+/* Nové poradie po posune záznamu `i` o jedno miesto (dir −1 / +1): najprv výmena so susedom na tej istej hranici,
+   potom skok cez ďalšiu bezpečnú hranicu. null = už sa nedá. Pole zostáva zoradené podľa `before`. */
+function cardioMoved(list, layout, i, dir) {
+  const eff = list.map((c) => cardioSafeBoundary(layout, c.before));
+  const next = list.map((c, k) => Object.assign({}, c, { before: eff[k] }));
+  const j = i + dir;
+  if (j >= 0 && j < list.length && eff[j] === eff[i]) {
+    const swap = next[i]; next[i] = next[j]; next[j] = swap;
+    return next;
+  }
+  let b = eff[i] + dir;
+  while (b > 0 && b < layout.n && !cardioBoundaryOk(layout, b)) b += dir;
+  if (b < 0 || b > layout.n) return null;
+  next[i].before = b;
+  return next;
+}
+
+/* Hranice slotov v histórii: starts[b] = index prvého záznamu cviku od slotu b (posledný prvok = počet záznamov).
+   Hranica vnútri supersérie sa posunie na najbližšiu bezpečnú. */
+function cardioNormalizeStarts(starts, layout) {
+  const out = starts.slice();
+  for (let b = layout.n - 1; b >= 1; b--) if (!cardioBoundaryOk(layout, b)) out[b] = out[b + 1];
+  return out;
+}
+/* Kardio z tréningu do histórie: `before` zo slotu na index záznamu cviku (cez starts), poradie sa zachová. */
+function cardioForHistory(list, starts, total) {
+  if (!Array.isArray(list) || !list.length) return [];
+  const last = starts.length - 1;
+  const at = (b) => (last >= 0 ? starts[Math.min(last, Math.max(0, Math.round(Number(b) || 0)))] : total);
+  return cleanWorkoutCardio(list.map((c) => Object.assign({}, c, { before: at(c.before) })), total);
+}
+
+/* ----- Texty záznamu ----- */
+function cardioDisplayName(c) {
+  return c.kind === 'custom' && c.name ? c.name : t('cardio.kind.' + c.kind);
+}
+function cardioClock(seconds) {
+  const s = Math.max(0, Math.floor(Number(seconds) || 0));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  const pad = (n) => (n < 10 ? '0' + n : String(n));
+  return h ? h + ':' + pad(m) + ':' + pad(ss) : m + ':' + pad(ss);
+}
+function cardioSpeedText(kmh) {
+  const imperial = state.settings.bodyUnits === 'imperial';
+  return (Math.round(kmToDisplay(kmh) * 10) / 10) + ' ' + t(imperial ? 'units.mph' : 'units.kmh');
+}
+/* Trvanie a vzdialenosť (hlavička karty). */
+function cardioHeadParts(c) {
+  const out = [cardioClock(c.seconds)];
+  if (c.distanceKm > 0) out.push(formatDistanceValue(c.distanceKm));
+  return out;
+}
+/* Ostatné údaje: rýchlosť (zadaná, inak tempo z času a vzdialenosti), sklon, tep, kalórie. */
+function cardioExtraParts(c) {
+  const out = [];
+  if (c.speedKmh > 0) out.push(t('act.speed') + ': ' + cardioSpeedText(c.speedKmh));
+  else if (c.distanceKm > 0 && (c.kind === 'run' || c.kind === 'walk' || c.kind === 'cycle')) {
+    const p = activityPaceOrSpeed({ kind: c.kind, distanceKm: c.distanceKm, activeSeconds: c.seconds });
+    if (p) out.push(t(p.type === 'speed' ? 'act.speed' : 'act.pace') + ': ' + p.label);
+  }
+  if (c.incline > 0) out.push(t('cardio.inclineShort', { v: c.incline }));
+  if (c.heartRate > 0) out.push(c.heartRate + ' ' + t('cardio.bpm'));
+  if (c.calories > 0) out.push(c.calories + ' ' + t('units.kcal'));
+  return out;
+}
+function cardioSummaryText(c) {
+  return cardioHeadParts(c).concat(cardioExtraParts(c)).join(' · ');
+}
+/* Súčet kardia: "Kardio: 2 záznamy · 35 min · 6,2 km". */
+function cardioSubtotalText(list) {
+  const km = workoutCardioDistanceKm(list);
+  return t('cardio.subtotal', { entries: tPlural('cardio.entries', list.length), time: formatDurationNatural(workoutCardioSeconds(list)) })
+    + (km > 0 ? ' · ' + formatDistanceValue(km) : '');
+}
+
+/* ----- História a kalendár: kardio v skutočnom uloženom poradí ----- */
+function historyCardioSubtotalHtml(w) {
+  const list = cleanWorkoutCardio(w && w.cardio, w && Array.isArray(w.exercises) ? w.exercises.length : 0);
+  return list.length ? '<div class="history-detail history-cardio-total">' + esc(cardioSubtotalText(list)) + '</div>' : '';
+}
+function cardioHistoryHtml(c) {
+  return '<span class="hist-cardio"><b>' + esc(cardioDisplayName(c)) + '</b> ' + esc(cardioSummaryText(c)) + '</span>';
+}
+function cardioDayHtml(c) {
+  return '<div class="day-ex day-cardio"><span class="day-ex-name">' + esc(cardioDisplayName(c)) + '</span>'
+    + '<span class="day-ex-meta">' + esc(cardioSummaryText(c)) + '</span></div>';
+}
+/* Záznamy cvikov a kardio v jednom zozname podľa `before`. Kardio nemá `group`, takže hranica vnútri supersérie
+   (pos > 0) sa posunie za skupinu a historyGroupWrap ju nikdy nerozdelí. Bez kardia vráti pôvodné polia. */
+function historyEntriesWithCardio(w, pieces, cardioHtml) {
+  const n = Array.isArray(w.exercises) ? w.exercises.length : 0;
+  const list = cleanWorkoutCardio(w.cardio, n);
+  if (!list.length) return { entries: w.exercises, pieces };
+  const info = groupInfoOf(w.exercises, undefined, true);
+  const at = list.map((c) => {
+    let b = c.before;
+    while (b < n && info.get(b) && info.get(b).pos > 0) b++;
+    return b;
+  });
+  const entries = [], out = [];
+  const flush = (b) => list.forEach((c, i) => { if (at[i] === b) { entries.push({ cardio: true }); out.push(cardioHtml(c)); } });
+  for (let b = 0; b < n; b++) { flush(b); entries.push(w.exercises[b]); out.push(pieces[b]); }
+  flush(n);
+  return { entries, pieces: out };
+}
+
+/* ----- Karta v zozname cvikov ----- */
+function buildCardioBlock(c, list, layout) {
+  const div = document.createElement('div');
+  div.className = 'exercise cardio-exercise';
+  div.dataset.cardioId = c.id;
+  if (c.seconds > 0) div.dataset.cardioDone = 'true';
+  const hint = document.createElement('div');
+  hint.className = 'compare-hint bt-l';
+  hint.textContent = t('cardio.label');
+  div.appendChild(hint);
+  const head = document.createElement('div');
+  head.className = 'exercise-head';
+  const name = document.createElement('span');
+  name.className = 'exercise-name';
+  name.textContent = cardioDisplayName(c);
+  const meta = document.createElement('span');
+  meta.className = 'exercise-meta';
+  meta.textContent = cardioHeadParts(c).join(' · ');
+  head.append(name, meta);
+  div.appendChild(head);
+  const extra = cardioExtraParts(c);
+  if (extra.length) {
+    const note = document.createElement('p');
+    note.className = 'exercise-side-note cardio-extra';
+    note.textContent = extra.join(' · ');
+    div.appendChild(note);
+  }
+  const idx = list.indexOf(c);
+  const actions = document.createElement('div');
+  actions.className = 'mini set-count-row cardio-actions';
+  const mk = (cls, text, label, onClick, disabled) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'set-count-btn ' + cls;
+    b.textContent = text;
+    b.title = label;
+    b.setAttribute('aria-label', label + ': ' + cardioDisplayName(c));
+    b.disabled = !!disabled;
+    b.addEventListener('click', onClick);
+    actions.appendChild(b);
+    return b;
+  };
+  const edit = mk('cardio-edit', t('cardio.edit'), t('cardio.edit'), () => openCardioSheet({ mode: 'edit', id: c.id, opener: edit }));
+  mk('cardio-up', '↑', t('cardio.up'), () => moveSessionCardio(c.id, -1), idx < 0 || !cardioMoved(list, layout, idx, -1));
+  mk('cardio-down', '↓', t('cardio.down'), () => moveSessionCardio(c.id, 1), idx < 0 || !cardioMoved(list, layout, idx, 1));
+  mk('cardio-remove', t('cardio.remove'), t('cardio.remove'), () => requestRemoveSessionCardio(c.id));
+  div.appendChild(actions);
+  return div;
+}
+
+function cardioCardFor(id) {
+  return Array.from(document.querySelectorAll('#exercise-list .cardio-exercise')).find((el) => el.dataset.cardioId === id) || null;
+}
+
+/* Posun záznamu o jedno miesto; po prekreslení zostane fokus na tom istom smere (inak na Upraviť). */
+function moveSessionCardio(id, dir) {
+  const sess = getSession();
+  if (!sess || !Array.isArray(sess.cardio)) return false;
+  const i = sess.cardio.findIndex((c) => c.id === id);
+  if (i < 0) return false;
+  const next = cardioMoved(sess.cardio, cardioLayout(currentPlan()), i, dir);
+  if (!next) return false;
+  const prev = sess.cardio;
+  sess.cardio = next;
+  if (!saveState()) { sess.cardio = prev; return false; }
+  renderTrening();
+  const card = cardioCardFor(id);
+  if (card) restoreSheetFocus(card.querySelector(dir < 0 ? '.cardio-up:not(:disabled)' : '.cardio-down:not(:disabled)') || card.querySelector('.cardio-edit'));
+  return true;
+}
+
+/* Odstránenie vždy s potvrdením. Posledné kardio v tréningu bez cvikov ukončí celý tréning (nezapíše sa nič). */
+function requestRemoveSessionCardio(id) {
+  const sess = getSession();
+  const c = sess && Array.isArray(sess.cardio) ? sess.cardio.find((x) => x.id === id) : null;
+  if (!c) return;
+  const only = !!(sess.quick && !sess.quick.exercises.length && sess.cardio.length === 1);
+  showGeneric(t('cardio.removeTitle'), t('cardio.remove'), () => removeSessionCardio(id),
+    esc(t(only ? 'cardio.removeLast' : 'cardio.removeConfirm', { name: cardioDisplayName(c), summary: cardioSummaryText(c) })));
+}
+function removeSessionCardio(id) {
+  const sess = getSession();
+  if (!sess || !Array.isArray(sess.cardio) || !sess.cardio.some((c) => c.id === id)) return;
+  const next = sess.cardio.filter((c) => c.id !== id);
+  if (sess.quick && !sess.quick.exercises.length && !next.length) {
+    clearSession();
+    stopTimer();
+    saveState();
+    renderTrening();
+    return;
+  }
+  const prev = sess.cardio;
+  if (next.length) sess.cardio = next; else delete sess.cardio;
+  if (!saveState()) { sess.cardio = prev; return; }
+  renderTrening();
+  const first = document.querySelector('#exercise-list .cardio-exercise .cardio-edit');
+  restoreSheetFocus(first || document.getElementById('btn-add-cardio'));
+}
+
+/* ----- List „Kardio“ (#modal-cardio): pridanie, úprava v tréningu aj úprava z histórie ----- */
+let cardioSheetCtx = null;   // { mode: 'start' | 'add' | 'edit' | 'history', id, workoutId, opener }
+let cardioSheetReady = false;
+const CARDIO_SHEET_FIELDS = ['cardio-minutes', 'cardio-seconds', 'cardio-distance', 'cardio-calories', 'cardio-hr', 'cardio-speed', 'cardio-incline'];
+
+function cardioSheetOpen() {
+  const m = document.getElementById('modal-cardio');
+  return !!m && !m.hidden;
+}
+function cardioEl(id) { return document.getElementById(id); }
+
+/* Chyba v liste: text, označené pole (aj vo vnútri „Ďalšie údaje“) a fokus naň. */
+function cardioShowError(key, vars, fieldId) {
+  const box = cardioEl('cardio-error');
+  if (!box) return;
+  box.textContent = key ? t(key, vars) : '';
+  box.hidden = !key;
+  for (const id of CARDIO_SHEET_FIELDS) { const f = cardioEl(id); if (f) f.removeAttribute('aria-invalid'); }
+  const field = key && fieldId ? cardioEl(fieldId) : null;
+  if (!field) return;
+  field.setAttribute('aria-invalid', 'true');
+  const more = cardioEl('cardio-more');
+  if (more && more.contains(field)) more.open = true;
+  try { field.focus({ preventScroll: true }); } catch (e) { field.focus(); }
+}
+
+/* Podľa druhu sa ukážu len použiteľné polia; popisky nesú aktuálne jednotky (km / mi, km/h / mph). */
+function cardioSheetSync() {
+  const kind = cardioEl('cardio-kind').value;
+  for (const wrap of document.querySelectorAll('#modal-cardio [data-cardio-field]')) {
+    const field = wrap.dataset.cardioField;
+    wrap.hidden = field === 'custom' ? kind !== 'custom' : !cardioHasField(kind, field);
+  }
+  cardioEl('cardio-distance-label').textContent = t('act.distance') + ' (' + t('units.' + distanceUnit()) + ')';
+  cardioEl('cardio-speed-label').textContent = t('cardio.speed', { unit: t(state.settings.bodyUnits === 'imperial' ? 'units.mph' : 'units.kmh') });
+}
+
+function cardioFillSheet(c) {
+  const shown = (km) => String(Number(kmToDisplay(km).toFixed(6)));
+  cardioEl('cardio-kind').value = c ? c.kind : 'run';
+  cardioEl('cardio-custom').value = c && c.name ? c.name : '';
+  cardioEl('cardio-minutes').value = c ? String(Math.floor(c.seconds / 60)) : '';
+  cardioEl('cardio-seconds').value = c ? String(c.seconds % 60) : '';
+  cardioEl('cardio-distance').value = c && c.distanceKm > 0 ? shown(c.distanceKm) : '';
+  cardioEl('cardio-calories').value = c && c.calories > 0 ? String(c.calories) : '';
+  cardioEl('cardio-hr').value = c && c.heartRate > 0 ? String(c.heartRate) : '';
+  cardioEl('cardio-speed').value = c && c.speedKmh > 0 ? shown(c.speedKmh) : '';
+  cardioEl('cardio-incline').value = c && c.incline > 0 ? String(c.incline) : '';
+  cardioEl('cardio-more').open = !!(c && (c.calories || c.heartRate || c.speedKmh || c.incline));
+}
+
+/* Otvorí list. mode: 'start' (nový cardio tréning), 'add' (do rozbehnutého), 'edit' (záznam v tréningu),
+   'history' (záznam uloženého tréningu). Nič sa nemení, kým sa neuloží. */
+function openCardioSheet(ctx) {
+  const modal = cardioEl('modal-cardio');
+  if (!modal) return false;
+  const c = Object.assign({ mode: 'add', id: null, workoutId: null, opener: document.activeElement }, ctx);
+  let entry = null;
+  if (c.mode === 'edit') {
+    entry = sessionCardio().find((x) => x.id === c.id) || null;
+    if (!entry) return false;
+  } else if (c.mode === 'history') {
+    const w = state.history.find((x) => x.id === c.workoutId);
+    entry = w ? cleanWorkoutCardio(w.cardio, Array.isArray(w.exercises) ? w.exercises.length : 0).find((x) => x.id === c.id) || null : null;
+    if (!entry) return false;
+  } else if (!getSession()) c.mode = 'start';
+  closeSetWeightEditor();
+  cardioSheetCtx = c;
+  cardioEl('cardio-title').textContent = t(entry ? 'cardio.editTitle' : 'cardio.title');
+  cardioFillSheet(entry);
+  cardioSheetSync();
+  cardioShowError(null);
+  modal.hidden = false;
+  const first = cardioEl('cardio-kind');
+  try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
+  return true;
+}
+
+/* Kam sa vráti fokus: pôvodné tlačidlo, ak ešte je na obrazovke, inak karta alebo riadok upraveného záznamu. */
+function cardioFocusTarget(ctx, id) {
+  const op = ctx && ctx.opener;
+  if (op && op.isConnected && !(op.closest && op.closest('[hidden]'))) return op;
+  if (id) {
+    const card = cardioCardFor(id);
+    if (card) return card.querySelector('.cardio-edit');
+    const row = Array.from(document.querySelectorAll('#he-cardio [data-he-cardio]')).find((el) => el.dataset.heCardio === id);
+    if (row) return row;
+  }
+  return document.getElementById('btn-add-cardio');
+}
+
+/* Zrušenie nič nemení. */
+function closeCardioSheet() {
+  const modal = cardioEl('modal-cardio');
+  if (!modal || modal.hidden) return;
+  const ctx = cardioSheetCtx;
+  modal.hidden = true;
+  cardioSheetCtx = null;
+  cardioShowError(null);
+  restoreSheetFocus(cardioFocusTarget(ctx, ctx && ctx.id));
+  refreshUpdateBanner();
+}
+
+/* Prečíta a overí polia listu. Vráti { entry } (kanonický záznam bez konečného id a hranice) alebo { error: [kľúč, vars, pole] }. */
+function cardioParseSheet() {
+  const kind = cardioEl('cardio-kind').value;
+  const fail = (key, field, vars) => ({ error: [key, vars, field] });
+  if (CARDIO_KINDS.indexOf(kind) < 0) return fail('cardio.errDuration', 'cardio-minutes');
+  const mt = String(cardioEl('cardio-minutes').value).trim(), st = String(cardioEl('cardio-seconds').value).trim();
+  if ((mt && !/^\d+$/.test(mt)) || (st && !/^\d+$/.test(st))) return fail('cardio.errDuration', mt && !/^\d+$/.test(mt) ? 'cardio-minutes' : 'cardio-seconds');
+  const minutes = mt ? Number(mt) : 0, seconds = st ? Number(st) : 0;
+  if (seconds > 59) return fail('cardio.errDuration', 'cardio-seconds');
+  const total = minutes * 60 + seconds;
+  if (total < 1 || total > CARDIO_MAX_SECONDS) return fail('cardio.errDuration', 'cardio-minutes');
+  const raw = { id: 'draft', kind, seconds: total, before: 0 };
+  if (kind === 'custom') raw.name = cardioEl('cardio-custom').value;
+  const specs = [
+    ['distanceKm', 'cardio-distance', 'act.invalidDistance', displayToKm, false],
+    ['calories', 'cardio-calories', 'cardio.errCalories', (v) => v, true],
+    ['heartRate', 'cardio-hr', 'cardio.errHr', (v) => v, true],
+    ['speedKmh', 'cardio-speed', 'cardio.errSpeed', displayToKm, false],
+    ['incline', 'cardio-incline', 'cardio.errIncline', (v) => v, false],
+  ];
+  for (const [field, inputId, errKey, toStored, intOnly] of specs) {
+    if (!cardioHasField(kind, field)) continue;
+    const s = String(cardioEl(inputId).value).trim().replace(',', '.');
+    if (!s) continue;
+    const v = /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+    if (!Number.isFinite(v) || (intOnly && !Number.isInteger(v))) return fail(errKey, inputId);
+    if (field === 'incline' && v === 0) continue;   // 0 % = bez sklonu
+    raw[field] = toStored(v);
+  }
+  const entry = cleanWorkoutCardio([raw], 0)[0];
+  if (!entry) return fail('cardio.errDuration', 'cardio-minutes');
+  for (const [field, inputId, errKey] of specs) if (raw[field] !== undefined && entry[field] === undefined) return fail(errKey, inputId);
+  return { entry };
+}
+
+function cardioNewId(list) {
+  let id;
+  do { id = 'cd-' + uid(); } while (list.some((c) => c.id === id));
+  return id;
+}
+
+/* Po uložení: list sa zatvorí, tréning sa prekreslí a fokus ide na tlačidlo alebo kartu uloženého záznamu. */
+function cardioSheetDone(ctx, id) {
+  const modal = cardioEl('modal-cardio');
+  if (modal) modal.hidden = true;
+  cardioSheetCtx = null;
+  cardioShowError(null);
+  renderTrening();
+  if (ctx.mode === 'start') window.scrollTo(0, 0);
+  refreshUpdateBanner();
+  restoreSheetFocus(cardioFocusTarget(ctx, id));
+}
+
+function cardioSaveHistory(ctx, entry) {
+  const w = state.history.find((x) => x.id === ctx.workoutId);
+  const n = w && Array.isArray(w.exercises) ? w.exercises.length : 0;
+  const list = w ? cleanWorkoutCardio(w.cardio, n) : [];
+  const i = list.findIndex((c) => c.id === ctx.id);
+  if (i < 0) { closeCardioSheet(); return; }
+  const prev = w.cardio;
+  list[i] = Object.assign({}, entry, { id: list[i].id, before: list[i].before });
+  w.cardio = list;
+  if (!saveState()) { w.cardio = prev; cardioShowError('cardio.errSave'); return; }
+  cardioEl('modal-cardio').hidden = true;
+  cardioSheetCtx = null;
+  renderAll();
+  renderHistoryEditCardio(w);
+  refreshUpdateBanner();
+  restoreSheetFocus(cardioFocusTarget(ctx, ctx.id));
+}
+
+function cardioSaveSession(ctx, entry) {
+  const sess = getSession();
+  const prev = sess && Array.isArray(sess.cardio) ? sess.cardio : [];
+  const i = prev.findIndex((c) => c.id === ctx.id);
+  if (i < 0) { closeCardioSheet(); return; }
+  const next = prev.slice();
+  next[i] = Object.assign({}, entry, { id: prev[i].id, before: prev[i].before });
+  sess.cardio = next;
+  if (!saveState()) { sess.cardio = prev; cardioShowError('cardio.errSave'); return; }
+  cardioSheetDone(ctx, prev[i].id);
+}
+
+function cardioAppendToSession(ctx, entry) {
+  const sess = getSession();
+  const had = Array.isArray(sess.cardio);
+  const prev = had ? sess.cardio : [];
+  if (prev.length >= CARDIO_MAX_ENTRIES) { cardioShowError('cardio.errLimit', { n: CARDIO_MAX_ENTRIES }); return; }
+  const added = Object.assign({}, entry, { id: cardioNewId(prev), before: cardioLayout(currentPlan()).n });
+  sess.cardio = prev.concat([added]);
+  if (!saveState()) { if (had) sess.cardio = prev; else delete sess.cardio; cardioShowError('cardio.errSave'); return; }
+  cardioSheetDone(ctx, added.id);
+}
+
+/* Nový tréning len s kardiom: rýchly tréning bez cvikov. Rozbehnutá samostatná aktivita sa nikdy nezruší potichu. */
+function cardioStartSession(ctx, entry) {
+  const added = Object.assign({}, entry, { id: cardioNewId([]), before: 0 });
+  const sess = { id: wearRandomId(), startedAt: Date.now(), planId: 'quick', planName: t('quick.name'),
+    completedSets: {}, actualFailureSets: {}, quick: { exercises: [] }, cardio: [added] };
+  ensureWorkoutPhases(sess);
+  const prevPlan = selectedPlan;
+  state.activeSession = sess;
+  selectedPlan = 'quick';
+  if (!saveState()) { state.activeSession = null; selectedPlan = prevPlan; return false; }
+  if (tourOpen()) closeTour('yield');
+  cardioSheetDone(ctx, added.id);
+  return true;
+}
+
+function cardioSheetSave() {
+  const ctx = cardioSheetCtx;
+  if (!ctx) return;
+  const parsed = cardioParseSheet();
+  if (parsed.error) { cardioShowError(parsed.error[0], parsed.error[1], parsed.error[2]); return; }
+  cardioShowError(null);
+  const entry = parsed.entry;
+  if (ctx.mode === 'history') { cardioSaveHistory(ctx, entry); return; }
+  if (ctx.mode === 'edit') { cardioSaveSession(ctx, entry); return; }
+  if (getSession()) { cardioAppendToSession(ctx, entry); return; }
+  const active = getActiveActivity();
+  const begin = () => {
+    if (!cardioStartSession(ctx, entry)) { if (active) state.activeActivity = active; cardioShowError('cardio.errSave'); }
+  };
+  if (active) { showActivityConflict(active, () => { state.activeActivity = null; begin(); }); return; }
+  begin();
+}
+
+function initCardioSheet() {
+  const modal = cardioEl('modal-cardio');
+  if (!modal || cardioSheetReady) return;
+  cardioSheetReady = true;
+  on('btn-cardio-close', closeCardioSheet);
+  on('btn-cardio-cancel', closeCardioSheet);
+  on('cardio-save', cardioSheetSave);
+  on('cardio-kind', cardioSheetSync, 'change');
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeCardioSheet(); });
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); cardioSheetSave(); }
+  });
+}
+
+/* Úprava tréningu z histórie: zoznam kardia s tlačidlom Upraviť (úprava neprepíše nič iné; cvik ani kardio sa nemažú). */
+function renderHistoryEditCardio(w) {
+  const box = document.getElementById('he-cardio');
+  if (!box) return;
+  box.textContent = '';
+  const list = cleanWorkoutCardio(w && w.cardio, w && Array.isArray(w.exercises) ? w.exercises.length : 0);
+  if (!list.length) return;
+  const label = document.createElement('p');
+  label.className = 'modal-label';
+  label.textContent = t('cardio.historyEdit');
+  box.appendChild(label);
+  for (const c of list) {
+    const row = document.createElement('div');
+    row.className = 'he-cardio-row';
+    const text = document.createElement('span');
+    text.className = 'he-name';
+    text.textContent = cardioDisplayName(c) + ' · ' + cardioSummaryText(c);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-secondary he-cardio-edit';
+    btn.dataset.heCardio = c.id;
+    btn.textContent = t('cardio.edit');
+    btn.addEventListener('click', () => openCardioSheet({ mode: 'history', workoutId: w.id, id: c.id, opener: btn }));
+    row.append(text, btn);
+    box.appendChild(row);
+  }
+}
+
+/* ----- Pokrok → Aktivity: kardio z tréningov (samostatné aktivity ostávajú bez zmeny) ----- */
+let workoutCardioFilter = 'all';
+function workoutCardioKey(c) {
+  return c.kind === 'custom' ? 'custom:' + String(c.name || '').toLowerCase() : c.kind;
+}
+function renderWorkoutCardioProgress() {
+  const box = document.getElementById('workout-cardio');
+  if (!box) return;
+  const rows = [];
+  (state.history || []).forEach((w, wi) => {
+    if (!w || !Array.isArray(w.cardio)) return;
+    cleanWorkoutCardio(w.cardio, Array.isArray(w.exercises) ? w.exercises.length : 0)
+      .forEach((c, ci) => rows.push({ c, w, wi, ci, key: workoutCardioKey(c) }));
+  });
+  box.hidden = !rows.length;
+  if (!rows.length) return;
+  /* Opakované záznamy toho istého druhu zostávajú v detaile tréningu samostatné, tu sa spočítajú. */
+  const groups = new Map();
+  for (const r of rows) {
+    let g = groups.get(r.key);
+    if (!g) groups.set(r.key, g = { key: r.key, label: cardioDisplayName(r.c), order: CARDIO_KINDS.indexOf(r.c.kind), count: 0, seconds: 0, km: 0 });
+    g.count++; g.seconds += r.c.seconds; g.km += r.c.distanceKm || 0;
+  }
+  const list = Array.from(groups.values()).sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
+  if (workoutCardioFilter !== 'all' && !groups.has(workoutCardioFilter)) workoutCardioFilter = 'all';
+  const shown = rows.filter((r) => workoutCardioFilter === 'all' || r.key === workoutCardioFilter);
+  const seconds = shown.reduce((n, r) => n + r.c.seconds, 0);
+  const km = shown.reduce((n, r) => n + (r.c.distanceKm || 0), 0);
+  document.getElementById('wc-count').textContent = String(shown.length);
+  document.getElementById('wc-time').textContent = formatClock(seconds);
+  document.getElementById('wc-dist').textContent = km > 0 ? formatDistanceValue(km) : '—';
+  const filter = document.getElementById('wc-filter');
+  filter.textContent = '';
+  for (const [key, label] of [['all', t('cardio.progress.all')]].concat(list.map((g) => [g.key, g.label]))) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'goal-chip' + (key === workoutCardioFilter ? ' active' : '');
+    b.dataset.wcFilter = key;
+    b.setAttribute('aria-pressed', key === workoutCardioFilter ? 'true' : 'false');
+    b.textContent = label;
+    b.addEventListener('click', () => {
+      workoutCardioFilter = key;
+      renderWorkoutCardioProgress();
+      const again = Array.from(document.querySelectorAll('#wc-filter .goal-chip')).find((x) => x.dataset.wcFilter === key);
+      restoreSheetFocus(again);
+    });
+    filter.appendChild(b);
+  }
+  const line = (name, detail) => '<div class="history-row"><div class="history-main"><div class="history-name">' + esc(name)
+    + '</div><div class="history-detail">' + esc(detail) + '</div></div></div>';
+  document.getElementById('wc-totals').innerHTML = list.map((g) => line(g.label,
+    [tPlural('cardio.entries', g.count), formatDurationNatural(g.seconds)].concat(g.km > 0 ? [formatDistanceValue(g.km)] : []).join(' · '))).join('');
+  const sorted = shown.slice().sort((a, b) => (a.w.date < b.w.date ? 1 : a.w.date > b.w.date ? -1 : 0) || b.wi - a.wi || a.ci - b.ci);
+  const CAP = 50;
+  document.getElementById('wc-list').innerHTML = sorted.slice(0, CAP).map((r) => line(cardioDisplayName(r.c),
+    formatDate(r.w.date) + ' · ' + cardioSummaryText(r.c))).join('');
+  const more = document.getElementById('wc-more');
+  more.hidden = sorted.length <= CAP;
+  more.textContent = sorted.length > CAP ? t('cardio.progress.latest', { n: CAP }) : '';
 }
 
 /* ---------- Trvanie tréningu ---------- */
@@ -25190,8 +26162,13 @@ function renderTrening() {
   const slots = exerciseSlots(plan);
   const groups = supersetInfo(plan);
   let wrap = null;
+  const cardioList = sessionCardio();
+  const cardioLay = cardioLayout(plan);
+  const cardioAt = cardioGroupByBoundary(cardioList, cardioLay);
+  const placeCardio = (b) => { for (const c of cardioAt[b] || []) list.appendChild(buildCardioBlock(c, cardioList, cardioLay)); };
   slots.forEach((info, si) => {
     const gi = groups.get(si);
+    if (!gi || gi.pos === 0) placeCardio(si);   // kardio nikdy nerozdelí supersériu
     let host = list;
     if (gi) {
       if (gi.pos === 0 || !wrap) {
@@ -25215,6 +26192,7 @@ function renderTrening() {
       host.appendChild(blk);
     }
   });
+  placeCardio(slots.length);
 
   updateSummary();         // skutočný počet hotových sérií aj stav tlačidla Dokončiť
   refreshUpdateBanner();   // otvorenie/zatvorenie editora plánu mení stav "zaneprázdnený"
@@ -25234,6 +26212,7 @@ function bentoTrainMode() {
   document.getElementById('tr-detail').hidden = !!sess;
   document.querySelector('#tr-pick .tr-tiles').hidden = !!sess;
   document.getElementById('tr-session').hidden = !sess;
+  renderWorkoutTourInvite();
   const fbar = document.getElementById('finish-bar');
   if (fbar) fbar.hidden = !sess;
   if (!sess) closeSessionMenu();
@@ -25308,7 +26287,7 @@ function requestDiscardSession() {
    už otvorené (alebo sa práve ukladá), sa ignoruje – história sa zapíše najviac raz. */
 function requestFinishWorkout() {
   const m = document.getElementById('modal-confirm');
-  if (!m || !m.hidden || totalSetsDone() === 0 || !getSession()) return;
+  if (!m || !m.hidden || !hasWorkoutWork() || !getSession()) return;
   finishWorkout();
 }
 
@@ -25322,21 +26301,43 @@ function renderTrainDetail(plan) {
   }).join('') || '<p class="bt-line">' + esc(t('bento.noExercises')) + '</p>';
 }
 
-/* Bento: dlaždica cviku je limetková, keď sú všetky jej série hotové, a levanduľová,
-   keď je to práve cvičený cvik (prvý nedokončený počas tréningu). Len vzhľad, z DOM značiek. */
-function bentoMarkExercises() {
+/* Keep cards open and pair each visual state with a readable label. */
+function bentoMarkExercises(preferred) {
   const list = document.getElementById('exercise-list');
   if (!list) return;
-  const sess = !!getSession();
-  let current = false;
+  const running = !!getSession();
+  let first = null;
   for (const block of list.querySelectorAll('.exercise')) {
-    const sets = [...block.querySelectorAll('.sets .set-btn')];
-    const done = sets.length > 0 && sets.every((b) => b.classList.contains('done'));
-    const isCurrent = sess && !current && !done && !block.classList.contains('exercise-closed');
-    if (isCurrent) current = true;
+    const closed = block.classList.contains('exercise-closed');
+    const sets = block.querySelectorAll('.set-item > .set-btn.sq');
+    let done = running && (closed || block.dataset.cardioDone === 'true' || sets.length > 0);
+    if (!closed && block.dataset.cardioDone !== 'true') for (const set of sets) if (!set.classList.contains('done')) { done = false; break; }
     block.classList.toggle('ex-done', done);
-    block.classList.toggle('ex-current', isCurrent);
+    if (running && !done && !first) first = block;
   }
+  const next = preferred && list.contains(preferred) && !preferred.classList.contains('ex-done') ? preferred : first;
+  for (const block of list.querySelectorAll('.exercise')) {
+    const current = block === next;
+    block.classList.toggle('ex-current', current);
+    let label = block.querySelector('.ex-state');
+    const done = block.classList.contains('ex-done');
+    if (!label && (current || done)) {
+      label = document.createElement('span'); label.className = 'ex-state';
+      block.querySelector('.exercise-head').appendChild(label);
+    }
+    if (label) { label.hidden = !current && !done; label.textContent = current ? t('exstate.current') : done ? t('exstate.completed') : ''; }
+  }
+}
+
+function revealNextWorkoutExercise(previous) {
+  if (activeTab !== 'trening' || !previous?.isConnected || !previous.classList.contains('ex-done') || setWeightEditorEl?.isConnected
+      || document.activeElement?.matches('input, textarea, select, [contenteditable=true]') || tourOpen() || tourModalOpen()) return;
+  const next = document.querySelector('#exercise-list .ex-current .exercise-head');
+  if (!next || !(previous.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+  const rect = next.getBoundingClientRect();
+  const fixed = document.getElementById('timer-bar'), finish = document.getElementById('finish-bar');
+  const bottom = !fixed.hidden ? fixed.getBoundingClientRect().top : finish.getBoundingClientRect().top;
+  if (rect.top < 0 || rect.bottom > bottom) next.scrollIntoView({ block: 'center', behavior: 'instant' });
 }
 
 /* Jeden blok cviku v aktívnom tréningu (plánový cvik alebo segment po výmene). */
@@ -25382,6 +26383,7 @@ function buildExerciseBlock(seg, info, plan) {
   meta.innerHTML = `${shown} × ${ex.reps} &nbsp;·&nbsp; <b>${esc(exerciseLoadText(ex))}</b>`;
   head.appendChild(meta);
   div.appendChild(head);
+  if (!seg.readOnly && seg.active && getSession()) head.appendChild(buildChangeExerciseButton(info, ex));
 
   /* Jednostranný cvik: každá strana má vlastné série, vlastné značky aj vlastné zlyhania. */
   if (sides) {
@@ -25424,13 +26426,32 @@ function buildExerciseBlock(seg, info, plan) {
   const cap = (full, short) => '<span class="set-cap"><span class="cap-f">' + esc(t(full)) + '</span><span class="cap-s">' + esc(t(short)) + '</span></span>';
   heads.innerHTML = '<span></span>' + cap(isAssisted(ex) ? 'session.assistance' : 'session.weight', isAssisted(ex) ? 'session.assistanceShort' : 'session.weightShort') + cap('session.reps', 'session.repsShort');
   sets.appendChild(heads);
-  for (let i = 0; i < shown; i++) {
-    if (sides) {
-      for (const side of sides) sets.appendChild(buildSetItem(ex, i, plannedFailure, side, seg.readOnly));
-    } else {
-      sets.appendChild(buildSetItem(ex, i, plannedFailure, null, seg.readOnly));
+  const drops = sessionDrops(ex);
+  const bySet = new Map();
+  const legacy = [];
+  drops.forEach((d, i) => {
+    if (d.p === undefined || d.p >= shown || (sides ? !sides.includes(d.side) : !!d.side)) {
+      legacy.push([d, i]); return;
     }
+    const key = d.p + ':' + (d.side || '');
+    if (!bySet.has(key)) bySet.set(key, []);
+    bySet.get(key).push([d, i]);
+  });
+  for (let i = 0; i < shown; i++) for (const side of sides || [null]) {
+    sets.appendChild(buildSetItem(ex, i, plannedFailure, side, seg.readOnly));
+    const key = i + ':' + (side || '');
+    const entries = bySet.get(key);
+    const refresh = (sel) => {
+      const cardIndex = [...document.querySelectorAll('#exercise-list .exercise')].indexOf(div);
+      renderTrening();
+      const card = document.querySelectorAll('#exercise-list .exercise')[cardIndex];
+      const scope = card?.querySelector(`.drop-group[data-parent="${i + 1}"]${side ? `[data-side="${side}"]` : ''}`);
+      restoreSheetFocus(scope?.querySelector(sel) || card?.querySelector(`.btn-add-drop[data-drop-key="${key}"]`) || card?.querySelector('.btn-ex-more'));
+    };
+    if (!seg.readOnly) sets.appendChild(buildDropButton(ex, i, side, key, !!entries, refresh));
+    if (entries) sets.appendChild(buildDropGroup(ex, i, side, entries, seg.readOnly, refresh));
   }
+  if (legacy.length) sets.appendChild(buildDropGroup(ex, null, null, legacy, seg.readOnly, () => renderTrening()));
   div.appendChild(sets);
 
   /* + Pridať sériu / Odstrániť poslednú sériu – len v rozbehnutom tréningu a pri aktívnom cviku;
@@ -25445,14 +26466,6 @@ function buildExerciseBlock(seg, info, plan) {
     div.appendChild(lone);
   }
 
-  /* .ex-mini drží len obsah (drop série); prázdny sa nevykreslí. */
-  const dropsBox = buildDropsBlock(ex, seg.readOnly);
-  if (dropsBox.childElementCount) {
-    const mini = document.createElement('div');
-    mini.className = 'mini ex-mini';
-    mini.appendChild(dropsBox);
-    div.appendChild(mini);
-  }
 
   /* Posledný nasledovník (náhrada, zmena nastavení) sa dá vrátiť späť – pôvodný cvik sa tým znova sprístupní. Nikdy však nie
      kým je rozpracovaný pár ľavá/pravá, a zmena nastavení nikdy s odcvičenou prácou (odcvičená práca sa nemaže). */
@@ -25524,18 +26537,22 @@ function buildSetItem(ex, index, plannedFailure, side, readOnly) {
   } else {
     setBtn.addEventListener('click', () => {
       const hadSession = !!getSession();
+      const blk = item.closest('.exercise');
       toggleSetMark('done', ex, index, !setMark('done', ex, index, side), side);
       syncDone();
       setSessionNote(null, 0);
       updateSummary();
       if (setMark('done', ex, index, side)) {
-        focusNextSupersetSet(item, index, side);   // supersérie: ďalší člen
-        const blk = item.closest ? item.closest('.exercise') : null;
+        const beforeFocus = document.activeElement;
+        focusNextSupersetSet(item, index, side);
+        const moved = document.activeElement !== beforeFocus;
+        if (moved) bentoMarkExercises(document.activeElement.closest('.exercise'));
         const sides = exerciseSideOrder(ex);
         /* Auto pauza: pri jednostrannom cviku až po poslednej strane danej série (nie medzi Ľ a P). */
         if (blk && blk.dataset.row !== undefined && (!sides || !side || side === sides[sides.length - 1])) {
           maybeAutoRest(getSession() ? currentPlan() : getPlan(selectedPlan), Number(blk.dataset.row));
         }
+        if (!moved && (blk?.dataset.slot === undefined || nextInGroup(currentPlan(), Number(blk.dataset.slot)) === null)) revealNextWorkoutExercise(blk);
       }
       if (!hadSession && sessionSnapshotFor(ex)?.program) renderTrening();
     });
@@ -25652,70 +26669,106 @@ function buildSetCountRow(ex, moreBtn) {
   return row;
 }
 
-/* Tlačidlo "+ Drop séria" (žije v liste ⋯ cviku); null, keď je limit. */
-function buildDropButton(ex) {
-  if (sessionDrops(ex).length >= DROP_MAX) return null;
-  const add = document.createElement('button');
-  add.type = 'button';
-  add.className = 'btn-add-drop';
-  add.textContent = t('drop.add');
-  add.title = t('drop.addTitle');
-  add.addEventListener('click', () => { closeSetWeightEditor(); if (addDrop(ex)) { setSessionNote(null, 0); renderTrening(); } });
-  return add;
+function buildDropButton(ex, index, side, key, expanded, refresh) {
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'btn-add-drop'; button.dataset.dropKey = key;
+  button.textContent = t('drop.add'); button.title = t('drop.addTitle');
+  button.disabled = sessionDrops(ex).length >= DROP_MAX;
+  button.hidden = expanded && !button.disabled;
+  button.addEventListener('click', () => {
+    closeSetWeightEditor();
+    if (addDrop(ex, index, side, 2)) refresh('.drop-weight');
+  });
+  return button;
 }
 
-/* Drop série cviku: riadky "Drop séria 1" (✓ / opakovania / váha / ✕); pridáva sa z listu ⋯. */
-function buildDropsBlock(ex, readOnly) {
-  const box = document.createElement('div');
-  box.className = 'drops';
-  const list = sessionDrops(ex);
-  list.forEach((d, i) => {
+/* Each box belongs to exactly one set/side; older logs with no parent stay separate. */
+function buildDropGroup(ex, index, side, entries, readOnly, refresh) {
+  const box = document.createElement('fieldset');
+  box.className = 'drop-group';
+  const parent = Number.isInteger(index);
+  if (parent) box.dataset.parent = String(index + 1);
+  else box.dataset.legacy = '';
+  if (side) box.dataset.side = side;
+  const legend = document.createElement('legend');
+  legend.textContent = parent ? t('drop.group', { n: index + 1 }) + (side ? ' · ' + sideName(side) : '') : t('drop.legacy');
+  const help = document.createElement('p');
+  help.className = 'drop-help';
+  help.textContent = t('drop.addTitle');
+  const grid = document.createElement('div');
+  grid.className = 'drop-columns';
+  box.append(legend, help, grid);
+  const full = sessionDrops(ex).length >= DROP_MAX;
+  for (const [col, [d, i]] of entries.entries()) {
+    const n = col + 1;
     const item = document.createElement('div');
-    item.className = 'set-item drop-item';
-    const label = document.createElement('span');
+    item.className = 'drop-item';
+    const label = document.createElement('strong');
     label.className = 'drop-label';
-    label.textContent = '⬇ ' + t('drop.label', { n: i + 1 });
+    label.textContent = t('drop.label', { n });
     const done = document.createElement('button');
-    done.type = 'button';
-    done.className = 'set-btn drop-done' + (d.done ? ' done' : '');
-    done.textContent = '✓';
-    done.setAttribute('aria-label', t('drop.doneAria', { n: i + 1 }));
-    done.setAttribute('aria-pressed', d.done ? 'true' : 'false');
-    const reps = document.createElement('button');
-    reps.type = 'button'; reps.className = 'drop-reps'; reps.textContent = d.r + '×';
-    reps.setAttribute('aria-label', t('drop.repsAria', { n: i + 1, reps: d.r }));
-    const weight = document.createElement('button');
-    weight.type = 'button'; weight.className = 'drop-weight'; weight.textContent = String(d.w);
-    weight.setAttribute('aria-label', t('drop.weightAria', { n: i + 1, kg: d.w }));
-    const remove = document.createElement('button');
-    remove.type = 'button'; remove.className = 'set-fail drop-remove'; remove.textContent = '✕';
-    remove.setAttribute('aria-label', t('drop.remove', { n: i + 1 }));
-    remove.title = t('drop.remove', { n: i + 1 });
-    if (readOnly) {
-      [done, reps, weight, remove].forEach((b) => { b.disabled = true; });
-    } else {
-      done.addEventListener('click', () => { updateDrop(ex, i, { done: !d.done }); setSessionNote(null, 0); renderTrening(); });
-      reps.addEventListener('click', () => openSetValueEditor(item, {
-        extraClass: 'set-reps-editor drop-editor', note: t('drop.editorNote'),
-        editorAria: t('drop.repsEditor', { n: i + 1 }), inputAria: t('drop.repsEditor', { n: i + 1 }),
-        lessAria: t('setReps.less'), moreAria: t('setReps.more'), minusText: '−1', plusText: '+1', step: 1,
-        unit: t('units.reps'), inputMode: 'numeric', inputClass: 'set-reps-input', okClass: 'set-reps-ok',
-        current: () => d.r, clean: cleanSetRepsValue,
-        save: (v) => { const n = cleanSetRepsValue(v); return n !== null && updateDrop(ex, i, { r: n }); },
-      }));
-      weight.addEventListener('click', () => openSetValueEditor(item, {
-        extraClass: 'drop-editor', note: t('drop.editorNote'),
-        editorAria: t('drop.weightEditor', { n: i + 1 }), inputAria: t('drop.weightEditor', { n: i + 1 }),
-        lessAria: t('setWeight.less'), moreAria: t('setWeight.more'), minusText: '−2.5', plusText: '+2.5', step: 2.5,
-        unit: t('units.kg'), inputMode: 'decimal', inputClass: 'set-weight-input', okClass: 'set-weight-ok',
-        current: () => d.w, clean: cleanSetWeightValue,
-        save: (v) => { const n = cleanSetWeightValue(v); return n !== null && updateDrop(ex, i, { w: n }); },
-      }));
-      remove.addEventListener('click', () => { closeSetWeightEditor(); removeDrop(ex, i); renderTrening(); });
+    done.type = 'button'; done.className = 'btn drop-done'; done.textContent = '✓';
+    done.setAttribute('aria-label', t('drop.doneAria', { n }));
+    const sync = () => {
+      const val = sessionDrops(ex)[i];
+      done.disabled = readOnly || val.w === null || val.r === null;
+      done.classList.toggle('done', val.done);
+      done.setAttribute('aria-pressed', String(val.done));
+    };
+    const field = (weight) => {
+      const key = weight ? 'w' : 'r';
+      const caption = document.createElement('label');
+      const assisted = weight && isAssisted(ex);
+      const title = t(weight ? (assisted ? 'session.assistance' : 'session.weight') : 'session.reps');
+      caption.textContent = weight ? title + ' (' + t('units.kg') + ')' : title;
+      const input = document.createElement('input');
+      input.type = 'text'; input.className = 'modal-input ' + (weight ? 'drop-weight' : 'drop-reps');
+      input.inputMode = weight ? 'decimal' : 'numeric'; input.autocomplete = 'off'; input.disabled = readOnly;
+      input.setAttribute('aria-label', label.textContent + ' — ' + caption.textContent);
+      input.value = d[key] === null ? '' : String(d[key]);
+      const saved = () => sessionDrops(ex)[i];
+      input.addEventListener('input', () => {
+        const raw = input.value.trim().replace(',', '.');
+        const v = weight ? (/^\d+(?:\.\d+)?$/.test(raw) && Number(raw) <= 999 ? Number(raw) : null) : cleanSetRepsValue(raw);
+        if (raw && v === null) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        if (v !== null || (!saved().done && parent)) updateDrop(ex, i, { [key]: v });
+        sync();
+      });
+      input.addEventListener('blur', () => {
+        input.value = saved()?.[key] ?? '';
+        input.removeAttribute('aria-invalid');
+      });
+      caption.appendChild(input);
+      return caption;
+    };
+    const actions = document.createElement('div');
+    actions.className = 'drop-column-actions';
+    actions.appendChild(done);
+    if (!readOnly) {
+      done.addEventListener('click', () => { const val = sessionDrops(ex)[i]; if (updateDrop(ex, i, { done: !val.done })) sync(); });
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.className = 'btn btn-secondary drop-remove'; remove.textContent = '✕';
+      const removeText = t('drop.remove', { n });
+      remove.setAttribute('aria-label', removeText); remove.title = removeText;
+      remove.addEventListener('click', () => {
+        const entry = sessionDrops(ex)[i];
+        const apply = () => { if (sessionDrops(ex)[i] === entry) { removeDrop(ex, i); refresh('.drop-add-column, .btn-add-drop'); } };
+        if (entry.w === null && entry.r === null) apply();
+        else showGeneric(removeText, removeText, apply, esc(t('drop.removeConfirm', { drop: label.textContent })));
+      });
+      actions.appendChild(remove);
     }
-    item.append(label, done, reps, weight, remove);
-    box.appendChild(item);
-  });
+    item.append(label, field(true), field(false), actions);
+    grid.appendChild(item);
+    sync();
+  }
+  if (parent && !readOnly) {
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'btn btn-secondary drop-add-column';
+    add.textContent = t('drop.addColumn'); add.disabled = full;
+    add.addEventListener('click', () => { if (addDrop(ex, index, side)) refresh('.drop-item:last-child .drop-weight'); });
+    box.appendChild(add);
+  }
   return box;
 }
 
@@ -25776,8 +26829,7 @@ function openSetValueEditor(item, cfg) {
   input.select();
 }
 /* ---------- Akcie cviku (⋯) ---------- */
-/* Jedno kruhové „⋯“ otvára ostatné akcie cviku (drop, kotúče, výmena, pokrok).
-   Ľahké prípravné série aj pamätaný rad sa ovládajú v úvodnej centrálnej sekcii. */
+/* Ďalšie akcie cviku (⋯). */
 let exActionsOpener = null;
 const editMoreOpen = new WeakSet();   // riadky konceptu editora, ktorým je "Ďalšie možnosti" otvorené (prežije prekreslenie)
 function buildMoreButton(ex, info) {
@@ -25793,20 +26845,8 @@ function buildMoreButton(ex, info) {
 /* Položky listu: drop séria, kotúče, výmena, pokrok. */
 function exerciseActionButtons(ex, info) {
   const out = [];
-  const drop = buildDropButton(ex);
-  if (drop) out.push(drop);
   if (isBarbellExercise(ex)) out.push(buildPlatesButton(ex));
   if (getSession() && info) {
-    const swap = document.createElement('button');
-    swap.type = 'button';
-    swap.className = 'exercise-swap';
-    swap.textContent = t('exercise.replace');
-    /* Rozpracovaný pár ľavá/pravá blokuje aj výmenu cviku (rovnako ako zmenu nastavení). */
-    swap.addEventListener('click', () => {
-      if (replaceBlockedByHalfPair(info)) return;
-      openLibrary('replace', { slot: info.slot, base: info.base, ex });
-    });
-    out.push(swap);
     const cfg = document.createElement('button');
     cfg.type = 'button';
     cfg.className = 'btn-ex-settings';
@@ -25950,7 +26990,12 @@ function sessionWarmups(ex) {
   return Array.isArray(list) ? list : [];
 }
 /* Rovnaké pravidlá ako drop séria: konečná váha 0..999, celé opakovania 1..999. */
-function cleanWarmupEntry(d) { return cleanDropEntry(d); }
+function cleanWarmupEntry(d) {
+  if (!d || typeof d !== 'object') return null;
+  const w = Number(d.w), r = Number(d.r);
+  if (!Number.isFinite(w) || w < 0 || w > 999 || !Number.isInteger(r) || r < 1 || r > 999) return null;
+  return { w, r, done: d.done === true };
+}
 /* Váha rozcvičky z editora: čiarka aj bodka, 0..999, bez zaokrúhlenia na 0,5; neplatné → null. */
 function cleanWarmupWeight(v) {
   if (typeof v === 'number') return Number.isFinite(v) ? Math.round(Math.max(0, Math.min(999, v)) * 1000) / 1000 : null;
@@ -26910,8 +27955,11 @@ function updateSummary() {
   const done = totalSetsDone();
   const total = plan ? planExerciseCount(plan) : 0;
   const msg = done === 0 ? t('trening.setsHint') : randomSetMessage();
-  document.getElementById('summary-bar').innerHTML = t('trening.setsDone', { done, total, msg });
-  setFinishDisabled(done === 0);
+  const cardioNow = sessionCardio();
+  const cardioLine = cardioNow.length ? cardioSubtotalText(cardioNow) : '';
+  document.getElementById('summary-bar').innerHTML = total === 0 && cardioLine ? esc(cardioLine)
+    : t('trening.setsDone', { done, total, msg }) + (cardioLine ? ' · ' + esc(cardioLine) : '');
+  setFinishDisabled(!hasWorkoutWork());
   const xpEl = document.getElementById('tr-finish-xp');
   if (xpEl) xpEl.textContent = ' · +' + xpForNewWorkout(done, todayISO(), phaseSnapshotForHistory(getSession())) + ' ' + t('units.xp');
   bentoMarkExercises();
@@ -28280,6 +29328,7 @@ function cancelEditPlan() {
 
 let libraryMode = 'browse';       // 'browse' | 'replace' | 'add' (pridanie cviku do tréningu)
 let libraryTarget = null;         // { slot, base, ex } – cieľ výmeny počas tréningu
+let changeQuery = '', changeMuscle = '';
 let libMuscle = null;
 let libLocation = null;
 let libQuery = '';
@@ -28358,11 +29407,6 @@ function libraryResults() {
   if (libCategory) list = list.filter((e) => e.category === libCategory);
   const q = libQuery.trim().toLowerCase();
   if (q) list = list.filter((e) => librarySearchText(e).indexOf(q) >= 0);
-  if (libraryMode === 'replace') {
-    const plan = getPlan(selectedPlan);
-    const inPlan = plan ? plan.exercises.map((x) => exerciseSessionKey(x)) : [];
-    list = list.filter((e) => inPlan.indexOf(e.id) < 0);
-  }
   if (libMuscle === 'fullBody') {
     list = fullBodySpread(list);
   } else if (libMuscle) {
@@ -28410,19 +29454,67 @@ function altRowHtml(a) {
     + '</button>';
 }
 
+function buildChangeExerciseButton(info, ex) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn btn-secondary exercise-swap';
+  button.textContent = t('exercise.change');
+  button.addEventListener('click', () => {
+    if (replaceBlockedByHalfPair(info)) return;
+    openLibrary('replace', { slot: info.slot, ex, opener: button });
+  });
+  return button;
+}
+
+function renderChangePicker(root) {
+  const plan = currentPlan();
+  const current = libraryTarget?.ex;
+  if (!plan || !current) return;
+  const excluded = new Set(exerciseSlots(plan).map(info => builtinExerciseId(chainCurrentEx(info))));
+  for (const ex of plan.exercises) excluded.add(builtinExerciseId(ex));
+  const query = changeQuery.trim().toLowerCase();
+  const fits = m => m === changeMuscle || (changeMuscle === 'legs' && LEG_DETAIL_CODES.includes(m));
+  const list = libraryAll().filter(e => !excluded.has(e.id) && (!query || librarySearchText(e).includes(query))
+    && (!changeMuscle || fits(e.primary)));
+  const row = (e) => '<button type="button" class="lib-row" data-exercise-id="' + escAttr(e.id) + '"><span class="lib-row-main"><span class="lib-row-name">'
+    + esc(t('exercise.' + e.id)) + '</span><span class="lib-row-meta">' + esc(equipmentLabelOf(e)) + '</span></span></button>';
+  const control = '<label class="change-filter"><span>' + esc(t('exercise.primary')) + '</span><select id="change-muscle" class="modal-input">'
+    + ['', ...MUSCLE_CODES].map(m => '<option value="' + m + '"' + (m === changeMuscle ? ' selected' : '') + '>'
+      + esc(m ? t('muscle.' + m) : t('library.filterAll')) + '</option>').join('') + '</select></label>';
+  const recent = [];
+  const shown = new Set();
+  if (!query && !changeMuscle && list.length) {
+    const eligible = new Map(list.map(e => [e.id, e]));
+    for (let i = state.history.length - 1; i >= 0 && recent.length < 5; i--) {
+      for (const entry of (state.history[i].exercises || [])) {
+        if (!(entry.setsDone > 0) && !cleanHistoryDrops(entry) && !cleanHistoryWarmups(entry)?.length) continue;
+        const e = eligible.get(entry.exId);
+        if (!e || shown.has(e.id)) continue;
+        shown.add(e.id); recent.push(e);
+        if (recent.length === 5) break;
+      }
+    }
+  }
+  root.innerHTML = '<p class="sheet-note">' + esc(t('exercise.changeFrom', { name: exerciseDisplayName(current) })) + '</p>' + control
+    + (recent.length ? '<h4 class="sheet-label">' + esc(t('exercise.changeRecent')) + '</h4><div class="lib-list">' + recent.map(row).join('') + '</div>' : '')
+    + (list.length ? '<div class="lib-list change-results">' + list.filter(e => !shown.has(e.id)).map(row).join('') + '</div>' : '<p class="empty-state">' + esc(t('library.empty')) + '</p>');
+  root.querySelector('#change-muscle').addEventListener('change', (event) => {
+    changeMuscle = event.target.value;
+    renderChangePicker(root);
+    restoreSheetFocus(root.querySelector('#change-muscle'));
+  });
+}
+
 function renderLibrary() {
   const root = document.getElementById('library-body');
   if (!root) return;
-  const replaceMode = libraryMode === 'replace';
+  if (libraryMode === 'replace') { renderChangePicker(root); return; }
   const results = libraryResults();
   const q = libQuery.trim().toLowerCase();
-  const custom = replaceMode ? [] : customExercisesMatching(q);
+  const custom = customExercisesMatching(q);
   const equip = availableEquipment();
   const h = [];
 
-  if (replaceMode && libraryTarget) {
-    h.push('<p class="sheet-note">' + esc(t('exercise.replaceHint')) + '</p>');
-  }
   if (libraryMode === 'add') h.push('<p class="sheet-note">' + esc(t('quick.addHint')) + '</p>');
 
   h.push('<p class="sheet-label">' + esc(t('library.discoverTitle')) + '</p>');
@@ -28492,8 +29584,15 @@ function openLibrary(mode, target) {
   libraryTarget = target || null;
   libFiltersOpen = false;
   const search = document.getElementById('lib-search');
-  if (search) search.value = libQuery;
-  document.getElementById('modal-library').hidden = false;
+  const changing = libraryMode === 'replace';
+  const modal = document.getElementById('modal-library');
+  if (changing) { changeQuery = ''; changeMuscle = ''; }
+  search.value = changing ? changeQuery : libQuery;
+  const title = document.getElementById('library-title');
+  title.dataset.i18n = changing ? 'exercise.change' : 'library.title';
+  title.textContent = t(title.dataset.i18n);
+  modal.hidden = false;
+  if (changing) restoreSheetFocus(document.getElementById('btn-library-close'));
   renderLibrary();
   refreshUpdateBanner();
 }
@@ -28509,8 +29608,10 @@ function closeLibrary() {
   pauseMediaIn('modal-exercise');
   pauseMediaIn('modal-library');
   document.getElementById('modal-library').hidden = true;
+  const opener = libraryTarget?.opener;
   libraryMode = 'browse';
   libraryTarget = null;
+  restoreSheetFocus(opener);
   refreshUpdateBanner();
 }
 
@@ -28560,7 +29661,7 @@ function metaRow(label, value) {
    Rozbehnutý tréning sa tu nikdy nenahrádza ani nezahadzuje. */
 function sessionSheetActionsHtml() {
   const ctx = exerciseSheetCtx;
-  if (ctx === 'replace' || ctx === 'editor' || ctx === 'info') return '';
+  if (ctx === 'editor' || ctx === 'info') return '';
   const btn = (act, key, cls) => '<button type="button" class="btn ' + cls + ' btn-block quick-action" data-sheet-action="' + act + '">' + esc(t(key)) + '</button>';
   if (getSession()) {
     return btn('quickadd', 'quick.addToCurrent', 'btn-primary') + (ctx === 'add' ? '' : btn('quickgo', 'quick.goToCurrent', 'btn-secondary'));
@@ -28639,10 +29740,7 @@ function renderExerciseSheet() {
 
   h.push('<p class="sheet-note">' + esc(t('exercise.disclaimer')) + '</p>');
 
-  if (exerciseSheetCtx === 'replace' && libraryTarget) {
-    h.push('<button type="button" class="btn btn-primary btn-block" data-sheet-action="replace">'
-      + esc(t('exercise.replace')) + '</button>');
-  } else if (exerciseSheetCtx === 'editor') {
+  if (exerciseSheetCtx === 'editor') {
     /* Cvik, ktorý v návrhu už je, sa nepridá dvakrát – tlačidlo to povie. */
     const already = Array.isArray(editDraft) && editDraft.some((d) => builtinExerciseId(d) === entry.id);
     h.push('<button type="button" class="btn btn-primary btn-block" data-sheet-action="add"'
@@ -29330,7 +30428,7 @@ function applySubstitution(entryId) {
   const info = exerciseSlots(plan).find((s) => s.slot === target.slot);
   if (!info) return;
   if (replaceBlockedByHalfPair(info)) return;
-  const sess = ensureSession();
+  const sess = getSession();
   if (!sess) return;
 
   /* Pri reťazci sa nahrádza TO, čo tam je teraz – nie pôvodný cvik z plánu.
@@ -29361,12 +30459,13 @@ function applySubstitution(entryId) {
     at: Date.now(),
   });
   saveState();
-  closeExerciseSheet();
+  const row = target.opener?.closest('.exercise')?.dataset.row;
   closeLibrary();
   renderTrening();
+  if (row !== undefined) restoreSheetFocus(document.querySelector('#exercise-list .exercise[data-row="' + row + '"] .exercise-swap'));
 }
 
-function confirmSubstitution(entryId) {
+function pickReplacement(entryId) {
   const target = libraryTarget;
   const plan = currentPlan();
   const entry = libraryEntry(entryId);
@@ -29378,16 +30477,15 @@ function confirmSubstitution(entryId) {
     return;
   }
   if (replaceBlockedByHalfPair(info)) return;
-  /* Opäť: hovorí sa o cviku, ktorý tam je TERAZ. */
-  const existing = substitutionSteps(info.slot);
-  const currentEx = existing.length ? existing[existing.length - 1].ex : info.ex;
-  const done = countDoneSets(currentEx);
-  const oldName = exerciseDisplayName(currentEx);
-  const text = done > 0
-    ? t('exercise.replaceSomeDone', { done, total: sessionSlotCount(currentEx), old: oldName, next: t('exercise.' + entry.id) })
-    : t('exercise.replaceNoneDone', { old: oldName });
-  showGeneric(t('exercise.replaceTitle'), t('exercise.replaceConfirm'),
-    () => applySubstitution(entryId), esc(text));
+  const currentEx = chainCurrentEx(info);
+  if (!exSettingsPerformed(currentEx)) { applySubstitution(entryId); return; }
+  const key = exerciseSessionKey(currentEx), session = getSession();
+  const text = t('exercise.changeKeep', { old: exerciseDisplayName(currentEx), next: t('exercise.' + entry.id) });
+  showGeneric(t('exercise.change'), t('exercise.replaceConfirm'), () => {
+    const live = exerciseSlots(currentPlan()).find(s => s.slot === target.slot);
+    if (getSession() === session && libraryTarget === target && live && exerciseSessionKey(chainCurrentEx(live)) === key) applySubstitution(entryId);
+  }, esc(text));
+  restoreSheetFocus(document.getElementById('btn-generic-cancel'));
 }
 
 /* Zrušenie výmeny: pôvodný cvik sa znova sprístupní so všetkými svojimi sériami.
@@ -32323,7 +33421,7 @@ async function communityToggleReaction(id, emoji) {
 
 /* ---------- Zdieľanie plánu / tréningu do chatu ---------- */
 function communityRecentWorkouts() {
-  return state.history.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 5);
+  return state.history.filter((w) => w.exercises && w.exercises.length).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 5);
 }
 function communitySharePickerHtml() {
   if (!communitySharePickerOpen) return '<div class="cshare-picker" id="community-share-picker" hidden></div>';
@@ -35828,7 +36926,8 @@ function renderPokrok() {
       const setsDone = w.exercises.reduce((s, ex) => s + exerciseSlotCount(ex), 0);
       const row = document.createElement('div');
       row.className = 'history-row';
-      const detail = historyGroupWrap(w.exercises, w.exercises.map(e => historyExerciseDetail(e)), '<br>');
+      const mergedRow = historyEntriesWithCardio(w, w.exercises.map(e => historyExerciseDetail(e)), cardioHistoryHtml);
+      const detail = historyGroupWrap(mergedRow.entries, mergedRow.pieces, '<br>');
       row.innerHTML = `
         <div class="history-main">
           <div class="history-name">${esc(historyPlanName(w))}</div>
@@ -35836,6 +36935,7 @@ function renderPokrok() {
           <div class="history-detail">${formatDate(w.date)} · ${tPlural('pokrok.setsCount', setsDone)}</div>
           ${historyDurationLine(w)}
           ${historyWorkoutPhasesHtml(w)}
+          ${historyCardioSubtotalHtml(w)}
           <div class="history-detail">${detail}</div>
           ${w.note ? `<div class="history-note">“${esc(w.note)}”</div>` : ''}
         </div>
@@ -36191,7 +37291,8 @@ function workoutBlock(w, opts) {
       ${historyDropsHtml(ex, 'span')}
     </div>`;
   });
-  const rows = historyGroupWrap(w.exercises, rowParts, '');
+  const mergedDay = historyEntriesWithCardio(w, rowParts, cardioDayHtml);
+  const rows = historyGroupWrap(mergedDay.entries, mergedDay.pieces, '');
   div.innerHTML = `
     <div class="day-workout-head">
       <span class="day-workout-name">${esc(historyPlanName(w))}</span>
@@ -36201,10 +37302,11 @@ function workoutBlock(w, opts) {
     ${w.trainedWith ? `<div class="day-ex-meta train-with">👥 ${esc(t('train.trainedWith', { name: w.trainedWith }))}</div>` : ''}
     ${historyDurationLine(w)}
     ${historyWorkoutPhasesHtml(w)}
+    ${historyCardioSubtotalHtml(w)}
     ${imported ? '' : healthDayHtml(w)}
     ${rows}
     ${w.note ? `<div class="modal-note">“${esc(w.note)}”</div>` : ''}`;
-  if (!imported && dayShareAvailable()) div.appendChild(dayShareBlock(w));
+  if (!imported && dayShareAvailable() && w.exercises.length) div.appendChild(dayShareBlock(w));
   return div;
 }
 
@@ -36455,8 +37557,12 @@ function finishWorkout() {
   const limited = xp === 0 && workoutXpFor(doneCount) > 0;   // 0 XP kvôli dennému limitu
 
   const confirmText = document.getElementById('confirm-text');
-  confirmText.innerHTML = t('trening.confirmText', { plan: esc(planDisplayName(plan)), done: doneCount, total: totalSets, xp })
-    + (limited ? '<br>' + esc(t('xp.dailyLimit')) : '');
+  const cardioNow = sessionCardio();
+  const cardioLine = cardioNow.length ? cardioSubtotalText(cardioNow) : '';
+  const strengthText = !doneCount && cardioLine ? esc(planDisplayName(plan))
+    : t('trening.confirmText', { plan: esc(planDisplayName(plan)), done: doneCount, total: totalSets, xp })
+      + (limited ? '<br>' + esc(t('xp.dailyLimit')) : '');
+  confirmText.innerHTML = strengthText + (cardioLine ? '<br>' + esc(cardioLine) : '');
   document.getElementById('confirm-note').value = '';
   document.getElementById('confirm-error').hidden = true;
   document.getElementById('modal-confirm').hidden = false;
@@ -36590,7 +37696,7 @@ function historyExerciseEntry(ex, sess) {
     historyApplySetWeights(entry, ex, Array.from(new Set(cleanDone.left.concat(cleanDone.right))));
     historyApplySetReps(entry, ex);
     historyApplyWarmups(entry, ex);
-    historyApplyDrops(entry, ex);
+    historyApplyDrops(entry, ex, sess);
     historyApplyEffort(entry, ex, sess, sides);
     entry.sidesFailure = cleanFails;
     /* actualFailureSets zostáva zjednotením čísel sérií – pre staršie zobrazenia aj kompatibilitu. */
@@ -36609,7 +37715,7 @@ function historyExerciseEntry(ex, sess) {
     historyApplySetWeights(entry, ex, done);
     historyApplySetReps(entry, ex);
     historyApplyWarmups(entry, ex);
-    historyApplyDrops(entry, ex);
+    historyApplyDrops(entry, ex, sess);
     historyApplyEffort(entry, ex, sess, null);
   }
   return entry;
@@ -36679,8 +37785,15 @@ function historyApplySetReps(entry, ex) {
   if (vals.sides) entry.sideReps = vals.sides;
 }
 /* Dokončené drop série do histórie: [{ weight, reps }]. */
-function historyApplyDrops(entry, ex) {
-  const list = sessionDrops(ex).filter((d) => d.done).map((d) => ({ weight: d.w, reps: d.r }));
+function historyApplyDrops(entry, ex, sess) {
+  const drops = sess?.drops?.[exerciseSessionKey(ex)];
+  if (!drops?.length) return;
+  const list = drops.filter(d => d.done).sort((a, b) => (a.p ?? Infinity) - (b.p ?? Infinity)).map(d => {
+    const record = { weight: d.w, reps: d.r };
+    if (d.p !== undefined) record.set = d.p + 1;
+    if (d.side) record.side = d.side;
+    return record;
+  });
   if (list.length) entry.drops = list;
 }
 
@@ -36702,6 +37815,7 @@ function commitCanonicalWorkout(sess, template, date, endedAt, note) {
   const phases = phaseSnapshotForHistory(sess);
   if (phases) entry.phases = phases;
   if (sess && sess.restUsed === true) entry.restUsed = true;
+  if (Array.isArray(template.cardio) && template.cardio.length) entry.cardio = template.cardio;
   if (sess && template.health && healthOn()) entry.health = {
     start: new Date(endedAt - entry.durationSeconds * 1000).toISOString(), end: new Date(endedAt).toISOString() };
   return commitCanonicalEntry(entry, plan, remembered);
@@ -36812,7 +37926,10 @@ function confirmFinish() {
     if (w !== null) remembered[identity] = { weight: w };
   };
   const finishGroups = supersetInfo(plan);
+  const finishLayout = cardioLayout(plan);
+  const slotStart = [];   // index prvého záznamu cviku od každého slotu (poloha kardia v histórii)
   for (const [si, info] of exerciseSlots(plan).entries()) {
+    slotStart.push(exercises.length);
     const slotGroup = finishGroups.get(si);   // náhrada patrí do skupiny svojho slotu
     const tagGroup = (e) => { if (slotGroup) e.group = slotGroup.group; else delete e.group; return e; };
     const chain = exerciseChainGroups(info);
@@ -36840,13 +37957,15 @@ function confirmFinish() {
       for (const e of entries) exercises.push(e);
     });
   }
+  slotStart.push(exercises.length);
+  const cardio = cardioForHistory(sessionCardio(), cardioNormalizeStarts(slotStart, finishLayout), exercises.length);
 
   const doneCount = totalSetsDone();
   const note = document.getElementById('confirm-note').value.trim();
   const trainData = trainActive() ? trainProgressData() : null;   // pred zrušením session
 
 
-  const entry = commitCanonicalWorkout(sess, { plan, exercises, remembered, doneCount, health: true },
+  const entry = commitCanonicalWorkout(sess, { plan, exercises, remembered, doneCount, health: true, cardio },
     todayISO(), Date.now(), note);
   if (!entry) { finishSaveFailed(); return; }
   lastWorkoutId = entry.id;
@@ -36910,7 +38029,7 @@ function showResultModal() {
 
   /* Zdieľanie do Community hneď po tréningu (len keď je Community zapnutá a server má 0011). */
   const shareBtn = document.getElementById('btn-result-share');
-  if (shareBtn) shareBtn.hidden = !(communityConfigured() && communityOptIn() && communityV5() && entry);
+  if (shareBtn) shareBtn.hidden = !(communityConfigured() && communityOptIn() && communityV5() && entry && shareFromWorkout(entry));
 
   /* Trvanie sa zobrazí len ak bolo naozaj zmerané. */
   const durEl = document.getElementById('result-duration');
@@ -37008,6 +38127,7 @@ function openHistoryEdit(id) {
   w.exercises.forEach((ex, idx) => {
     const row = document.createElement('div');
     row.className = 'he-ex-row';
+    row.dataset.historyExercise = String(idx);
     row.innerHTML = `
       <span class="he-name">${esc(ex.name)}</span>
       ${ex.unilateral === true ? `<span class="he-side">${esc(tPlural('unilateral.setsPerSide', ex.sets))}</span>` : ''}
@@ -37015,13 +38135,9 @@ function openHistoryEdit(id) {
       <span class="he-label">${t('history.repsLabel')}</span><input type="number" min="1" max="99" value="${ex.reps}" data-f="reps">
       <span class="he-label">${t('units.kg')}</span><input type="number" min="0" max="999" value="${ex.weight}" data-f="weight">
       <span class="he-label">${t('history.setsDoneLabel')}</span><input type="number" min="0" max="99" value="${ex.setsDone}" data-f="setsDone">`;
-    row.querySelectorAll('input').forEach(inp => {
-      inp.addEventListener('input', () => {
-        w.exercises[idx][inp.dataset.f] = num(inp.value);
-      });
-    });
     box.appendChild(row);
   });
+  renderHistoryEditCardio(w);
   document.getElementById('modal-history-edit').hidden = false;
 }
 
@@ -37033,6 +38149,9 @@ function saveHistoryEdit() {
   /* Zmena dátumu zneplatní čas ukončenia (inak by zotavenie počítalo so starým dňom). */
   if (w.date !== prevDate) delete w.endedAt;
   w.note = document.getElementById('he-note').value.trim();
+  for (const input of document.querySelectorAll('#he-exercises [data-history-exercise] input[data-f]')) {
+    w.exercises[Number(input.parentElement.dataset.historyExercise)][input.dataset.f] = num(input.value);
+  }
   w.exercises.forEach((e, idx) => {
     e.sets = Math.max(1, Math.min(99, Math.round(e.sets)));
     e.reps = Math.max(1, Math.min(99, Math.round(e.reps)));
@@ -37048,6 +38167,7 @@ function saveHistoryEdit() {
     }
     /* Rovnako opakovania jednotlivých sérií: ručne zmenené opakovania alebo počet sérií ich nahradia. */
     if (Array.isArray(e.setReps) && (!orig || e.reps !== orig.reps || e.sets !== orig.sets || !cleanHistorySetReps(e))) { delete e.setReps; delete e.sideReps; }
+    if (Array.isArray(e.drops)) for (const drop of e.drops) if (drop?.set > e.sets) { delete drop.set; delete drop.side; }
     /* Existujúce polia do zlyhania sa orežú na nový počet sérií; starým záznamom sa nepridávajú. */
     historyEditEffort(e);
     if (Array.isArray(e.actualFailureSets)) e.actualFailureSets = cleanFailureSets(e.actualFailureSets, e.sets);
@@ -43209,6 +44329,7 @@ function recoveryHintForToday() {
 function renderActivities() {
   const list = document.getElementById('activities-list');
   if (!list) return;
+  renderWorkoutCardioProgress();
   const acts = (state.activities || []).slice().sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
   const totalTime = acts.reduce((s, a) => s + (a.activeSeconds || 0), 0);
   const totalKm = acts.reduce((s, a) => s + (a.distanceKm || 0), 0);
@@ -44839,6 +45960,8 @@ function setupEvents() {
 
   on('btn-finish-workout', requestFinishWorkout);
   on('btn-session-add-exercise', () => openLibrary('add', null));
+  on('btn-start-cardio', () => openCardioSheet({ mode: 'start', opener: document.getElementById('btn-start-cardio') }));
+  on('btn-add-cardio', () => openCardioSheet({ mode: 'add', opener: document.getElementById('btn-add-cardio') }));
   on('confirm-note', (e) => { if (e.key === 'Enter') { e.preventDefault(); confirmFinish(); } }, 'keydown');
   on('btn-session-more', toggleSessionMenu);
   window.addEventListener('resize', updateStickyBottom);
@@ -44940,6 +46063,9 @@ function setupEvents() {
   on('btn-tour-start', tourInviteStart);
   on('btn-tour-later', tourInviteLater);
   on('btn-tour-help', tourHelpShow);
+  on('btn-workout-tour-start', () => showWorkoutTour(document.getElementById('btn-workout-tour-start')));
+  on('btn-workout-tour-later', () => { tourWrite('invited-dismissed', WORKOUT_TOUR_KEY); renderWorkoutTourInvite(); });
+  on('btn-session-tour', () => { closeSessionMenu(); showWorkoutTour(document.getElementById('btn-session-more')); });
   // v80: cieľ sa uloží hneď po ťuknutí; Zavrieť ho pre istotu uloží ešte raz (zmena sa nikdy nestratí)
   on('btn-settings-close', closeSettingsSheet);
   on('btn-settings-reminders', openRemindersSheet);
@@ -45089,6 +46215,7 @@ function setupEvents() {
     /* Generické potvrdenie je v DOM posledné (index.html), teda navrchu nad každým listom: Esc ho zavrie ako prvé */
     const genModal = document.getElementById('modal-generic');
     if (genModal && !genModal.hidden) { closeGeneric(); return; }
+    if (cardioSheetOpen()) { closeCardioSheet(); return; }   // list Kardio je nad dňom, úpravou z histórie aj tréningom
     const suggSheet = document.getElementById('modal-suggest');
     if (suggSheet && !suggSheet.hidden) { closeSuggestSheet(); return; }   // list „prečo“ návrhu
     const progSheet = document.getElementById('modal-programs');
@@ -45391,6 +46518,7 @@ function setupEvents() {
   initPlateSheet();
   initExerciseActions();
   initSessionExerciseSettings();
+  initCardioSheet();
   initPracticeSheet();
   initExerciseProgress();
   initMuscles();
@@ -45460,21 +46588,22 @@ function setupEvents() {
     if (act) { handleLibraryAction(act.dataset.libAction); return; }
     const row = e.target.closest ? e.target.closest('[data-exercise-id]') : null;
     if (row && row.dataset.exerciseId) {
-      openExerciseSheet(row.dataset.exerciseId, libraryMode === 'replace' ? 'replace' : libraryMode === 'add' ? 'add' : libraryContext());
+      if (libraryMode === 'replace') pickReplacement(row.dataset.exerciseId);
+      else openExerciseSheet(row.dataset.exerciseId, libraryMode === 'add' ? 'add' : libraryContext());
     }
   });
 
   /* Hľadanie je mimo prekresľovaného tela, takže pole nikdy nestratí fokus. */
   on('lib-search', (e) => {
-    libQuery = e.target.value || '';
+    if (libraryMode === 'replace') changeQuery = e.target.value;
+    else libQuery = e.target.value;
     renderLibrary();
   }, 'input');
 
   on('exercise-body', (e) => {
     const act = e.target.closest ? e.target.closest('[data-sheet-action]') : null;
     if (act) {
-      if (act.dataset.sheetAction === 'replace') confirmSubstitution(exerciseSheetId);
-      else if (act.dataset.sheetAction === 'add') addLibraryExerciseToDraft(exerciseSheetId);
+      if (act.dataset.sheetAction === 'add') addLibraryExerciseToDraft(exerciseSheetId);
       else if (act.dataset.sheetAction === 'quickstart') startQuickWorkout(exerciseSheetId);
       else if (act.dataset.sheetAction === 'quickadd') addExerciseToSession(exerciseSheetId);
       else if (act.dataset.sheetAction === 'quickgo') goToCurrentWorkout();
@@ -45591,6 +46720,7 @@ function isBusy() {
   const forms = ['modal-confirm', 'modal-history-edit', 'modal-settings', 'modal-setup', 'modal-generic',
     'modal-practice',
     'modal-ex-settings',
+    'modal-cardio',
     'modal-reminders',
     'modal-planchoice', 'modal-fullbody', 'modal-lang', 'modal-measure', 'modal-food',
     'modal-library', 'modal-exercise', 'modal-photo-add', 'modal-photo', 'modal-photo-compare',
@@ -45730,6 +46860,7 @@ function applyUpdateFromSettings() {
    illusWithTarget ju ukáže aj popri zvýraznenom cieli. tab: každá z 6 kariet sa len ZOBRAZÍ (tourEnterTab): bez switchTab, bez načítania
    zo siete, bez zápisu a bez zmeny activeTab / režimu Správy-Community; pri zatvorení sa pôvodné zobrazenie vráti priamo. */
 const TOUR_KEY = 'gymquest_tutorial';
+const WORKOUT_TOUR_KEY = 'gymquest_tutorial_workout';
 const TOUR_I18N = {
   sk: { 'tour.back': 'Späť', 'tour.next': 'Ďalej', 'tour.done': 'Hotovo', 'tour.skip': 'Preskočiť', 'tour.close': 'Zavrieť návod', 'tour.stepOf': '{n} z {total}' },
   en: { 'tour.back': 'Back', 'tour.next': 'Next', 'tour.done': 'Done', 'tour.skip': 'Skip', 'tour.close': 'Close tour', 'tour.stepOf': '{n} of {total}' },
@@ -45811,14 +46942,14 @@ function tourEnterTab(r, tab) {
 }
 
 function tourOpen() { return !!tourRun; }
-function tourRead() {
+function tourRead(key = TOUR_KEY) {
   try {
-    const v = JSON.parse(localStorage.getItem(TOUR_KEY));
+    const v = JSON.parse(localStorage.getItem(key));
     return v && v.v === 1 && typeof v.status === 'string' ? v : null;
   } catch (e) { return null; }
 }
-function tourWrite(status) {
-  try { localStorage.setItem(TOUR_KEY, JSON.stringify({ v: 1, status, at: new Date().toISOString() })); } catch (e) {}
+function tourWrite(status, key = TOUR_KEY) {
+  try { localStorage.setItem(key, JSON.stringify({ v: 1, status, at: new Date().toISOString() })); } catch (e) {}
 }
 function tourText(v) {
   if (typeof v === 'function') return String(v());
@@ -45860,7 +46991,7 @@ function startTour(steps, opts) {
     '</div>';
   document.body.appendChild(root);
   tourRun = {
-    steps, i: 0, root,
+    steps, i: 0, root, key: opts?.key || TOUR_KEY,
     spot: root.querySelector('.tour-spot'), card: root.querySelector('.tour-card'),
     opener: (from && from.nodeType === 1) ? from : document.activeElement,
     nav: tourSnapshotNav(), shown: tourShownKey(), startScroll: window.scrollY || 0, raf: 0, animUntil: 0, animT: 0,
@@ -46077,11 +47208,12 @@ function closeTour(reason) {
   if (r.spacer) r.spacer.remove();
   r.off();
   r.root.remove();
-  if ((reason === 'done' || reason === 'skipped') && !(tourRead() && tourRead().status === 'done')) tourWrite(reason);
+  if ((reason === 'done' || reason === 'skipped') && tourRead(r.key)?.status !== 'done') tourWrite(reason, r.key);
   tourRestoreNav(r.nav);   // bez switchTab / renderu / načítania: pôvodný odtlačok, alebo aktuálna karta ak sa stav počas návodu zmenil
   if (r.opener && r.opener.isConnected && r.opener.focus) { try { r.opener.focus({ preventScroll: true }); } catch (e) {} }
   try { window.scrollTo({ top: r.startScroll, behavior: 'instant' }); } catch (e) { window.scrollTo(0, r.startScroll); }   // stránka sa vráti tam, kde používateľ bol
   renderTourInvite();   // po Preskočiť / Hotovo karta s pozvánkou zmizne
+  renderWorkoutTourInvite();
   refreshBackupOffer();   // záloha čakala, kým návod beží
   return true;
 }
@@ -46089,291 +47221,259 @@ function closeTour(reason) {
 /* Kroky návodu (poradie podľa špecifikácie). Názvy ovládačov v texte sa berú zo živých prekladov (t()), takže
    vždy sedia s tým, čo je na obrazovke. Cieľ je skutočný prvok; ilustrácia (z živých CSS tried) sa ukáže tam,
    kde na obrazovke nič také nie je (tréning ešte nebeží), alebo popri cieli (illusWithTarget). */
-const TOUR_STEPS_I18N = {
-  "sk": {
-    "tour.plan.title": "Vyber si tréning",
-    "tour.plan.body": "Na karte {tab} si vyber dlaždicu plánu; cez {lib} môžeš začať aj jedným cvikom. Tento návod iba vysvetľuje: nespustí tréning ani nezmení tvoje dáta. Kedykoľvek ho preskoč a bez aktívneho tréningu ho zopakuj cez Nastavenia → Pomoc → Zobraziť návod.",
-    "tour.warmup.title": "Zahrejte sa pred začatím",
-    "tour.warmup.body": "Vedľa {rest} zapni voliteľnú Rozcvičku a jeho kartu uvidíš pred pracovnými cvikmi; predvolene je vypnuté. Uprav si 60 s práce / 30 s oddychu / 10 pracovných úsekov: spolu je to deväť prestávok a 14 min 30 s. Vyber si jemné pohybové návrhy alebo v tejto úvodnej karte použi rozcvičovacie série cvikov a rampu; nič z toho sa neráta ako pracovné série.",
-    "tour.library.title": "Nájdi cvik",
-    "tour.library.body": "Otvor {tab} → {lib} a hľadaj medzi 500 cvikmi alebo filtruj podľa svalov, miesta a vybavenia. V detaile nájdeš postup, časté chyby a dostupné ukážky; potom si vyber, ako cvik použiť v pláne alebo tréningu.",
-    "tour.custom.title": "Pridaj vlastné cviky",
-    "tour.custom.body": "Na karte {tab} vyber plán → Upraviť → Pridať cvik a zadaj vlastný názov, série, opakovania a váhu. V Ďalších možnostiach priraď hlavný sval a voliteľné pomocné svaly, aby ho prehľad Svaly vedel zaradiť; potom plán ulož.",
-    "tour.plans.title": "Organizujte svoje plány",
-    "tour.plans.body": "Cez Upraviť plány na karte {tab} zmeníš poradie plánov a otvoríš ich na úpravu; Nový plán pridá ďalší. V úprave zmeň názov, cviky a ciele, presuň riadky alebo vymaž plán a zmeny ulož.",
-    "tour.programs.title": "Cvič podľa programu",
-    "tour.programs.body": "Otvor {tab} → Programy a vyber si viactýždňový rozpis, napríklad celé telo pre začiatočníkov alebo Push / Pull / Legs. Plány môžeš ďalej upravovať; v okne programu môžeš zopakovať týždeň, preskočiť dopredu alebo program ukončiť bez vymazania histórie.",
-    "tour.start.title": "Spusti svoj tréning",
-    "tour.start.body": "{start} pri vybranom pláne spustí tréning a meranie jeho trvania; návod ho nestlačí. Rozbehnutý tréning zostáva na tomto zariadení a prepnutie záložky ho neukončí.",
-    "tour.sets.title": "Zapisuj pracovné série",
-    "tour.sets.body": "Každý riadok pracovnej série obsahuje váhu a opakovania; ✓ označ až po odcvičení a cez {add} pridaj ďalšiu. Plameň označuje skutočnú sériu do zlyhania, nie povinnosť; rozcvičovacie série a úseky fáz sú od pracovných sérií oddelené.",
-    "tour.effort.title": "RPE a opakovania v rezerve",
-    "tour.effort.body": "Nastavenia → Námaha série ponúkajú Vypnuté, RPE alebo RIR; predvolene je hodnotenie vypnuté. RPE hodnotí náročnosť dokončenej série od 6 do 10, RIR počet ďalších opakovaní so správnou technikou: RPE 8 je približne RIR 2 a RIR 0 znamená žiadne ďalšie.",
-    "tour.sides.title": "Trénujte každú stranu",
-    "tour.sides.body": "V úprave plánu pri cviku zapni Cvičiť každú stranu samostatne a vyber počiatočnú stranu. Počas tréningu zapisuj váhu, opakovania a dokončenie pre ľavú a pravú zvlášť; aj námaha sa hodnotí pre každú stranu.",
-    "tour.advancedSets.title": "Supersérie, drop série a kotúče",
-    "tour.advancedSets.body": "V Ďalších možnostiach editora plánu prepoj susedné cviky do supersérie alebo okruhu, aby si ich striedal. Počas tréningu ponúka ⋯ pri cviku Pridať drop sériu; Kotúče sú dostupné pri neasistovaných cvikoch s osou a neasistovaných vlastných cvikoch a vypočítajú záťaž na každej strane podľa tvojej osi a kotúčov.",
-    "tour.rest.title": "Používajte časovač odpočinku",
-    "tour.rest.body": "Otvor {rest} na Dnes alebo v tréningu a vyber predvoľbu či vlastný čas; kartu časovača môžeš pozastaviť, pridať 15 s, reštartovať alebo zastaviť. Zvuk aj automatická pauza sú v Nastaveniach predvolene vypnuté; automatická pauza čaká na posledný cvik kola supersérie a nepreruší fázu. Ručné spustenie oddychu alebo fázy nahradí druhý časovač.",
-    "tour.stretching.title": "Po tréningu sa ponaťahuj",
-    "tour.stretching.body": "Vedľa {rest} zapni voliteľný Strečing a jeho kartu nájdeš za pracovnými cvikmi pred {finish}; rovnako ako Rozcvička umožňuje upraviť intervaly, pozastaviť, zastaviť alebo ručne označiť dokončenie. V prehliadači môžu byť časovanie a zvuk na pozadí oneskorené; na Androide skontroluj zobrazené obmedzenia upozornení a batérie a pre časovanie so zhasnutou obrazovkou použi ponúknuté nastavenia batérie. Vynútené zastavenie, reštart zariadenia ani prerušený beh nepotvrdzujú dokončenie: spusti ho znova alebo ho ručne označ, ak si ho naozaj dokončil.",
-    "tour.finish.title": "Uložte a pochopte odmeny",
-    "tour.finish.body": "{finish} uloží tréning; ⋯ → Zahodiť tréning ho zruší a samotné fázy nestačia na povolenie uloženia. Pri aspoň troch dokončených pracovných sériách pridá každá zapnutá a dokončená fáza 5 XP v limite prvých dvoch oprávnených tréningov denne; jej prvé dokončenie s nárokom na XP prinesie aj jednorazový odznak za 25 XP. Vrátenie tréningu späť alebo vymazanie odstráni základné aj fázové XP tréningu, no získané fázové odznaky a ich 25 XP zostanú navždy.",
-    "tour.history.title": "Pozri si históriu",
-    "tour.history.body": "Otvor {stats} → {history} alebo {calendar} a pozri si uložené tréningy, série a dokončené fázy. Cvik z histórie alebo jeho ⋯ → Pokrok otvorí vývoj výkonu; odhad 1RM je odhad, nie otestované maximum.",
-    "tour.muscles.title": "Pozri si precvičené svaly",
-    "tour.muscles.body": "Otvor {stats} → Svaly pre týždenné série, objem a mapu nedávneho tréningu. Hlavné svaly sa rátajú naplno a pomocné polovicou; mapa je orientačná pomôcka, nie zdravotné posúdenie regenerácie. Cez Priradiť svaly ostatným cvikom zaradíš nerozpoznané uložené názvy bez zmeny váh či XP.",
-    "tour.body.title": "Miery a fotky",
-    "tour.body.body": "Otvor Telo z Dnes alebo {stats}, zapisuj váhu a miery s dátumom a sleduj ich vývoj. Fotky progresu sú samostatný súkromný prehľad, nie príspevky v Community; nezverejnia sa, kým ich výslovne nezdieľaš.",
-    "tour.activityFood.title": "Aktivity a voliteľný denník jedla",
-    "tour.activityFood.body": "Na Dnes ponúka Čo chceš robiť? domáci či vonkajší tréning, beh, chôdzu alebo bicykel; vzdialenosť aktivity zadávaš ručne, bez GPS. Jedlo dnes otvorí voliteľný ručný denník, nie overenú databázu potravín. Iba v Android aplikácii môže Nastavenia → Health Connect po udelení príslušných povolení voliteľne ukladať tréningy a čítať dostupný tep z hodiniek; na tréning ho nepotrebuješ.",
-    "tour.community.title": "Komunita a súkromie",
-    "tour.community.body": "Community je voliteľná a vypnutá, kým ju nezapneš; online funkcie potrebujú pripojenie, nastavenú službu a prihlásenie, účet je od 16 rokov. Pred príspevkom si prejdi profil a súkromie: používateľské meno je verejné, ale súkromný tréningový denník, miery ani galéria fotiek progresu sa automaticky nestávajú príspevkami. Zdieľaj len to, čo si vyberieš; ponuky príspevkov a profilov umožňujú blokovanie aj nahlásenie.",
-    "tour.messages.title": "Správy a tréningoví priatelia",
-    "tour.messages.body": "So zapnutou Community, prihlásením a pripojením otvor Správy → Nová správa a vyber priateľa. Na živé zdieľanie sérií otvor {tab} → Trénovať s priateľom a niekoho pozvi; online funkciu potrebujú obaja, no každý si vedie vlastný tréningový denník.",
-    "tour.reminders.title": "Upomienky a oznámenia",
-    "tour.reminders.body": "Otvor Ty → Nastavenia → Pripomienky; na načítanie a uloženie pripomienok účtu potrebuješ zapnutú Community, prihlásenie a pripojenie. Upozornenia na tomto zariadení zapni, len ak ich chceš; na iPhone/iPade treba iOS 16.4+ a GymQuest otvorený z inštalácie na ploche. Android plánuje pripomienky v telefóne, no povolenia, obmedzenia batérie a režim Nerušiť ich môžu oneskoriť alebo stíšiť; návod nežiada žiadne povolenia.",
-    "tour.backup.title": "Importovať, zálohovať a synchronizovať",
-    "tour.backup.body": "Ty → Nastavenia → Ďalšie možnosti obsahuje CSV (Strong / Hevy) s lokálnym náhľadom importu a exportom vo formáte Hevy; importovaná história nedáva XP, série týždňov ani rekordy. Exportovať/Importovať dáta používa JSON zálohy, kým Záloha a synchronizácia ponúka Uložiť zálohu teraz a súkromnú synchronizáciu účtu po prihlásení; pred zmenou zariadenia skontroluj stav a vyrieš prípadný konflikt. Uložené dáta sa môžu synchronizovať, ale rozbehnutý tréning či časovač zostáva na zariadení; pre zhodné nové fázové odmeny aktualizuj všetkých klientov."
-  },
+const WORKOUT_UX_I18N = {
   "en": {
+    "exstate.current": "Current",
+    "exstate.completed": "Completed",
+    "exercise.change": "Change exercise",
+    "exercise.changeFrom": "Changing {name} for this workout",
+    "exercise.changeRecent": "Recent exercises",
+    "exercise.changeKeep": "Your logged work stays under {old}. {next} replaces it for the rest of this workout.",
+    "drop.add": "Add drop set",
+    "drop.addTitle": "After your main set, lower the weight and continue with more reps without taking your usual rest break.",
+    "drop.group": "Drop sets for set {n}",
+    "drop.legacy": "Earlier drop sets",
+    "drop.addColumn": "Add another drop",
+    "drop.removeConfirm": "Remove {drop} from this workout?",
+    "drop.setRemoved": "This also removes the drop sets linked to that set.",
+    "tour.invite": "Learn how to choose a workout and find your history. You can skip the guide at any time.",
+    "tour.workout.show": "Show workout guide",
+    "tour.workout.invite": "New to logging workouts? The guide shows sets, cardio, and how to change an exercise.",
     "tour.plan.title": "Choose a workout",
-    "tour.plan.body": "On {tab}, choose a plan tile; {lib} also lets you begin with one exercise. This tour only explains: it never starts a workout or changes your data. Skip whenever you like; replay from Settings → Help → Show the tour when no workout is active.",
-    "tour.warmup.title": "Warm up first",
-    "tour.warmup.body": "Beside {rest}, enable optional Warm-up to show its card before the working exercises; it starts off. Adjust the 60 s work / 30 s rest / 10 work periods: that means nine rests and 14 min 30 s in total. Choose gentle activity suggestions or use the exercise warm-up rows and ramp controls in this leading card; neither counts as working sets.",
-    "tour.library.title": "Find an exercise",
-    "tour.library.body": "Open {tab} → {lib} to search 500 exercises or filter by muscle, place and equipment. Open an exercise for instructions, common mistakes and available demonstrations, then choose how to use it in a plan or workout.",
-    "tour.custom.title": "Add your own exercises",
-    "tour.custom.body": "On {tab}, choose a plan → Edit → Add exercise to enter a custom exercise name, sets, reps and weight. Under More options, assign its main muscle and optional helpers so the Muscles view can classify it; save the plan when ready.",
-    "tour.plans.title": "Organize your plans",
-    "tour.plans.body": "Use Manage plans on {tab} to reorder plans and open one for editing; New plan creates another. In Edit, change the name, exercises and targets, reorder rows or delete the plan, then save your changes.",
-    "tour.programs.title": "Follow a program",
-    "tour.programs.body": "Open {tab} → Programs for a guided multi-week schedule, such as beginner full body or Push / Pull / Legs. Its plans remain editable; the program sheet lets you repeat a week, skip ahead or end the program without deleting your history.",
-    "tour.start.title": "Start your workout",
-    "tour.start.body": "{start} on a selected plan begins the workout and measures its duration; this tour will not press it. Your running workout stays on this device, and switching tabs does not finish it.",
-    "tour.sets.title": "Record working sets",
-    "tour.sets.body": "Each working-set row records weight and reps; tap ✓ only after doing it, and use {add} for another. The flame marks an actual set to failure, not a requirement; warm-up rows and phase periods are separate from working sets.",
-    "tour.effort.title": "RPE and reps in reserve",
-    "tour.effort.body": "Settings → Effort rating offers Off, RPE or RIR; Off is the default. RPE rates how hard a completed set felt from 6–10, while RIR records good-form reps you could still do: RPE 8 is about RIR 2, and RIR 0 means none left.",
-    "tour.sides.title": "Train each side",
-    "tour.sides.body": "In a plan's Edit screen, turn on Train each side separately for the exercise and choose the starting side. During the workout, record left and right weights, reps and completion separately; effort ratings also belong to each side.",
-    "tour.advancedSets.title": "Supersets, drop sets and plates",
-    "tour.advancedSets.body": "In the plan editor's More options, link neighbouring exercises into a superset or circuit to alternate between them. During a workout, the exercise's ⋯ menu offers Add drop set; Plates is available for non-assisted barbell and custom exercises to calculate the load per side using your bar and available plates.",
-    "tour.rest.title": "Use the rest timer",
-    "tour.rest.body": "Open {rest} on Today or in a workout, then choose a preset or custom time; its timer card can pause, add 15 s, restart or stop. Sound and automatic rest are off by default in Settings; automatic rest waits for the last exercise in a superset round and does not interrupt a phase. Starting Rest or a phase yourself replaces the other timer.",
-    "tour.stretching.title": "Stretch after training",
-    "tour.stretching.body": "Enable optional Stretching beside {rest} for a card after the working exercises, before {finish}; like Warm-up, you can adjust its intervals, pause, stop or mark it done yourself. Browser background timing and sound can be late; in Android, check the shown notification and battery restrictions and use the offered battery settings for screen-off timing. Force-stop, reboot or an interrupted run does not prove completion: restart or mark done manually if you really completed it.",
-    "tour.finish.title": "Save and understand rewards",
-    "tour.finish.body": "{finish} saves the workout; ⋯ → Discard abandons it, and phases alone cannot make a workout eligible to save. With at least three completed working sets, each enabled, completed phase adds 5 XP within the first-two-eligible-workouts-per-day limit; its first XP-eligible completion also earns a one-time 25 XP badge. Undo or delete removes that workout's base and phase XP, but earned phase badges and their 25 XP remain permanently.",
-    "tour.history.title": "Review your history",
-    "tour.history.body": "Open {stats} → {history} or {calendar} to review saved workouts, sets and phase completion. Open an exercise from history or its ⋯ → Progress view for trends; estimated 1RM is an estimate, not a tested maximum.",
-    "tour.muscles.title": "See trained muscles",
-    "tour.muscles.body": "Open {stats} → Muscles for weekly sets, volume and the recent-training map. Main muscles count fully and helpers half; the map is a rough training guide, not a medical recovery assessment. Use Assign muscles to Other exercises to classify unmatched saved names without changing their weights or XP.",
-    "tour.body.title": "Measurements and photos",
-    "tour.body.body": "Open Body from Today or {stats} to log dated weight and measurements and follow their trends. Progress photos are a separate private view, not Community posts; they are not published unless you explicitly share one.",
-    "tour.activityFood.title": "Activities and optional food log",
-    "tour.activityFood.body": "On Today, What do you want to do? offers home/outdoor workouts and runs, walks or cycling; activity distance is entered manually, with no GPS. Food today opens an optional manual food log, not a verified food database. In the Android app only, Settings → Health Connect can optionally save workouts and read available watch heart-rate data after you grant the relevant permissions; it is not needed to train.",
-    "tour.community.title": "Community and privacy",
-    "tour.community.body": "The Community tab is optional and off until you enable it; online features require a connection, a configured service and sign-in, with accounts for ages 16+. Review profile/privacy choices before posting: your username is public, but your private workout log, measurements and progress-photo gallery are not automatically posts. Share only what you choose; post/profile menus include blocking and reporting.",
-    "tour.messages.title": "Messages and workout friends",
-    "tour.messages.body": "With Community enabled, signed in and online, open Messages → New message to choose a friend. For live set sharing, open {tab} → Train with a friend and invite one; both people need the online feature, while each keeps their own workout log.",
-    "tour.reminders.title": "Reminders and notifications",
-    "tour.reminders.body": "Open You → Settings → Reminders; this needs Community enabled, sign-in and a connection to load/save account reminders. Turn on notifications on this device only if you want alerts; on iPhone/iPad this requires iOS 16.4+ and opening GymQuest from its Home Screen installation. Android schedules reminders on the phone, but permissions, battery restrictions and Do Not Disturb can delay or silence alerts; the tour requests no permissions.",
-    "tour.backup.title": "Import, back up and sync",
-    "tour.backup.body": "You → Settings → More options contains CSV (Strong / Hevy) for a local import preview or Hevy-format export; imported history earns no XP, streaks or records. Export/Import data uses JSON backups, while Backup & sync provides Save backup now and private account sync after sign-in; check its status and resolve any conflict before switching devices. Saved data can sync, but a running workout or timer stays on this device; update all clients to keep new phase rewards consistent."
+    "tour.plan.body": "Open {tab} and select a plan. The preview shows its exercises before you begin.",
+    "tour.start.title": "Start a workout",
+    "tour.start.body": "Tap {start} on your selected plan. When the workout opens, you can choose to see the workout guide.",
+    "tour.cardioStart.title": "Start with cardio",
+    "tour.cardioStart.body": "Tap {cardioStart} to log a workout without choosing a strength plan. You can add different machines and save them in one workout.",
+    "tour.history.title": "Find a saved workout",
+    "tour.history.body": "Open {stats}, then tap {history}. Choose a workout to see what you logged.",
+    "tour.helpStep.title": "Open the guide again",
+    "tour.helpStep.body": "Open {you}, then {settings} and {help}. From there you can open this guide again.",
+    "tour.current.title": "Find your current exercise",
+    "tour.current.body": "Look for {current} to see what is next. Exercises marked {completed} stay open so you can check what you logged.",
+    "tour.sets.title": "Log a working set",
+    "tour.sets.body": "Enter the weight and reps for the set. Tap ✓ when you finish it.",
+    "tour.cardio.title": "Log a cardio entry",
+    "tour.cardio.body": "Tap {cardioAdd}, pick a machine or activity, and enter the time. Tap {cardioAdd} again when you switch machines.",
+    "tour.drops.title": "Log a drop set",
+    "tour.drops.body": "Tap {drop} under the main set. Enter weight and reps in each drop column, then tap ✓ for each drop you completed.",
+    "tour.change.title": "Change an exercise",
+    "tour.change.body": "Tap {change}, then tap the exercise you want. If you have already logged work, the app asks you to confirm and keeps it under the original exercise.",
+    "tour.finish.title": "Save the workout",
+    "tour.finish.body": "Tap {finish}, then {saveWorkout}. Your strength sets and cardio entries stay together in one workout.",
+    "drop.label": "Drop {n}"
+  },
+  "sk": {
+    "exstate.current": "Aktuálne",
+    "exstate.completed": "Dokončené",
+    "exercise.change": "Zmeniť cvik",
+    "exercise.changeFrom": "Nahrádzaš cvik {name} v tomto tréningu",
+    "exercise.changeRecent": "Nedávne cviky",
+    "exercise.changeKeep": "Zaznamenané série a ďalšie záznamy zostanú pri cviku {old}. Po zvyšok tréningu ho nahradí {next}.",
+    "drop.add": "Pridať drop sériu",
+    "drop.addTitle": "Po hlavnej sérii zníž váhu a bez bežnej prestávky pokračuj ďalšími opakovaniami.",
+    "drop.group": "Drop série k sérii {n}",
+    "drop.legacy": "Staršie drop série",
+    "drop.addColumn": "Pridať ďalší pokles váhy",
+    "drop.removeConfirm": "Odstrániť {drop} z tohto tréningu?",
+    "drop.setRemoved": "Odstránia sa aj drop série priradené k tejto sérii.",
+    "tour.invite": "Zisti, ako si vybrať tréning a ako ho nájsť v histórii. Návod môžeš kedykoľvek preskočiť.",
+    "tour.workout.show": "Zobraziť návod k tréningu",
+    "tour.workout.invite": "Zapisuješ si tréning prvýkrát? Návod ti ukáže, ako pridať série a kardio alebo vymeniť cvik.",
+    "tour.plan.title": "Vyber si tréning",
+    "tour.plan.body": "Otvor {tab} a vyber si plán. V náhľade uvidíš cviky ešte pred začiatkom.",
+    "tour.start.title": "Spusti tréning",
+    "tour.start.body": "Pri vybranom pláne ťukni na {start}. V tréningu si potom môžeš otvoriť krátky návod.",
+    "tour.cardioStart.title": "Začni kardiom",
+    "tour.cardioStart.body": "Ťukni na {cardioStart}, ak chceš začať bez silového plánu. Viac strojov môžeš zaznamenať v jednom tréningu.",
+    "tour.history.title": "Nájdi uložený tréning",
+    "tour.history.body": "Otvor {stats} a ťukni na {history}. Vyber tréning a pozri si, čo máš zaznamenané.",
+    "tour.helpStep.title": "Otvor návod znova",
+    "tour.helpStep.body": "Otvor {you}, potom {settings} a {help}. Odtiaľ môžeš návod spustiť znova.",
+    "tour.current.title": "Nájdi aktuálny cvik",
+    "tour.current.body": "Označenie „{current}“ ukazuje, ktorý cvik je na rade. Cviky označené „{completed}“ zostanú otvorené, aby sa dali skontrolovať.",
+    "tour.sets.title": "Zaznamenaj pracovnú sériu",
+    "tour.sets.body": "Zadaj váhu a počet opakovaní. Po dokončení série ťukni na ✓.",
+    "tour.cardio.title": "Zaznamenaj kardio",
+    "tour.cardio.body": "Ťukni na {cardioAdd}, vyber stroj alebo aktivitu a zadaj trvanie. Keď prejdeš na ďalší stroj, ťukni znova na {cardioAdd}.",
+    "tour.drops.title": "Zaznamenaj drop sériu",
+    "tour.drops.body": "Pod hlavnou sériou ťukni na {drop}. Do každého stĺpca zadaj váhu a opakovania, potom dokončený stĺpec označ ✓.",
+    "tour.change.title": "Vymeň cvik",
+    "tour.change.body": "Ťukni na {change} a vyber náhradu. Ak už máš pri pôvodnom cviku záznamy, aplikácia si vyžiada potvrdenie a ponechá ich pri ňom.",
+    "tour.finish.title": "Ulož tréning",
+    "tour.finish.body": "Ťukni na {finish}, potom na {saveWorkout}. Pracovné série aj kardio sa uložia spolu v jednom tréningu."
   },
   "es": {
-    "tour.plan.title": "Elige un entrenamiento",
-    "tour.plan.body": "En {tab}, elige un plan; {lib} también permite empezar con un solo ejercicio. Esta guía solo explica: no inicia entrenamientos ni cambia tus datos. Puedes omitirla y repetirla desde Ajustes → Ayuda → Ver la guía cuando no haya un entrenamiento activo.",
-    "tour.warmup.title": "Calienta antes de empezar",
-    "tour.warmup.body": "Junto a {rest}, activa Calentamiento para mostrar su tarjeta antes de los ejercicios de trabajo; viene desactivado. Ajusta los 60 s de trabajo / 30 s de descanso / 10 periodos de trabajo: son nueve descansos y 14 min 30 s en total. Elige movimientos suaves sugeridos o usa las series de calentamiento y la rampa de los ejercicios en esta tarjeta inicial; nada de ello cuenta como series de trabajo.",
-    "tour.library.title": "Encuentra un ejercicio",
-    "tour.library.body": "Abre {tab} → {lib} para buscar entre 500 ejercicios o filtrar por músculo, lugar y equipo. Abre un ejercicio para ver instrucciones, errores frecuentes y demostraciones disponibles, y elige cómo usarlo en un plan o entrenamiento.",
-    "tour.custom.title": "Añade tus propios ejercicios",
-    "tour.custom.body": "En {tab}, elige un plan → Editar → Añadir ejercicio e introduce un nombre para tu ejercicio, series, repeticiones y peso. En Más opciones, asigna el músculo principal y los auxiliares opcionales para clasificarlo en Músculos; guarda el plan al terminar.",
-    "tour.plans.title": "Organiza tus planes",
-    "tour.plans.body": "Usa Gestionar planes en {tab} para ordenar los planes y abrirlos para editarlos; Nuevo plan añade otro. En Editar puedes cambiar el nombre, ejercicios y objetivos, ordenar las filas o borrar el plan, y guardar los cambios.",
-    "tour.programs.title": "Sigue un programa",
-    "tour.programs.body": "Abre {tab} → Programas para seguir un calendario de varias semanas, como cuerpo completo para principiantes o Push / Pull / Legs. Los planes siguen siendo editables; desde el programa puedes repetir una semana, avanzar o terminarlo sin borrar tu historial.",
-    "tour.start.title": "Comienza tu entrenamiento",
-    "tour.start.body": "{start} en el plan elegido inicia el entrenamiento y mide su duración; la guía no lo pulsará. El entrenamiento en curso se queda en este dispositivo, y cambiar de pestaña no lo termina.",
-    "tour.sets.title": "Registra series de trabajo",
-    "tour.sets.body": "Cada fila de una serie de trabajo registra peso y repeticiones; pulsa ✓ solo después de hacerla y usa {add} para añadir otra. La llama marca una serie realmente hecha al fallo, no una obligación; las series de calentamiento y los periodos de las fases se cuentan aparte.",
-    "tour.effort.title": "RPE y repeticiones en reserva",
-    "tour.effort.body": "Ajustes → Esfuerzo de la serie ofrece Desactivado, RPE o RIR; viene desactivado. RPE valora la dificultad de una serie terminada del 6 al 10, y RIR las repeticiones que aún podrías hacer con buena técnica: RPE 8 equivale aproximadamente a RIR 2, y RIR 0 significa ninguna más.",
-    "tour.sides.title": "Entrena cada lado",
-    "tour.sides.body": "Al editar un plan, activa Entrenar cada lado por separado en el ejercicio y elige el lado inicial. Durante el entrenamiento registra peso, repeticiones y finalización de izquierda y derecha por separado; el esfuerzo también se valora por lado.",
-    "tour.advancedSets.title": "Superseries, series descendentes y discos",
-    "tour.advancedSets.body": "En Más opciones del editor del plan, enlaza ejercicios vecinos en una superserie o circuito para alternarlos. Durante el entrenamiento, el menú ⋯ del ejercicio ofrece Añadir serie descendente; Discos está disponible para ejercicios no asistidos, tanto con barra como personalizados y calcula la carga por lado según tu barra y discos.",
-    "tour.rest.title": "Usa el temporizador de descanso",
-    "tour.rest.body": "Abre {rest} en Hoy o durante un entrenamiento y elige un tiempo predefinido o personalizado; puedes pausar, sumar 15 s, reiniciar o parar en la tarjeta. El sonido y el descanso automático vienen desactivados en Ajustes; el automático espera al último ejercicio de la ronda de superserie y no interrumpe una fase. Iniciar un descanso o una fase manualmente sustituye al otro temporizador.",
-    "tour.stretching.title": "Estira después del entrenamiento",
-    "tour.stretching.body": "Activa Estiramientos junto a {rest} para ver su tarjeta después de los ejercicios de trabajo, antes de {finish}; como en Calentamiento, puedes ajustar intervalos, pausar, parar o marcar la fase como hecha. En el navegador, el tiempo y el sonido en segundo plano pueden retrasarse; en Android revisa las restricciones de notificaciones y batería indicadas y los ajustes de batería ofrecidos para usarlo con la pantalla apagada. Un cierre forzado, reinicio o interrupción no demuestra que hayas terminado: reinicia la fase o márcala manualmente si realmente la completaste.",
-    "tour.finish.title": "Guarda y comprende las recompensas",
-    "tour.finish.body": "{finish} guarda el entrenamiento; ⋯ → Descartar lo abandona, y las fases por sí solas no permiten guardarlo. Con al menos tres series de trabajo completadas, cada fase activada y terminada suma 5 XP dentro del límite de los dos primeros entrenamientos aptos del día; su primera finalización con derecho a XP también da una insignia única de 25 XP. Deshacer o borrar quita los XP base y de fases del entrenamiento, pero las insignias de fases ya ganadas y sus 25 XP permanecen para siempre.",
-    "tour.history.title": "Revisa tu historial",
-    "tour.history.body": "Abre {stats} → {history} o {calendar} para revisar entrenamientos guardados, series y fases completadas. Abre un ejercicio desde el historial o su menú ⋯ → Progreso para ver tendencias; el 1RM estimado no es un máximo comprobado.",
-    "tour.muscles.title": "Ver músculos entrenados",
-    "tour.muscles.body": "Abre {stats} → Músculos para ver series semanales, volumen y el mapa del entrenamiento reciente. Los músculos principales cuentan enteros y los auxiliares la mitad; el mapa orienta, no evalúa médicamente la recuperación. Asignar músculos a otros ejercicios permite clasificar nombres guardados sin reconocer, sin cambiar pesos ni XP.",
-    "tour.body.title": "Medidas y fotos",
-    "tour.body.body": "Abre Cuerpo desde Hoy o {stats} para registrar peso y medidas con fecha y seguir sus tendencias. Las fotos de progreso tienen una vista privada separada, no son publicaciones de Comunidad; solo se publican si las compartes expresamente.",
-    "tour.activityFood.title": "Actividades y registro de alimentos opcional",
-    "tour.activityFood.body": "En Hoy, ¿Qué quieres hacer? ofrece entrenamientos en casa o al aire libre, correr, caminar o ir en bici; la distancia se introduce a mano, sin GPS. Comida hoy abre un registro manual opcional, no una base de alimentos verificada. Solo en la app Android, Ajustes → Health Connect permite guardar entrenamientos y leer el pulso disponible del reloj tras conceder los permisos correspondientes; no es necesario para entrenar.",
-    "tour.community.title": "Comunidad y privacidad",
-    "tour.community.body": "Comunidad es opcional y está desactivada hasta que la actives; sus funciones en línea requieren conexión, un servicio configurado e iniciar sesión, con cuentas a partir de 16 años. Revisa el perfil y la privacidad antes de publicar: tu nombre de usuario es público, pero tu registro de entrenamientos, medidas y galería privada de fotos no se publican automáticamente. Comparte solo lo que elijas; los menús de perfiles y publicaciones permiten bloquear y denunciar.",
-    "tour.messages.title": "Mensajes y amigos de entrenamiento",
-    "tour.messages.body": "Con Comunidad activada, sesión iniciada y conexión, abre Mensajes → Nuevo mensaje para elegir un amigo. Para compartir series en directo, abre {tab} → Entrenar con un amigo e invítalo; ambos necesitan la función en línea y cada uno conserva su propio registro de entrenamiento.",
-    "tour.reminders.title": "Recordatorios y notificaciones",
-    "tour.reminders.body": "Abre Tú → Ajustes → Recordatorios; necesitas Comunidad activada, iniciar sesión y conexión para cargar o guardar los recordatorios de la cuenta. Activa las notificaciones en este dispositivo solo si quieres avisos; en iPhone/iPad se requiere iOS 16.4+ y abrir GymQuest instalado en la pantalla de inicio. Android programa recordatorios en el teléfono, pero los permisos, restricciones de batería y No molestar pueden retrasarlos o silenciarlos; la guía no pide permisos.",
-    "tour.backup.title": "Importar, hacer copia de seguridad y sincronizar",
-    "tour.backup.body": "Tú → Ajustes → Más opciones incluye CSV (Strong / Hevy), con vista previa local de importación y exportación en formato Hevy; el historial importado no da XP, rachas ni récords. Exportar/Importar datos usa copias JSON, y Copia y sincronización ofrece Guardar copia ahora y sincronización privada de cuenta al iniciar sesión; comprueba el estado y resuelve conflictos antes de cambiar de dispositivo. Los datos guardados pueden sincronizarse, pero el entrenamiento o temporizador en curso se queda en este dispositivo; actualiza todos los clientes para mantener las nuevas recompensas de fases coherentes."
+    "exstate.current": "Actual",
+    "exstate.completed": "Completado",
+    "exercise.change": "Cambiar ejercicio",
+    "exercise.changeFrom": "Cambiando {name} para esta sesión de entrenamiento",
+    "exercise.changeRecent": "Ejercicios recientes",
+    "exercise.changeKeep": "Lo que ya registraste se queda en {old}. Harás {next} en su lugar durante el resto de esta sesión.",
+    "drop.add": "Añadir serie descendente",
+    "drop.addTitle": "Después de la serie principal, baja el peso y sigue haciendo repeticiones sin el descanso habitual.",
+    "drop.group": "Series descendentes de la serie {n}",
+    "drop.legacy": "Series descendentes anteriores",
+    "drop.addColumn": "Añadir otra bajada de peso",
+    "drop.removeConfirm": "¿Eliminar {drop} de esta sesión?",
+    "drop.setRemoved": "También se eliminarán las series descendentes vinculadas a esta serie.",
+    "tour.invite": "Aprende a elegir un entrenamiento y encontrar tu historial. Puedes saltar la guía en cualquier momento.",
+    "tour.workout.show": "Mostrar guía de entrenamiento",
+    "tour.workout.invite": "¿Nuevo registrando entrenamientos? La guía muestra series, cardio y cómo cambiar un ejercicio.",
+    "tour.plan.title": "Elegir un entrenamiento",
+    "tour.plan.body": "Abre {tab} y selecciona un plan. La vista previa muestra sus ejercicios antes de comenzar.",
+    "tour.start.title": "Iniciar entrenamiento",
+    "tour.start.body": "Toca {start} en tu plan seleccionado. Cuando se abra el entrenamiento, puedes elegir ver la guía.",
+    "tour.cardioStart.title": "Empezar con cardio",
+    "tour.cardioStart.body": "Toca {cardioStart} para registrar un entrenamiento sin elegir un plan de fuerza. Puedes añadir diferentes máquinas y guardarlas en un solo entrenamiento.",
+    "tour.history.title": "Buscar un entrenamiento guardado",
+    "tour.history.body": "Abre {stats}, luego toca {history}. Elige un entrenamiento para ver lo que registraste.",
+    "tour.helpStep.title": "Abrir la guía de nuevo",
+    "tour.helpStep.body": "Abre {you}, luego {settings} y {help}. Desde ahí puedes abrir esta guía de nuevo.",
+    "tour.current.title": "Buscar tu ejercicio actual",
+    "tour.current.body": "Busca {current} para ver qué sigue. Los ejercicios marcados {completed} permanecen abiertos para que revises lo registrado.",
+    "tour.sets.title": "Registrar una serie de trabajo",
+    "tour.sets.body": "Introduce el peso y las repeticiones para la serie. Toca ✓ cuando termines.",
+    "tour.cardio.title": "Registrar una entrada de cardio",
+    "tour.cardio.body": "Toca {cardioAdd}, elige una máquina o actividad e introduce el tiempo. Toca {cardioAdd} de nuevo al cambiar de máquinas.",
+    "tour.drops.title": "Registrar un drop set",
+    "tour.drops.body": "Toca {drop} debajo de la serie principal. Introduce peso y repeticiones en cada columna de drop, luego toca ✓ para cada drop completado.",
+    "tour.change.title": "Cambiar un ejercicio",
+    "tour.change.body": "Toca {change}, luego elige el ejercicio que quieres. Si ya has registrado trabajo, la app te pide confirmación y lo mantiene bajo el ejercicio original.",
+    "tour.finish.title": "Guardar el entrenamiento",
+    "tour.finish.body": "Toca {finish}, luego {saveWorkout}. Tus series de fuerza y entradas de cardio permanecen juntas en un solo entrenamiento."
   },
   "pt-BR": {
-    "tour.plan.title": "Escolha um treino",
-    "tour.plan.body": "Na aba {tab}, escolha um plano; {lib} também permite começar com um único exercício. Este tutorial só explica: não inicia treinos nem altera seus dados. Pule quando quiser e reveja em Configurações → Ajuda → Mostrar o tutorial quando não houver treino ativo.",
-    "tour.warmup.title": "Aqueça antes de começar",
-    "tour.warmup.body": "Ao lado de {rest}, ative Aquecimento para mostrar o cartão antes dos exercícios de trabalho; ele vem desativado. Ajuste os 60 s de trabalho / 30 s de descanso / 10 períodos de trabalho: são nove descansos e 14 min 30 s no total. Escolha movimentos leves sugeridos ou use as séries de aquecimento e os controles de rampa dos exercícios neste cartão inicial; nada disso conta como séries de trabalho.",
-    "tour.library.title": "Encontre um exercício",
-    "tour.library.body": "Abra {tab} → {lib} para buscar entre 500 exercícios ou filtrar por músculo, local e equipamento. Abra um exercício para ver instruções, erros comuns e demonstrações disponíveis, depois escolha como usá-lo em um plano ou treino.",
-    "tour.custom.title": "Adicione seus próprios exercícios",
-    "tour.custom.body": "Em {tab}, escolha um plano → Editar → Adicionar exercício e digite um nome para seu exercício, séries, repetições e peso. Em Mais opções, defina o músculo principal e os auxiliares opcionais para classificá-lo em Músculos; salve o plano ao terminar.",
-    "tour.plans.title": "Organize seus planos",
-    "tour.plans.body": "Use Gerenciar planos em {tab} para mudar a ordem dos planos e abri-los para edição; Novo plano cria outro. Em Editar, altere o nome, exercícios e metas, reordene as linhas ou exclua o plano, depois salve as mudanças.",
-    "tour.programs.title": "Siga um programa",
-    "tour.programs.body": "Abra {tab} → Programas para seguir uma programação de várias semanas, como corpo inteiro para iniciantes ou Push / Pull / Legs. Os planos continuam editáveis; na tela do programa você pode repetir uma semana, avançar ou encerrar sem apagar o histórico.",
-    "tour.start.title": "Comece seu treino",
-    "tour.start.body": "{start} no plano escolhido inicia o treino e mede sua duração; o tutorial não vai tocar nele. O treino em andamento fica neste dispositivo, e mudar de aba não o encerra.",
-    "tour.sets.title": "Registre séries de trabalho",
-    "tour.sets.body": "Cada linha de série de trabalho registra peso e repetições; toque em ✓ só depois de fazê-la e use {add} para outra. A chama marca uma série realmente feita até a falha, não uma obrigação; séries de aquecimento e períodos das fases ficam separados das séries de trabalho.",
-    "tour.effort.title": "RPE e repetições em reserva",
-    "tour.effort.body": "Configurações → Esforço da série oferece Desativado, RPE ou RIR; o padrão é desativado. RPE avalia a dificuldade da série concluída de 6 a 10, enquanto RIR registra quantas repetições com boa técnica ainda seriam possíveis: RPE 8 é aproximadamente RIR 2, e RIR 0 significa nenhuma.",
-    "tour.sides.title": "Treine cada lado",
-    "tour.sides.body": "Na edição do plano, ative Treinar cada lado separadamente para o exercício e escolha o lado inicial. Durante o treino, registre peso, repetições e conclusão de esquerda e direita separadamente; o esforço também é avaliado por lado.",
-    "tour.advancedSets.title": "Superséries, drop sets e anilhas",
-    "tour.advancedSets.body": "Em Mais opções do editor de plano, vincule exercícios vizinhos em uma supersérie ou circuito para alterná-los. Durante o treino, o menu ⋯ do exercício oferece Adicionar drop set; Anilhas está disponível para exercícios não assistidos, tanto com barra quanto personalizados e calcula a carga por lado com sua barra e anilhas disponíveis.",
-    "tour.rest.title": "Use o temporizador de descanso",
-    "tour.rest.body": "Abra {rest} em Hoje ou no treino e escolha um tempo salvo ou personalizado; no cartão você pode pausar, somar 15 s, reiniciar ou parar. Som e descanso automático vêm desativados em Configurações; o automático espera o último exercício da rodada da supersérie e não interrompe uma fase. Iniciar um descanso ou uma fase manualmente substitui o outro cronômetro.",
-    "tour.stretching.title": "Alongue-se após o treino",
-    "tour.stretching.body": "Ative Alongamento ao lado de {rest} para mostrar o cartão depois dos exercícios de trabalho, antes de {finish}; como no Aquecimento, você pode ajustar intervalos, pausar, parar ou marcar como concluído. No navegador, o tempo e o som em segundo plano podem atrasar; no Android, confira as restrições de notificações e bateria exibidas e os ajustes de bateria oferecidos para usar com a tela apagada. Parada forçada, reinício ou interrupção não comprovam a conclusão: reinicie ou marque manualmente se realmente terminou.",
-    "tour.finish.title": "Salve e compreenda as recompensas",
-    "tour.finish.body": "{finish} salva o treino; ⋯ → Descartar o abandona, e as fases sozinhas não permitem salvar um treino. Com pelo menos três séries de trabalho concluídas, cada fase ativada e concluída soma 5 XP dentro do limite dos dois primeiros treinos elegíveis do dia; sua primeira conclusão com direito a XP também rende uma medalha única de 25 XP. Desfazer ou excluir remove os XP base e das fases daquele treino, mas as medalhas de fases já conquistadas e seus 25 XP ficam para sempre.",
-    "tour.history.title": "Revise seu histórico",
-    "tour.history.body": "Abra {stats} → {history} ou {calendar} para rever treinos salvos, séries e fases concluídas. Abra um exercício pelo histórico ou pelo menu ⋯ → Progresso para ver tendências; o 1RM estimado não é uma carga máxima testada.",
-    "tour.muscles.title": "Ver músculos treinados",
-    "tour.muscles.body": "Abra {stats} → Músculos para ver séries semanais, volume e o mapa de treino recente. Músculos principais contam por inteiro e auxiliares pela metade; o mapa é uma orientação, não uma avaliação médica da recuperação. Atribuir músculos a outros exercícios classifica nomes salvos não reconhecidos sem mudar os pesos ou XP.",
-    "tour.body.title": "Medidas e fotos",
-    "tour.body.body": "Abra Corpo em Hoje ou {stats} para registrar peso e medidas com data e acompanhar as tendências. Fotos de progresso ficam em uma área privada separada, não são publicações da Comunidade; só são publicadas se você as compartilhar explicitamente.",
-    "tour.activityFood.title": "Atividades e registro alimentar opcional",
-    "tour.activityFood.body": "Em Hoje, O que você quer fazer? oferece treinos em casa ou ao ar livre, corrida, caminhada ou ciclismo; a distância é digitada manualmente, sem GPS. Comida hoje abre um diário manual opcional, não uma base verificada de alimentos. Só no app Android, Configurações → Health Connect pode salvar treinos e ler os dados de frequência cardíaca disponíveis do relógio após as permissões correspondentes; isso não é necessário para treinar.",
-    "tour.community.title": "Comunidade e privacidade",
-    "tour.community.body": "A Comunidade é opcional e fica desativada até você ativar; os recursos on-line precisam de conexão, serviço configurado e login, com contas a partir dos 16 anos. Revise perfil e privacidade antes de publicar: seu nome de usuário é público, mas seu diário de treinos, medidas e galeria privada de fotos não viram publicações automaticamente. Compartilhe só o que escolher; os menus de perfis e publicações permitem bloquear e denunciar.",
-    "tour.messages.title": "Mensagens e amigos de treino",
-    "tour.messages.body": "Com a Comunidade ativada, login e conexão, abra Mensagens → Nova mensagem para escolher um amigo. Para compartilhar séries ao vivo, abra {tab} → Treinar com um amigo e faça o convite; os dois precisam do recurso on-line e cada um mantém seu próprio registro de treino.",
-    "tour.reminders.title": "Lembretes e notificações",
-    "tour.reminders.body": "Abra Você → Configurações → Lembretes; é preciso ter a Comunidade ativada, login e conexão para carregar ou salvar lembretes da conta. Ative notificações neste dispositivo só se quiser avisos; no iPhone/iPad é necessário iOS 16.4+ e abrir o GymQuest instalado na Tela de Início. O Android agenda os lembretes no telefone, mas permissões, restrições de bateria e Não Perturbe podem atrasar ou silenciar os avisos; o tutorial não pede permissões.",
-    "tour.backup.title": "Importar, fazer backup e sincronizar",
-    "tour.backup.body": "Você → Configurações → Mais opções contém CSV (Strong / Hevy), com prévia local da importação e exportação no formato Hevy; o histórico importado não dá XP, sequências nem recordes. Exportar/Importar dados usa backups JSON, enquanto Backup e sincronização oferece Salvar backup agora e sincronização privada da conta após o login; confira o estado e resolva conflitos antes de trocar de dispositivo. Os dados salvos podem sincronizar, mas o treino ou cronômetro em andamento fica neste dispositivo; atualize todos os clientes para manter as novas recompensas de fases consistentes."
+    "exstate.current": "Atual",
+    "exstate.completed": "Concluído",
+    "exercise.change": "Trocar exercício",
+    "exercise.changeFrom": "Substituindo {name} para este treino",
+    "exercise.changeRecent": "Exercícios recentes",
+    "exercise.changeKeep": "Seu trabalho registrado permanece abaixo de {old}. {next} o substitui para o restante deste treino.",
+    "drop.add": "Adicionar drop set",
+    "drop.addTitle": "Após sua série principal, abaixe o peso e continue com mais repetições sem sua pausa de descanso habitual.",
+    "drop.group": "Drop sets para a série {n}",
+    "drop.legacy": "Antigos drop sets",
+    "drop.addColumn": "Adicionar outro drop",
+    "drop.removeConfirm": "Remover {drop} deste treino?",
+    "drop.setRemoved": "Isso também remove os drop sets vinculados a essa série.",
+    "tour.invite": "Aprenda como escolher um treino e encontrar seu histórico. Você pode pular o guia a qualquer momento.",
+    "tour.workout.show": "Mostrar guia de treino",
+    "tour.workout.invite": "Novo registrando treinos? O guia mostra séries, cardio e como trocar um exercício.",
+    "tour.plan.title": "Escolher um treino",
+    "tour.plan.body": "Abra {tab} e selecione um plano. A prévia mostra seus exercícios antes de começar.",
+    "tour.start.title": "Iniciar treino",
+    "tour.start.body": "Toque em {start} no seu plano selecionado. Quando o treino abrir, você pode optar por ver o guia.",
+    "tour.cardioStart.title": "Começar com cardio",
+    "tour.cardioStart.body": "Toque em {cardioStart} para registrar um treino sem escolher um plano de força. Você pode adicionar diferentes máquinas e salvá-las em um único treino.",
+    "tour.history.title": "Encontrar um treino salvo",
+    "tour.history.body": "Abra {stats}, depois toque em {history}. Escolha um treino para ver o que registrou.",
+    "tour.helpStep.title": "Abrir o guia novamente",
+    "tour.helpStep.body": "Abra {you}, depois {settings} e {help}. A partir daí, você pode abrir este guia novamente.",
+    "tour.current.title": "Encontrar seu exercício atual",
+    "tour.current.body": "Procure por {current} para ver o que vem a seguir. Exercícios marcados {completed} permanecem abertos para você verificar o que registrou.",
+    "tour.sets.title": "Registrar uma série de trabalho",
+    "tour.sets.body": "Digite o peso e as repetições para a série. Toque ✓ quando terminar.",
+    "tour.cardio.title": "Registrar uma entrada de cardio",
+    "tour.cardio.body": "Toque em {cardioAdd}, escolha uma máquina ou atividade e digite o tempo. Toque em {cardioAdd} novamente ao trocar de máquinas.",
+    "tour.drops.title": "Registrar um drop set",
+    "tour.drops.body": "Toque em {drop} abaixo da série principal. Digite peso e repetições em cada coluna de drop, depois toque ✓ para cada drop concluído.",
+    "tour.change.title": "Trocar um exercício",
+    "tour.change.body": "Toque em {change}, depois escolha o exercício que deseja. Se já registrou trabalho, o app pede confirmação e mantém sob o exercício original.",
+    "tour.finish.title": "Salvar o treino",
+    "tour.finish.body": "Toque em {finish}, depois {saveWorkout}. Suas séries de força e entradas de cardio permanecem juntas em um único treino."
   },
   "fr": {
-    "tour.plan.title": "Choisissez un entraînement",
-    "tour.plan.body": "Dans {tab}, choisis une tuile de plan ; {lib} permet aussi de commencer avec un seul exercice. Ce guide explique seulement : il ne lance aucune séance et ne modifie pas tes données. Tu peux le passer et le revoir via Réglages → Aide → Afficher le guide quand aucune séance n’est active.",
-    "tour.warmup.title": "Échauffez-vous avant de commencer",
-    "tour.warmup.body": "À côté de {rest}, active l’Échauffement pour afficher sa carte avant les exercices de travail ; il est désactivé au départ. Ajuste les 60 s de travail / 30 s de repos / 10 périodes de travail : cela fait neuf repos et 14 min 30 s au total. Choisis des mouvements doux suggérés ou utilise les séries d’échauffement et la montée progressive des exercices dans cette carte initiale ; rien de cela ne compte comme séries de travail.",
-    "tour.library.title": "Trouvez un exercice",
-    "tour.library.body": "Ouvre {tab} → {lib} pour chercher parmi 500 exercices ou filtrer par muscle, lieu et matériel. Ouvre un exercice pour consulter les consignes, erreurs fréquentes et démonstrations disponibles, puis choisis comment l’utiliser dans un plan ou une séance.",
-    "tour.custom.title": "Ajoutez vos propres exercices",
-    "tour.custom.body": "Dans {tab}, choisis un plan → Modifier → Ajouter un exercice et saisis un nom pour ton exercice, les séries, répétitions et la charge. Dans Plus d’options, attribue le muscle principal et les muscles secondaires éventuels pour le classer dans Muscles ; enregistre ensuite le plan.",
-    "tour.plans.title": "Organisez vos plans",
-    "tour.plans.body": "Utilise Gérer les plans dans {tab} pour les réordonner et les ouvrir en modification ; Nouveau plan en crée un autre. Dans Modifier, change le nom, les exercices et objectifs, déplace les lignes ou supprime le plan, puis enregistre les changements.",
-    "tour.programs.title": "Suivez un programme",
-    "tour.programs.body": "Ouvre {tab} → Programmes pour suivre un calendrier sur plusieurs semaines, comme corps entier débutant ou Push / Pull / Legs. Les plans restent modifiables ; la fiche du programme permet de répéter une semaine, d’avancer ou d’arrêter sans supprimer ton historique.",
-    "tour.start.title": "Commencez votre séance",
-    "tour.start.body": "{start} sur le plan choisi lance la séance et mesure sa durée ; le guide n’appuiera pas dessus. La séance en cours reste sur cet appareil, et changer d’onglet ne la termine pas.",
-    "tour.sets.title": "Enregistrez les séries de travail",
-    "tour.sets.body": "Chaque ligne de série de travail enregistre charge et répétitions ; touche ✓ seulement après l’avoir faite et utilise {add} pour en ajouter une. La flamme indique une série réellement menée à l’échec, pas une obligation ; les séries d’échauffement et les périodes des phases restent séparées des séries de travail.",
-    "tour.effort.title": "RPE et répétitions en réserve",
-    "tour.effort.body": "Réglages → Effort de la série propose Désactivé, RPE ou RIR ; c’est désactivé par défaut. Le RPE note la difficulté d’une série terminée de 6 à 10, tandis que le RIR indique les répétitions encore possibles avec une bonne technique : RPE 8 correspond environ à RIR 2, et RIR 0 signifie aucune de plus.",
-    "tour.sides.title": "Entraînez chaque côté",
-    "tour.sides.body": "Dans la modification du plan, active Entraîner chaque côté séparément pour l’exercice et choisis le côté de départ. Pendant la séance, note charge, répétitions et validation séparément à gauche et à droite ; l’effort est aussi évalué par côté.",
-    "tour.advancedSets.title": "Superséries, séries dégressives et disques",
-    "tour.advancedSets.body": "Dans Plus d’options de l’éditeur de plan, lie des exercices voisins en supersérie ou circuit pour les alterner. Pendant la séance, le menu ⋯ de l’exercice propose Ajouter une série dégressive ; Disques est disponible pour les exercices non assistés, avec barre ou personnalisés et calcule la charge par côté selon ta barre et tes disques.",
-    "tour.rest.title": "Utilisez le minuteur de repos",
-    "tour.rest.body": "Ouvre {rest} depuis Aujourd’hui ou une séance, puis choisis un préréglage ou une durée personnalisée ; la carte permet de mettre en pause, ajouter 15 s, relancer ou arrêter. Son et repos automatique sont désactivés par défaut dans Réglages ; le repos automatique attend le dernier exercice du tour de supersérie et n’interrompt pas une phase. Lancer toi-même un repos ou une phase remplace l’autre minuteur.",
-    "tour.stretching.title": "Étirez-vous après l'entraînement",
-    "tour.stretching.body": "Active les Étirements à côté de {rest} pour afficher leur carte après les exercices de travail, avant {finish} ; comme pour l’Échauffement, tu peux ajuster les intervalles, mettre en pause, arrêter ou valider manuellement. Dans un navigateur, le temps et le son en arrière-plan peuvent être retardés ; sur Android, vérifie les restrictions de notifications et de batterie affichées et les réglages de batterie proposés pour l’écran éteint. Un arrêt forcé, redémarrage ou fonctionnement interrompu ne prouve pas la fin : relance ou valide manuellement si tu as vraiment terminé.",
-    "tour.finish.title": "Sauvegardez et comprenez les récompenses",
-    "tour.finish.body": "{finish} enregistre la séance ; ⋯ → Abandonner l’annule, et les phases seules ne permettent pas d’enregistrer une séance. Avec au moins trois séries de travail terminées, chaque phase activée et terminée ajoute 5 XP dans la limite des deux premières séances admissibles du jour ; sa première validation donnant droit à des XP rapporte aussi un badge unique de 25 XP. Annuler ou supprimer retire les XP de base et de phases de la séance, mais les badges de phases déjà gagnés et leurs 25 XP restent acquis définitivement.",
-    "tour.history.title": "Consultez votre historique",
-    "tour.history.body": "Ouvre {stats} → {history} ou {calendar} pour revoir séances enregistrées, séries et phases terminées. Ouvre un exercice depuis l’historique ou son menu ⋯ → Progression pour voir les tendances ; le 1RM estimé n’est pas un maximum testé.",
-    "tour.muscles.title": "Voir les muscles entraînés",
-    "tour.muscles.body": "Ouvre {stats} → Muscles pour les séries hebdomadaires, le volume et la carte d’entraînement récent. Les muscles principaux comptent entièrement et les secondaires pour moitié ; la carte est un repère, pas une évaluation médicale de la récupération. Attribuer des muscles aux autres exercices classe les noms enregistrés non reconnus sans modifier charges ni XP.",
-    "tour.body.title": "Mesures et photos",
-    "tour.body.body": "Ouvre Corps depuis Aujourd’hui ou {stats} pour noter poids et mensurations datés et suivre leurs tendances. Les photos de progression sont une vue privée distincte, pas des publications de la Communauté ; elles ne sont publiées que si tu les partages explicitement.",
-    "tour.activityFood.title": "Activités et journal alimentaire facultatif",
-    "tour.activityFood.body": "Dans Aujourd’hui, Que veux-tu faire ? propose des séances à domicile ou en extérieur, course, marche ou vélo ; la distance est saisie à la main, sans GPS. Repas du jour ouvre un journal manuel facultatif, pas une base alimentaire vérifiée. Uniquement dans l’app Android, Réglages → Health Connect peut enregistrer les séances et lire les données cardiaques disponibles de la montre après les autorisations correspondantes ; ce n’est pas nécessaire pour s’entraîner.",
-    "tour.community.title": "Communauté et confidentialité",
-    "tour.community.body": "La Communauté est facultative et désactivée tant que tu ne l’actives pas ; ses fonctions en ligne nécessitent une connexion, un service configuré et une connexion au compte, à partir de 16 ans. Vérifie profil et confidentialité avant de publier : ton nom d’utilisateur est public, mais ton journal d’entraînement, tes mensurations et ta galerie privée ne deviennent pas automatiquement des publications. Partage seulement ce que tu choisis ; les menus des profils et publications permettent de bloquer et signaler.",
-    "tour.messages.title": "Messages et amis d'entraînement",
-    "tour.messages.body": "Avec la Communauté activée, ton compte connecté et Internet, ouvre Messages → Nouveau message pour choisir un ami. Pour partager les séries en direct, ouvre {tab} → S’entraîner avec un ami et invite-le ; vous avez tous deux besoin de la fonction en ligne et chacun garde son propre journal de séance.",
-    "tour.reminders.title": "Rappels et notifications",
-    "tour.reminders.body": "Ouvre Toi → Réglages → Rappels ; il faut la Communauté activée, un compte connecté et Internet pour charger ou enregistrer les rappels du compte. Active les notifications sur cet appareil seulement si tu veux des alertes ; sur iPhone/iPad, il faut iOS 16.4+ et ouvrir GymQuest installé sur l’écran d’accueil. Android programme les rappels sur le téléphone, mais les autorisations, restrictions de batterie et Ne pas déranger peuvent retarder ou couper les alertes ; le guide ne demande aucune autorisation.",
-    "tour.backup.title": "Importer, sauvegarder et synchroniser",
-    "tour.backup.body": "Toi → Réglages → Plus d’options contient CSV (Strong / Hevy), avec aperçu local d’import et export au format Hevy ; l’historique importé ne rapporte ni XP, ni séries de semaines, ni records. Exporter/Importer les données utilise des sauvegardes JSON, tandis que Sauvegarde et synchronisation propose Enregistrer une sauvegarde et la synchronisation privée du compte après connexion ; vérifie l’état et résous les conflits avant de changer d’appareil. Les données enregistrées peuvent se synchroniser, mais une séance ou un minuteur en cours reste sur cet appareil ; mets tous les clients à jour pour garder les nouvelles récompenses de phases cohérentes."
+    "exstate.current": "Actuel",
+    "exstate.completed": "Terminé",
+    "exercise.change": "Changer d'exercice",
+    "exercise.changeFrom": "Remplacement de {name} pour cette séance",
+    "exercise.changeRecent": "Exercices récents",
+    "exercise.changeKeep": "Ce que tu as déjà noté reste associé à {old}. {next} le remplace pour le reste de la séance.",
+    "drop.add": "Ajouter une série dégressive",
+    "drop.addTitle": "Après ta série principale, baisse la charge et continue sans prendre ta pause habituelle.",
+    "drop.group": "Séries dégressives de la série {n}",
+    "drop.legacy": "Séries dégressives précédentes",
+    "drop.addColumn": "Ajouter une baisse de charge",
+    "drop.removeConfirm": "Supprimer {drop} de cette séance ?",
+    "drop.setRemoved": "Les séries dégressives liées à cette série seront également supprimées.",
+    "tour.invite": "Apprends à choisir un entraînement et à trouver ton historique. Tu peux sauter le guide à tout moment.",
+    "tour.workout.show": "Afficher le guide d'entraînement",
+    "tour.workout.invite": "Nouveau pour l'enregistrement des entraînements ? Le guide montre les séries, le cardio et comment changer un exercice.",
+    "tour.plan.title": "Choisir un entraînement",
+    "tour.plan.body": "Ouvre {tab} et sélectionne un plan. L'aperçu montre ses exercices avant de commencer.",
+    "tour.start.title": "Commencer l'entraînement",
+    "tour.start.body": "Appuie sur {start} dans ton plan sélectionné. Quand l'entraînement s'ouvre, tu peux choisir de voir le guide.",
+    "tour.cardioStart.title": "Commencer par du cardio",
+    "tour.cardioStart.body": "Appuie sur {cardioStart} pour enregistrer un entraînement sans choisir de plan de force. Tu peux ajouter différentes machines et les sauvegarder dans un seul entraînement.",
+    "tour.history.title": "Trouver un entraînement enregistré",
+    "tour.history.body": "Ouvre {stats}, puis appuie sur {history}. Choisis un entraînement pour voir ce que tu as enregistré.",
+    "tour.helpStep.title": "Rouvrir le guide",
+    "tour.helpStep.body": "Ouvre {you}, puis {settings} et {help}. Tu peux ainsi rouvrir ce guide.",
+    "tour.current.title": "Trouver ton exercice actuel",
+    "tour.current.body": "Cherche {current} pour voir ce qui suit. Les exercices marqués {completed} restent ouverts pour que tu puisses vérifier ce que tu as enregistré.",
+    "tour.sets.title": "Enregistrer une série de travail",
+    "tour.sets.body": "Entre le poids et les répétitions pour la série. Appuie sur ✓ quand tu as fini.",
+    "tour.cardio.title": "Enregistrer une entrée cardio",
+    "tour.cardio.body": "Appuie sur {cardioAdd}, choisis une machine ou une activité, et entre le temps. Appuie à nouveau sur {cardioAdd} quand tu changes de machine.",
+    "tour.drops.title": "Noter une série dégressive",
+    "tour.drops.body": "Appuie sur {drop} sous la série principale. Entre la charge et les répétitions dans chaque colonne, puis valide la colonne avec ✓.",
+    "tour.change.title": "Changer un exercice",
+    "tour.change.body": "Appuie sur {change}, puis choisis l'exercice que tu veux. Si tu as déjà enregistré du travail, l'app te demande de confirmer et conserve le travail sous l'exercice original.",
+    "tour.finish.title": "Sauvegarder l'entraînement",
+    "tour.finish.body": "Appuie sur {finish}, puis {saveWorkout}. Tes séries de force et tes entrées cardio restent regroupées dans un seul entraînement."
   },
   "ar": {
+    "exstate.current": "الحالي",
+    "exstate.completed": "مكتمل",
+    "exercise.change": "تغيير التمرين",
+    "exercise.changeFrom": "استبدال {name} في هذه الجلسة",
+    "exercise.changeRecent": "تمارين حديثة",
+    "exercise.changeKeep": "تبقى بياناتك المسجّلة مرتبطة بتمرين {old}. ستؤدي {next} بدلاً منه لبقية الجلسة.",
+    "drop.add": "إضافة مجموعة تنازلية",
+    "drop.addTitle": "بعد مجموعتك الرئيسية، خفّض الوزن وأكمل التكرارات دون أخذ استراحتك المعتادة.",
+    "drop.group": "مجموعات تنازلية للمجموعة {n}",
+    "drop.legacy": "مجموعات تنازلية سابقة",
+    "drop.addColumn": "إضافة تخفيض آخر للوزن",
+    "drop.removeConfirm": "هل تريد إزالة {drop} من هذا التدريب؟",
+    "drop.setRemoved": "ستُحذف أيضًا المجموعات التنازلية المرتبطة بهذه المجموعة.",
+    "tour.invite": "تعرف على كيفية اختيار تدريب والوصول لسجلك. يمكنك تخطي الدليل في أي وقت.",
+    "tour.workout.show": "إظهار دليل التدريب",
+    "tour.workout.invite": "هل تسجّل جلسة لأول مرة؟ يوضح لك الدليل كيفية تسجيل المجموعات والكارديو وتغيير التمارين.",
     "tour.plan.title": "اختر جلسة تدريب",
-    "tour.plan.body": "في {tab} اختر بطاقة خطة؛ وتتيح لك {lib} البدء بتمرين واحد أيضًا. هذا الدليل للشرح فقط: لا يبدأ جلسة ولا يغيّر بياناتك. يمكنك تخطيه وإعادته من الإعدادات ← المساعدة ← عرض الدليل عندما لا توجد جلسة نشطة.",
-    "tour.warmup.title": "ابدأ بالإحماء",
-    "tour.warmup.body": "بجوار {rest} فعّل الإحماء الاختياري لتظهر بطاقته قبل تمارين مجموعات العمل؛ وهو متوقف افتراضيًا. عدّل إعداد 60 ثانية عمل / 30 ثانية راحة / 10 فترات عمل: أي تسع فترات راحة و14 دقيقة و30 ثانية إجمالًا. اختر حركات خفيفة مقترحة أو استخدم صفوف إحماء التمارين وأدوات التدرج في هذه البطاقة الأولى؛ لا يُحسب أي منها ضمن مجموعات العمل.",
-    "tour.library.title": "ابحث عن تمارين",
-    "tour.library.body": "افتح {tab} ← {lib} للبحث بين 500 تمرين أو التصفية حسب العضلة والمكان والمعدات. افتح تمرينًا لعرض التعليمات والأخطاء الشائعة والعروض المتاحة، ثم اختر كيفية استخدامه في خطة أو جلسة.",
-    "tour.custom.title": "أضف تمارينك الخاصة",
-    "tour.custom.body": "في {tab} اختر خطة ← تعديل ← إضافة تمرين، وأدخل اسمًا مخصصًا للتمرين وعدد المجموعات والتكرارات والوزن. من خيارات إضافية عيّن العضلة الرئيسية والعضلات المساعدة الاختيارية ليُصنَّف في عرض العضلات، ثم احفظ الخطة.",
-    "tour.plans.title": "نظم خططك",
-    "tour.plans.body": "استخدم إدارة الخطط في {tab} لإعادة ترتيب الخطط وفتحها للتعديل؛ وتُنشئ خطة جديدة خطة أخرى. في التعديل يمكنك تغيير الاسم والتمارين والأهداف وترتيب الصفوف أو حذف الخطة، ثم حفظ التغييرات.",
-    "tour.programs.title": "اتبع برنامج تدريب",
-    "tour.programs.body": "افتح {tab} ← البرامج لاتباع جدول لعدة أسابيع، مثل كامل الجسم للمبتدئين أو Push / Pull / Legs. تظل الخطط قابلة للتعديل؛ ومن نافذة البرنامج يمكنك تكرار أسبوع أو التقدم أو إنهاء البرنامج دون حذف سجلك.",
-    "tour.start.title": "ابدأ تمرينك",
-    "tour.start.body": "يبدأ {start} في الخطة المختارة الجلسة ويقيس مدتها؛ لن يضغط عليه الدليل. تبقى الجلسة الجارية على هذا الجهاز، ولا ينهيها التنقل بين التبويبات.",
-    "tour.sets.title": "سجل مجموعات العمل",
-    "tour.sets.body": "يسجّل كل صف مجموعة عمل بالوزن والتكرارات؛ اضغط ✓ بعد أدائها فقط، واستخدم {add} لإضافة أخرى. اللهب علامة لمجموعة أديتها فعلًا حتى الفشل وليس شرطًا؛ صفوف الإحماء وفترات المراحل منفصلة عن مجموعات العمل.",
-    "tour.effort.title": "RPE والتكرارات المتبقية",
-    "tour.effort.body": "تتيح الإعدادات ← تقييم الجهد خيارات متوقف أو RPE أو RIR؛ والافتراضي متوقف. يقيس RPE صعوبة المجموعة المكتملة من 6 إلى 10، بينما يسجّل RIR التكرارات الإضافية الممكنة بتقنية سليمة: RPE 8 يعادل تقريبًا RIR 2، وRIR 0 يعني عدم القدرة على تكرار آخر.",
-    "tour.sides.title": "تدرب على كل جانب",
-    "tour.sides.body": "عند تعديل الخطة فعّل تدريب كل جانب على حدة للتمرين واختر جانب البداية. أثناء الجلسة سجّل الوزن والتكرارات والإكمال لليسار واليمين بشكل منفصل؛ ويُقيّم الجهد لكل جانب أيضًا.",
-    "tour.advancedSets.title": "المجموعات الفائقة، المجموعات التنازلية والأقراص",
-    "tour.advancedSets.body": "من خيارات إضافية في محرر الخطة اربط التمارين المتجاورة في مجموعة فائقة أو دائرة لتتناوب بينها. أثناء الجلسة تتيح قائمة ⋯ للتمرين إضافة مجموعة تنازلية؛ وتتوفر الأقراص للتمارين غير المعتمدة على المساعدة، سواء كانت بالبار أو مخصصة، لحساب الحمل لكل جانب وفق البار والأقراص المتاحة لديك.",
-    "tour.rest.title": "استخدم مؤقت الراحة",
-    "tour.rest.body": "افتح {rest} من اليوم أو أثناء الجلسة واختر مدة جاهزة أو مخصصة؛ تتيح بطاقة المؤقت الإيقاف المؤقت وإضافة 15 ثانية وإعادة البدء والإيقاف. الصوت والراحة التلقائية متوقفان افتراضيًا في الإعدادات؛ تنتظر الراحة التلقائية آخر تمرين في جولة المجموعة الفائقة ولا تقاطع مرحلة. بدء الراحة أو مرحلة يدويًا يستبدل المؤقت الآخر.",
-    "tour.stretching.title": "تمدد بعد التدريب",
-    "tour.stretching.body": "فعّل التمدد الاختياري بجوار {rest} لتظهر بطاقته بعد تمارين مجموعات العمل وقبل {finish}؛ وكالإحماء يمكنك تعديل الفترات أو الإيقاف المؤقت أو الإيقاف أو تحديد الإكمال يدويًا. قد يتأخر التوقيت والصوت في خلفية المتصفح؛ على Android راجع قيود الإشعارات والبطارية المعروضة وإعدادات البطارية المقترحة للتوقيت والشاشة مطفأة. الإيقاف القسري أو إعادة تشغيل الجهاز أو انقطاع التشغيل لا يثبت الإكمال: أعد البدء أو حدّد الإكمال يدويًا إذا أنهيته فعلًا.",
-    "tour.finish.title": "احفظ الجلسة وتعرّف على المكافآت",
-    "tour.finish.body": "يحفظ {finish} الجلسة؛ وتلغيها ⋯ ← تجاهل الجلسة، ولا تكفي المراحل وحدها للسماح بحفظ جلسة. مع ثلاث مجموعات عمل مكتملة على الأقل تضيف كل مرحلة مفعّلة ومكتملة 5 XP ضمن حد أول جلستين مؤهلتين يوميًا؛ ويمنح أول إكمال مؤهل للنقاط شارة لمرة واحدة بقيمة 25 XP أيضًا. التراجع أو الحذف يزيل نقاط الجلسة الأساسية ونقاط مراحلها، لكن شارات المراحل المكتسبة ونقاطها البالغة 25 XP تبقى دائمة.",
-    "tour.history.title": "راجع سجلك",
-    "tour.history.body": "افتح {stats} ← {history} أو {calendar} لمراجعة الجلسات المحفوظة والمجموعات والمراحل المكتملة. افتح تمرينًا من السجل أو قائمته ⋯ ← التقدم لعرض الاتجاهات؛ تقدير 1RM ليس حدًا أقصى اختُبر فعليًا.",
-    "tour.muscles.title": "رؤية العضلات المدربة",
-    "tour.muscles.body": "افتح {stats} ← العضلات لعرض المجموعات الأسبوعية والحجم وخريطة التدريب الأخير. تُحسب العضلات الرئيسية بالكامل والمساعدة بالنصف؛ والخريطة دليل تقريبي وليست تقييمًا طبيًا للتعافي. استخدم تعيين عضلات للتمارين الأخرى لتصنيف الأسماء المحفوظة غير المعروفة دون تغيير أوزانها أو نقاطها.",
-    "tour.body.title": "القياسات والصور",
-    "tour.body.body": "افتح الجسم من اليوم أو {stats} لتسجيل الوزن والقياسات مع التاريخ ومتابعة اتجاهاتها. صور التقدم عرض خاص منفصل وليست منشورات مجتمع؛ لا تُنشر إلا إذا شاركتها صراحة.",
-    "tour.activityFood.title": "أنشطة وتسجيل أطعمة اختياري",
-    "tour.activityFood.body": "في اليوم يتيح ماذا تريد أن تفعل؟ تمارين المنزل والخارج والجري والمشي والدراجات؛ تُدخل مسافة النشاط يدويًا دون GPS. يفتح طعام اليوم سجلًا يدويًا اختياريًا وليس قاعدة أغذية موثقة. في تطبيق Android فقط، يمكن للإعدادات ← Health Connect حفظ الجلسات وقراءة بيانات نبض الساعة المتاحة بعد منح الأذونات المعنية؛ ولا تحتاج إليه للتدريب.",
-    "tour.community.title": "مجتمع وخصوصية",
-    "tour.community.body": "المجتمع اختياري ويبقى متوقفًا حتى تفعّله؛ تتطلب ميزاته اتصالًا وخدمة مُعدّة وتسجيل الدخول، والحسابات لمن بلغوا 16 عامًا. راجع الملف والخصوصية قبل النشر: اسم المستخدم علني، لكن سجل الجلسات والقياسات ومعرض صور التقدم الخاص لا تتحول تلقائيًا إلى منشورات. شارك ما تختاره فقط؛ وتتضمن قوائم الملفات والمنشورات الحظر والإبلاغ.",
-    "tour.messages.title": "رسائل وأصدقاء التمرين",
-    "tour.messages.body": "مع تفعيل المجتمع وتسجيل الدخول والاتصال افتح الرسائل ← رسالة جديدة لاختيار صديق. لمشاركة المجموعات مباشرة افتح {tab} ← التمرّن مع صديق وأرسل دعوة؛ يحتاج كلاكما إلى الميزة المتصلة، ويحتفظ كل شخص بسجل جلسته الخاص.",
-    "tour.reminders.title": "تذكيرات وإشعارات",
-    "tour.reminders.body": "افتح أنت ← الإعدادات ← التذكيرات؛ يلزم تفعيل المجتمع وتسجيل الدخول والاتصال لتحميل تذكيرات الحساب وحفظها. فعّل الإشعارات على هذا الجهاز فقط إذا أردت التنبيهات؛ على iPhone وiPad يلزم iOS 16.4 أو أحدث وفتح GymQuest المثبّت على الشاشة الرئيسية. يجدول Android التذكيرات على الهاتف، لكن الأذونات وقيود البطارية وعدم الإزعاج قد تؤخر التنبيهات أو تكتمها؛ ولا يطلب الدليل أذونات.",
-    "tour.backup.title": "استيراد، نسخة احتياطية وتزامن",
-    "tour.backup.body": "تتضمن أنت ← الإعدادات ← خيارات أخرى أداة CSV (Strong / Hevy) لمعاينة الاستيراد محليًا أو التصدير بتنسيق Hevy؛ ولا يمنح السجل المستورد نقاطًا أو سلاسل أسابيع أو أرقامًا قياسية. يستخدم تصدير/استيراد البيانات نسخ JSON، بينما يتيح النسخ الاحتياطي والمزامنة حفظ نسخة الآن ومزامنة حساب خاصة بعد تسجيل الدخول؛ راجع الحالة وحل التعارضات قبل تغيير الجهاز. يمكن مزامنة البيانات المحفوظة، لكن الجلسة أو المؤقت الجاري يبقى على هذا الجهاز؛ حدّث كل التطبيقات المستخدمة للحفاظ على اتساق مكافآت المراحل الجديدة."
+    "tour.plan.body": "افتح {tab} واختر خطة. تعرض المعاينة تمارين الخطة قبل البدء.",
+    "tour.start.title": "ابدأ التدريب",
+    "tour.start.body": "اضغط على {start} في الخطة المختارة. عند فتح التدريب، يمكنك اختيار رؤية الدليل.",
+    "tour.cardioStart.title": "ابدأ بالتدريب القلبي",
+    "tour.cardioStart.body": "اضغط على {cardioStart} لتسجيل تدريب دون اختيار خطة قوة. يمكنك إضافة آلات مختلفة وحفظها في تدريب واحد.",
+    "tour.history.title": "ابحث عن تدريب محفوظ",
+    "tour.history.body": "افتح {stats} ثم اضغط على {history}. اختر تدريباً لترى ما سجلته.",
+    "tour.helpStep.title": "إعادة فتح الدليل",
+    "tour.helpStep.body": "افتح {you} ثم {settings} و{help}. من هنا يمكنك إعادة فتح هذا الدليل.",
+    "tour.current.title": "ابحث عن تمرينك الحالي",
+    "tour.current.body": "تشير علامة «{current}» إلى التمرين التالي. تبقى التمارين التي تحمل علامة «{completed}» مفتوحة لتراجع ما سجّلته.",
+    "tour.sets.title": "سجل مجموعة عمل",
+    "tour.sets.body": "أدخل الوزن والتكرارات للمجموعة. اضغط ✓ عند الانتهاء.",
+    "tour.cardio.title": "سجّل نشاط كارديو",
+    "tour.cardio.body": "اضغط على {cardioAdd} واختر جهازًا أو نشاطًا ثم أدخل المدة. اضغط على {cardioAdd} مرة أخرى عند الانتقال إلى جهاز آخر.",
+    "tour.drops.title": "سجّل مجموعة تنازلية",
+    "tour.drops.body": "اضغط على {drop} أسفل المجموعة الرئيسية. أدخل الوزن والتكرارات في كل عمود، ثم اضغط ✓ عند إتمامه.",
+    "tour.change.title": "تغيير تمرين",
+    "tour.change.body": "اضغط على {change} ثم اختر التمرين. إذا سجّلت مجموعات أو بيانات أخرى، يطلب التطبيق تأكيد التغيير ويُبقيها مرتبطة بالتمرين الأصلي.",
+    "tour.finish.title": "احفظ التدريب",
+    "tour.finish.body": "اضغط على {finish} ثم {saveWorkout}. تُحفظ مجموعات القوة وأنشطة الكارديو معًا في جلسة واحدة."
   }
 };
-for (const lang of Object.keys(TOUR_STEPS_I18N)) Object.assign(I18N[lang] || (I18N[lang] = {}), TOUR_STEPS_I18N[lang]);
+for (const lang of Object.keys(WORKOUT_UX_I18N)) Object.assign(I18N[lang], WORKOUT_UX_I18N[lang]);
+
 
 /* Názvy ovládačov v texte krokov (zo živých prekladov) */
 function tourVars() {
   return {
-    tab: t('tab.trening'), stats: t('tab.pokrok'), lib: t('bento.library'), start: t('bento.start'), add: t('session.addSet'),
-    rest: t('bento.rest'), finish: t('bento.finish'), history: t('bento.history'), calendar: t('tab.kalendar'),
+    tab: t('tab.trening'), stats: t('tab.pokrok'), start: t('bento.start'), history: t('bento.history'),
+    cardioStart: t('cardio.start'), cardioAdd: t('cardio.add'), you: t('tab.ty'), settings: t('settings.title'), help: t('tour.help'),
+    current: t('exstate.current'), completed: t('exstate.completed'), drop: t('drop.add'), change: t('exercise.change'),
+    finish: t('bento.finish'), saveWorkout: t('finish.save'),
   };
 }
 const tourStepText = (key) => () => t(key, tourVars());
@@ -46389,53 +47489,20 @@ function tourIllusSets() {
     + '<div class="mini set-count-row"><button type="button" class="set-count-btn set-add">' + esc(t('session.addSet')) + '</button></div>';
   return d;
 }
-function tourIllusRest() {
-  const d = document.createElement('div');
-  d.className = 'timer-bar';
-  d.innerHTML = '<div class="timer-top"><span class="timer-time">01:30</span><span class="timer-meta"><span class="timer-label">' + esc(t('bento.rest')) + '</span></span>'
-    + '<button type="button" class="timer-btn timer-btn-stop">✕</button></div><div class="timer-progress"><span style="width:60%"></span></div>'
-    + '<div class="timer-actions"><button type="button" class="timer-btn">' + esc(t('rest.pause')) + '</button><button type="button" class="timer-btn">' + esc(t('rest.plus15')) + '</button><button type="button" class="timer-btn">' + esc(t('rest.restart')) + '</button></div>';
-  return d;
+function workoutTourSteps(specs) {
+  return specs.map(([id, tab, sel, illus]) => ({ id, tab, target: () => document.querySelector(sel), illus,
+    title: tourStepText('tour.' + id + '.title'), body: tourStepText('tour.' + id + '.body') }));
 }
-function tourIllusFinish() {
-  const d = document.createElement('div');
-  d.className = 'tour-finish';
-  d.innerHTML = '<div class="finish-bar"><button type="button" class="finish-btn">' + esc(t('bento.finish')) + '</button></div>'
-    + '<div class="tour-menu-row"><button type="button" class="mini-ghost sess-more"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>'
-    + '<div class="sess-menu"><button type="button" class="sess-menu-item">' + esc(t('discard.menu')) + '</button></div></div>';
-  return d;
-}
-const TOUR_ILLUS = { sets: tourIllusSets, rest: tourIllusRest, finish: tourIllusFinish };
-/* [id, karta, cieľ (CSS selektor skutočného ovládača alebo null = len vysvetlenie), ilustrácia]. Cieľ sa použije len ak je viditeľný;
-   inak sa ukáže vysvetlenie (nikdy sa nič neotvára, nespúšťa ani nezapína kvôli zvýrazneniu). Kroky bez cieľa popisujú karty, ktoré
-   existujú len počas tréningu/účtu. Texty: TOUR_STEPS_I18N 'tour.<id>.title' / '.body'. */
-const TOUR_STEP_SPECS = [
-  ['plan', 'trening', '#plan-chips > *', null],
-  ['warmup', 'trening', null, null],
-  ['library', 'trening', '#btn-exercise-library', null],
-  ['custom', 'trening', '#btn-plan-rename', null],
-  ['plans', 'trening', '#btn-manage-plans', null],
-  ['programs', 'trening', '#btn-programs-tile', null],
-  ['start', 'trening', '#tr-start', null],
-  ['sets', 'trening', null, 'sets'],
-  ['effort', 'dnes', '#bt-settings', null],
-  ['sides', 'trening', null, null],
-  ['advancedSets', 'trening', null, null],
-  ['rest', 'dnes', '#bt-rest', 'rest'],
-  ['stretching', 'trening', null, null],
-  ['finish', 'pokrok', null, 'finish'],
-  ['history', 'pokrok', null, null],
-  ['muscles', 'pokrok', null, null],
-  ['body', 'dnes', '#bt-body', null],
-  ['activityFood', 'dnes', '#bt-food', null],
-  ['community', 'komunita', '.tab-bar [data-tab="komunita"]', null],
-  ['messages', 'spravy', '.tab-bar [data-tab="spravy"]', null],
-  ['reminders', 'ty', '#ty-settings', null],
-  ['backup', 'ty', '#ty-settings', null],
-];
-const TOUR_STEPS = TOUR_STEP_SPECS.map(([id, tab, sel, illus]) => ({
-  id, tab, target: () => (sel ? document.querySelector(sel) : null), illus: illus ? TOUR_ILLUS[illus] : null, illusWithTarget: illus === 'rest',
-  title: tourStepText('tour.' + id + '.title'), body: tourStepText('tour.' + id + '.body') }));
+const TOUR_STEPS = workoutTourSteps([
+  ['plan', 'trening', '#plan-chips > *'], ['start', 'trening', '#tr-start'],
+  ['cardioStart', 'trening', '#btn-start-cardio'], ['history', 'pokrok', '#stats-grid [data-go="history"]'],
+  ['helpStep', 'ty', '#ty-settings'],
+]);
+const WORKOUT_TOUR_STEPS = workoutTourSteps([
+  ['current', 'trening', '#exercise-list .ex-current .ex-state'], ['sets', 'trening', '#exercise-list .exercise:not(.exercise-closed) .set-item', tourIllusSets],
+  ['cardio', 'trening', '#btn-add-cardio'], ['drops', 'trening', '#exercise-list .btn-add-drop:not([hidden])'],
+  ['change', 'trening', '#exercise-list .exercise-swap'], ['finish', 'trening', '#btn-finish-workout'],
+]);
 
 /* ---------- Android appka (Capacitor) ----------
    Tá istá appka zabalená pre Google Play. Súbory sú priamo v appke a aktualizuje ju obchod,
@@ -46737,6 +47804,7 @@ function wearPlanFingerprint(plan) { return wearStable(plan || null); }
 function wearTemplate(plan, active) {
   const baseline = active ? wearCopy(getSession()) : null;
   const rows = [], slots = [], seen = {};
+  const starts = [];   // index prvého riadka od každého slotu (poloha kardia pri dokončení z hodiniek)
   const infos = active ? exerciseSlots(plan) : (plan.exercises || []).map(src => {
     const base = exerciseSessionKey(src), occ = seen[base] || 0; seen[base] = occ + 1;
     const ex = Object.assign({}, src);
@@ -46746,10 +47814,18 @@ function wearTemplate(plan, active) {
     return { ex, slot: base + '#' + occ };
   });
   for (const info of infos) {
-    const segments = active ? exerciseChainGroups(info).flatMap(g => g.items.map(it => it.ex)) : [info.ex];
-    for (const [segmentIndex, ex] of segments.entries()) {
-      const n = active ? sessionSetCount(ex) : Math.min(99, Math.max(1, Math.round(Number(ex.sets) || 1)));
-      const entry = active ? historyExerciseEntry(ex, baseline) : {
+    if (active) starts.push(rows.length);
+    const groups = active ? exerciseChainGroups(info) : [{ items: [{ ex: info.ex }] }];
+    const segments = groups.flatMap(({ items }, gi) => items.map(({ ex }, i) => ({
+      ex,
+      keepEmpty: i === items.length - 1 && (gi > 0 || groups.length === 1) && !(active && items.some(it => countDoneSets(it.ex) || sessionExtrasDone(it.ex))),
+      closed: gi < groups.length - 1 || i < items.length - 1,
+      cap: active && i < items.length - 1 ? exSettingsDoneExtent(ex) : 0,
+    })));
+    for (const [segmentIndex, { ex, keepEmpty, closed, cap }] of segments.entries()) {
+      if (closed && !keepEmpty && !countDoneSets(ex) && !sessionExtrasDone(ex)) continue;
+      const n = active ? cap || sessionSetCount(ex) : Math.min(99, Math.max(1, Math.round(Number(ex.sets) || 1)));
+      const entry = active ? historyEntryForSegment(ex, baseline, cap) : {
         name: ex.name, sets: n, reps: ex.reps, weight: ex.weight, setsDone: 0,
         plannedFailureSets: cleanFailureSets(ex.plannedFailureSets, n), actualFailureSets: [] };
       if (!active) {
@@ -46766,6 +47842,7 @@ function wearTemplate(plan, active) {
         if (Array.isArray(ex.setReps)) entry.setReps = ex.setReps.slice(0, n);
       }
       const row = { entry, keys: [] }, sets = [], sides = exerciseSideOrder(ex);
+      if (active && !keepEmpty && (closed || segments.length > 1)) row.omitWhenEmpty = true;
       for (let i = 0; i < n; i++) {
         const set = { index: i, weight: active ? effectiveSetWeight(ex, i)
           : Array.isArray(ex.setWeights) ? ex.setWeights[Math.min(i, ex.setWeights.length - 1)] : Number(ex.weight) || 0,
@@ -46779,9 +47856,15 @@ function wearTemplate(plan, active) {
         name: String(exerciseDisplayName(ex)).slice(0, 300), sides: sides ? ['left', 'right'] : null, sets });
     }
   }
-  return { v: 1, plan: wearCopy(plan), planName: recordedPlanName(plan),
+  if (active) starts.push(rows.length);
+  const template = { v: 1, plan: wearCopy(plan), planName: recordedPlanName(plan),
     planFingerprint: wearPlanFingerprint(getPlan(plan.id)), programFingerprint: wearStable(state.program || null), baseline,
     baselineRevision: baseline ? wearSessionRevision(baseline) : null, rows, slots };
+  /* Kardio nie je v slotoch hodiniek; šablóna nesie len hranice, aby dokončenie z hodiniek zachovalo kardio a poradie. */
+  if (active && baseline && Array.isArray(baseline.cardio) && baseline.cardio.length) {
+    template.cardioStarts = cardioNormalizeStarts(starts, cardioLayout(plan));
+  }
+  return template;
 }
 async function wearFinalizeTemplate(template) {
   for (let ri = 0; ri < template.rows.length; ri++) {
@@ -46811,7 +47894,7 @@ async function wearPublishPack(plugin, b) {
   const pack = { v: 1, epoch: b.epoch, workspace: b.workspace, packRev: '', createdAt: now,
     expiresAt: now + 7 * 86400000, plans, active: null, truncated: false };
   const sess = getSession(), activePlan = sess ? currentPlan() : null;
-  if (sess && activePlan) {
+  if (sess && activePlan && exerciseSlots(activePlan).length) {   // tréning len s kardiom nemá sety pre hodinky
     const template = wearTemplate(activePlan, true), plan = await wearFinalizeTemplate(template);
     if (!wearPackPlanFits(plan, template)) throw new Error('active_pack_full');
     const completedSets = {};
@@ -46880,9 +47963,10 @@ function wearReconstruct(record) {
     else if (op.type !== 'start') throw new Error('invalid_record');
   }
   if (seq !== record.ackSeq) throw new Error('invalid_sequence');
-  const exercises = [], allLocal = new Set();
+  const exercises = [], allLocal = new Set(), rowStarts = [];
   let doneCount = 0;
   for (const row of template.rows) {
+    rowStarts.push(exercises.length);
     const entry = wearCopy(row.entry), done = [], sidesDone = { left: [], right: [] }, weights = [];
     const failures = [], sidesFailure = { left: [], right: [] };
     for (const key of row.keys) {
@@ -46900,11 +47984,15 @@ function wearReconstruct(record) {
     else { delete entry.doneSets; if (done.length) entry.doneSets = done; }
     entry.actualFailureSets = Array.from(new Set(failures)).sort((a, b) => a - b);
     if (entry.unilateral) entry.sidesFailure = sidesFailure;
+    if (row.omitWhenEmpty && !entry.setsDone && !entry.drops?.length && !entry.warmups?.length) continue;
     if (weights.length) entry.weight = entry.assisted ? Math.min(...weights) : Math.max(...weights);
     exercises.push(entry);
   }
   if (Object.keys(sess.completedSets).some(k => sess.completedSets[k] && !allLocal.has(k))) throw new Error('unknown_set');
-  return { sess, template: { plan: template.plan, planName: template.planName, exercises, doneCount },
+  rowStarts.push(exercises.length);
+  const starts = Array.isArray(template.cardioStarts) ? template.cardioStarts.map(i => rowStarts[i]) : [];
+  const cardio = cardioForHistory(sess.cardio, starts, exercises.length);
+  return { sess, template: { plan: template.plan, planName: template.planName, exercises, doneCount, cardio },
     terminal, endedAt: record.ops[record.ops.length - 1].at };
 }
 async function wearConsumeRecord(plugin, record, force) {
@@ -47271,16 +48359,14 @@ function initWearBridge() {
 /* ---------- Návod: kedy sa ukáže ----------
    Prvé spustenie: hneď po zatvorení úvodného nastavenia, len ak zariadenie nemá TOUR_KEY a nie je čo stratiť
    (žiadna história ani aktivity – rovnaké "čerstvý vs. existujúci" ako poznámka o XP). Existujúci používateľ bez
-   kľúča dostane na Dnes kartu s pozvánkou (až po odkliknutí poznámky o XP, nikdy obe naraz). Opakovanie: Nastavenia → Pomoc.
-   Počas tréningu sa návod neukáže a tlačidlo v Pomoci je vypnuté s vysvetlením. Návod sa uzavrie ('yield'),
-   keď sa otvorí akýkoľvek dialóg (sleduje sa len atribút hidden na .modal-backdrop), ponuka aktualizácie alebo začne tréning. */
+   kľúča dostane na Dnes kartu s pozvánkou. Rozbehnutý tréning má samostatný voliteľný návod. */
 const TOUR_WHEN_I18N = {
-  sk: { 'tour.invite': 'Spoznaj GymQuest v sprievodcovi tréningmi a voliteľnými funkciami. Kedykoľvek ho môžeš preskočiť.', 'tour.invite.start': 'Spustiť', 'tour.invite.later': 'Teraz nie', 'tour.help': 'Pomoc', 'tour.help.show': 'Zobraziť návod', 'tour.help.busy': 'Najprv dokonči tréning.' },
-  en: { 'tour.invite': 'Explore GymQuest with a guided tour of workouts and optional features. You can skip it at any time.', 'tour.invite.start': 'Start', 'tour.invite.later': 'Not now', 'tour.help': 'Help', 'tour.help.show': 'Show the tour', 'tour.help.busy': 'Finish your workout first.' },
-  es: { 'tour.invite': 'Descubre GymQuest con una guía de entrenamientos y funciones opcionales. Puedes omitirla cuando quieras.', 'tour.invite.start': 'Empezar', 'tour.invite.later': 'Ahora no', 'tour.help': 'Ayuda', 'tour.help.show': 'Ver la guía', 'tour.help.busy': 'Termina antes tu entrenamiento.' },
-  'pt-BR': { 'tour.invite': 'Conheça o GymQuest com um tutorial de treinos e recursos opcionais. Você pode pular quando quiser.', 'tour.invite.start': 'Começar', 'tour.invite.later': 'Agora não', 'tour.help': 'Ajuda', 'tour.help.show': 'Mostrar o tutorial', 'tour.help.busy': 'Conclua o treino antes.' },
-  fr: { 'tour.invite': 'Découvre GymQuest avec un guide des séances et fonctions facultatives. Tu peux le passer à tout moment.', 'tour.invite.start': 'Démarrer', 'tour.invite.later': 'Pas maintenant', 'tour.help': 'Aide', 'tour.help.show': 'Afficher le guide', 'tour.help.busy': 'Termine d’abord ta séance.' },
-  ar: { 'tour.invite': 'تعرّف على GymQuest عبر دليل للجلسات والميزات الاختيارية. يمكنك تخطيه في أي وقت.', 'tour.invite.start': 'ابدأ', 'tour.invite.later': 'ليس الآن', 'tour.help': 'مساعدة', 'tour.help.show': 'عرض الدليل', 'tour.help.busy': 'أنهِ تمرينك أولاً.' },
+  sk: { 'tour.invite.start': 'Spustiť', 'tour.invite.later': 'Teraz nie', 'tour.help': 'Pomoc', 'tour.help.show': 'Zobraziť návod' },
+  en: { 'tour.invite.start': 'Start', 'tour.invite.later': 'Not now', 'tour.help': 'Help', 'tour.help.show': 'Show the tour' },
+  es: { 'tour.invite.start': 'Empezar', 'tour.invite.later': 'Ahora no', 'tour.help': 'Ayuda', 'tour.help.show': 'Ver la guía' },
+  'pt-BR': { 'tour.invite.start': 'Começar', 'tour.invite.later': 'Agora não', 'tour.help': 'Ajuda', 'tour.help.show': 'Mostrar o tutorial' },
+  fr: { 'tour.invite.start': 'Démarrer', 'tour.invite.later': 'Pas maintenant', 'tour.help': 'Aide', 'tour.help.show': 'Afficher le guide' },
+  ar: { 'tour.invite.start': 'ابدأ', 'tour.invite.later': 'ليس الآن', 'tour.help': 'مساعدة', 'tour.help.show': 'عرض الدليل' },
 };
 for (const lang of Object.keys(TOUR_WHEN_I18N)) Object.assign(I18N[lang] || (I18N[lang] = {}), TOUR_WHEN_I18N[lang]);
 
@@ -47327,20 +48413,24 @@ function tourInviteLater() {
   tourWrite('invited-dismissed');
   renderTourInvite();
 }
-/* Nastavenia → Pomoc: počas tréningu je tlačidlo vypnuté a vedľa je dôvod. */
+function renderWorkoutTourInvite() {
+  document.getElementById('workout-tour-invite').hidden = !getSession() || tourOpen() || !!tourRead(WORKOUT_TOUR_KEY) || tourTestOff();
+}
+function showWorkoutTour(from) {
+  if (!getSession() || editingPlan !== null || updateBannerVisible() || tourModalOpen()) return;
+  if (startTour(WORKOUT_TOUR_STEPS, { from, key: WORKOUT_TOUR_KEY })) renderWorkoutTourInvite();
+}
 function renderTourHelp() {
-  const b = document.getElementById('btn-tour-help'), n = document.getElementById('tour-help-busy');
-  if (!b) return;
-  const busy = !!getSession();
-  b.disabled = busy;
-  if (busy) b.setAttribute('aria-describedby', 'tour-help-busy'); else b.removeAttribute('aria-describedby');
-  if (n) n.hidden = !busy;
+  const b = document.getElementById('btn-tour-help');
+  const label = getSession() ? 'tour.workout.show' : 'tour.help.show';
+  b.dataset.i18n = label;
+  b.textContent = t(label);
 }
 function tourHelpShow() {
-  if (getSession()) return;
-  const btn = document.getElementById('btn-settings-close');
-  if (btn) btn.click();   // nastavenia sa zavrú ako obvykle (uloží sa cieľ); návod by inak hneď ustúpil dialógu
-  if (tourCanStart()) startTour(TOUR_STEPS, { from: tourHelpOpener });
+  const from = tourHelpOpener;
+  document.getElementById('btn-settings-close').click();
+  if (getSession()) showWorkoutTour(from);
+  else if (tourCanStart()) startTour(TOUR_STEPS, { from });
 }
 
 /* Tlačidlo Späť: každý list/dialóg (.modal-backdrop) a čím sa zatvára – ten istý prvok, ktorý
@@ -47356,6 +48446,7 @@ const NATIVE_BACK_CLOSE = [
   ['modal-practice', '#btn-practice-close'],
   ['modal-ex-actions', '#btn-ex-actions-close'],
   ['modal-ex-settings', '#btn-ex-settings-close'],
+  ['modal-cardio', '#btn-cardio-close'],
   ['modal-plates', '#btn-plates-close'],
   ['modal-effort', '#btn-effort-close'],
   ['modal-suggest', '#btn-suggest-close'],

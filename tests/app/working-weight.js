@@ -66,7 +66,7 @@ function check(name, ok, info) {
       const [a, c] = state.plans['wtest'].exercises;
       setSetWeight(a, 2, 80);                       // séria 3 = 80 kg
       toggleSetMark('done', a, 0, true); toggleSetMark('done', a, 2, true); toggleSetMark('failure', a, 2, true);
-      addDrop(a); sess.drops[exerciseSessionKey(a)] = [{ w: 40, r: 5, done: true }];
+      addDrop(a, 0); updateDrop(a, 0, { w: 40, r: 5, done: true });
       setSetWeight(c, 0, 22, 'right');
       toggleSetMark('done', c, 0, true, 'left'); toggleSetMark('done', c, 0, true, 'right');
       return { a: completedMainSets(a, getSession()), c: completedMainSets(c, getSession()),

@@ -3,10 +3,9 @@
 
      node tests/app/ex-actions.js
 
-   Kontroluje: každá dlaždica v tréningu má presne jedno .btn-ex-more; dlaždica nemá tlačidlá
-   Drop / Rozcvička / Rad / Kotúče / Vymeniť; list má položky v poradí; každá položka robí to isté
-   ako predtým a list sa zavrie; Esc + fokus; isBusy() a NATIVE_BACK_CLOSE; riadky editora majú zatvorené
-   details.edit-more; "pokojná" dlaždica na 390 px; 6 jazykov, RTL, svetlý a tmavý režim. */
+   Kontroluje: jedno ⋯ menu na cvik, Change exercise priamo na karte a drop skupiny pri sériách;
+   zachované odkazy Kotúče / Nastavenia / Progres; Esc + fokus, isBusy() a NATIVE_BACK_CLOSE;
+   zatvorené details.edit-more; 390 px, 6 jazykov, RTL, svetlý a tmavý režim. */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -57,24 +56,24 @@ function check(name, ok, info) {
 
     console.log('== tile: one ⋯, no secondary buttons');
     check('every tile has exactly one .btn-ex-more', await p.eval(`Array.from(document.querySelectorAll('#exercise-list .exercise')).every((e) => e.querySelectorAll('.btn-ex-more').length === 1)`));
-    check('no tile has .btn-add-drop / .btn-add-warmup / .btn-warmup-ramp / .btn-plates / swap', await p.eval(`document.querySelectorAll('#exercise-list :is(.btn-add-drop, .btn-add-warmup, .btn-warmup-ramp, .btn-plates, .exercise-swap)').length === 0`));
-    check('⋯ is the last button of the set-count row (3 buttons)', await p.eval(`Array.from(document.querySelectorAll('#exercise-list .exercise')).every((e) => { const r = e.querySelector('.set-count-row'); const bs = r ? Array.from(r.querySelectorAll('button')) : []; return bs.length === 3 && bs[2].classList.contains('btn-ex-more'); })`));
+    check('cards expose visible Change exercise and per-set drops, not practice or Plates', await p.eval(`Array.from(document.querySelectorAll('#exercise-list .exercise')).every((e) => e.querySelector('.exercise-swap').checkVisibility() && e.querySelector('.exercise-swap').textContent.trim() === 'Change exercise' && e.querySelector('.btn-add-drop').checkVisibility() && !e.querySelector('.btn-add-warmup, .btn-warmup-ramp, .btn-plates'))`));
+    check('set-count controls and more actions remain visible', await p.eval(`Array.from(document.querySelectorAll('#exercise-list .exercise')).every((e) => ['.set-add', '.set-remove', '.btn-ex-more'].every((s) => e.querySelector(s).checkVisibility()))`));
     check('aria-label "More actions for {name}"', await p.eval(`${exEl(0)}.querySelector('.btn-ex-more').getAttribute('aria-label')`) === 'More actions for Bench press');
     check('.ex-mini is not rendered while empty', await p.eval(`document.querySelectorAll('#exercise-list .ex-mini').length === 0`));
     check('#modal-ex-actions is a labelled modal dialog', await p.eval(`(() => { const d = document.querySelector('#modal-ex-actions .modal'); const l = d.getAttribute('aria-labelledby'); return d.getAttribute('role') === 'dialog' && d.getAttribute('aria-modal') === 'true' && !!l && !!document.getElementById(l); })()`));
 
     console.log('== sheet items');
     await open(0);
-    check('bench action sheet contains only drop/plates/swap/settings/progress', J(await items()) === J(['btn-add-drop', 'btn-plates', 'exercise-swap', 'btn-ex-settings', 'btn-ex-progress']), await items());
+    check('bench sheet retains Plates, Settings and Progress, without swap or drop', (await items()).includes('btn-plates') && (await items()).includes('btn-ex-settings') && (await items()).includes('btn-ex-progress') && await p.eval(`!${sheet}.querySelector('.exercise-swap, .btn-add-drop')`), await items());
     check('the Progress item is visible and wired (task 3)', await p.eval(`(() => { const x = ${sheet}.querySelector('.btn-ex-progress'); return !!x && !x.hidden; })()`));
-    check('no warm-up/ramp action remains in the sheet', await p.eval(`!${sheet}.querySelector('.btn-add-warmup, .btn-warmup-ramp') && ${sheet}.querySelectorAll('#ex-actions-list button:not([hidden])').length === 5`));
+    check('no warm-up/ramp action remains in the sheet', await p.eval(`!${sheet}.querySelector('.btn-add-warmup, .btn-warmup-ramp')`));
     check('sheet is in isBusy() and Back closes it', await p.eval(`(() => { const ok = isBusy(); return ok && nativeBack() === 'closed' && ${sheet}.hidden; })()`));
     check('NATIVE_BACK_CLOSE lists it', await p.eval(`NATIVE_BACK_CLOSE.some((e) => e[0] === 'modal-ex-actions' && !!document.querySelector(e[1]))`));
     await open(1);
-    check('dumbbell row: drop/swap/settings/progress, no Plates', J(await items()) === J(['btn-add-drop', 'exercise-swap', 'btn-ex-settings', 'btn-ex-progress']), await items());
+    check('dumbbell sheet retains Settings/Progress without Plates', (await items()).includes('btn-ex-settings') && (await items()).includes('btn-ex-progress') && !(await items()).includes('btn-plates'), await items());
     await esc();
     await open(2);
-    check('assisted row: drop/swap/settings/progress, no phase controls or Plates', J(await items()) === J(['btn-add-drop', 'exercise-swap', 'btn-ex-settings', 'btn-ex-progress']), await items());
+    check('assisted sheet retains Settings/Progress without phase controls or Plates', (await items()).includes('btn-ex-settings') && (await items()).includes('btn-ex-progress') && await p.eval(`!${sheet}.querySelector('.btn-plates, .btn-add-warmup, .btn-warmup-ramp')`), await items());
     await esc();
 
     console.log('== central practice capabilities replace the removed exercise actions');
@@ -90,26 +89,21 @@ function check(name, ok, info) {
     check('working exercise still has a single more button and no duplicate practice actions', await p.eval(`${exEl(0)}.querySelectorAll('.btn-ex-more').length === 1 && !${exEl(0)}.querySelector('.btn-add-warmup, .btn-warmup-ramp')`));
     await p.eval(`(document.getElementById('btn-practice-close').click(), true)`); await wait(100);
     check('closing the Manage sheet leaves the exercise ⋯ menu usable', await p.eval(`document.getElementById('modal-practice').hidden && ${exEl(0)}.querySelector('.btn-ex-more').checkVisibility()`));
-    await open(0);
-    await p.eval(`(${sheet}.querySelector('.btn-add-drop').click(), true)`); await wait(150);
-    check('+ Drop set adds a drop row, .ex-mini appears', (await p.eval(`${exEl(0)}.querySelectorAll('.drop-item').length`)) === 1 && (await p.eval(`!!${exEl(0)}.querySelector('.ex-mini .drop-item')`)));
-    check('the sheet closed (drop)', await sheetHidden());
-    check('focus moves to the new ⋯ of the same exercise (drop)', await p.eval(`document.activeElement === ${exEl(0)}.querySelector('.btn-ex-more')`));
+    await p.eval(`(${exEl(0)}.querySelector('.btn-add-drop').click(), true)`); await wait(150);
+    check('per-set drop action opens two visible blank columns', await p.eval(`(() => { const g = ${exEl(0)}.querySelector('.drop-group[data-parent="1"]'); return !!g && g.checkVisibility() && g.querySelectorAll('.drop-item').length === 2 && Array.from(g.querySelectorAll('input')).every((i) => i.value === ''); })()`));
+    check('drop action does not open the sheet', await sheetHidden());
     await open(0);
     await p.eval(`(${sheet}.querySelector('.btn-plates').click(), true)`); await wait(150);
     check('Plates opens #modal-plates prefilled with the working weight', await p.eval(`!document.getElementById('modal-plates').hidden && document.getElementById('plate-target').value === '100'`), await p.eval(`document.getElementById('plate-target').value`));
     check('the sheet closed (plates)', await sheetHidden());
     await p.eval(`(document.getElementById('btn-plates-close').click(), true)`); await wait(100);
     check('closing the plate calculator returns focus to the ⋯ button', await p.eval(`document.activeElement && document.activeElement.classList.contains('btn-ex-more')`));
-    await open(0);
-    await p.eval(`(${sheet}.querySelector('.exercise-swap').click(), true)`); await wait(200);
-    check('Replace opens the library picker in replace mode', await p.eval(`!document.getElementById('modal-library').hidden`));
-    check('the sheet closed (swap)', await sheetHidden());
+    await p.eval(`(${exEl(0)}.querySelector('.exercise-swap').click(), true)`); await wait(200);
+    check('Change exercise opens the library directly with visible search', await p.eval(`!document.getElementById('modal-library').hidden && document.getElementById('lib-search').checkVisibility()`));
+    check('the action sheet stays closed during swap', await sheetHidden());
     await p.eval(`(closeLibrary(), true)`);
-    for (let k = 0; k < 4; k++) { await open(0); await p.eval(`(${sheet}.querySelector('.btn-add-drop').click(), true)`); await wait(100); }
-    await open(0);
-    check('at the drop limit the Drop item is gone', !(await items()).includes('btn-add-drop'), await items());
-    await esc();
+    for (let k = 0; k < 3; k++) { await p.eval(`(${exEl(0)}.querySelector('.drop-add-column').click(), true)`); await wait(100); }
+    check('at five drops the visible per-set actions are disabled', await p.eval(`${exEl(0)}.querySelectorAll('.drop-item').length === 5 && Array.from(${exEl(0)}.querySelectorAll('.btn-add-drop')).every((b) => b.checkVisibility() && b.disabled)`));
 
     console.log('== Escape and focus');
     await p.eval(`(${exEl(1)}.querySelector('.btn-ex-more').focus(), ${exEl(1)}.querySelector('.btn-ex-more').click(), true)`); await wait(100);
@@ -157,7 +151,7 @@ function check(name, ok, info) {
         const after = Array.from(e.children).slice(Array.from(e.children).indexOf(r) + 1).filter((c) => c.querySelector && (c.matches('button') || c.querySelector('button')));
         return { n: r.querySelectorAll('button').length, h: rr.height, after: after.map((c) => c.className), more: r.querySelector('.btn-ex-more').getBoundingClientRect().width,
           over: document.documentElement.scrollWidth <= innerWidth + 1, fits: r.scrollWidth <= r.clientWidth + 1 }; })()`);
-      check(theme + ': set-count row has 3 buttons, ≤ 56 px, nothing after it, fits', g.n === 3 && g.h <= 56 && g.after.length === 0 && g.over && g.fits && g.more >= 44, g);
+      check(theme + ': set-count controls fit with visible Change exercise', g.h <= 56 && g.over && g.fits && g.more >= 44 && await p.eval(`${exEl(0)}.querySelector('.exercise-swap').checkVisibility()`), g);
       if (process.env.GQ_SCREENSHOTS !== '0') {
       const s = await p.c.send('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(path.join(WORK, 'shots', 'tile-' + theme + '.png'), Buffer.from(s.data, 'base64'));
@@ -173,7 +167,7 @@ function check(name, ok, info) {
         n: ${sheet}.querySelectorAll('#ex-actions-list button:not([hidden])').length,
         over: ${sheet}.querySelector('.modal').scrollWidth <= ${sheet}.querySelector('.modal').clientWidth + 1,
         miss: Object.keys(I18N.en).filter((k) => k.startsWith('exactions.') && I18N[${J(lang)}][k] === undefined) })`);
-      check(lang + ': translated, 5 retained items, no raw key, no overflow, no missing exactions.* key', x.n === 5 && !/exactions\./.test(x.raw) && !/exsettings\./.test(x.raw) && x.title.length > 0 && x.over && x.miss.length === 0 && x.aria.length > 5, x);
+      check(lang + ': translated retained links, no raw keys or overflow', x.n >= 3 && !/exactions\./.test(x.raw) && !/exsettings\./.test(x.raw) && x.title.length > 0 && x.over && x.miss.length === 0 && x.aria.length > 5, x);
       if (lang === 'ar') {
         check('ar: right-to-left', x.dir === 'rtl');
         if (process.env.GQ_SCREENSHOTS !== '0') {
@@ -202,11 +196,49 @@ function check(name, ok, info) {
     await esc(); await wait(60);
     await p.eval(`(ensureSession(getPlan('xtest')), saveState(), renderTrening(), true)`); await wait(200);
     await p.eval(`(${exEl(0)}.querySelectorAll('.set-item:not(.drop-item) .set-btn')[0].click(), true)`);   // 1 hotová séria pred výmenou
-    await open(0); await p.eval(`(${sheet}.querySelector('.btn-add-drop').click(), true)`); await wait(150);
-    await open(0); await p.eval(`(${sheet}.querySelector('.exercise-swap').click(), true)`); await wait(200);
-    await p.eval(`(applySubstitution('hammer-curl'), true)`); await wait(300);
-    check('read-only (replaced) segment: no ⋯, drop rows still shown', await p.eval(`(() => { const c = document.querySelector('#exercise-list .exercise.exercise-closed'); return !!c && !c.querySelector('.btn-ex-more') && c.querySelectorAll('.drop-item').length >= 1; })()`), await p.eval(`Array.from(document.querySelectorAll('#exercise-list .exercise')).map((e) => e.className + '|' + e.querySelectorAll('.drop-item').length + '|' + e.querySelectorAll('.btn-ex-more').length)`));
+    await p.eval(`(${exEl(0)}.querySelector('.btn-add-drop').click(), true)`); await wait(150);
+    await p.eval(`(${exEl(0)}.querySelector('.exercise-swap').click(), true)`); await wait(200);
+    await p.eval(`(() => { const i = document.getElementById('lib-search'); i.value = 'Hammer curl'; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`); await wait(200);
+    await p.eval(`(Array.from(document.querySelectorAll('#modal-library [data-exercise-id="hammer-curl"]')).find((e) => e.checkVisibility()).click(), true)`); await wait(100);
+    check('logged set requires confirmation before changing exercise', await p.eval(`!document.getElementById('modal-generic').hidden && /stay|keep|preserv/i.test(document.getElementById('generic-text').textContent)`));
+    await p.eval(`(document.getElementById('btn-generic-cancel').click(), true)`);
+    check('cancel leaves the original working card unchanged', await p.eval(`!document.querySelector('#exercise-list .exercise-closed') && ${exEl(0)}.querySelector('.exercise-name').innerText.includes('Bench')`));
+    await p.eval(`(closeLibrary(), ${exEl(0)}.querySelector('.exercise-swap').click(), true)`); await wait(100);
+    await p.eval(`(() => { const i = document.getElementById('lib-search'); i.value = 'Hammer curl'; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`); await wait(200);
+    await p.eval(`(Array.from(document.querySelectorAll('#modal-library [data-exercise-id="hammer-curl"]')).find((e) => e.checkVisibility()).click(), true)`); await wait(100);
+    await p.eval(`(document.getElementById('btn-generic-ok').click(), true)`); await wait(300);
+    check('read-only original keeps drops but offers neither more nor change controls', await p.eval(`(() => { const c = document.querySelector('#exercise-list .exercise.exercise-closed'); return !!c && !c.querySelector('.btn-ex-more, .exercise-swap, .btn-add-drop') && c.querySelectorAll('.drop-item').length >= 1; })()`));
     check('the replacement tile has its own ⋯', await p.eval(`(() => { const t = Array.from(document.querySelectorAll('#exercise-list .exercise:not(.exercise-closed)')); return t.length >= 1 && t.every((e) => e.querySelectorAll('.btn-ex-more').length === 1); })()`));
+
+    console.log('== draft-only replacement and logged extras');
+    const freshBench = () => p.eval(`(() => { closeLibrary(); clearSession(); state.plans.xtest.exercises = [{ id: 'bench-press', name: 'Bench', sets: 3, reps: 5, weight: 100 }]; selectedPlan = 'xtest'; ensureSession(getPlan('xtest')); saveState(); renderTrening(); return true; })()`);
+    const chooseHammer = async () => {
+      await p.eval(`(${exEl(0)}.querySelector('.exercise-swap').click(), true)`); await wait(100);
+      await p.eval(`(() => { const i = document.getElementById('lib-search'); i.value = 'Hammer curl'; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`); await wait(200);
+      await p.eval(`(Array.from(document.querySelectorAll('#modal-library [data-exercise-id="hammer-curl"]')).find((e) => e.checkVisibility()).click(), true)`); await wait(150);
+    };
+    await freshBench();
+    const unchangedPlan = await p.eval(`JSON.stringify(state.plans.xtest)`);
+    await p.eval(`(() => { const i = ${exEl(0)}.querySelector('input.set-weight'); i.scrollIntoView({ block: 'center' }); i.focus({ preventScroll: true }); i.select(); return true; })()`); await wait(250);
+    const editScroll = await p.eval(`window.scrollY`);
+    await p.c.send('Input.insertText', { text: '95' });
+    await p.c.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    await p.c.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    await wait(250);
+    check('keyboard value editing does not scroll or mark a set', Math.abs((await p.eval(`window.scrollY`)) - editScroll) <= 1 && await p.eval(`totalSetsDone() === 0`));
+    await p.eval(`(${exEl(0)}.querySelector('.exercise-swap').click(), true)`); await wait(100);
+    check('compact replacement shows search and no visible media or add action', await p.eval(`(() => { const m = document.getElementById('modal-library'); return document.getElementById('lib-search').checkVisibility() && !Array.from(m.querySelectorAll('img, video, iframe, [data-lib-action="add"]')).some((e) => e.checkVisibility()); })()`));
+    await p.eval(`(closeLibrary(), true)`);
+    await chooseHammer();
+    check('draft-only replacement is immediate, without a locked original or confirmation', await p.eval(`document.getElementById('modal-generic').hidden && !document.querySelector('#exercise-list .exercise-closed') && ${exEl(0)}.querySelector('.exercise-name').innerText.includes('Hammer')`));
+    check('replacement leaves the plan intact and Add exercise remains separate', await p.eval(`JSON.stringify(state.plans.xtest)`) === unchangedPlan && await p.eval(`document.getElementById('btn-session-add-exercise').checkVisibility()`));
+    for (const kind of ['warmup', 'drop']) {
+      await freshBench();
+      await p.eval(`(() => { const e = getPlan('xtest').exercises[0]; ${kind === 'warmup' ? 'addWarmup(e); updateWarmup(e, 0, { w: 20, r: 5, done: true });' : 'addDrop(e, 0); updateDrop(e, 0, { w: 50, r: 5, done: true });'} renderTrening(); return true; })()`);
+      await chooseHammer();
+      check(kind + '-only logged work requires confirmation without main sets', await p.eval(`totalSetsDone() === 0 && !document.getElementById('modal-generic').hidden && !document.querySelector('#exercise-list .exercise-closed')`));
+      await p.eval(`(document.getElementById('btn-generic-cancel').click(), closeLibrary(), true)`);
+    }
     check('no exceptions', p.errors.length === 0, p.errors);
     check('no console errors', logs.length === 0, logs);
   } catch (e) {

@@ -35,7 +35,7 @@
     }, 4000);
   </script>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=126">
+  <link rel="stylesheet" href="style.css?v=127">
 </head>
 <body data-tab="dnes">
 
@@ -163,6 +163,7 @@
           <button type="button" class="mini-ghost sess-more" id="btn-session-more" aria-haspopup="true" aria-expanded="false" aria-controls="session-menu" data-i18n-aria="session.moreAria" aria-label="Ďalšie možnosti tréningu"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
         </div>
         <div class="sess-menu" id="session-menu" hidden>
+          <button type="button" class="sess-menu-item" id="btn-session-tour" data-i18n="tour.workout.show">Show workout guide</button>
           <button type="button" class="sess-menu-item" id="btn-reset-session" data-i18n="discard.menu">Zahodiť tréning</button>
         </div>
       </div>
@@ -187,6 +188,7 @@
           <button type="button" class="bt w2" id="btn-add-plan"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="bt-line bt-bottom" data-i18n="bento.newPlan">Nový plán</span></button>
           <button type="button" class="bt bt-lime w2" id="btn-exercise-library"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4V4.5ZM20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6V4.5Z"/></svg><span class="bt-line bt-bottom" data-i18n="bento.library">Knižnica cvikov</span></button>
           <button type="button" class="bt w2" id="btn-fullbody-tile"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span class="bt-line bt-bottom" data-i18n="bento.fullBody">Full Body</span></button>
+          <button type="button" class="bt w4" id="btn-start-cardio"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4.5l2.5-6 5 12 2.5-6h5"/></svg><span class="bt-line bt-bottom" data-i18n="cardio.start">Start cardio workout</span></button>
           <button type="button" class="bt w4" id="btn-programs-tile" aria-haspopup="dialog"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="bt-line bt-bottom" data-i18n="programs.tile">Programy</span></button>
           <button type="button" class="bt bt-lav w4 train-tile" id="btn-train-tile" data-train-action="open" aria-expanded="false" hidden><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.5 3.6-5 6.5-5s5.3 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.3 2.2 4 5"/></svg><span class="train-tile-text"><b data-i18n="train.open">Trénovať s priateľom</b><span class="bt-line" data-i18n="bento.trainLine">Pozvi priateľa a vidíte si navzájom série naživo</span></span></button>
         </div>
@@ -218,6 +220,13 @@
 
       <!-- Bento: cviky počas tréningu -->
       <div class="tr-session" id="tr-session">
+        <aside class="tour-invite" id="workout-tour-invite" hidden>
+          <p data-i18n="tour.workout.invite"></p>
+          <div class="tour-invite-actions">
+            <button type="button" class="btn btn-primary" id="btn-workout-tour-start" data-i18n="tour.workout.show">Show workout guide</button>
+            <button type="button" class="btn btn-secondary" id="btn-workout-tour-later" data-i18n="tour.invite.later">Not now</button>
+          </div>
+        </aside>
         <section class="workout-phase-card" id="workout-phase-warmup" hidden></section>
         <section class="practice-launcher" id="workout-practice-launcher" hidden>
           <div class="practice-launcher-copy">
@@ -228,6 +237,7 @@
         </section>
         <div class="exercise-list" id="exercise-list"></div>
         <button type="button" class="btn btn-secondary btn-block" id="btn-session-add-exercise" data-i18n="quick.addExercise">+ Pridať cvik</button>
+        <button type="button" class="btn btn-secondary btn-block" id="btn-add-cardio" data-i18n="cardio.add">+ Add cardio</button>
         <p class="failure-hint" data-i18n="trening.failureHint">🔥 Zlyhanie — označ iba sériu, ktorú si reálne odcvičil do zlyhania.</p>
         <section class="workout-phase-card" id="workout-phase-stretching" hidden></section>
       </div>
@@ -288,6 +298,19 @@
             <div class="stat-card"><span class="stat-value" id="act-dist">—</span><span class="stat-label" data-i18n="pokrok.actDist">Vzdialenosť</span></div>
           </div>
           <div id="activities-list"></div>
+          <div class="wc-block" id="workout-cardio" hidden>
+            <h4 class="wc-title" data-i18n="cardio.progress.title">Cardio in workouts</h4>
+            <div class="stats-row">
+              <div class="stat-card"><span class="stat-value" id="wc-count">0</span><span class="stat-label" data-i18n="cardio.progress.entries">Entries</span></div>
+              <div class="stat-card"><span class="stat-value" id="wc-time">00:00:00</span><span class="stat-label" data-i18n="cardio.progress.time">Total time</span></div>
+              <div class="stat-card"><span class="stat-value" id="wc-dist">—</span><span class="stat-label" data-i18n="cardio.progress.distance">Distance</span></div>
+            </div>
+            <div class="goal-chips" id="wc-filter" role="group" data-i18n-aria="cardio.progress.filterAria" aria-label="Filter workout cardio by activity"></div>
+            <p class="modal-label" data-i18n="cardio.progress.byActivity">Totals by activity</p>
+            <div id="wc-totals"></div>
+            <div id="wc-list"></div>
+            <p class="card-note" id="wc-more" hidden></p>
+          </div>
         </div>
       </div>
 
@@ -1037,7 +1060,6 @@
         <h4 class="set-label" id="set-help-t" data-i18n="tour.help">Help</h4>
         <div class="setting-block">
           <button type="button" class="btn btn-secondary btn-block" id="btn-tour-help" data-i18n="tour.help.show">Show the tour</button>
-          <span class="card-sub" id="tour-help-busy" data-i18n="tour.help.busy" hidden>Finish your workout first.</span>
         </div>
         <div class="setting-block">
           <a class="btn btn-secondary btn-block" id="btn-support-bug" href="mailto:martinsuriak2005@gmail.com" data-i18n="support.bug">Nahlásiť chybu</a>
@@ -1161,9 +1183,9 @@
 
   <!-- ============ MODAL: knižnica cvikov ============ -->
   <div class="modal-backdrop" id="modal-library" hidden>
-    <div class="modal modal-sheet">
+    <div class="modal modal-sheet" role="dialog" aria-modal="true" aria-labelledby="library-title">
       <div class="sheet-head">
-        <h3 data-i18n="library.title">Knižnica cvikov</h3>
+        <h3 id="library-title" data-i18n="library.title">Knižnica cvikov</h3>
         <button type="button" class="btn-icon" id="btn-library-close" data-i18n-title="library.close" data-i18n-aria="library.close">✕</button>
       </div>
       <div class="sheet-search">
@@ -1226,6 +1248,7 @@
       <label class="modal-label" data-i18n="trening.noteLabel">Poznámka (voliteľná)</label>
       <textarea id="he-note" class="modal-input" maxlength="200" rows="2"></textarea>
       <div id="he-exercises"></div>
+      <div id="he-cardio"></div>
       <div class="modal-actions">
         <button class="btn btn-secondary" id="btn-he-cancel" data-i18n="common.cancel">Zrušiť</button>
         <button class="btn btn-primary" id="btn-he-save" data-i18n="common.save">Uložiť</button>
@@ -1315,6 +1338,63 @@
       <div id="activity-body"></div>
       <div class="modal-actions">
         <button class="btn btn-secondary" id="btn-activity-close" data-i18n="common.close">Zavrieť</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: kardio v tréningu (ručný záznam; aj úprava z histórie) ============ -->
+  <div class="modal-backdrop" id="modal-cardio" hidden>
+    <div class="modal modal-form cardio-sheet" role="dialog" aria-modal="true" aria-labelledby="cardio-title">
+      <div class="sheet-head">
+        <h3 id="cardio-title" data-i18n="cardio.title">Add cardio</h3>
+        <button type="button" class="btn-icon" id="btn-cardio-close" data-i18n-title="common.close" data-i18n-aria="common.close">✕</button>
+      </div>
+      <label class="sheet-label" for="cardio-kind" data-i18n="cardio.kind">Activity</label>
+      <select class="modal-input" id="cardio-kind">
+        <option value="run" data-i18n="cardio.kind.run">Run</option>
+        <option value="walk" data-i18n="cardio.kind.walk">Walk</option>
+        <option value="cycle" data-i18n="cardio.kind.cycle">Cycling</option>
+        <option value="row" data-i18n="cardio.kind.row">Rowing</option>
+        <option value="elliptical" data-i18n="cardio.kind.elliptical">Elliptical</option>
+        <option value="stairs" data-i18n="cardio.kind.stairs">Stair climber</option>
+        <option value="custom" data-i18n="cardio.kind.custom">Custom cardio</option>
+      </select>
+      <div class="cardio-field" id="cardio-custom-field" data-cardio-field="custom" hidden>
+        <label class="sheet-label" for="cardio-custom" data-i18n="cardio.customName">Activity name</label>
+        <input type="text" class="modal-input" id="cardio-custom" maxlength="40" autocomplete="off">
+      </div>
+      <p class="sheet-label" data-i18n="act.duration">Duration</p>
+      <div class="custom-fields">
+        <div class="custom-field"><label for="cardio-minutes" data-i18n="act.minutes">Minutes</label><input type="number" min="0" max="1439" step="1" inputmode="numeric" id="cardio-minutes" placeholder="0"></div>
+        <div class="custom-field"><label for="cardio-seconds" data-i18n="act.seconds">Seconds</label><input type="number" min="0" max="59" step="1" inputmode="numeric" id="cardio-seconds" placeholder="0"></div>
+      </div>
+      <div class="cardio-field" id="cardio-distance-field" data-cardio-field="distanceKm">
+        <label class="sheet-label" for="cardio-distance" id="cardio-distance-label">Distance (km)</label>
+        <input type="text" class="modal-input" id="cardio-distance" inputmode="decimal" autocomplete="off" data-i18n-placeholder="act.optional" placeholder="optional">
+      </div>
+      <details class="cardio-more" id="cardio-more">
+        <summary data-i18n="cardio.more">More details</summary>
+        <div class="cardio-field" data-cardio-field="calories">
+          <label class="sheet-label" for="cardio-calories" data-i18n="cardio.calories">Calories (kcal, optional)</label>
+          <input type="text" class="modal-input" id="cardio-calories" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="cardio-field" data-cardio-field="heartRate">
+          <label class="sheet-label" for="cardio-hr" data-i18n="cardio.hr">Average heart rate (bpm, optional)</label>
+          <input type="text" class="modal-input" id="cardio-hr" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="cardio-field" data-cardio-field="speedKmh" id="cardio-speed-field">
+          <label class="sheet-label" for="cardio-speed" id="cardio-speed-label">Average speed (km/h, optional)</label>
+          <input type="text" class="modal-input" id="cardio-speed" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="cardio-field" data-cardio-field="incline">
+          <label class="sheet-label" for="cardio-incline" data-i18n="cardio.incline">Incline (%, optional)</label>
+          <input type="text" class="modal-input" id="cardio-incline" inputmode="decimal" autocomplete="off">
+        </div>
+      </details>
+      <p class="cardio-error" id="cardio-error" role="alert" hidden></p>
+      <div class="cardio-sheet-actions">
+        <button type="button" class="btn btn-secondary" id="btn-cardio-cancel" data-i18n="common.cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="cardio-save" data-i18n="common.save">Save</button>
       </div>
     </div>
   </div>
@@ -1539,8 +1619,8 @@
     <button type="button" class="btn btn-sm" id="btn-csv-undo" data-i18n="csv.undo">Undo import</button>
   </div>
 
-  <script src="community-config.js?v=126"></script>
-  <script src="vendor/supabase-js.js?v=126"></script>
-  <script src="script.js?v=126"></script>
+  <script src="community-config.js?v=127"></script>
+  <script src="vendor/supabase-js.js?v=127"></script>
+  <script src="script.js?v=127"></script>
 </body>
 </html>

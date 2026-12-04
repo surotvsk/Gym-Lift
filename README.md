@@ -79,11 +79,14 @@ everything on your own device.
   choices. **Off** hides the rating chip. **RPE** rates effort from 6–10 (8 means roughly two good-form
   reps left); **RIR** records reps in reserve (0 means none left, 2 means two). Off by default;
   unilateral exercises are rated per side.
-- **One ⋯ sheet per exercise** — the secondary actions (**+ Warm-up**, **Warm-up ramp**, **+ Drop set**,
-  **Plates**, **Replace exercise**, **Exercise settings** and **Progress**) live behind a single **⋯** button next to *Add set* and
-  *Remove last set*, so the exercise tile stays calm. **Plates** appears only for barbell (and custom)
-  exercises, and **Replace exercise** and **Exercise settings** only during a workout. In the plan editor, **More options** holds
-  the warm-up ramp, **Link / Unlink** for supersets, and main/helper muscle selection for custom exercises.
+- **Workout controls** — **Current** shows what is next and **Completed** leaves finished exercises open.
+  **Change exercise** is on the exercise card, and **Add drop set** is under each working set. The **⋯** sheet
+  still holds **Plates**, **Exercise settings** and **Progress**. Light practice sets are in **Manage** at the
+  top of the workout. The plan editor's **More options** holds controls such as linking supersets and assigning muscles.
+- **Cardio in a workout** — use **Start cardio workout** or **Add cardio** to log each machine or activity.
+  Enter the duration and any optional details, then add the next machine. Cardio and strength can share
+  one workout. History and Calendar keep the entry order, and **Cardio in workouts** under Stats shows
+  time and distance by activity. Use JSON backup for cardio; Strong / Hevy CSV remains for strength.
 - **Exercise progress** — open **Progress** from the ⋯ sheet, or tap a record, an exercise in your history, or
   the exercise library page. A chart shows the **estimated 1RM**, the heaviest weight, the volume, or (for
   assisted exercises) the help you used, over 3 months, 1 year or all time, with your best sets and sessions
@@ -220,25 +223,15 @@ everything on your own device.
 
 ## Tutorial
 
-A skippable 22-step tour covers choosing a workout, the optional Warm-up and Stretching phases, the exercise
-library and custom exercises, plans and programs, starting a workout, recording working sets, RPE/RIR effort,
-per-side training, supersets, drop sets and plates, the rest timer, saving and rewards, history, muscles, body
-measurements, activities and food, Community, Messages, reminders, and backup/import/sync. It spans all six
-tabs: Today, Training, Progress, Messages, Community and You. On a fresh guest device it starts after initial
-setup. Existing users and signed-in accounts without a tour choice receive a dismissible invitation on Today
-instead.
+The short setup tour explains how to choose and start a workout and find it later. On a fresh guest device
+it opens after setup; existing users can start it from Today or replay it from **Settings → Help → Show the tour**.
 
-Use Back and Next to explore, or Skip / Close to leave. Replay it at any time from
-Settings → Help → Show the tour when no workout is active. The tour waits for setup and other
-dialogs to close and yields when a dialog opens, a workout starts or an update notice appears.
+The optional **Workout guide** is offered in a running workout. It shows what **Current** means, how to log
+sets and cardio, how to add a drop set or change an exercise, and how to finish. You can reopen it from the
+workout menu or Settings → Help during a workout.
 
-The tour only explains. It never starts a workout, timer or phase, requests a permission, signs in, enables
-Community or changes workout data or settings; when a control it describes is not on screen (for example
-Warm-up and Stretching cards, which exist only during a workout) it shows an explanation instead. The
-Community, Messages and You steps are displayed without loading from or sending anything to a server, and the
-tour leaves the Community/Messages screen state exactly as it found it. Its completion or dismissal is stored
-only on this device in the localStorage key `gymquest_tutorial`; it is not synced to an account.
-All six app languages, including Arabic right-to-left, are supported.
+Both guides have Back, Next, Skip, and a step counter. They never log anything or change a workout. Your choice
+for each guide is remembered separately on this device. Both support all six languages, including Arabic.
 
 ## How to run it
 
@@ -619,13 +612,11 @@ the right arm never rewrites the left arm. A set you have already ticked ✓ kee
 change an earlier row (this applies to every exercise). When the two sides differ, history, the Calendar
 and shared workouts show both: *Left 12/10 | Right 8/8 reps*.
 
-**Drop sets.** The **⋯** sheet of every exercise has **+ Drop set**: after your last set, lower the
-weight and keep going without a rest. Each drop set is its own row (*Drop set 1*, *Drop set 2*, … up to
-5) with ✓, reps and weight; it starts about 20 % lighter than the set before it (rounded to 2.5 kg) with
-the same reps, and you can change both (only that drop set changes) or remove it with ✕. Your plan is
-not changed. Only completed drop sets are saved; they are extra work, so they do not change the
-"sets done" count or the XP. History, the Calendar and shared workouts show them as
-*Drop sets: 50 kg × 8 · 40 kg × 6*.
+**Drop sets.** Tap **Add drop set** under the working set it belongs to. After your main set, lower the
+weight and continue with more reps without taking your usual rest break. The bordered box starts with two
+blank columns when there is room. Enter weight and reps for each drop and tap ✓ to record it. Use
+**Add another drop** or remove individual columns, up to five drops per exercise. Only checked drops are
+saved, and they do not count as working sets or add XP. Earlier drops with no recorded parent stay separate.
 
 **Your working weight is remembered (v100).** An exercise is the same exercise wherever it appears: a
 library exercise by its id, and a custom exercise by its name (ignoring capital letters, extra spaces and
@@ -1047,7 +1038,7 @@ opens from places you are already working in:
 - the **Exercise library** button on the **Training** screen,
 - the same button while a **plan editor** is open, where exercises you find can be added straight into
   the plan you are editing,
-- **Replace exercise** in the **⋯** sheet of any exercise **during a workout**.
+- **Change exercise** on an exercise card during a workout opens a shorter picker.
 
 ### Finding something to train
 
@@ -1094,19 +1085,12 @@ the bodyweight option.
 
 ### Replacing an exercise during a workout
 
-If the machine is taken, tap **⇄** on that exercise (available once your workout is running) and pick
-what you will do instead. **Your plan is never changed** — tomorrow you are back on the original.
+If the machine is taken, tap **Change exercise** on the exercise card. Choose from recent exercises or
+find a replacement by name or muscle group. Tap the result to swap it. **Your plan is never changed.**
 
-Before anything changes you are told exactly what will happen:
-
-- **If no sets are recorded yet:** *"No sets recorded yet. Bench press will be replaced for the rest of
-  this session."*
-- **If sets are already recorded:** *"2 of 4 sets are already recorded for Bench press. Those stay
-  recorded under Bench press, and Push-up is added for the remaining work."*
-
-That is exactly what GymQuest then does. The completed sets stay under the original exercise, shown in
-a dimmed, locked block that cannot be edited, and the replacement is added below for the remaining work
-with a note saying what it replaces. **Completed sets are never relabelled onto the new exercise.**
+If you already recorded work, the app asks once before changing the exercise. What you logged stays under
+the original exercise in a locked block, and the replacement covers the remaining work. **Add exercise**
+is separate and does not replace anything.
 Progress, XP and the workout timer carry straight on, and everything survives a refresh, closing the app
 or switching language. You can replace again (the chain is recorded in order, each step keeping its own
 sets) or **undo the last replacement**; if the replacement already has sets recorded, undoing asks first
