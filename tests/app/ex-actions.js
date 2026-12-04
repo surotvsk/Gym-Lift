@@ -239,6 +239,17 @@ function check(name, ok, info) {
       check(kind + '-only logged work requires confirmation without main sets', await p.eval(`totalSetsDone() === 0 && !document.getElementById('modal-generic').hidden && !document.querySelector('#exercise-list .exercise-closed')`));
       await p.eval(`(document.getElementById('btn-generic-cancel').click(), closeLibrary(), true)`);
     }
+    console.log('== saved custom replacement');
+    await freshBench();
+    const unchangedCustomPlan = await p.eval(`JSON.stringify(state.plans.xtest)`);
+    const savedId = await p.eval(`(() => { const r = registerCustomActivity('Zercher squat variant', 'strength', 'biceps'); return r.activity ? r.activity.id : null; })()`);
+    check('saved strength activity is replacement-eligible and resolves with its muscle', !!savedId && await p.eval(`(() => { const r = libraryStrengthExercise(${J(savedId)}); return isLibraryReplacementEligible(${J(savedId)}, currentPlan()) && r.kind === 'saved' && r.muscles.primary === 'biceps'; })()`));
+    check('plan exercise is not replacement-eligible', await p.eval(`!isLibraryReplacementEligible('bench-press', currentPlan())`));
+    await p.eval(`(${exEl(0)}.querySelector('.exercise-swap').click(), true)`); await wait(100);
+    await p.eval(`(pickReplacement(${J(savedId)}), true)`); await wait(200);
+    check('saved custom replaces the slot without confirmation, plan untouched', await p.eval(`document.getElementById('modal-generic').hidden && ${exEl(0)}.querySelector('.exercise-name').innerText.includes('Zercher')`) && await p.eval(`JSON.stringify(state.plans.xtest)`) === unchangedCustomPlan);
+    check('replacement keeps identity and primary muscle and is no longer eligible', await p.eval(`(() => { const s = getSession().substituted; const ex = Object.values(s)[0][0].ex; return ex.id === ${J(savedId)} && ex.muscles.primary === 'biceps' && !isLibraryReplacementEligible(${J(savedId)}, currentPlan()); })()`));
+
     check('no exceptions', p.errors.length === 0, p.errors);
     check('no console errors', logs.length === 0, logs);
   } catch (e) {

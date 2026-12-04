@@ -85,8 +85,10 @@ everything on your own device.
   top of the workout. The plan editor's **More options** holds controls such as linking supersets and assigning muscles.
 - **Cardio in a workout** — use **Start cardio workout** or **Add cardio** to log each machine or activity.
   Enter the duration and any optional details, then add the next machine. Cardio and strength can share
-  one workout. History and Calendar keep the entry order, and **Cardio in workouts** under Stats shows
-  time and distance by activity. Use JSON backup for cardio; Strong / Hevy CSV remains for strength.
+  one workout. **Create custom cardio** below Activity saves a reusable activity and returns to
+  the same form without clearing it. You only need a duration; distance and other metrics are optional.
+  History and Calendar keep the entry order, and **Cardio in workouts** under Stats shows time
+  and distance by activity. Use JSON backup for cardio; Strong / Hevy CSV remains for strength.
 - **Exercise progress** — open **Progress** from the ⋯ sheet, or tap a record, an exercise in your history, or
   the exercise library page. A chart shows the **estimated 1RM**, the heaviest weight, the volume, or (for
   assisted exercises) the help you used, over 3 months, 1 year or all time, with your best sets and sessions
@@ -186,8 +188,11 @@ everything on your own device.
   difficulty, equipment, gym/home/outdoor availability, how-to steps, common mistakes, similar exercises
   with the reason each was suggested, and a **demonstration gallery** (a licensed video or photograph
   where one is available, otherwise an original illustration or an honest *unavailable* state) you can swipe through.
-  Find something by what you want to train and where you are, search by name in any of the six languages,
-  or tell it what equipment you have and see only what you can actually do.
+  Results update as you type. Open **Filters** for muscle, location, equipment and more; you can clear
+  the picker filters without deleting your saved equipment. **Create custom exercise** prefills your
+  search and lets you save a strength exercise or a cardio activity. Saved cardio activities also
+  appear in **Add cardio**. Adding or changing an exercise during a workout leaves the plan intact;
+  use the library in the plan editor to add a strength exercise to the plan.
 - **Replace an exercise mid-workout** — swap an exercise without losing your progress. Sets you already
   finished stay recorded under the original exercise; the replacement is added for the rest of the
   session and your plan is never changed.

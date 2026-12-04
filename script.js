@@ -1287,6 +1287,105 @@ function customExerciseNameMatch(name) {
   return { row: match, ambiguous: false };
 }
 
+/* ---------- Register vlastných aktivít (state.customActivities) ----------
+   Záznam { id, name, type: 'strength' | 'cardio', muscle? }. Kardio sa do tréningov ukladá ako
+   { kind: 'custom', name }, takže register dodáva len ponúkané názvy. Jednoznačnosť názvu je bez ohľadu
+   na veľkosť písmen a diakritiku; identita = cx-hash normalizovaného názvu ako pri cvikoch z plánov. */
+const CUSTOM_ACTIVITY_MAX = 200;
+const CUSTOM_ACTIVITY_TYPES = ['strength', 'cardio'];
+let customActivityReserved = null;
+
+function customActivityFold(name) {
+  return librarySearchKey(cardioCleanName(name));
+}
+
+/* Názvy zabudovaných cvikov a druhov kardia vo všetkých jazykoch sa nedajú zaregistrovať. */
+function customActivityReservedNames() {
+  if (customActivityReserved) return customActivityReserved;
+  const set = new Set();
+  for (const lang of Object.keys(I18N)) {
+    const d = I18N[lang] || {};
+    for (const id of BUILTIN_EXERCISE_IDS) if (d['exercise.' + id]) set.add(customActivityFold(d['exercise.' + id]));
+    for (const k of CARDIO_KINDS) if (d['cardio.kind.' + k]) set.add(customActivityFold(d['cardio.kind.' + k]));
+  }
+  for (const n of Object.keys(BUILTIN_NAME_TO_ID)) set.add(customActivityFold(n));
+  customActivityReserved = set;
+  return set;
+}
+
+/* Platné záznamy registra (najviac CUSTOM_ACTIVITY_MAX), bez duplicít názvu aj id; čistenie je idempotentné. */
+function cleanCustomActivities(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [], names = new Set(), ids = new Set();
+  const reserved = customActivityReservedNames();
+  for (const r of raw) {
+    if (out.length >= CUSTOM_ACTIVITY_MAX) break;
+    if (!r || typeof r !== 'object' || Array.isArray(r)) continue;
+    const name = cardioCleanName(r.name);
+    const fold = customActivityFold(name);
+    if (!fold || CUSTOM_ACTIVITY_TYPES.indexOf(r.type) < 0 || names.has(fold) || reserved.has(fold)) continue;
+    const id = typeof r.id === 'string' && /^cx-[a-z0-9-]{1,60}$/.test(r.id) ? r.id : 'cx-' + stableHash(exerciseNormName({ name }));
+    if (ids.has(id)) continue;
+    const a = { id, name, type: r.type };
+    if (r.type === 'strength' && (r.muscle === 'other' || MUSCLE_CODES.includes(r.muscle))) a.muscle = r.muscle;
+    names.add(fold);
+    ids.add(id);
+    out.push(a);
+  }
+  return out;
+}
+
+function savedCustomActivities() {
+  return state.customActivities || [];
+}
+
+/* Vráti { activity, error }. Rovnaký názov rovnakého typu použije existujúci záznam; iný typ, zabudovaný názov
+   alebo nejednoznačný vlastný cvik z plánov sa odmietne. Identita a svaly cviku z plánu sa nikdy neprepíšu. */
+function registerCustomActivity(name, type, muscle) {
+  const fail = (error) => ({ activity: null, error });
+  const clean = cardioCleanName(name);
+  const fold = customActivityFold(clean);
+  if (!fold || CUSTOM_ACTIVITY_TYPES.indexOf(type) < 0) return fail('library.customInvalid');
+  if (customActivityReservedNames().has(fold)) return fail('library.customDuplicate');
+  const list = savedCustomActivities();
+  const same = list.find((a) => customActivityFold(a.name) === fold);
+  if (same) return same.type === type ? { activity: same, error: null } : fail('library.customDuplicate');
+  const owners = {};   // id → zložený názov, ktorý ho používa
+  const rows = [];
+  for (const a of list) owners[a.id] = customActivityFold(a.name);
+  for (const plan of Object.values(state.plans || {})) {
+    if (!plan || !Array.isArray(plan.exercises)) continue;
+    for (const row of plan.exercises) {
+      if (!row || builtinExerciseId(row)) continue;
+      const rowFold = customActivityFold(row.name);
+      const identity = exerciseRowIdentity(row);
+      if (identity && rowFold && !owners[identity]) owners[identity] = rowFold;
+      if (rowFold === fold) rows.push(row);
+    }
+  }
+  let id, primary = null;
+  if (rows.length) {
+    if (type !== 'strength' || new Set(rows.map(exerciseRowIdentity)).size > 1) return fail('library.customDuplicate');
+    id = exerciseRowIdentity(rows[0]);
+    for (const row of rows) { const m = assignedExerciseMuscles(row); if (m) { primary = m.primary; break; } }
+  } else {
+    const seed = 'cx-' + stableHash(exerciseNormName({ name: clean }));
+    id = seed;
+    for (let n = 2; owners[id] && owners[id] !== fold; n++) id = seed + '-' + n;
+  }
+  const activity = { id, name: rows.length ? cardioCleanName(rows[0].name) : clean, type };
+  if (type === 'strength') {
+    const m = primary || muscle;
+    if (m !== 'other' && !MUSCLE_CODES.includes(m)) return fail('library.customMuscle');
+    activity.muscle = m;
+  }
+  if (list.length >= CUSTOM_ACTIVITY_MAX) return fail('library.customInvalid');
+  const prev = state.customActivities;
+  state.customActivities = list.concat([activity]);
+  if (!saveState()) { state.customActivities = prev; return fail('library.customInvalid'); }
+  return { activity, error: null };
+}
+
 /* ---------- Knižnica: prístup a filtrovanie (jazykovo nezávislé kódy) ---------- */
 
 function libraryEntry(id) {
@@ -20985,6 +21084,94 @@ const WORKOUT_CARDIO_I18N = {
   }
 };
 for (const [lang, copy] of Object.entries(WORKOUT_CARDIO_I18N)) Object.assign(I18N[lang], copy);
+
+const CUSTOM_LIBRARY_I18N = {
+  en: {
+    'library.back': 'Back', 'library.planTitle': 'Add to plan', 'library.reset': 'Clear filters',
+    'library.showResults': 'Show results ({n})', 'library.useEquipment': 'Use my equipment',
+    'library.removeFilter': 'Remove filter: {name}', 'library.noSearch': 'No exercises found for “{term}”',
+    'library.createCustom': 'Create custom exercise', 'library.customName': 'Exercise name', 'library.customType': 'Exercise type',
+    'library.customStrength': 'Strength', 'library.customCardio': 'Cardio', 'library.customMuscle': 'Select a primary muscle',
+    'library.customDuplicate': 'This name is already in use. Choose a different name.', 'library.customInvalid': 'Could not save this activity. Check the name and try again.',
+    'library.customCardioNote': 'Cardio is logged separately and does not change this strength exercise or plan.',
+    'library.allEquipment': 'Search all equipment', 'library.workoutChanged': 'This workout changed. Reopen the picker to add to the current workout.',
+    'library.savedWorkoutFull': 'Exercise saved to the library. This workout is full.',
+    'cardio.saveActivity': 'Save activity', 'cardio.workoutChanged': 'This workout changed. Reopen Add cardio to log the activity.',
+    'library.customCardioSaved': 'Activity saved. You can select it in Add cardio.',
+    'cardio.createCustom': 'Create custom cardio', 'cardio.savedName': 'Activity name', 'cardio.oneOff': 'Custom cardio (one time)',
+  },
+  sk: {
+    'library.back': 'Späť', 'library.planTitle': 'Pridať do plánu', 'library.reset': 'Zrušiť filtre',
+    'library.showResults': 'Zobraziť výsledky ({n})', 'library.useEquipment': 'Použiť moje vybavenie',
+    'library.removeFilter': 'Odstrániť filter: {name}', 'library.noSearch': 'Pre „{term}“ sa nenašli žiadne cviky',
+    'library.createCustom': 'Vytvoriť vlastný cvik', 'library.customName': 'Názov cviku', 'library.customType': 'Typ cviku',
+    'library.customStrength': 'Silový', 'library.customCardio': 'Kardio', 'library.customMuscle': 'Vyber hlavný sval',
+    'library.customDuplicate': 'Tento názov sa už používa. Vyber iný názov.', 'library.customInvalid': 'Aktivitu sa nepodarilo uložiť. Skontroluj názov a skús znova.',
+    'library.customCardioNote': 'Kardio sa zaznamenáva samostatne a nemení tento silový cvik ani plán.',
+    'library.allEquipment': 'Hľadať s každým vybavením', 'library.workoutChanged': 'Tréning sa zmenil. Znova otvor výber a pridaj cvik do aktuálneho tréningu.',
+    'library.savedWorkoutFull': 'Cvik je uložený v knižnici. Tento tréning je plný.',
+    'cardio.saveActivity': 'Uložiť aktivitu', 'cardio.workoutChanged': 'Tréning sa zmenil. Znova otvor Pridať kardio a zaznamenaj aktivitu.',
+    'library.customCardioSaved': 'Aktivita je uložená. Nájdeš ju v časti Pridať kardio.',
+    'cardio.createCustom': 'Vytvoriť vlastné kardio', 'cardio.savedName': 'Názov aktivity', 'cardio.oneOff': 'Vlastné kardio (jednorazovo)',
+  },
+  es: {
+    'library.back': 'Atrás', 'library.planTitle': 'Añadir al plan', 'library.reset': 'Quitar filtros',
+    'library.showResults': 'Ver resultados ({n})', 'library.useEquipment': 'Usar mi equipo',
+    'library.removeFilter': 'Quitar filtro: {name}', 'library.noSearch': 'No se encontraron ejercicios para «{term}»',
+    'library.createCustom': 'Crear ejercicio personalizado', 'library.customName': 'Nombre del ejercicio', 'library.customType': 'Tipo de ejercicio',
+    'library.customStrength': 'Fuerza', 'library.customCardio': 'Cardio', 'library.customMuscle': 'Elige el músculo principal',
+    'library.customDuplicate': 'Este nombre ya está en uso. Elige otro.', 'library.customInvalid': 'No se pudo guardar la actividad. Revisa el nombre e inténtalo de nuevo.',
+    'library.customCardioNote': 'El cardio se registra por separado y no cambia este ejercicio de fuerza ni el plan.',
+    'library.allEquipment': 'Buscar con cualquier equipo', 'library.workoutChanged': 'El entrenamiento cambió. Vuelve a abrir el selector para añadir al entrenamiento actual.',
+    'library.savedWorkoutFull': 'Ejercicio guardado en la biblioteca. Este entrenamiento está lleno.',
+    'cardio.saveActivity': 'Guardar actividad', 'cardio.workoutChanged': 'El entrenamiento cambió. Vuelve a abrir Añadir cardio para registrar la actividad.',
+    'library.customCardioSaved': 'Actividad guardada. Puedes seleccionarla en Añadir cardio.',
+    'cardio.createCustom': 'Crear cardio personalizado', 'cardio.savedName': 'Nombre de la actividad', 'cardio.oneOff': 'Cardio personalizado (una vez)',
+  },
+  'pt-BR': {
+    'library.back': 'Voltar', 'library.planTitle': 'Adicionar ao plano', 'library.reset': 'Limpar filtros',
+    'library.showResults': 'Mostrar resultados ({n})', 'library.useEquipment': 'Usar meus equipamentos',
+    'library.removeFilter': 'Remover filtro: {name}', 'library.noSearch': 'Nenhum exercício encontrado para “{term}”',
+    'library.createCustom': 'Criar exercício personalizado', 'library.customName': 'Nome do exercício', 'library.customType': 'Tipo de exercício',
+    'library.customStrength': 'Força', 'library.customCardio': 'Cardio', 'library.customMuscle': 'Selecione o músculo principal',
+    'library.customDuplicate': 'Esse nome já está em uso. Escolha outro.', 'library.customInvalid': 'Não foi possível salvar a atividade. Confira o nome e tente novamente.',
+    'library.customCardioNote': 'O cardio é registrado separadamente e não altera este exercício de força nem o plano.',
+    'library.allEquipment': 'Buscar com qualquer equipamento', 'library.workoutChanged': 'O treino mudou. Abra o seletor novamente para adicionar ao treino atual.',
+    'library.savedWorkoutFull': 'Exercício salvo na biblioteca. Este treino está cheio.',
+    'cardio.saveActivity': 'Salvar atividade', 'cardio.workoutChanged': 'O treino mudou. Abra Adicionar cardio novamente para registrar a atividade.',
+    'library.customCardioSaved': 'Atividade salva. Você pode selecioná-la em Adicionar cardio.',
+    'cardio.createCustom': 'Criar cardio personalizado', 'cardio.savedName': 'Nome da atividade', 'cardio.oneOff': 'Cardio personalizado (uma vez)',
+  },
+  fr: {
+    'library.back': 'Retour', 'library.planTitle': 'Ajouter au programme', 'library.reset': 'Effacer les filtres',
+    'library.showResults': 'Afficher les résultats ({n})', 'library.useEquipment': 'Utiliser mon matériel',
+    'library.removeFilter': 'Retirer le filtre : {name}', 'library.noSearch': 'Aucun exercice trouvé pour « {term} »',
+    'library.createCustom': 'Créer un exercice personnalisé', 'library.customName': 'Nom de l’exercice', 'library.customType': 'Type d’exercice',
+    'library.customStrength': 'Musculation', 'library.customCardio': 'Cardio', 'library.customMuscle': 'Choisis le muscle principal',
+    'library.customDuplicate': 'Ce nom est déjà utilisé. Choisis-en un autre.', 'library.customInvalid': 'Impossible d’enregistrer l’activité. Vérifie le nom et réessaie.',
+    'library.customCardioNote': 'Le cardio se note à part et ne modifie ni cet exercice de musculation ni le programme.',
+    'library.allEquipment': 'Rechercher avec tout le matériel', 'library.workoutChanged': 'La séance a changé. Rouvre la liste pour ajouter un exercice à la séance en cours.',
+    'library.savedWorkoutFull': 'Exercice enregistré dans la bibliothèque. Cette séance est pleine.',
+    'cardio.saveActivity': 'Enregistrer l’activité', 'cardio.workoutChanged': 'La séance a changé. Rouvre Ajouter du cardio pour noter l’activité.',
+    'library.customCardioSaved': 'Activité enregistrée. Tu peux la choisir dans Ajouter du cardio.',
+    'cardio.createCustom': 'Créer une activité cardio', 'cardio.savedName': 'Nom de l’activité', 'cardio.oneOff': 'Cardio personnalisé (ponctuel)',
+  },
+  ar: {
+    'library.back': 'رجوع', 'library.planTitle': 'إضافة إلى الخطة', 'library.reset': 'مسح الفلاتر',
+    'library.showResults': 'عرض النتائج ({n})', 'library.useEquipment': 'استخدام معدّاتي',
+    'library.removeFilter': 'إزالة الفلتر: {name}', 'library.noSearch': 'لم يتم العثور على تمارين لـ «{term}»',
+    'library.createCustom': 'إنشاء تمرين مخصص', 'library.customName': 'اسم التمرين', 'library.customType': 'نوع التمرين',
+    'library.customStrength': 'قوة', 'library.customCardio': 'كارديو', 'library.customMuscle': 'اختر العضلة الرئيسية',
+    'library.customDuplicate': 'هذا الاسم مستخدم بالفعل. اختر اسمًا آخر.', 'library.customInvalid': 'تعذّر حفظ النشاط. تحقق من الاسم وحاول مجددًا.',
+    'library.customCardioNote': 'يُسجّل الكارديو بشكل منفصل ولا يغيّر تمرين القوة أو الخطة.',
+    'library.allEquipment': 'البحث بكل أنواع المعدات', 'library.workoutChanged': 'تغيّرت جلسة التمرين. أعد فتح القائمة للإضافة إلى الجلسة الحالية.',
+    'library.savedWorkoutFull': 'تم حفظ التمرين في المكتبة. لا توجد مساحة في الجلسة الحالية.',
+    'cardio.saveActivity': 'حفظ النشاط', 'cardio.workoutChanged': 'تغيّرت جلسة التمرين. أعد فتح شاشة إضافة كارديو لتسجيل النشاط.',
+    'library.customCardioSaved': 'تم حفظ النشاط. يمكنك اختياره في شاشة إضافة كارديو.',
+    'cardio.createCustom': 'إنشاء نشاط كارديو مخصص', 'cardio.savedName': 'اسم النشاط', 'cardio.oneOff': 'كارديو مخصص (لمرة واحدة)',
+  },
+};
+for (const [lang, copy] of Object.entries(CUSTOM_LIBRARY_I18N)) Object.assign(I18N[lang], copy);
 /* ---------- Rozcvička a strečing: samostatné časti tréningu, nie pracovné série ---------- */
 const WORKOUT_PHASE_KINDS = ['warmup', 'stretching'];
 const WORKOUT_PHASE_BONUS = 5;
@@ -22371,6 +22558,7 @@ function migrateV2toV3(parsed) {
     foodLog: cleanFoodLog(base.foodLog),
     profile: cleanProfile(base.profile),
   };
+  if (Object.hasOwn(base, 'customActivities')) out.customActivities = cleanCustomActivities(base.customActivities);
   /* Aktívny program: platný zostane bajt po bajte (aj neznáme polia), neplatný sa zahodí (null). */
   if (Object.prototype.hasOwnProperty.call(base, 'program')) out.program = cleanProgramState(base.program);
   measureExtraRestore(out);
@@ -25120,7 +25308,7 @@ const CARDIO_SESSION_MAX_BEFORE = 500;
 const CARDIO_KIND_FIELDS = {
   run: ['distanceKm', 'speedKmh', 'incline'], walk: ['distanceKm', 'speedKmh', 'incline'],
   cycle: ['distanceKm', 'speedKmh'], row: ['distanceKm'], elliptical: ['distanceKm', 'incline'],
-  stairs: [], custom: ['distanceKm'],
+  stairs: [], custom: ['distanceKm', 'speedKmh', 'incline'],
 };
 /* [pole, min, max, desatinné miesta] v poradí, v akom sa zapisujú do záznamu. */
 const CARDIO_METRICS = [['distanceKm', 0.001, 500, 3], ['calories', 1, 20000, 0], ['heartRate', 30, 250, 0],
@@ -25451,19 +25639,81 @@ function cardioShowError(key, vars, fieldId) {
 
 /* Podľa druhu sa ukážu len použiteľné polia; popisky nesú aktuálne jednotky (km / mi, km/h / mph). */
 function cardioSheetSync() {
-  const kind = cardioEl('cardio-kind').value;
+  const sel = cardioEl('cardio-kind').value;
+  const kind = cardioKindChoice().kind || 'custom';
   for (const wrap of document.querySelectorAll('#modal-cardio [data-cardio-field]')) {
     const field = wrap.dataset.cardioField;
-    wrap.hidden = field === 'custom' ? kind !== 'custom' : !cardioHasField(kind, field);
+    wrap.hidden = field === 'custom' ? sel !== 'custom' : !cardioHasField(kind, field);
   }
   cardioEl('cardio-distance-label').textContent = t('act.distance') + ' (' + t('units.' + distanceUnit()) + ')';
   cardioEl('cardio-speed-label').textContent = t('cardio.speed', { unit: t(state.settings.bodyUnits === 'imperial' ? 'units.mph' : 'units.kmh') });
 }
 
+/* Uložené kardio aktivity majú v zozname vlastnú hodnotu 'saved:<id>'; do záznamu idú ako { kind: 'custom', name }. */
+function cardioKindChoice() {
+  const v = cardioEl('cardio-kind').value;
+  if (v.indexOf('saved:') === 0) {
+    const a = savedCustomActivities().find((x) => x.type === 'cardio' && 'saved:' + x.id === v);
+    return a ? { kind: 'custom', name: a.name } : { kind: null };
+  }
+  return { kind: v };
+}
+
+/* Uložené aktivity sa vložia pred jednorazovú voľbu „Vlastné kardio“; vybraná hodnota zostane, ak ešte existuje. */
+function cardioRenderKindOptions() {
+  const sel = cardioEl('cardio-kind');
+  const keep = sel.value;
+  for (const o of Array.from(sel.options)) if (o.dataset.saved) o.remove();
+  const anchor = Array.from(sel.options).find((o) => o.value === 'custom') || null;
+  for (const a of savedCustomActivities()) {
+    if (a.type !== 'cardio') continue;
+    const o = document.createElement('option');
+    o.value = 'saved:' + a.id;
+    o.dataset.saved = '1';
+    o.textContent = a.name;
+    sel.insertBefore(o, anchor);
+  }
+  if (Array.from(sel.options).some((o) => o.value === keep)) sel.value = keep;
+}
+
+/* Vloženie nového názvu sa zruší a skryje; ostatné polia listu sa nemenia. */
+function cardioNewReset() {
+  const field = cardioEl('cardio-new-field');
+  if (!field) return;
+  field.hidden = true;
+  cardioEl('cardio-new-name').value = '';
+  cardioEl('cardio-new-name').removeAttribute('aria-invalid');
+  cardioEl('cardio-new-error').hidden = true;
+  cardioEl('cardio-new-error').textContent = '';
+  cardioEl('cardio-create-btn').hidden = false;
+}
+
+function cardioNewSave() {
+  const input = cardioEl('cardio-new-name'), err = cardioEl('cardio-new-error');
+  const res = registerCustomActivity(input.value, 'cardio');
+  if (!res.activity) {
+    err.textContent = t(res.error || 'library.customInvalid');
+    err.hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+    return;
+  }
+  cardioRenderKindOptions();
+  const sel = cardioEl('cardio-kind');
+  sel.value = 'saved:' + res.activity.id;
+  cardioNewReset();
+  cardioSheetSync();
+  try { sel.focus({ preventScroll: true }); } catch (e) { sel.focus(); }
+}
+
 function cardioFillSheet(c) {
   const shown = (km) => String(Number(kmToDisplay(km).toFixed(6)));
-  cardioEl('cardio-kind').value = c ? c.kind : 'run';
-  cardioEl('cardio-custom').value = c && c.name ? c.name : '';
+  cardioRenderKindOptions();
+  cardioNewReset();
+  /* Záznam s názvom zhodným s uloženou aktivitou ukáže uloženú voľbu; iný názov zostáva jednorazový. */
+  const saved = c && c.kind === 'custom' && c.name ? savedCustomActivities().find((a) => a.type === 'cardio' && a.name === c.name) : null;
+  cardioEl('cardio-kind').value = saved ? 'saved:' + saved.id : c ? c.kind : 'run';
+  cardioEl('cardio-custom').value = c && c.name && !saved ? c.name : '';
   cardioEl('cardio-minutes').value = c ? String(Math.floor(c.seconds / 60)) : '';
   cardioEl('cardio-seconds').value = c ? String(c.seconds % 60) : '';
   cardioEl('cardio-distance').value = c && c.distanceKm > 0 ? shown(c.distanceKm) : '';
@@ -25480,6 +25730,10 @@ function openCardioSheet(ctx) {
   const modal = cardioEl('modal-cardio');
   if (!modal) return false;
   const c = Object.assign({ mode: 'add', id: null, workoutId: null, opener: document.activeElement }, ctx);
+  if (c.mode !== 'history') {
+    c.sessionId = getSession()?.id ?? null;
+    if ((c.mode === 'start') !== (c.sessionId === null)) return false;
+  }
   let entry = null;
   if (c.mode === 'edit') {
     entry = sessionCardio().find((x) => x.id === c.id) || null;
@@ -25488,11 +25742,15 @@ function openCardioSheet(ctx) {
     const w = state.history.find((x) => x.id === c.workoutId);
     entry = w ? cleanWorkoutCardio(w.cardio, Array.isArray(w.exercises) ? w.exercises.length : 0).find((x) => x.id === c.id) || null : null;
     if (!entry) return false;
-  } else if (!getSession()) c.mode = 'start';
+  }
   closeSetWeightEditor();
   cardioSheetCtx = c;
   cardioEl('cardio-title').textContent = t(entry ? 'cardio.editTitle' : 'cardio.title');
   cardioFillSheet(entry);
+  if (!entry && c.preselect) {
+    const sel = cardioEl('cardio-kind'), want = 'saved:' + c.preselect;
+    if (Array.from(sel.options).some((o) => o.value === want)) sel.value = want;
+  }
   cardioSheetSync();
   cardioShowError(null);
   modal.hidden = false;
@@ -25528,7 +25786,8 @@ function closeCardioSheet() {
 
 /* Prečíta a overí polia listu. Vráti { entry } (kanonický záznam bez konečného id a hranice) alebo { error: [kľúč, vars, pole] }. */
 function cardioParseSheet() {
-  const kind = cardioEl('cardio-kind').value;
+  const choice = cardioKindChoice();
+  const kind = choice.kind;
   const fail = (key, field, vars) => ({ error: [key, vars, field] });
   if (CARDIO_KINDS.indexOf(kind) < 0) return fail('cardio.errDuration', 'cardio-minutes');
   const mt = String(cardioEl('cardio-minutes').value).trim(), st = String(cardioEl('cardio-seconds').value).trim();
@@ -25538,7 +25797,7 @@ function cardioParseSheet() {
   const total = minutes * 60 + seconds;
   if (total < 1 || total > CARDIO_MAX_SECONDS) return fail('cardio.errDuration', 'cardio-minutes');
   const raw = { id: 'draft', kind, seconds: total, before: 0 };
-  if (kind === 'custom') raw.name = cardioEl('cardio-custom').value;
+  if (kind === 'custom') raw.name = choice.name !== undefined ? choice.name : cardioEl('cardio-custom').value;
   const specs = [
     ['distanceKm', 'cardio-distance', 'act.invalidDistance', displayToKm, false],
     ['calories', 'cardio-calories', 'cardio.errCalories', (v) => v, true],
@@ -25637,20 +25896,26 @@ function cardioStartSession(ctx, entry) {
 
 function cardioSheetSave() {
   const ctx = cardioSheetCtx;
-  if (!ctx) return;
+  if (!ctx || !cardioEl('cardio-new-field').hidden) return;
+  if (ctx.mode !== 'history' && ctx.sessionId !== (getSession()?.id ?? null)) {
+    cardioShowError('cardio.workoutChanged');
+    return;
+  }
   const parsed = cardioParseSheet();
   if (parsed.error) { cardioShowError(parsed.error[0], parsed.error[1], parsed.error[2]); return; }
   cardioShowError(null);
   const entry = parsed.entry;
   if (ctx.mode === 'history') { cardioSaveHistory(ctx, entry); return; }
   if (ctx.mode === 'edit') { cardioSaveSession(ctx, entry); return; }
-  if (getSession()) { cardioAppendToSession(ctx, entry); return; }
+  if (ctx.mode === 'add') { cardioAppendToSession(ctx, entry); return; }
   const active = getActiveActivity();
   const begin = () => {
+    if (cardioSheetCtx !== ctx) return;
+    if (getSession() || getActiveActivity() !== active) { cardioShowError('cardio.workoutChanged'); return; }
+    if (active) state.activeActivity = null;
     if (!cardioStartSession(ctx, entry)) { if (active) state.activeActivity = active; cardioShowError('cardio.errSave'); }
   };
-  if (active) { showActivityConflict(active, () => { state.activeActivity = null; begin(); }); return; }
-  begin();
+  if (active) showActivityConflict(active, begin); else begin();
 }
 
 function initCardioSheet() {
@@ -25661,10 +25926,46 @@ function initCardioSheet() {
   on('btn-cardio-cancel', closeCardioSheet);
   on('cardio-save', cardioSheetSave);
   on('cardio-kind', cardioSheetSync, 'change');
+  on('cardio-create-btn', () => {
+    cardioEl('cardio-new-field').hidden = false;
+    cardioEl('cardio-create-btn').hidden = true;
+    const input = cardioEl('cardio-new-name');
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+  });
+  on('cardio-new-save', cardioNewSave);
+  on('cardio-new-cancel', () => {
+    cardioNewReset();
+    const b = cardioEl('cardio-create-btn');
+    try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); }
+  });
   modal.addEventListener('click', (e) => { if (e.target === modal) closeCardioSheet(); });
   modal.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); cardioSheetSave(); }
+    if (e.key !== 'Enter' || !e.target || e.target.tagName !== 'INPUT' || e.isComposing) return;
+    e.preventDefault();
+    if (e.target.id === 'cardio-new-name') cardioNewSave(); else cardioSheetSave();
   });
+}
+
+function stepBackCardioSheet() {
+  if (cardioEl('cardio-new-field').hidden) { closeCardioSheet(); return 'closed'; }
+  cardioEl('cardio-new-cancel').click();
+  return 'view';
+}
+
+/* Z knižnice: uložená kardio aktivita otvorí list Pridať / Začať kardio s predvolenou voľbou (plán sa nemení).
+   Knižnica sa zatvorí až pri platnom kontexte. */
+function openLibraryCardio(activity) {
+  const saved = activity && savedCustomActivities().find((a) => a.id === activity.id && a.type === 'cardio');
+  if (!saved) return false;
+  if (libraryMode === 'add' && librarySessionChanged()) return false;
+  const running = !!getSession();
+  const opener = document.getElementById(running ? 'btn-add-cardio' : 'btn-start-cardio');
+  if (!openCardioSheet({ mode: running ? 'add' : 'start', opener, preselect: saved.id })) return false;
+  const lib = document.getElementById('modal-library');
+  if (lib && !lib.hidden) closeLibrary();
+  const sel = cardioEl('cardio-kind');
+  try { sel.focus({ preventScroll: true }); } catch (e) { sel.focus(); }
+  return true;
 }
 
 /* Úprava tréningu z histórie: zoznam kardia s tlačidlom Upraviť (úprava neprepíše nič iné; cvik ani kardio sa nemažú). */
@@ -27983,8 +28284,6 @@ function startEditPlan(id) {
     if (muscles) d.muscles = muscles;
     d._base = { identity: exerciseRowIdentity(d), weight: d.weight, unilateral: d.unilateral === true, startSide: d.startSide === 'right' ? 'right' : 'left', assisted: d.assisted === true, muscles: muscles || null };
   });
-  /* Knižnica pri editácii plánu rovno filtruje na jeho miesto (doma/vonku). */
-  libLocation = plan.location || null;
   document.getElementById('edit-error').hidden = true;
   // meno sa nastaví LEN tu – žiadné prekreslenie riadkov cvikov ho nesmie prepísať
   document.getElementById('edit-plan-name').value = planDisplayName(plan);
@@ -29231,13 +29530,24 @@ function saveEditPlan() {
     errEl.textContent = t('trening.editInvalid');
     return;
   }
+  const savedByName = new Map(savedCustomActivities().map(a => [customActivityFold(a.name), a]));
+  const previous = new Map(plan.exercises.map(ex => [exerciseRowIdentity(ex), exerciseNormName(ex)]));
+  const linked = editDraft.map(ex => {
+    if (builtinExerciseId(ex) || previous.get(exerciseRowIdentity(ex)) === exerciseNormName(ex)) return null;
+    return savedByName.get(customActivityFold(ex.name)) || null;
+  });
+  if (linked.some(a => a?.type === 'cardio')) {
+    errEl.hidden = false;
+    errEl.textContent = t('library.customDuplicate');
+    return;
+  }
   errEl.hidden = true;
 
   // Nezmenený názov zabudovaného plánu zostáva prekladateľný; každá zmena je vlastný názov.
   const shown = planDisplayName(plan);
   plan.customName = (plan.builtin && typed === shown) ? (plan.customName || null) : typed;
 
-  plan.exercises = editDraft.map(ex => {
+  plan.exercises = editDraft.map((ex, index) => {
     const sets = Math.round(ex.sets);
     const out = {
       name: String(ex.name).trim(),
@@ -29249,6 +29559,9 @@ function saveEditPlan() {
     if (ex.id && BUILTIN_EXERCISE_IDS.has(ex.id)) {
       out.id = ex.id;
       out.builtin = true;
+    } else if (linked[index]) {
+      out.id = linked[index].id;
+      out.name = linked[index].name;
     } else if (typeof ex.id === 'string' && ex.id.indexOf('cx-') === 0) {
       out.id = ex.id;   // nezmenený názov: existujúce cx- id sa ponechá
     } else {
@@ -29265,6 +29578,7 @@ function saveEditPlan() {
     if (ex.assisted === true) out.assisted = true;
     const muscles = !builtinExerciseId(out) && cleanExerciseMuscles(ex.muscles);
     if (muscles) out.muscles = muscles;
+    else if (linked[index]?.muscle) out.muscles = { primary: linked[index].muscle, secondary: [] };
     /* Rozcvičkový rad na začiatku tréningu: ukladá sa len keď je zapnutý. */
     if (ex.warmupRamp === true) out.warmupRamp = true;
     /* Série, váha či poradie značku nemenia; nová identita už nie je pôvodným riadkom programu. */
@@ -29321,23 +29635,26 @@ function cancelEditPlan() {
   renderAll();
 }
 
-/* ---------- Knižnica cvikov: hľadanie, filtre, alternatívy a výmena ----------
-   Knižnica je iba v kóde (EXERCISE_LIBRARY) – do localStorage nič nepridáva.
-   Otvára sa v troch miestach existujúceho toku a NIKDY nepridáva novú spodnú kartu:
-   1) tlačidlo na obrazovke Tréning, 2) ⓘ v editore plánu, 3) ⇄ počas tréningu. */
+/* ---------- Knižnica cvikov: hľadanie, filtre, alternatívy a výmena ---------- */
 
-let libraryMode = 'browse';       // 'browse' | 'replace' | 'add' (pridanie cviku do tréningu)
-let libraryTarget = null;         // { slot, base, ex } – cieľ výmeny počas tréningu
-let changeQuery = '', changeMuscle = '';
-let libMuscle = null;
-let libLocation = null;
+let libraryMode = 'browse';
+let libraryTarget = null;
+let libView = 'list';
 let libQuery = '';
-let libFiltersOpen = false;
-let libDifficulty = null;
-let libPattern = null;
-let libCategory = null;
+let libSkipEquipment = false;
+let libNotice = '';
+const libFacets = { muscle: '', location: '', difficulty: '', pattern: '', category: '' };
+const LIB_FACET_OPTIONS = {
+  muscle: [MUSCLE_CODES.concat('fullBody'), 'muscle.', 'library.discoverTitle'],
+  location: [LOCATION_CODES, 'loc.', 'library.whereTitle'],
+  difficulty: [DIFFICULTY_CODES, 'diff.', 'library.filterDifficulty'],
+  pattern: [PATTERN_CODES, 'pattern.', 'library.filterPattern'],
+  category: [CATEGORY_CODES, 'cat.', 'library.filterCategory'],
+};
+const libSearchIndex = new WeakMap();
 
 let exerciseSheetId = null;
+let exerciseSheetSessionId;
 let exerciseSheetCtx = 'browse';  // 'browse' | 'editor' | 'replace'
 
 function isOpen(id) {
@@ -29346,17 +29663,18 @@ function isOpen(id) {
 }
 
 function resetLibraryFilters() {
-  libMuscle = null;
-  libLocation = null;
-  libQuery = '';
-  libDifficulty = null;
-  libPattern = null;
-  libCategory = null;
+  for (const key of Object.keys(libFacets)) libFacets[key] = '';
+}
+
+function librarySearchKey(text) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim().replace(/\s+/g, ' ');
 }
 
 /* Hľadanie prechádza názvy vo VŠETKÝCH jazykoch: používateľ nájde cvik aj vtedy,
    keď si pamätá anglický názov, ale rozhranie má v slovenčine. */
 function librarySearchText(entry) {
+  const cached = libSearchIndex.get(entry);
+  if (cached !== undefined) return cached;
   const parts = [entry.id, entry.primary, entry.pattern];
   for (const code of LANG_CODES) {
     const dict = I18N[code];
@@ -29364,55 +29682,35 @@ function librarySearchText(entry) {
     if (dict['exercise.' + entry.id]) parts.push(dict['exercise.' + entry.id]);
     if (dict['muscle.' + entry.primary]) parts.push(dict['muscle.' + entry.primary]);
   }
-  return parts.join(' ').toLowerCase();
+  const key = librarySearchKey(parts.join(' '));
+  libSearchIndex.set(entry, key);
+  return key;
 }
 
-/* Vlastné cviky používateľa z jeho plánov – hľadanie funguje aj pre ne.
-   Nikdy sa nezlúčia so zabudovaným cvikom, ani keď majú rovnaký názov. */
 function customExercisesMatching(q) {
-  const out = [];
-  const seen = new Set();
-  for (const planId of activePlanIds()) {
-    const plan = getPlan(planId);
-    if (!plan) continue;
-    for (const ex of plan.exercises) {
-      if (builtinExerciseId(ex)) continue;
-      const name = String(ex.name == null ? '' : ex.name).trim();
-      if (!name) continue;
-      const key = name.toLowerCase();
-      /* Rovnaký cvik v rôznych plánoch (rovnaká identita) sa ponúkne raz. */
-      const identity = exerciseIdentity(ex);
-      if (seen.has(identity)) continue;
-      if (q && key.indexOf(q) < 0) continue;
-      seen.add(identity);
-      out.push({ name, planId });
-    }
-  }
-  return out;
+  return libraryCustomStrengthRows().filter(row => !q || librarySearchKey(row.name).includes(q));
 }
 
-/* Výsledok filtrovania. Vymenený cvik sa neponúka, ak už v pláne je –
-   dva rovnaké cviky v jednom tréningu by si mohli zameniť značky sérií. */
-function libraryResults() {
-  const equip = availableEquipment();
-  let list = libraryAll();
-  if (libLocation) list = list.filter((e) => e.locations.includes(libLocation));
-  /* Doma/vonku sa NIKDY nepredpokladá vybavenie: bez zvoleného vybavenia
-     sa ponúknu len cviky bez náčinia. */
-  const effectiveEquip = ((libLocation === 'home' || libLocation === 'outdoor') && (!Array.isArray(equip) || !equip.length))
-    ? ['none'] : equip;
-  list = list.filter((e) => equipmentSatisfied(e, effectiveEquip));
-  if (libDifficulty) list = list.filter((e) => e.difficulty === libDifficulty);
-  if (libPattern) list = list.filter((e) => e.pattern === libPattern);
-  if (libCategory) list = list.filter((e) => e.category === libCategory);
-  const q = libQuery.trim().toLowerCase();
-  if (q) list = list.filter((e) => librarySearchText(e).indexOf(q) >= 0);
-  if (libMuscle === 'fullBody') {
-    list = fullBodySpread(list);
-  } else if (libMuscle) {
-    const matches = muscle => muscle === libMuscle || (libMuscle === 'legs' && LEG_DETAIL_CODES.includes(muscle));
-    const primary = list.filter(e => matches(e.primary));
-    const secondary = list.filter(e => !matches(e.primary) && e.secondary.some(matches));
+function libraryMuscleMatches(muscle) {
+  return muscle === libFacets.muscle || (libFacets.muscle === 'legs' && LEG_DETAIL_CODES.includes(muscle));
+}
+
+function libraryResults(excluded, q = librarySearchKey(libQuery)) {
+  const equip = libSkipEquipment ? null : availableEquipment();
+  const { location, muscle, difficulty, pattern, category } = libFacets;
+  const effective = !equip && (location === 'home' || location === 'outdoor') ? ['none'] : equip;
+  let list = libraryAll().filter(e => (!excluded || !excluded.has(e.id))
+    && (!location || e.locations.includes(location))
+    && (!effective || equipmentSatisfied(e, effective))
+    && (!difficulty || e.difficulty === difficulty) && (!pattern || e.pattern === pattern)
+    && (!category || e.category === category) && (!q || librarySearchText(e).includes(q)));
+  if (muscle === 'fullBody') return fullBodySpread(list);
+  if (muscle) {
+    const primary = [], secondary = [];
+    for (const entry of list) {
+      if (libraryMuscleMatches(entry.primary)) primary.push(entry);
+      else if (entry.secondary.some(libraryMuscleMatches)) secondary.push(entry);
+    }
     list = primary.concat(secondary);
   }
   return list;
@@ -29466,111 +29764,135 @@ function buildChangeExerciseButton(info, ex) {
   return button;
 }
 
-function renderChangePicker(root) {
-  const plan = currentPlan();
-  const current = libraryTarget?.ex;
-  if (!plan || !current) return;
-  const excluded = new Set(exerciseSlots(plan).map(info => builtinExerciseId(chainCurrentEx(info))));
-  for (const ex of plan.exercises) excluded.add(builtinExerciseId(ex));
-  const query = changeQuery.trim().toLowerCase();
-  const fits = m => m === changeMuscle || (changeMuscle === 'legs' && LEG_DETAIL_CODES.includes(m));
-  const list = libraryAll().filter(e => !excluded.has(e.id) && (!query || librarySearchText(e).includes(query))
-    && (!changeMuscle || fits(e.primary)));
-  const row = (e) => '<button type="button" class="lib-row" data-exercise-id="' + escAttr(e.id) + '"><span class="lib-row-main"><span class="lib-row-name">'
-    + esc(t('exercise.' + e.id)) + '</span><span class="lib-row-meta">' + esc(equipmentLabelOf(e)) + '</span></span></button>';
-  const control = '<label class="change-filter"><span>' + esc(t('exercise.primary')) + '</span><select id="change-muscle" class="modal-input">'
-    + ['', ...MUSCLE_CODES].map(m => '<option value="' + m + '"' + (m === changeMuscle ? ' selected' : '') + '>'
-      + esc(m ? t('muscle.' + m) : t('library.filterAll')) + '</option>').join('') + '</select></label>';
-  const recent = [];
-  const shown = new Set();
-  if (!query && !changeMuscle && list.length) {
-    const eligible = new Map(list.map(e => [e.id, e]));
-    for (let i = state.history.length - 1; i >= 0 && recent.length < 5; i--) {
-      for (const entry of (state.history[i].exercises || [])) {
-        if (!(entry.setsDone > 0) && !cleanHistoryDrops(entry) && !cleanHistoryWarmups(entry)?.length) continue;
-        const e = eligible.get(entry.exId);
-        if (!e || shown.has(e.id)) continue;
-        shown.add(e.id); recent.push(e);
-        if (recent.length === 5) break;
-      }
+function libraryActiveFilters() {
+  const active = [];
+  for (const [group, value] of Object.entries(libFacets)) {
+    if (value) active.push([group, t(LIB_FACET_OPTIONS[group][1] + value)]);
+  }
+  if (!libSkipEquipment && availableEquipment()) active.push(['equipment', t('library.myEquipment')]);
+  return active;
+}
+
+function renderLibraryFilters() {
+  const equip = availableEquipment();
+  const groups = Object.entries(LIB_FACET_OPTIONS).map(([group, [options, prefix, label]]) =>
+    '<h4 class="sheet-label">' + esc(t(label)) + '</h4>' + chipRow(group,
+      [{ v: '', l: t('library.filterAll') }, ...options.map(code => ({ v: code, l: t(prefix + code) }))], libFacets[group]));
+  const on = equip && !libSkipEquipment;
+  groups.splice(2, 0,
+    '<h4 class="sheet-label">' + esc(t('library.myEquipment')) + '</h4>'
+    + '<div class="metric-chips"><button type="button" class="metric-chip' + (on ? ' active' : '')
+    + '" data-lib-action="equipment" aria-pressed="' + Boolean(on) + '"' + (equip ? '' : ' disabled') + '>'
+    + esc(t('library.useEquipment')) + '</button></div>'
+    + chipRow('equip', EQUIPMENT_CODES.map(code => ({ v: code, l: t('equip.' + code) })), equip || [],
+      { noneExclusive: !!equip?.includes('none') })
+    + '<div class="metric-chips"><button type="button" class="metric-chip' + (homeGymSelected() ? ' active' : '')
+    + '" data-lib-action="homegym" aria-pressed="' + homeGymSelected() + '">'
+    + esc(t('library.fullHomeGym')) + '</button></div>'
+    + '<p class="sheet-note">' + esc(t('library.equipmentHint')) + '</p>'
+    + (equip ? '' : '<p class="sheet-note">' + esc(t('library.equipmentUnset')) + '</p>'));
+  return groups.join('');
+}
+
+function libraryRecentRows(eligible) {
+  const recent = new Set();
+  for (let i = state.history.length - 1; i >= 0; i--) {
+    for (const entry of state.history[i].exercises || []) {
+      const id = entry.exId || entry.customId || exerciseRowIdentity(entry);
+      if (!eligible.has(id) || (!(entry.setsDone > 0) && !cleanHistoryDrops(entry) && !cleanHistoryWarmups(entry)?.length)) continue;
+      recent.add(id);
+      if (recent.size === 5) return recent;
     }
   }
-  root.innerHTML = '<p class="sheet-note">' + esc(t('exercise.changeFrom', { name: exerciseDisplayName(current) })) + '</p>' + control
-    + (recent.length ? '<h4 class="sheet-label">' + esc(t('exercise.changeRecent')) + '</h4><div class="lib-list">' + recent.map(row).join('') + '</div>' : '')
-    + (list.length ? '<div class="lib-list change-results">' + list.filter(e => !shown.has(e.id)).map(row).join('') + '</div>' : '<p class="empty-state">' + esc(t('library.empty')) + '</p>');
-  root.querySelector('#change-muscle').addEventListener('change', (event) => {
-    changeMuscle = event.target.value;
-    renderChangePicker(root);
-    restoreSheetFocus(root.querySelector('#change-muscle'));
-  });
+  return recent;
+}
+
+function libraryOwnRow(row) {
+  const tag = row.type === 'cardio' ? t('library.customCardio') : (row.muscle ? muscleLabel(row.muscle) : t('library.customStrength'));
+  return '<button type="button" class="lib-row lib-row-own" data-exercise-id="' + escAttr(row.id) + '"'
+    + (row.type === 'cardio' ? ' data-library-cardio' : '') + '><span class="lib-row-main"><span class="lib-row-name">'
+    + esc(row.name) + '</span><span class="lib-row-meta">' + esc(tag) + '</span></span></button>';
 }
 
 function renderLibrary() {
-  const root = document.getElementById('library-body');
-  if (!root) return;
-  if (libraryMode === 'replace') { renderChangePicker(root); return; }
-  const results = libraryResults();
-  const q = libQuery.trim().toLowerCase();
-  const custom = customExercisesMatching(q);
-  const equip = availableEquipment();
+  const el = id => document.getElementById(id);
+  const root = el('library-body');
+  const isList = libView === 'list', isFilters = libView === 'filters';
+  const replacing = libraryMode === 'replace', editing = !replacing && libraryMode !== 'add' && libraryContext() === 'editor';
+  const title = el('library-title');
+  title.dataset.i18n = isFilters ? 'library.filters' : !isList ? 'library.createCustom'
+    : replacing ? 'exercise.change' : editing ? 'library.planTitle' : libraryMode === 'add' ? 'quick.addToCurrent' : 'library.title';
+  title.textContent = t(title.dataset.i18n);
+  el('btn-library-back').hidden = isList;
+  el('lib-search').parentElement.hidden = !isList;
+  el('lib-toolbar').hidden = !isList;
+  el('lib-filter-footer').hidden = !isFilters;
+  el('lib-create-panel').hidden = isList || isFilters;
+  root.hidden = !isList && !isFilters;
+  const active = libraryActiveFilters();
+  el('lib-active').hidden = !isList || !active.length;
+  if (!isList && !isFilters) return;
+  const q = librarySearchKey(libQuery);
+  const plan = replacing ? currentPlan() : null;
+  let excluded;
+  if (plan) {
+    excluded = new Set(plan.exercises.map(exerciseRowIdentity));
+    for (const slot of exerciseSlots(plan)) excluded.add(exerciseRowIdentity(chainCurrentEx(slot)));
+  }
+  const entries = libraryResults(excluded, q);
+  const own = customExercisesMatching(q).filter(row => (!excluded || !excluded.has(row.identity))
+    && (!libFacets.muscle || libFacets.muscle !== 'fullBody' && libraryMuscleMatches(row.muscle))
+    && !libFacets.location && !libFacets.difficulty && !libFacets.pattern && !libFacets.category);
+  if (!replacing && !editing && !libFacets.muscle && !libFacets.location && !libFacets.difficulty && !libFacets.pattern && !libFacets.category) {
+    for (const entry of savedCustomActivities()) {
+      if (entry.type === 'cardio' && (!q || librarySearchKey(entry.name).includes(q))) own.push(entry);
+    }
+  }
+  const n = entries.length + own.length;
+  if (isFilters) {
+    root.innerHTML = renderLibraryFilters();
+    el('btn-library-results').textContent = t('library.showResults', { n });
+    el('lib-filter-footer').querySelector('[data-lib-action="reset"]').disabled = !active.some(([group]) => group !== 'equipment');
+    return;
+  }
+  document.getElementById('modal-library').toggleAttribute('data-query', !!q);
+  const hasFacets = active.some(([group]) => group !== 'equipment');
+  el('lib-clear').hidden = !hasFacets;
+  const badge = el('lib-filter-count');
+  badge.hidden = !active.length;
+  badge.textContent = active.length;
+  el('lib-active-chips').innerHTML = active.map(([group, label]) => group === 'equipment'
+    ? '<button type="button" class="metric-chip active" data-lib-action="filters">' + esc(label) + '</button>'
+    : '<button type="button" class="metric-chip active" data-lib-action="remove" data-facet="'
+      + group + '" aria-label="' + escAttr(t('library.removeFilter', { name: label })) + '">' + esc(label) + ' ×</button>').join('');
+
+  const context = replacing && libraryTarget?.ex ? t('exercise.changeFrom', { name: exerciseDisplayName(libraryTarget.ex) })
+    : libraryMode === 'add' ? t('quick.addHint') : '';
   const h = [];
-
-  if (libraryMode === 'add') h.push('<p class="sheet-note">' + esc(t('quick.addHint')) + '</p>');
-
-  h.push('<p class="sheet-label">' + esc(t('library.discoverTitle')) + '</p>');
-  h.push(chipRow('muscle', [{ v: '', l: t('library.filterAll') }]
-    .concat(MUSCLE_CODES.map((c) => ({ v: c, l: t('muscle.' + c) })))
-    .concat([{ v: 'fullBody', l: t('muscle.fullBody') }]), libMuscle || ''));
-
-  h.push('<p class="sheet-label">' + esc(t('library.whereTitle')) + '</p>');
-  h.push(chipRow('location', [{ v: '', l: t('library.filterAll') }]
-    .concat(LOCATION_CODES.map((c) => ({ v: c, l: t('loc.' + c) }))), libLocation || ''));
-
-  /* Vybavenie používateľa je ULOŽENÁ voľba, nie dočasný filter – preto má vlastnú sekciu. */
-  h.push('<p class="sheet-label">' + esc(t('library.myEquipment')) + '</p>');
-  h.push(chipRow('equip', EQUIPMENT_CODES.map((c) => ({ v: c, l: t('equip.' + c) })), equip || [],
-    { noneExclusive: !!(equip && equip.indexOf('none') >= 0) }));
-  h.push('<div class="metric-chips"><button type="button" class="metric-chip'
-    + (homeGymSelected() ? ' active' : '') + '" data-lib-action="homegym" aria-pressed="'
-    + (homeGymSelected() ? 'true' : 'false') + '">' + esc(t('library.fullHomeGym')) + '</button></div>');
-  h.push('<p class="sheet-note">' + esc(t('library.equipmentHint')) + '</p>');
-  if (!equip) h.push('<p class="sheet-note">' + esc(t('library.equipmentUnset')) + '</p>');
-
-  h.push('<button type="button" class="btn btn-secondary btn-block" data-lib-action="togglefilters" aria-expanded="'
-    + (libFiltersOpen ? 'true' : 'false') + '">' + esc(t('library.filters')) + '</button>');
-  if (libFiltersOpen) {
-    h.push('<div class="lib-filters">');
-    h.push('<p class="sheet-label">' + esc(t('library.filterDifficulty')) + '</p>');
-    h.push(chipRow('difficulty', [{ v: '', l: t('library.filterAll') }]
-      .concat(DIFFICULTY_CODES.map((c) => ({ v: c, l: t('diff.' + c) }))), libDifficulty || ''));
-    h.push('<p class="sheet-label">' + esc(t('library.filterPattern')) + '</p>');
-    h.push(chipRow('pattern', [{ v: '', l: t('library.filterAll') }]
-      .concat(PATTERN_CODES.map((c) => ({ v: c, l: t('pattern.' + c) }))), libPattern || ''));
-    h.push('<p class="sheet-label">' + esc(t('library.filterCategory')) + '</p>');
-    h.push(chipRow('category', [{ v: '', l: t('library.filterAll') }]
-      .concat(CATEGORY_CODES.map((c) => ({ v: c, l: t('cat.' + c) }))), libCategory || ''));
-    h.push('</div>');
-  }
-
-  h.push('<p class="sheet-label">' + esc(t('library.results', { n: results.length })) + '</p>');
-  if (libMuscle === 'fullBody') h.push('<p class="sheet-note">' + esc(t('library.fullBodyHint')) + '</p>');
-
-  /* Žiadny výsledok z knižnice = vždy jasný prázdny stav, aj keď používateľ
-     má vlastné cviky, ktoré sa práve našli (tie sa zobrazia pod ním). */
-  if (!results.length) {
-    h.push('<p class="empty-state">' + esc(t('library.empty')) + '</p>');
-    h.push('<p class="sheet-note">' + esc(t('library.emptyHint')) + '</p>');
+  if (context) h.push('<p class="sheet-note lib-context">' + esc(context) + '</p>');
+  if (libNotice) h.push('<p class="sheet-note" role="status">' + esc(t(libNotice)) + '</p>');
+  if (!n) {
+    h.push('<div class="lib-empty"><p class="empty-state" role="status">' + esc(q ? t('library.noSearch', { term: libQuery.trim() }) : t('library.empty')) + '</p>'
+      + '<button type="button" class="btn btn-primary" data-lib-action="create">' + esc(t('library.createCustom')) + '</button>'
+      + (hasFacets ? ' <button type="button" class="btn btn-secondary" data-lib-action="reset">' + esc(t('library.reset')) + '</button>' : '')
+      + (active.some(([group]) => group === 'equipment')
+        ? ' <button type="button" class="btn btn-secondary" data-lib-action="equipment">' + esc(t('library.allEquipment')) + '</button>' : '') + '</div>');
   } else {
-    h.push('<div class="lib-list">' + results.map(libraryRowHtml).join('') + '</div>');
+    h.push('<p class="sheet-note lib-result-count">' + esc(t('library.results', { n })) + '</p>');
+    let recent;
+    if (replacing && !q && !hasFacets) {
+      const eligible = new Map(entries.map(entry => [entry.id, entry]));
+      for (const row of own) eligible.set(row.identity, row);
+      recent = libraryRecentRows(eligible);
+      if (recent.size) h.push('<h4 class="sheet-label">' + esc(t('exercise.changeRecent')) + '</h4><div class="lib-list">'
+        + [...recent].map(id => { const row = eligible.get(id); return row.identity ? libraryOwnRow(row) : libraryRowHtml(row); }).join('') + '</div>');
+    }
+    h.push('<div class="lib-list">'
+      + own.filter(row => !recent?.has(row.identity)).map(libraryOwnRow).join('')
+      + entries.filter(entry => !recent?.has(entry.id)).map(libraryRowHtml).join('')
+      + '</div>');
+    if (libFacets.muscle === 'fullBody') h.push('<p class="sheet-note">' + esc(t('library.fullBodyHint')) + '</p>');
   }
-  if (custom.length) {
-    h.push('<p class="sheet-label">' + esc(t('library.myOwn')) + '</p>');
-    h.push('<div class="lib-list">' + custom.map((c) => '<button type="button" class="lib-row lib-row-own" data-exercise-id="c:' + escAttr(c.name) + '">'
-      + '<span class="lib-row-main"><span class="lib-row-name">' + esc(c.name) + '</span>'
-      + '<span class="lib-row-meta">' + esc(t('exercise.notInLibrary')) + '</span></span></button>').join('') + '</div>');
-  }
-  h.push('<button type="button" class="btn btn-secondary btn-block" data-lib-action="reset">'
-    + esc(t('library.reset')) + '</button>');
   root.innerHTML = h.join('');
 }
 
@@ -29581,19 +29903,20 @@ function libraryContext() {
 
 function openLibrary(mode, target) {
   libraryMode = mode === 'replace' || mode === 'add' ? mode : 'browse';
-  libraryTarget = target || null;
-  libFiltersOpen = false;
-  const search = document.getElementById('lib-search');
-  const changing = libraryMode === 'replace';
+  libraryTarget = { ...target, opener: target?.opener || document.activeElement, sessionId: getSession()?.id };
+  libView = 'list';
+  resetLibraryFilters();
+  libSkipEquipment = false;
+  libNotice = '';
+  if (libraryMode === 'browse' && libraryContext() === 'editor') libFacets.location = getPlan(editingPlan)?.location || '';
+  libQuery = '';
+  document.getElementById('lib-search').value = '';
   const modal = document.getElementById('modal-library');
-  if (changing) { changeQuery = ''; changeMuscle = ''; }
-  search.value = changing ? changeQuery : libQuery;
-  const title = document.getElementById('library-title');
-  title.dataset.i18n = changing ? 'exercise.change' : 'library.title';
-  title.textContent = t(title.dataset.i18n);
   modal.hidden = false;
-  if (changing) restoreSheetFocus(document.getElementById('btn-library-close'));
+  sizeLibraryToViewport();
+  restoreSheetFocus(document.getElementById('btn-library-close'));
   renderLibrary();
+  document.getElementById('library-body').scrollTop = 0;
   refreshUpdateBanner();
 }
 
@@ -29615,25 +29938,131 @@ function closeLibrary() {
   refreshUpdateBanner();
 }
 
-function handleLibraryChip(group, value) {
-  if (group === 'equip') { toggleEquipment(value); return; }
-  if (group === 'muscle') libMuscle = value || null;
-  else if (group === 'location') libLocation = value || null;
-  else if (group === 'difficulty') libDifficulty = value || null;
-  else if (group === 'pattern') libPattern = value || null;
-  else if (group === 'category') libCategory = value || null;
-  renderLibrary();
+function librarySessionChanged() {
+  return (libraryMode === 'add' || libraryMode === 'replace') && libraryTarget?.sessionId !== getSession()?.id;
 }
 
-function handleLibraryAction(action) {
-  if (action === 'togglefilters') { libFiltersOpen = !libFiltersOpen; renderLibrary(); return; }
-  if (action === 'reset') { resetLibraryFilters(); renderLibrary(); return; }
-  if (action === 'homegym') { toggleHomeGym(); renderLibrary(); return; }
+function stepBackLibrary() {
+  if (libView === 'list') { closeLibrary(); return 'closed'; }
+  document.getElementById('btn-library-back').click();
+  return 'view';
+}
+
+function sizeLibraryToViewport() {
+  const modal = document.getElementById('modal-library');
+  const viewport = window.visualViewport;
+  if (modal.hidden) return;
+  const mobile = window.innerWidth < 700;
+  const reduced = mobile && viewport && viewport.scale === 1 && viewport.height < window.innerHeight - 1;
+  modal.toggleAttribute('data-compact', mobile && (reduced || window.innerHeight < 420));
+  if (reduced) {
+    modal.style.setProperty('--lib-vh', `${viewport.height}px`);
+    modal.style.setProperty('--lib-vtop', `${viewport.offsetTop}px`);
+  } else {
+    modal.style.removeProperty('--lib-vh');
+    modal.style.removeProperty('--lib-vtop');
+  }
+}
+
+function handleLibraryChip(group, value) {
+  if (group === 'equip') {
+    libSkipEquipment = false;
+    toggleEquipment(value);
+  } else if (Object.hasOwn(libFacets, group)) {
+    libFacets[group] = value;
+    renderLibrary();
+  }
+  restoreSheetFocus(document.querySelector('#library-body [data-chip-group="' + CSS.escape(group)
+    + '"][data-chip-value="' + CSS.escape(value) + '"]'));
+}
+
+function showLibraryView(view, focusId) {
+  libView = view;
+  renderLibrary();
+  document.getElementById('library-body').scrollTop = 0;
+  restoreSheetFocus(document.getElementById(focusId));
+}
+
+function syncLibraryCreateType() {
+  const strength = document.getElementById('lib-custom-type').value === 'strength';
+  document.getElementById('lib-custom-muscle-field').hidden = !strength;
+  document.getElementById('lib-custom-muscle').disabled = !strength;
+  document.getElementById('lib-custom-error').hidden = true;
+  document.getElementById('lib-custom-cardio-note').hidden = strength
+    || (libraryMode !== 'replace' && !(libraryMode === 'browse' && libraryContext() === 'editor'));
+}
+
+function handleLibraryAction(action, button) {
+  if (action === 'list') {
+    showLibraryView('list', libView === 'filters' ? 'btn-library-filters' : 'btn-library-create');
+  } else if (action === 'filters') {
+    showLibraryView('filters', 'btn-library-back');
+  } else if (action === 'create') {
+    document.getElementById('lib-custom-name').value = libQuery.trim();
+    document.getElementById('lib-custom-type').value = 'strength';
+    const muscle = document.getElementById('lib-custom-muscle');
+    muscle.innerHTML = '<option value="">' + esc(t('library.customMuscle')) + '</option>'
+      + [...MUSCLE_CODES, 'other'].map(code => '<option value="' + code + '">' + esc(muscleLabel(code)) + '</option>').join('');
+    syncLibraryCreateType();
+    showLibraryView('create', 'lib-custom-name');
+  } else if (action === 'reset' || action === 'remove') {
+    if (action === 'reset') resetLibraryFilters();
+    else libFacets[button.dataset.facet] = '';
+    renderLibrary();
+    if (libView === 'list') {
+      document.getElementById('library-body').scrollTop = 0;
+      restoreSheetFocus(document.getElementById('btn-library-filters'));
+    }
+  } else if (action === 'equipment') {
+    libSkipEquipment = !libSkipEquipment;
+    renderLibrary();
+    restoreSheetFocus(libView === 'list' ? document.getElementById('btn-library-filters')
+      : document.querySelector('#library-body [data-lib-action="equipment"]'));
+  } else if (action === 'homegym') {
+    libSkipEquipment = false;
+    toggleHomeGym();
+    restoreSheetFocus(document.querySelector('#library-body [data-lib-action="homegym"]'));
+  }
+}
+
+function saveLibraryCustom(event) {
+  event.preventDefault();
+  const name = document.getElementById('lib-custom-name');
+  const type = document.getElementById('lib-custom-type').value;
+  const { activity, error } = registerCustomActivity(name.value, type, document.getElementById('lib-custom-muscle').value);
+  if (!activity) {
+    const feedback = document.getElementById('lib-custom-error');
+    feedback.textContent = t(error);
+    feedback.hidden = false;
+    return;
+  }
+  const editor = libraryMode === 'browse' && libraryContext() === 'editor';
+  if (type === 'cardio' && (libraryMode === 'replace' || editor)) {
+    libNotice = 'library.customCardioSaved';
+    showLibraryView('list', 'btn-library-create');
+    return;
+  }
+  libQuery = activity.name;
+  document.getElementById('lib-search').value = libQuery;
+  resetLibraryFilters();
+  if (librarySessionChanged()) {
+    libNotice = 'library.workoutChanged';
+    showLibraryView('list', 'btn-library-create');
+    return;
+  }
+  if (type === 'strength' && libraryMode === 'add' && addExerciseToSession(activity.id)) return;
+  if (type === 'strength' && editor && addLibraryExerciseToDraft(activity.id)) { closeLibrary(); return; }
+  libNotice = type === 'strength' && libraryMode === 'add' ? 'library.savedWorkoutFull'
+    : type === 'strength' && editor ? 'exercise.inPlanAlready' : '';
+  showLibraryView('list', 'btn-library-create');
+  if (type === 'cardio' && libraryMode === 'add') openLibraryCardio(activity);
+  else if (libraryMode === 'replace') pickReplacement(activity.id);
 }
 
 function openExerciseSheet(id, ctx) {
   exerciseSheetId = id || null;
   exerciseSheetCtx = ctx || 'browse';
+  exerciseSheetSessionId = getSession()?.id;
   document.getElementById('modal-exercise').hidden = false;
   renderExerciseSheet();
   refreshUpdateBanner();
@@ -29675,16 +30104,27 @@ function renderExerciseSheet() {
   if (!body || !title) return;
   releasePersonalObjectUrls();
   const entry = libraryEntry(exerciseSheetId);
+  const customRes = entry ? null : libraryStrengthExercise(exerciseSheetId);
 
-  /* Vlastný (používateľom vytvorený) cvik: ukážeme jeho názov a vlastné médiá. */
-  if (!entry && isCustomSheetId(exerciseSheetId)) {
-    title.textContent = customNameFromKey(exerciseSheetId);
+  /* Vlastný (používateľom vytvorený alebo uložený) cvik: ukážeme jeho názov a vlastné médiá. */
+  if (!entry && (customRes || isCustomSheetId(exerciseSheetId))) {
+    const customName = customRes ? customRes.name : customNameFromKey(exerciseSheetId);
+    title.textContent = customName;
     const ch = [];
     ch.push(sessionSheetActionsHtml());   // hneď hore, aby nebolo schované pod médiami
-    ch.push(progressLinkHtml(exerciseIdentity({ name: customNameFromKey(exerciseSheetId) }), customNameFromKey(exerciseSheetId)));
+    ch.push(progressLinkHtml(customRes?.identity || exerciseIdentity({ name: customName }), customName));
     ch.push(mediaGalleryHtml());
+    if (customRes && customRes.muscles) {
+      ch.push('<div class="meta-grid">' + metaRow(t('exercise.primary'), muscleLabel(customRes.muscles.primary)) + '</div>');
+    }
     ch.push('<p class="sheet-note">' + esc(t('exercise.notInLibrary')) + '</p>');
     ch.push('<p class="sheet-note">' + esc(t('exercise.disclaimer')) + '</p>');
+    if (exerciseSheetCtx === 'editor' && customRes) {
+      const already = Array.isArray(editDraft) && editDraft.some((d) => exerciseRowIdentity(d) === customRes.identity);
+      ch.push('<button type="button" class="btn btn-primary btn-block" data-sheet-action="add"'
+        + (already ? ' disabled' : '') + '>'
+        + esc(t(already ? 'exercise.inPlanAlready' : 'exercise.addToPlan')) + '</button>');
+    }
     ch.push(mediaPersonalSectionHtml());
     body.innerHTML = ch.join('');
     mountMediaGallery();
@@ -29719,7 +30159,7 @@ function renderExerciseSheet() {
   h.push('<h4 class="sheet-label">' + esc(t('exercise.mistakesTitle')) + '</h4>');
   h.push('<p class="sheet-text">' + esc(t('exercise.' + entry.id + '.mistakes')) + '</p>');
 
-  const alts = alternativesFor(entry.id, { equipment: availableEquipment(), location: libLocation || null });
+  const alts = alternativesFor(entry.id, { equipment: availableEquipment(), location: libFacets.location || null });
   h.push('<h4 class="sheet-label">' + esc(t('exercise.alternativesTitle')) + '</h4>');
   h.push(alts.length
     ? '<div class="alt-list">' + alts.map(altRowHtml).join('') + '</div>'
@@ -30037,7 +30477,16 @@ function isCustomSheetId(id) { return !!id && String(id).indexOf('c:') === 0; }
 function customNameFromKey(id) { return isCustomSheetId(id) ? String(id).slice(2) : String(id || ''); }
 function sheetExerciseName() {
   const entry = libraryEntry(exerciseSheetId);
-  return entry ? t('exercise.' + entry.id) : customNameFromKey(exerciseSheetId);
+  return entry ? t('exercise.' + entry.id) : libraryStrengthExercise(exerciseSheetId)?.name || customNameFromKey(exerciseSheetId);
+}
+
+/* Jednoznačný vlastný cvik používa existujúci kľúč galérie aj pri výbere cez cx-id. */
+function sheetMediaKey() {
+  const id = exerciseSheetId;
+  if (!id?.startsWith('cx-')) return id;
+  const res = libraryStrengthExercise(id);
+  if (!res || customExerciseNameMatch(res.name).ambiguous) return id;
+  return 'c:' + (res.row ? String(res.row.name).trim() : res.name);
 }
 function personalMediaFor(exerciseId) { return personalMediaMeta.get(exerciseId) || []; }
 function mediaKindOf(type) {
@@ -30134,7 +30583,7 @@ function galleryItemsForSheet() {
   const id = exerciseSheetId;
   if (!id) return [];
   const out = [];
-  personalMediaFor(id).forEach((m) => {
+  personalMediaFor(sheetMediaKey()).forEach((m) => {
     out.push({
       personal: true, id: m.id, kind: m.kind, video: m.kind === 'video',
       caption: 'media.myDemo', credit: null, name: m.name || '',
@@ -30291,9 +30740,10 @@ async function replacePersonalMedia(key, id, file) {
 }
 
 function confirmDeletePersonal(id) {
-  const m = personalMediaFor(exerciseSheetId).find((x) => x.id === id);
+  const key = sheetMediaKey();
+  const m = personalMediaFor(key).find((x) => x.id === id);
   if (!m) return;
-  showGeneric(t('media.deleteTitle'), t('media.deleteMedia'), () => { deletePersonalMedia(exerciseSheetId, id); }, esc(t('media.deleteConfirm')));
+  showGeneric(t('media.deleteTitle'), t('media.deleteMedia'), () => { deletePersonalMedia(key, id); }, esc(t('media.deleteConfirm')));
 }
 
 async function deletePersonalMedia(key, id) {
@@ -30317,7 +30767,7 @@ async function onMediaFilesSelected(e) {
   const replaceId = pendingMediaReplaceId;
   pendingMediaReplaceId = null;
   if (!files.length) return;                 // zrušený výber = nič sa nedeje
-  const key = exerciseSheetId;
+  const key = sheetMediaKey();
   if (!key) return;
   if (!mediaDb) { showMediaStatus('media.errStorage'); return; }
 
@@ -30418,16 +30868,118 @@ function replaceBlockedByHalfPair(info) {
   return true;
 }
 
+/* ---------- Silové cviky z knižnice: jeden resolver pre zabudované, uložené a staré vlastné výbery ----------
+   Token: id zabudovaného cviku | 'c:<názov>' (starý vlastný, kľúč médií a progresu zostáva) | 'cx-…' (uložená
+   aktivita alebo nejednoznačný starý riadok plánu podľa identity). Nejednoznačné 'c:<názov>' vráti null. */
+function savedStrengthActivities() {
+  return savedCustomActivities().filter((a) => a.type === 'strength');
+}
+
+function planRowByIdentity(identity) {
+  for (const plan of Object.values(state.plans || {})) {
+    if (!plan || !Array.isArray(plan.exercises)) continue;
+    const row = plan.exercises.find((r) => r && !builtinExerciseId(r) && exerciseRowIdentity(r) === identity);
+    if (row) return row;
+  }
+  return null;
+}
+
+function libraryStrengthExercise(id) {
+  if (!id) return null;
+  const token = String(id);
+  const entry = libraryEntry(token);
+  if (entry) {
+    return {
+      token, kind: 'builtin', entry, row: null, explicitId: entry.id, identity: entry.id,
+      name: (I18N.en && I18N.en['exercise.' + entry.id]) || entry.id,
+      muscles: { primary: entry.primary, secondary: entry.secondary.slice() },
+    };
+  }
+  const make = (kind, name, row, saved) => ({
+    token, kind, entry: null, row, name,
+    explicitId: saved ? saved.id : row ? exerciseRowIdentity(row) : null,
+    identity: saved ? saved.id : row ? exerciseRowIdentity(row) : exerciseIdentity({ name }),
+    muscles: (row && assignedExerciseMuscles(row)) || cleanExerciseMuscles(saved?.muscle ? { primary: saved.muscle, secondary: [] } : null),
+  });
+  if (token.indexOf('cx-') === 0) {
+    const saved = savedStrengthActivities().find((a) => a.id === token) || null;
+    const row = planRowByIdentity(token);
+    if (saved) return make('saved', saved.name, row, saved);
+    return row ? make('legacy', String(row.name == null ? '' : row.name).trim(), row, null) : null;
+  }
+  if (!isCustomSheetId(token)) return null;
+  const name = customNameFromKey(token).trim();
+  if (!name) return null;
+  const match = customExerciseNameMatch(name);
+  if (match.ambiguous) return null;
+  const saved = savedStrengthActivities();
+  if (match.row) {
+    const rowId = exerciseRowIdentity(match.row);
+    return make('legacy', name, match.row, saved.find((a) => a.id === rowId) || null);
+  }
+  const fold = customActivityFold(name);
+  const hit = saved.find((a) => customActivityFold(a.name) === fold);
+  return hit ? make('saved', hit.name, null, hit) : make('legacy', name, null, null);
+}
+
+function libraryStrengthLabel(res) {
+  return res.entry ? t('exercise.' + res.entry.id) : res.name;
+}
+
+/* Vlastné silové cviky ponúkané v knižnici: riadky z aktívnych plánov + uložené aktivity, raz podľa identity. */
+function libraryCustomStrengthRows() {
+  const saved = savedStrengthActivities();
+  const out = [];
+  const seen = new Set();
+  for (const planId of activePlanIds()) {
+    const plan = getPlan(planId);
+    if (!plan || !Array.isArray(plan.exercises)) continue;
+    for (const ex of plan.exercises) {
+      if (!ex || builtinExerciseId(ex)) continue;
+      const name = String(ex.name == null ? '' : ex.name).trim();
+      const identity = name ? exerciseRowIdentity(ex) : null;
+      if (!identity || seen.has(identity)) continue;
+      seen.add(identity);
+      const hit = saved.find((a) => a.id === identity);
+      const own = cleanExerciseMuscles(ex.muscles);
+      out.push({
+        id: hit || customExerciseNameMatch(name).ambiguous ? identity : 'c:' + name,
+        name, identity,
+        muscle: (own && own.primary) || (hit && hit.muscle) || muscleProfile(ex).primary,
+      });
+    }
+  }
+  for (const a of saved) {
+    if (seen.has(a.id)) continue;
+    seen.add(a.id);
+    out.push({ id: a.id, name: a.name, muscle: a.muscle || 'other', identity: a.id });
+  }
+  return out;
+}
+
+/* Cvik sa smie vymeniť len za iný ako ten, čo už v pláne alebo v aktuálnom slote je (podľa identity). */
+function isLibraryReplacementEligible(id, plan) {
+  const res = libraryStrengthExercise(id);
+  if (!res || (res.entry && res.entry.retired)) return false;
+  const p = plan || currentPlan();
+  if (!p) return false;
+  const used = new Set();
+  for (const info of exerciseSlots(p)) used.add(exerciseRowIdentity(chainCurrentEx(info)));
+  for (const ex of p.exercises) used.add(exerciseRowIdentity(ex));
+  return !used.has(res.identity);
+}
+
 /* ---------- Aplikuje náhradu: zapíše sa IBA do session, plán používateľa zostáva nedotknutý. ---------- */
 function applySubstitution(entryId) {
   const target = libraryTarget;
-  const entry = libraryEntry(entryId);
-  if (!target || !entry) return;
+  const res = libraryStrengthExercise(entryId);
+  if (!target || !res || librarySessionChanged()) return;
   const plan = currentPlan();
   if (!plan) return;
   const info = exerciseSlots(plan).find((s) => s.slot === target.slot);
   if (!info) return;
   if (replaceBlockedByHalfPair(info)) return;
+  if (!isLibraryReplacementEligible(entryId, plan)) return;
   const sess = getSession();
   if (!sess) return;
 
@@ -30436,14 +30988,15 @@ function applySubstitution(entryId) {
   const existing = substitutionSteps(info.slot);
   const currentEx = existing.length ? existing[existing.length - 1].ex : info.ex;
   const next = {
-    id: entry.id,
-    name: (I18N.en && I18N.en['exercise.' + entry.id]) || entry.id,
+    name: res.name,
     sets: currentEx.sets,
     reps: currentEx.reps,
     weight: currentEx.weight,
     plannedFailureSets: cleanFailureSets(currentEx.plannedFailureSets, currentEx.sets),
     sessionKey: 'sub_' + uid(),
   };
+  if (res.explicitId) next.id = res.explicitId;
+  if (!res.entry && res.muscles) next.muscles = { primary: res.muscles.primary, secondary: res.muscles.secondary.slice() };
   /* Jednostranný cvik zostáva jednostranný – tvar tréningu sa výmenou nemení. */
   if (currentEx.unilateral === true) {
     next.unilateral = true;
@@ -30468,8 +31021,12 @@ function applySubstitution(entryId) {
 function pickReplacement(entryId) {
   const target = libraryTarget;
   const plan = currentPlan();
-  const entry = libraryEntry(entryId);
-  if (!target || !plan || !entry) return;
+  const res = libraryStrengthExercise(entryId);
+  if (!target || !plan || librarySessionChanged()) return;
+  if (!res) {
+    if (isCustomSheetId(entryId)) showGeneric(t('muscles.ambiguousCustom'), t('common.ok'), null);
+    return;
+  }
   const info = exerciseSlots(plan).find((s) => s.slot === target.slot);
   if (!info) return;
   if (!slotIsUnique(plan, info.base)) {
@@ -30477,10 +31034,14 @@ function pickReplacement(entryId) {
     return;
   }
   if (replaceBlockedByHalfPair(info)) return;
+  if (!isLibraryReplacementEligible(entryId, plan)) {
+    showGeneric(t('exercise.replaceTitle'), t('common.ok'), null, esc(t('exercise.inPlanAlready')));
+    return;
+  }
   const currentEx = chainCurrentEx(info);
   if (!exSettingsPerformed(currentEx)) { applySubstitution(entryId); return; }
   const key = exerciseSessionKey(currentEx), session = getSession();
-  const text = t('exercise.changeKeep', { old: exerciseDisplayName(currentEx), next: t('exercise.' + entry.id) });
+  const text = t('exercise.changeKeep', { old: exerciseDisplayName(currentEx), next: libraryStrengthLabel(res) });
   showGeneric(t('exercise.change'), t('exercise.replaceConfirm'), () => {
     const live = exerciseSlots(currentPlan()).find(s => s.slot === target.slot);
     if (getSession() === session && libraryTarget === target && live && exerciseSessionKey(chainCurrentEx(live)) === key) applySubstitution(entryId);
@@ -30549,19 +31110,24 @@ function requestUndoSubstitution(slot) {
 /* Pridanie cviku z knižnice do práve upravovaného plánu (draft, nie plán). */
 function addLibraryExerciseToDraft(entryId) {
   if (editingPlan === null || !Array.isArray(editDraft)) return;
-  const entry = libraryEntry(entryId);
-  if (!entry) return;
-  if (editDraft.some((d) => builtinExerciseId(d) === entry.id)) return;
-  const row = {
-    id: entry.id,
-    builtin: true,
-    name: (I18N.en && I18N.en['exercise.' + entry.id]) || entry.id,
-    sets: 3, reps: 10, weight: 0, plannedFailureSets: [],
-  };
+  const res = libraryStrengthExercise(entryId);
+  if (!res) {
+    if (isCustomSheetId(entryId)) showGeneric(t('muscles.ambiguousCustom'), t('common.ok'), null);
+    return;
+  }
+  if (editDraft.some((d) => exerciseRowIdentity(d) === res.identity)) return;
+  const row = { name: res.name, sets: 3, reps: 10, weight: 0, plannedFailureSets: [] };
+  if (res.entry) { row.id = res.entry.id; row.builtin = true; }
+  else if (res.explicitId) row.id = res.explicitId;
   seedDraftRow(row);
+  if (!res.entry && !row.muscles && res.muscles) {
+    row.muscles = { primary: res.muscles.primary, secondary: res.muscles.secondary.slice() };
+    row._base.muscles = row.muscles;
+  }
   editDraft.push(row);
   renderEditPanel();
   closeExerciseSheet();
+  return true;
 }
 
 /* ---------- Vykreslenie: POKROK ---------- */
@@ -40510,7 +41076,9 @@ function chooseActivity(kind) {
    Kópia cviku s predvolenými hodnotami (3 série, opakovania z knižnice alebo 10, váha 0)
    a novým sessionKey, aby jej značky nikdy nezasiahli cvik s rovnakým id z plánu. */
 function quickExerciseCopy(id) {
-  const entry = libraryEntry(id);
+  const res = libraryStrengthExercise(id);
+  if (!res) return null;
+  const entry = res.entry;
   const base = { sets: 3, reps: 10, weight: 0, plannedFailureSets: [], sessionKey: 'q_' + uid() };
   /* Pamätaná pracovná váha: settings.exerciseMemory, inak prvý riadok plánu s rovnakou identitou, inak 0. */
   const remembered = (ex, customRow = null) => {
@@ -40525,7 +41093,7 @@ function quickExerciseCopy(id) {
     if (src && Number.isFinite(Number(src.weight))) ex.weight = Number(src.weight);
     if (src && src.assisted === true) ex.assisted = true;
     if (!entry) {
-      const assigned = cleanExerciseMuscles(src && src.muscles) || cleanExerciseMuscles(customRow && customRow.muscles);
+      const assigned = res.muscles || cleanExerciseMuscles(src && src.muscles) || cleanExerciseMuscles(customRow && customRow.muscles);
       if (assigned) ex.muscles = assigned;
       const profile = muscleProfile(ex);
       ex.muscles = { primary: profile.primary, secondary: profile.secondary.slice() };
@@ -40534,20 +41102,12 @@ function quickExerciseCopy(id) {
     return ex;
   };
   if (entry) {
-    return remembered(Object.assign({ id: entry.id, name: (I18N.en && I18N.en['exercise.' + entry.id]) || entry.id }, base,
+    return remembered(Object.assign({ id: entry.id, name: res.name }, base,
       { reps: Math.max(1, Math.min(99, Math.round(Number(entry.reps)) || 10)) }));
   }
-  if (isCustomSheetId(id)) {
-    const name = customNameFromKey(id).trim();
-    if (name) {
-      const match = customExerciseNameMatch(name);
-      if (match.ambiguous) return null;
-      const ex = Object.assign({ name }, base);
-      if (match.row) ex.id = exerciseRowIdentity(match.row);
-      return remembered(ex, match.row);
-    }
-  }
-  return null;
+  const ex = Object.assign({ name: res.name }, base);
+  if (res.explicitId) ex.id = res.explicitId;
+  return remembered(ex, res.row);
 }
 
 function goToCurrentWorkout() {
@@ -40790,6 +41350,7 @@ function entryIdentity(entry) {
   try {
     if (!entry || typeof entry !== 'object') return null;
     if (typeof entry.exId === 'string' && BUILTIN_EXERCISE_IDS.has(entry.exId)) return entry.exId;
+    if (typeof entry.customId === 'string' && entry.customId.startsWith('cx-')) return entry.customId;
     /* Starší záznam bez exId: názov zabudovaného cviku (aj preložený/starý) sa najprv premapuje na jeho id. */
     if (typeof entry.name === 'string' && BUILTIN_NAME_TO_ID[entry.name] && BUILTIN_EXERCISE_IDS.has(BUILTIN_NAME_TO_ID[entry.name])) return BUILTIN_NAME_TO_ID[entry.name];
     return typeof entry.name === 'string' ? exerciseIdentity({ name: entry.name }) : null;
@@ -45019,6 +45580,7 @@ function stateMeaningful(s) {
   if (!demo && n.history.length) return true;
   if (Array.isArray(n.importedHistory) && n.importedHistory.length) return true;   // importy sú dáta používateľa aj pri príznaku demo (demo sa týka len ukážkovej histórie)
   if (n.activities.length || n.excusedWeeks.length) return true;
+  if (Array.isArray(n.customActivities) && n.customActivities.length) return true;
   if (n.measurements.length || n.foods.length || Object.keys(n.foodLog || {}).length) return true;
   const pr = n.profile || {};
   if (pr.heightCm || pr.ageYears || pr.sex) return true;
@@ -45995,6 +46557,10 @@ function setupEvents() {
   on('btn-fb-create', () => { if (fbMode === 'edit') applyExercisePicker(); else createFullBodyPlan(); });
   on('fb-name', (e) => { fbName = e.target.value; fbNameTouched = true; }, 'input');
   on('btn-edit-add-from-plans', openExercisePicker);
+  on('btn-edit-add-library', (e) => {
+    if (editingPlan === null) return;
+    openLibrary('browse', { opener: e.currentTarget });
+  });
   setupEditRowDrag();
   setupChipDrag();
   on('btn-plan-rename', () => startEditPlan(selectedPlan));
@@ -46215,7 +46781,7 @@ function setupEvents() {
     /* Generické potvrdenie je v DOM posledné (index.html), teda navrchu nad každým listom: Esc ho zavrie ako prvé */
     const genModal = document.getElementById('modal-generic');
     if (genModal && !genModal.hidden) { closeGeneric(); return; }
-    if (cardioSheetOpen()) { closeCardioSheet(); return; }   // list Kardio je nad dňom, úpravou z histórie aj tréningom
+    if (cardioSheetOpen()) { stepBackCardioSheet(); return; }
     const suggSheet = document.getElementById('modal-suggest');
     if (suggSheet && !suggSheet.hidden) { closeSuggestSheet(); return; }   // list „prečo“ návrhu
     const progSheet = document.getElementById('modal-programs');
@@ -46240,7 +46806,7 @@ function setupEvents() {
     const exSheet = document.getElementById('modal-exercise');
     if (exSheet && !exSheet.hidden) { closeExerciseSheet(); return; }
     const lib = document.getElementById('modal-library');
-    if (lib && !lib.hidden) { closeLibrary(); return; }
+    if (lib && !lib.hidden) { stepBackLibrary(); return; }
     /* Vnorené panely zatvárame skôr než modaly – najprv to, čo je "najvyššie". */
     const ctPanel = document.getElementById('custom-timer');
     if (ctPanel && !ctPanel.hidden) { hideCustomTimer(); return; }
@@ -46579,33 +47145,45 @@ function setupEvents() {
   on('btn-library-close', closeLibrary);
   on('btn-exercise-close', closeExerciseSheet);
 
-  /* Jeden delegovaný listener na telo knižnice – nevzniká 30 listenerov
-     pri každom prekreslení a opakované otvorenie nič nezduplikuje. */
-  on('library-body', (e) => {
-    const chip = e.target.closest ? e.target.closest('[data-chip-group]') : null;
+  on('modal-library', (e) => {
+    const chip = e.target.closest('[data-chip-group]');
     if (chip) { handleLibraryChip(chip.dataset.chipGroup, chip.dataset.chipValue); return; }
-    const act = e.target.closest ? e.target.closest('[data-lib-action]') : null;
-    if (act) { handleLibraryAction(act.dataset.libAction); return; }
-    const row = e.target.closest ? e.target.closest('[data-exercise-id]') : null;
-    if (row && row.dataset.exerciseId) {
-      if (libraryMode === 'replace') pickReplacement(row.dataset.exerciseId);
-      else openExerciseSheet(row.dataset.exerciseId, libraryMode === 'add' ? 'add' : libraryContext());
+    const act = e.target.closest('[data-lib-action]');
+    if (act) { handleLibraryAction(act.dataset.libAction, act); return; }
+    const row = e.target.closest('#library-body [data-exercise-id]');
+    if (!row) return;
+    const id = row.dataset.exerciseId;
+    if (librarySessionChanged()) {
+      showGeneric(t('library.title'), t('common.ok'), null, esc(t('library.workoutChanged')));
+      return;
     }
+    if (row.hasAttribute('data-library-cardio')) openLibraryCardio({ id });
+    else if (libraryMode === 'replace') pickReplacement(id);
+    else openExerciseSheet(id, libraryMode === 'add' ? 'add' : libraryContext());
   });
 
-  /* Hľadanie je mimo prekresľovaného tela, takže pole nikdy nestratí fokus. */
   on('lib-search', (e) => {
-    if (libraryMode === 'replace') changeQuery = e.target.value;
-    else libQuery = e.target.value;
+    libQuery = e.target.value;
+    libNotice = '';
     renderLibrary();
+    document.getElementById('library-body').scrollTop = 0;
   }, 'input');
+  on('lib-custom-type', syncLibraryCreateType, 'change');
+  on('lib-custom-name', () => { document.getElementById('lib-custom-error').hidden = true; }, 'input');
+  on('lib-create-form', saveLibraryCustom, 'submit');
+  window.addEventListener('resize', sizeLibraryToViewport);
+  window.visualViewport?.addEventListener('resize', sizeLibraryToViewport);
+  window.visualViewport?.addEventListener('scroll', sizeLibraryToViewport);
 
   on('exercise-body', (e) => {
     const act = e.target.closest ? e.target.closest('[data-sheet-action]') : null;
     if (act) {
       if (act.dataset.sheetAction === 'add') addLibraryExerciseToDraft(exerciseSheetId);
       else if (act.dataset.sheetAction === 'quickstart') startQuickWorkout(exerciseSheetId);
-      else if (act.dataset.sheetAction === 'quickadd') addExerciseToSession(exerciseSheetId);
+      else if (act.dataset.sheetAction === 'quickadd') {
+        if (exerciseSheetSessionId !== getSession()?.id) showGeneric(t('library.title'), t('common.ok'), null, esc(t('library.workoutChanged')));
+        else addExerciseToSession(exerciseSheetId);
+      }
       else if (act.dataset.sheetAction === 'quickgo') goToCurrentWorkout();
       else if (act.dataset.sheetAction === 'addmedia') triggerMediaPicker(null);
       return;
@@ -48492,6 +49070,8 @@ function nativeBack() {
     if (top.id === 'modal-rest' && ctPanel && !ctPanel.hidden) { hideCustomTimer(); return 'view'; }
     if (top.id === 'modal-rest' && presetManageMode) { setPresetManageMode(false); return 'view'; }
     if (top.id === 'modal-programs' && programsCanStepBack()) { programsBack(); return 'view'; }
+    if (top.id === 'modal-library') return stepBackLibrary();
+    if (top.id === 'modal-cardio') return stepBackCardioSheet();
     const entry = NATIVE_BACK_CLOSE.find((e) => e[0] === top.id);
     if (entry && entry[1] === null) return 'blocked';
     const btn = entry ? document.querySelector(entry[1]) : null;

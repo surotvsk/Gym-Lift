@@ -5527,8 +5527,13 @@ html[dir="rtl"] .hr-note { direction: rtl; }
   color: var(--text); font-size: var(--fs-sm); line-height: 1.45; text-align: start; overflow-wrap: anywhere;
 }
 .cardio-sheet .cardio-error[hidden] { display: none; }
-.cardio-sheet .cardio-sheet-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-block-start: var(--sp-3); }
-.cardio-sheet .cardio-sheet-actions .btn { flex: 1 1 140px; min-height: 48px; white-space: normal; }
+.cardio-sheet :is(.cardio-sheet-actions, .cardio-new-actions) { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-block-start: var(--sp-3); }
+.cardio-sheet :is(.cardio-sheet-actions, .cardio-new-actions) .btn { flex: 1 1 140px; min-height: 48px; white-space: normal; }
+.cardio-sheet .cardio-create { display: block; min-height: 44px; margin-block-start: var(--sp-2); white-space: normal; }
+.cardio-sheet .cardio-create[hidden] { display: none; }
+.cardio-sheet .cardio-new-field { border: 1px solid var(--border); border-radius: var(--r-sm); padding: var(--sp-3); margin-block-start: var(--sp-2); }
+.cardio-sheet:has(.cardio-new-field:not([hidden])) .cardio-sheet-actions { display: none; }
+#cardio-new-name { font-size: max(16px, var(--fs-sm)); }
 .hist-cardio { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .hist-cardio b { font-weight: var(--fw-bold); }
 .history-cardio-total { font-variant-numeric: tabular-nums; }
@@ -5545,9 +5550,34 @@ html[dir="rtl"] .hr-note { direction: rtl; }
 .exercise .ex-state { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid currentColor; border-radius: 999px; font-size: .75rem; font-weight: 700; }
 .exercise .ex-state[hidden] { display: none; }
 .exercise.ex-done .ex-state::before { content: '✓'; margin-inline-end: 4px; }
-.change-filter { display: flex; align-items: center; gap: 10px; margin-block: 8px; }
-.change-filter select { flex: 1; min-width: 0; min-height: 44px; margin: 0; }
-.change-results { margin-block-start: 8px; }
+#modal-library :is(.sheet-head, .sheet-search, .sheet-scroll) { padding-inline: var(--sp-3); }
+#modal-library .sheet-head { justify-content: flex-start; padding-block: 4px; }
+#library-title { flex: 1; }
+#modal-library .lib-back { font-size: 1.6rem; }
+[dir="rtl"] #modal-library .lib-back { transform: scaleX(-1); }
+#modal-library .sheet-search { padding-block-start: 6px; }
+#lib-search, #lib-create-form input, #lib-create-form select { font-size: max(16px, var(--fs-sm)); }
+#library-body { padding-block-start: 6px; }
+.lib-toolbar, .lib-active, .lib-footer { display: flex; flex: 0 0 auto; align-items: stretch; gap: 6px; padding: 6px var(--sp-3) 0; }
+.lib-toolbar .btn, .lib-footer .btn { flex: 1 1 auto; }
+.lib-toolbar .btn, .lib-active .btn, .lib-active .metric-chip, .lib-footer .btn, .lib-empty .btn,
+#library-body .metric-chip { min-height: 44px; }
+.lib-toolbar .btn, .lib-active .btn, .lib-footer .btn, .lib-empty .btn { padding-block: 5px; white-space: normal; }
+.lib-toolbar .btn, .lib-active .btn { padding-inline: 8px; }
+.lib-filter-count { margin-inline-start: .45em; font-weight: var(--fw-black); }
+.lib-active-chips { min-width: 0; flex: 1 1 auto; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+.lib-active-chips .metric-chip { flex: 0 0 auto; }
+.lib-footer { padding-block-end: max(var(--sp-3), env(safe-area-inset-bottom, 0px)); }
+#lib-create-form .lib-footer { padding-inline: 0; }
+#lib-custom-error { color: var(--danger); text-align: start; overflow-wrap: anywhere; }
+.lib-empty .empty-state { margin-block: 0 var(--sp-1); overflow-wrap: anywhere; }
+.lib-empty .btn { margin-block-end: var(--sp-1); }
+#modal-library [hidden] { display: none; }
+#modal-library:is([data-compact], [data-query]) :is(.lib-context, .lib-result-count) { display: none; }
+@media (max-width: 699px) {
+  #modal-library { inset-block-start: var(--lib-vtop, 0px); height: var(--lib-vh, 100dvh); }
+  #modal-library .modal-sheet { height: 100%; }
+}
 #workout-tour-invite { margin-block-end: 10px; }
 #workout-tour-invite p { margin: 0; }
 #workout-tour-invite .tour-invite-actions { display: flex; flex-wrap: wrap; gap: 6px; }

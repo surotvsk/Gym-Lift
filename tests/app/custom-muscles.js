@@ -462,6 +462,7 @@ const SEED = `(() => {
       await closeEditor();
     }
     await p.c.send('Emulation.clearDeviceMetricsOverride'); await E(`(setLang('en'), openLibrary('browse'), true)`);
+    await E(`(document.getElementById('btn-library-filters').click(), true)`);
     const expectedLibrary = { glutes: 'hip-thrust', thighs: 'squats', calves: 'calf-raises', abductors: 'abductor-machine', adductors: 'adductor-machine' };
     for (const [group, id] of Object.entries(expectedLibrary)) {
       await E(`(document.querySelector('[data-chip-group="muscle"][data-chip-value="${group}"]').click(), true)`);

@@ -35,7 +35,7 @@
     }, 4000);
   </script>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=127">
+  <link rel="stylesheet" href="style.css?v=128">
 </head>
 <body data-tab="dnes">
 
@@ -206,6 +206,7 @@
         <div class="edit-rows" id="edit-rows"></div>
         <details class="edit-ramp-prefs" id="edit-warmup-ramp" hidden></details>
         <button class="btn btn-secondary btn-block" id="btn-add-exercise" data-i18n="trening.addExercise">+ Pridať cvik</button>
+        <button class="btn btn-secondary btn-block" id="btn-edit-add-library" data-i18n="library.title">Knižnica cvikov</button>
         <button class="btn btn-secondary btn-block btn-from-plans" id="btn-edit-add-from-plans" data-i18n="trening.addFromPlans">Pridať cviky z existujúcich plánov</button>
         <p class="edit-hint" data-i18n="trening.failureHintEdit">Voliteľné: vyber série, ktoré plánuješ ísť do zlyhania. Skutočný výsledok môžeš zmeniť počas tréningu.</p>
         <p class="card-note" id="edit-error" hidden></p>
@@ -1185,13 +1186,49 @@
   <div class="modal-backdrop" id="modal-library" hidden>
     <div class="modal modal-sheet" role="dialog" aria-modal="true" aria-labelledby="library-title">
       <div class="sheet-head">
+        <button type="button" class="btn-icon lib-back" id="btn-library-back" data-lib-action="list" data-i18n-aria="library.back" hidden>‹</button>
         <h3 id="library-title" data-i18n="library.title">Knižnica cvikov</h3>
         <button type="button" class="btn-icon" id="btn-library-close" data-i18n-title="library.close" data-i18n-aria="library.close">✕</button>
       </div>
       <div class="sheet-search">
         <input type="search" id="lib-search" autocomplete="off" data-i18n-aria="library.searchLabel" data-i18n-placeholder="library.searchPlaceholder">
       </div>
+      <div class="lib-toolbar" id="lib-toolbar">
+        <button type="button" class="btn btn-secondary" id="btn-library-filters" data-lib-action="filters" aria-controls="library-body">
+          <span data-i18n="library.filters">Filters</span><span class="lib-filter-count" id="lib-filter-count" hidden></span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-library-create" data-lib-action="create" data-i18n="library.createCustom">Create custom exercise</button>
+      </div>
+      <div class="lib-active" id="lib-active" hidden>
+        <div class="lib-active-chips" id="lib-active-chips"></div>
+        <button type="button" class="btn btn-secondary" id="lib-clear" data-lib-action="reset" data-i18n="library.reset">Clear filters</button>
+      </div>
       <div class="sheet-scroll" id="library-body"></div>
+      <div class="lib-footer" id="lib-filter-footer" hidden>
+        <button type="button" class="btn btn-secondary" data-lib-action="reset" data-i18n="library.reset">Clear filters</button>
+        <button type="button" class="btn btn-primary" id="btn-library-results" data-lib-action="list"></button>
+      </div>
+      <div class="sheet-scroll" id="lib-create-panel" hidden>
+        <form class="lib-create-form" id="lib-create-form">
+          <label class="sheet-label" for="lib-custom-name" data-i18n="library.customName">Exercise name</label>
+          <input type="text" class="modal-input" id="lib-custom-name" maxlength="40" autocomplete="off" required>
+          <label class="sheet-label" for="lib-custom-type" data-i18n="library.customType">Exercise type</label>
+          <select class="modal-input" id="lib-custom-type">
+            <option value="strength" data-i18n="library.customStrength">Strength</option>
+            <option value="cardio" data-i18n="library.customCardio">Cardio</option>
+          </select>
+          <div id="lib-custom-muscle-field">
+            <label class="sheet-label" for="lib-custom-muscle" data-i18n="exercise.primary">Primary muscle</label>
+            <select class="modal-input" id="lib-custom-muscle" required></select>
+          </div>
+          <p class="sheet-note" id="lib-custom-cardio-note" data-i18n="library.customCardioNote" hidden></p>
+          <p class="sheet-note" id="lib-custom-error" role="alert" hidden></p>
+          <div class="lib-footer">
+            <button type="button" class="btn btn-secondary" data-lib-action="list" data-i18n="common.cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" data-i18n="common.save">Save</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -1357,8 +1394,18 @@
         <option value="row" data-i18n="cardio.kind.row">Rowing</option>
         <option value="elliptical" data-i18n="cardio.kind.elliptical">Elliptical</option>
         <option value="stairs" data-i18n="cardio.kind.stairs">Stair climber</option>
-        <option value="custom" data-i18n="cardio.kind.custom">Custom cardio</option>
+        <option value="custom" data-i18n="cardio.oneOff">Custom cardio (one time)</option>
       </select>
+      <button type="button" class="btn btn-secondary cardio-create" id="cardio-create-btn" data-i18n="cardio.createCustom">Create custom cardio</button>
+      <div class="cardio-new-field" id="cardio-new-field" hidden>
+        <label class="sheet-label" for="cardio-new-name" data-i18n="cardio.savedName">Saved activity name</label>
+        <input type="text" class="modal-input" id="cardio-new-name" maxlength="40" autocomplete="off">
+        <p class="cardio-error cardio-new-error" id="cardio-new-error" role="alert" hidden></p>
+        <div class="cardio-new-actions">
+          <button type="button" class="btn btn-secondary" id="cardio-new-cancel" data-i18n="common.cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="cardio-new-save" data-i18n="cardio.saveActivity">Save activity</button>
+        </div>
+      </div>
       <div class="cardio-field" id="cardio-custom-field" data-cardio-field="custom" hidden>
         <label class="sheet-label" for="cardio-custom" data-i18n="cardio.customName">Activity name</label>
         <input type="text" class="modal-input" id="cardio-custom" maxlength="40" autocomplete="off">
@@ -1619,8 +1666,8 @@
     <button type="button" class="btn btn-sm" id="btn-csv-undo" data-i18n="csv.undo">Undo import</button>
   </div>
 
-  <script src="community-config.js?v=127"></script>
-  <script src="vendor/supabase-js.js?v=127"></script>
-  <script src="script.js?v=127"></script>
+  <script src="community-config.js?v=128"></script>
+  <script src="vendor/supabase-js.js?v=128"></script>
+  <script src="script.js?v=128"></script>
 </body>
 </html>
