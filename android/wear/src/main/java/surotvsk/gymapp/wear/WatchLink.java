@@ -140,6 +140,7 @@ final class WatchLink {
             if (journal.unreadable()) journal.reload();
             journal.bind(epoch, binding.getString("workspace"));
             if (!same) {
+                syncCardioIndicator();
                 snapshot = null;
                 // Starú generáciu už nesmie obnoviť oneskorená správa.
                 if (!state.optString("epoch").isEmpty()) {
@@ -234,12 +235,26 @@ final class WatchLink {
     synchronized String continueActive() { String id = journal.continueActive(); revision++; syncNow(); return id; }
     synchronized String startCardio() { String id = journal.startCardio(); revision++; syncNow(); return id; }
     /* Stopky sú lokálne v relácii; na telefón ide len uložená doba ako jedna operácia (save), nikdy priebežný stav. */
-    synchronized String startStopwatch(String sessionId, String kind) { String id = journal.startStopwatch(sessionId, kind); revision++; return id; }
-    synchronized void pauseStopwatch(String sessionId, String id) { journal.pauseStopwatch(sessionId, id); revision++; }
-    synchronized void resumeStopwatch(String sessionId, String id) { journal.resumeStopwatch(sessionId, id); revision++; }
-    synchronized int saveStopwatch(String sessionId, String id) { int seconds = journal.saveStopwatch(sessionId, id); revision++; syncNow(); return seconds; }
-    synchronized void discardStopwatch(String sessionId, String id) { journal.discardStopwatch(sessionId, id); revision++; }
-    synchronized void reconcileStopwatch() { if (journal.reconcileStopwatch()) revision++; }
+    synchronized String startStopwatch(String sessionId, String kind) {
+        String id = journal.startStopwatch(sessionId, kind); revision++; syncCardioIndicator(); return id;
+    }
+    synchronized void pauseStopwatch(String sessionId, String id) {
+        journal.pauseStopwatch(sessionId, id); revision++; syncCardioIndicator();
+    }
+    synchronized void resumeStopwatch(String sessionId, String id) {
+        journal.resumeStopwatch(sessionId, id); revision++; syncCardioIndicator();
+    }
+    synchronized int saveStopwatch(String sessionId, String id) {
+        int seconds = journal.saveStopwatch(sessionId, id); revision++; syncCardioIndicator(); syncNow(); return seconds;
+    }
+    synchronized void discardStopwatch(String sessionId, String id) {
+        journal.discardStopwatch(sessionId, id); revision++; syncCardioIndicator();
+    }
+    synchronized void reconcileStopwatch() {
+        try { if (journal.reconcileStopwatch()) revision++; }
+        finally { syncCardioIndicator(); }
+    }
+    synchronized void syncCardioIndicator() { CardioOngoing.sync(context, journal); }
     synchronized boolean toggle(String sessionId, String key) {
         boolean marked = journal.toggle(sessionId, key);
         revision++;
@@ -247,9 +262,13 @@ final class WatchLink {
         return marked;
     }
     synchronized void finishSession(String sessionId) { journal.finish(sessionId); revision++; lastSend.remove(sessionId); syncNow(); }
-    synchronized void discardSession(String sessionId) { journal.discard(sessionId); revision++; lastSend.remove(sessionId); syncNow(); }
+    synchronized void discardSession(String sessionId) {
+        journal.discard(sessionId); revision++; syncCardioIndicator(); lastSend.remove(sessionId); syncNow();
+    }
     /** Používateľ vedome opúšťa prácu, ktorú telefón odmietol; vždy po potvrdení v UI. */
-    synchronized void dropReview(String sessionId) { journal.dropReview(sessionId); revision++; lastSend.remove(sessionId); }
+    synchronized void dropReview(String sessionId) {
+        journal.dropReview(sessionId); revision++; syncCardioIndicator(); lastSend.remove(sessionId);
+    }
     synchronized int unsynced() { return journal.outstanding(); }
     synchronized boolean grant(String name) {
         JSONObject g = snapshot == null ? null : snapshot.optJSONObject("grants");
@@ -267,6 +286,7 @@ final class WatchLink {
     private void revoke() throws Exception {
         // Potvrdenie odvolania smie odísť až po úspešnom prepísaní aj poškodeného denníka.
         journal.wipe();
+        syncCardioIndicator();
         lastSend.clear();
         String epoch = state.optString("epoch"), phone = state.optString("phone");
         if (!epoch.isEmpty()) {

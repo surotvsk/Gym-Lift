@@ -32,3 +32,9 @@ The watch app is the companion of the phone app and is installed from Google Pla
 - Watch: Cardio stopwatch (pause, resume, save, discard) works offline, persists across process death and syncs as one `cardio` op in the offline journal. Auto rest (60/90/120 s) is watch-only.
 - The screen stays on while the watch stopwatch is running in the foreground; there is no Ongoing Activity, tile or watch-face complication yet, so reopen Gym-Lift to see the clock.
 - Not covered: real-device Bluetooth sync (only emulator and unit tests), watch Custom activities are unnamed, watch cannot start cardio while a phone workout is running.
+
+## v130: cardio stopwatch on the watch face
+
+- Bundles: phone `GymLift-1.0.0-v130-vc33.aab` and Wear `GymLift-WearOS-1.0.0-v130-vc1000033.aab`.
+- Allow notifications on the watch to see the cardio stopwatch indicator on compatible watch faces. Tap it to reopen the stopwatch. The app launcher's Recents can show the elapsed time, including while paused. Wear OS controls how each surface displays it.
+- The indicator disappears after saving or discarding. With notifications off, the stopwatch still works inside Gym-Lift.

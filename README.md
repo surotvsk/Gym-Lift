@@ -267,6 +267,9 @@ on the watch home screen, or open **Cardio** during a workout.
 Pause, resume and save the duration on the watch, then finish the workout to send it to the phone.
 It works offline once the watch has received a compatible workout pack. It does not record distance,
 heart rate or a route, or control the phone's stopwatch.
+With watch notifications allowed, the stopwatch adds a tappable icon to compatible watch faces.
+Tap it to return directly to the stopwatch. Wear OS can also show the elapsed time in the app launcher's
+Recents. The icon remains while paused and goes away when you save or discard the timer.
 
 **Messages** mirrors a small phone inbox with short, online-only replies. Previews expire within
 60 seconds and disappear when disconnected; message text is not stored in the watch's offline cache.

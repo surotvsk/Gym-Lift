@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -34,6 +35,7 @@ import java.util.Locale;
 /** Jednoduché skrolovateľné Views s bezpečným okrajom pre okrúhly displej. */
 public final class WatchActivity extends Activity {
     private static final int LIME = 0xFFD6F35A, TEXT = 0xFFF4F3EF, MUTED = 0xFFA6A5A0, SURFACE = 0xFF1A1A1C, WARN = 0xFFFFB454;
+    private static final int CARDIO_NOTIFICATION_PERMISSION = 2;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private WatchLink link;
     private WatchTimer timer;
@@ -90,6 +92,7 @@ public final class WatchActivity extends Activity {
             if (page.equals("chat")) page = "messages";
             if ((page.equals("session") || page.equals("cardio")) && sessionId.isEmpty()) page = "workout";
         }
+        selectStopwatch(getIntent());
         scroll = new ScrollView(this); scroll.setFillViewport(true); scroll.setClipToPadding(false);
         column = new LinearLayout(this); column.setOrientation(LinearLayout.VERTICAL); column.setGravity(Gravity.CENTER_HORIZONTAL);
         boolean round = getResources().getConfiguration().isScreenRound();
@@ -105,6 +108,25 @@ public final class WatchActivity extends Activity {
             scroll.scrollBy(0, Math.round(-delta * rotary)); return true;
         });
         setContentView(scroll); scroll.requestFocus(); render(false);
+    }
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (selectStopwatch(intent)) { render(false); scroll.scrollTo(0, 0); }
+    }
+    private boolean selectStopwatch(Intent intent) {
+        if (!CardioOngoing.OPEN.equals(intent.getAction())) return false;
+        JSONObject session = link.journal().openSession();
+        if (WatchJournal.stopwatchOf(session) == null) return false;
+        dismissPrivate();
+        sessionId = session.optString("sessionId"); page = "cardio";
+        return true;
+    }
+    @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        if (requestCode == CARDIO_NOTIFICATION_PERMISSION) {
+            link.syncCardioIndicator();
+            render(true);
+        }
     }
     @Override protected void onResume() {
         super.onResume(); timer.restore();
@@ -325,6 +347,14 @@ public final class WatchActivity extends Activity {
             button(R.string.cardio_discard, () -> new AlertDialog.Builder(this).setTitle(R.string.cardio_discard_title)
                 .setMessage(R.string.cardio_discard_message).setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.cardio_discard, (d, w) -> cardioAction(() -> link.discardStopwatch(id, swId))).show());
+            if (!CardioOngoing.enabled(this)) {
+                note(R.string.cardio_face_requires_notifications);
+                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    button(R.string.allow_notifications, () -> requestPermissions(
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS}, CARDIO_NOTIFICATION_PERMISSION));
+                }
+                button(R.string.notification_settings, () -> openSettings(CardioOngoing.settings(this)));
+            }
         }
         for (JSONObject entry : WatchJournal.cardioEntries(s))
             text(getString(R.string.cardio_entry, getString(kindLabel(entry.optString("kind"))), clockText(entry.optLong("seconds"))), 13, MUTED);

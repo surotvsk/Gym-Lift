@@ -164,6 +164,7 @@
     <string name="cardio_discard_message">Deletes the time measured so far. This cannot be undone.</string>
     <string name="cardio_restored">After a restart, the time was estimated from the watch clock.</string>
     <string name="cardio_note">Time only: no GPS or heart rate. The phone timer is not affected.</string>
+    <string name="cardio_face_requires_notifications">Allow notifications to return to the stopwatch from your watch face.</string>
     <string name="cardio_full">No more cardio fits in this workout.</string>
     <string name="cardio_too_short">Less than one second recorded. Keep timing or discard.</string>
     <string name="cardio_stale">This timer changed. Check its current state.</string>

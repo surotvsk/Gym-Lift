@@ -166,6 +166,7 @@
     <string name="cardio_discard_message">Supprime le temps mesuré jusqu’ici. Action irréversible.</string>
     <string name="cardio_restored">Après un redémarrage, le temps a été estimé avec l’horloge de la montre.</string>
     <string name="cardio_note">Durée uniquement : ni GPS ni fréquence cardiaque. Le minuteur du téléphone n’est pas modifié.</string>
+    <string name="cardio_face_requires_notifications">Autorise les notifications pour retrouver le chronomètre depuis le cadran.</string>
     <string name="cardio_full">Plus de cardio possible dans cette séance.</string>
     <string name="cardio_too_short">Moins d’une seconde enregistrée. Continue à mesurer ou abandonne.</string>
     <string name="cardio_stale">Ce chrono a changé. Vérifie son état actuel.</string>

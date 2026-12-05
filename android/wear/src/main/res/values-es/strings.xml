@@ -166,6 +166,7 @@
     <string name="cardio_discard_message">Elimina el tiempo medido hasta ahora. No se puede deshacer.</string>
     <string name="cardio_restored">Tras un reinicio, el tiempo se estimó con el reloj del dispositivo.</string>
     <string name="cardio_note">Solo tiempo: sin GPS ni frecuencia cardíaca. El temporizador del teléfono no cambia.</string>
+    <string name="cardio_face_requires_notifications">Permite las notificaciones para volver al cronómetro desde la esfera.</string>
     <string name="cardio_full">No cabe más cardio en este entrenamiento.</string>
     <string name="cardio_too_short">Se registró menos de un segundo. Sigue midiendo o descarta.</string>
     <string name="cardio_stale">Este cronómetro cambió. Revisa su estado actual.</string>

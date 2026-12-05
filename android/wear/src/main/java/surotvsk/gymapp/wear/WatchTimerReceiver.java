@@ -9,5 +9,9 @@ public final class WatchTimerReceiver extends BroadcastReceiver {
         WatchTimer timer = WatchTimer.get(context);
         if ("surotvsk.gymapp.wear.TIMER".equals(intent.getAction())) timer.alarm(intent.getStringExtra("id") == null ? "" : intent.getStringExtra("id"));
         else timer.restore();
+        if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction()) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {
+            try { WatchLink.get(context).reconcileStopwatch(); }
+            catch (JournalError ignored) { /* Nečitateľný denník sa rieši v aplikácii. */ }
+        }
     }
 }

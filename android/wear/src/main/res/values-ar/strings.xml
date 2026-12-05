@@ -172,6 +172,7 @@
     <string name="cardio_discard_message">يحذف المدة المقاسة حتى الآن. لا يمكن التراجع.</string>
     <string name="cardio_restored">بعد إعادة التشغيل، قُدّرت المدة من ساعة الجهاز.</string>
     <string name="cardio_note">المدة فقط: دون GPS أو معدل ضربات القلب. مؤقت الهاتف لا يتأثر.</string>
+    <string name="cardio_face_requires_notifications">اسمح بالإشعارات للعودة إلى ساعة الإيقاف من واجهة الساعة.</string>
     <string name="cardio_full">لا يتسع التمرين لمزيد من الكارديو.</string>
     <string name="cardio_too_short">سُجّلت أقل من ثانية. تابع القياس أو تجاهل.</string>
     <string name="cardio_stale">تغيّر هذا المؤقت. تحقق من حالته الحالية.</string>

@@ -168,6 +168,7 @@
     <string name="cardio_discard_message">Odstráni doteraz nameraný čas. Nedá sa to vrátiť.</string>
     <string name="cardio_restored">Po reštarte sa čas odhadol podľa hodín hodiniek.</string>
     <string name="cardio_note">Len čas: bez GPS a tepovej frekvencie. Časovač telefónu sa nemení.</string>
+    <string name="cardio_face_requires_notifications">Povoľ upozornenia, aby si sa mohol vrátiť k stopkám z ciferníka.</string>
     <string name="cardio_full">Do tohto tréningu sa už viac kardia nezmestí.</string>
     <string name="cardio_too_short">Zaznamenaná je menej než sekunda. Pokračuj v meraní alebo zahoď.</string>
     <string name="cardio_stale">Tieto stopky sa zmenili. Skontroluj ich aktuálny stav.</string>
