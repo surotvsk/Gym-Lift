@@ -200,4 +200,92 @@ module.exports = async function ({ ev, check, reload, flush, link, waitFor }) {
     saveState(); document.getElementById('wear-messages').checked = false; return true; })()`);
   await link();
   check('relink restores OFF defaults and old message access cannot survive ownership reset', await ev(`!wearBinding.grants.messages && !wearBinding.grants.offline && wearTest.pack === null && wearTest.snapshots.slice(-1)[0].messages.length === 0`));
+
+  await ev(`(async () => {
+    await wearRevoke();
+    document.getElementById('wear-offline').checked = true;
+    wearTest.cardio = false;
+    state.activeSession = null;
+    if (!getPlan('wear-offline-test')) {
+      state.plans['wear-offline-test'] = wearCopy(deleted.template.plan);
+      if (!state.planOrder.includes('wear-offline-test')) state.planOrder.push('wear-offline-test');
+    }
+    saveState();
+    return true;
+  })()`);
+  await link();
+  await flush();
+  check('old native phone plugins are sent a v1 pack without cardio capability', await ev(`!Object.hasOwn(wearTest.pack.pack, 'cardioPlan')`));
+  await ev(`(async () => { wearTest.cardio = true; await wearResume(wearPlugin); return true; })()`);
+  check('cardio descriptor is outside the v1 plans and has a trusted empty template', await ev(`(() => {
+    const { pack, templates } = wearTest.pack;
+    const c = pack.cardioPlan;
+    return c?.planId === 'cardio' && c.slots.length === 0 && templates[c.planRev]?.rows.length === 0
+      && !pack.plans.some(p => p.planId === 'cardio') && pack.active === null;
+  })()`));
+  await ev(`(async () => {
+    const { pack, templates } = wearTest.pack;
+    const c = pack.cardioPlan;
+    window.timedOnly = { ...offlineFixture.record(false, false), planId: c.planId, planRev: c.planRev,
+      template: wearCopy(templates[c.planRev]), startedAt: Date.now() - 450000, ops: [] };
+    offlineFixture.add(timedOnly, 'start');
+    offlineFixture.add(timedOnly, 'cardio');
+    timedOnly.ops.at(-1).cardio = { kind: 'cycle', seconds: 450 };
+    offlineFixture.add(timedOnly, 'finish');
+    await offlineFixture.consume(timedOnly);
+    await offlineFixture.consume(timedOnly);
+    return true;
+  })()`);
+  check('finished watch cycling imports once as cardio-only without inventing strength work', await ev(`(() => {
+    const rows = state.history.filter(w => w.id === timedOnly.sessionId);
+    const w = rows[0], e = w?.cardio?.[0];
+    return rows.length === 1 && w.planId === 'quick' && w.exercises.length === 0 && w.cardio.length === 1
+      && e.id === 'w-' + timedOnly.ops[1].opId && e.kind === 'cycle' && e.seconds === 450
+      && e.distanceKm === undefined && wearTest.results.at(-1).status === 'duplicate';
+  })()`));
+  await ev(`(async () => {
+    window.timedMixed = offlineFixture.record(false, false);
+    offlineFixture.add(timedMixed, 'cardio');
+    timedMixed.ops.at(-1).cardio = { kind: 'run', seconds: 130 };
+    offlineFixture.add(timedMixed, 'finish');
+    await offlineFixture.consume(timedMixed);
+    return true;
+  })()`);
+  check('watch cardio in a strength workout is saved at the end and is not counted as a set', await ev(`(() => {
+    const w = state.history.find(w => w.id === timedMixed.sessionId);
+    return w?.exercises.reduce((n, ex) => n + ex.setsDone, 0) === 1 && w.cardio?.length === 1
+      && w.cardio[0].before === w.exercises.length && w.cardio[0].seconds === 130;
+  })()`));
+
+  await ev(`(async () => {
+    selectedPlan = 'wear-offline-test'; ensureSession(getPlan(selectedPlan));
+    getSession().cardio = [{ id: 'existing-cycle', kind: 'cycle', seconds: 62, before: 0 }];
+    saveState(); await offlineFixture.publish();
+    window.timedContinuation = offlineFixture.record(true, false);
+    offlineFixture.add(timedContinuation, 'cardio');
+    timedContinuation.ops.at(-1).cardio = { kind: 'run', seconds: 133 };
+    await offlineFixture.consume(timedContinuation);
+    return true;
+  })()`);
+  check('partial continuation preserves baseline cardio and appends the journal entry', await ev(`(() => {
+    const c = offlineFixture.disk().activeSession.cardio;
+    return c.length === 2 && c[0].id === 'existing-cycle' && c[0].before === 0
+      && c[1].id === 'w-' + timedContinuation.ops[2].opId && c[1].seconds === 133 && c[1].before === 2;
+  })()`));
+  await ev(`(async () => {
+    getSession().cardioTimer = { id: 'phone-run', kind: 'run', activeMs: 20000, runningSince: Date.now(), before: 2 };
+    saveState(); await offlineFixture.publish();
+    offlineFixture.add(timedContinuation, 'finish');
+    await offlineFixture.consume(timedContinuation);
+    return true;
+  })()`);
+  check('a new phone timer excludes continuation and is not overwritten by watch completion', await ev(`wearTest.pack.pack.active === null
+    && offlineFixture.disk().activeSession.cardioTimer?.id === 'phone-run' && wearTest.results.at(-1).status === 'conflict'
+    && !state.history.some(w => w.id === timedContinuation.sessionId)`));
+  await ev(`wearResolveReview(timedContinuation.sessionId, false)`);
+  check('explicit import keeps the active phone timer and imports the original watch recording separately', await ev(`(() => {
+    const w = state.history.find(w => w.id === 'w-' + timedContinuation.sessionId);
+    return offlineFixture.disk().activeSession.cardioTimer?.id === 'phone-run'
+      && w?.cardio?.map(c => c.seconds).join() === '62,133' && w.cardio[1].before === w.exercises.length;
+  })()`));
 };

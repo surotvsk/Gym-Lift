@@ -26,7 +26,7 @@ const NATIVE = `(() => {
   const copy = v => JSON.parse(JSON.stringify(v));
   const handlers = {};
   const test = window.wearTest = {
-    active: false, nodes: [{ id: 'watch-left', name: 'Left watch' }, { id: 'watch-right', name: 'Right watch' }],
+    active: false, cardio: true, nodes: [{ id: 'watch-left', name: 'Left watch' }, { id: 'watch-right', name: 'Right watch' }],
     snapshots: [], acks: [], queue: [], hold: false, validations: 0, validateOK: true, failConfigure: false,
     pack: JSON.parse(sessionStorage.getItem('wear_native_pack') || 'null'),
     journals: JSON.parse(sessionStorage.getItem('wear_native_inbox') || '[]'), results: [], failResult: false,
@@ -52,7 +52,7 @@ const NATIVE = `(() => {
     }
   };
   const plugin = {
-    async status() { return { nodes: copy(test.nodes), configuration: JSON.parse(sessionStorage.getItem('wear_native_configuration') || 'null') }; },
+    async status() { return { nodes: copy(test.nodes), ...(test.cardio ? { cardio: true } : {}), configuration: JSON.parse(sessionStorage.getItem('wear_native_configuration') || 'null') }; },
     async configure({ configuration }) {
       if (test.failConfigure) throw new Error('configure_failed');
       if (configuration.enabled && !test.nodes.some(n => n.id === configuration.peer)) throw new Error('no_peer');

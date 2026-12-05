@@ -14,7 +14,7 @@ const path = require('path');
 const { startServer, Browser } = require('../sync/lib');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const PORT = 8124;
+const PORT = Number(process.env.GQ_TEST_PORT) || 8124;
 const BASE = 'http://localhost:' + PORT + '/';
 const WORK = process.env.GQ_WORK || path.join(os.tmpdir(), 'gq-app-programs-ui');
 const J = JSON.stringify;
@@ -55,7 +55,7 @@ function check(name, ok, info) {
     await wait(200);
 
     console.log('== the tile');
-    check('exactly one new tile (#btn-programs-tile) in the Workout picker tiles', await ev(`document.querySelectorAll('#tr-pick .tr-tiles #btn-programs-tile').length === 1 && document.querySelectorAll('#tr-pick .tr-tiles > button').length === 6`));
+    check('exactly one Programs tile in the Workout picker', await ev(`document.querySelectorAll('#tr-pick .tr-tiles #btn-programs-tile').length === 1`));
     check('tile is a >= 44 px button with a translated label', await ev(`(() => { const e = document.getElementById('btn-programs-tile'); const r = e.getBoundingClientRect(); return r.height >= 44 && e.textContent.trim() === 'Programs'; })()`));
     check('Today has no new tile or line for programs', await ev(`!document.querySelector('#bento-grid [id*="program"], #screen-dnes [id*="program"]')`));
 

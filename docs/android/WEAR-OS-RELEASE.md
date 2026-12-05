@@ -23,3 +23,11 @@
 ### How to try it
 
 The watch app is the companion of the phone app and is installed from Google Play on a Wear OS watch (or the Wear OS emulator), by an account that is a tester on the track. Open the track's opt-in link on the phone, accept, then install Gym-Lift on the watch from Play on the watch or from the phone's Play listing ("Install on more devices").
+
+## v129: timed cardio and watch auto rest
+
+- Bundles: phone `GymLift-1.0.0-v129-vc32.aab` and Wear `GymLift-WearOS-1.0.0-v129-vc1000032.aab` (`tools/android/version.txt` = 32).
+- **Upload both together.** Watch cardio needs the phone build that publishes `cardioPlan` in the offline pack and reports `cardio: true` from the Wear plugin. An older phone shows "Update Gym-Lift on your phone" on the watch; an older watch ignores the new fields.
+- Phone: Workout tab has a primary **Start cardio workout** button (stopwatch for Run, Walk, Cycle, Row, Swim, Hike, Custom; manual entry stays). The stopwatch survives reload and is stored in the active session only.
+- Watch: Cardio stopwatch (pause, resume, save, discard) works offline, persists across process death and syncs as one `cardio` op in the offline journal. Auto rest (60/90/120 s) is watch-only.
+- Not covered: real-device Bluetooth sync (only emulator and unit tests), watch Custom activities are unnamed, watch cannot start cardio while a phone workout is running.

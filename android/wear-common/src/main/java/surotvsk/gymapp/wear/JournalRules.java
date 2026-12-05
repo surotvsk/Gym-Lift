@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -19,7 +20,12 @@ public final class JournalRules {
         MAX_SLOT_SETS = 100, MAX_PLAN_KEYS = 300, MAX_PACK_BYTES = 90000, MAX_TEMPLATE_BYTES = 131072,
         MAX_TEMPLATES_BYTES = 2097152, MAX_BATCH_BYTES = 65536, MAX_ACK_BYTES = 2048;
     public static final long PACK_TTL_MAX = 7L * 24 * 3600 * 1000;
-    private static final Set<String> OP_KEYS = new HashSet<>(Arrays.asList("opId", "seq", "type", "setKey", "at", "boot"));
+    private static final Set<String> OP_KEYS = new HashSet<>(Arrays.asList("opId", "seq", "type", "setKey", "at", "boot", "cardio"));
+    public static final String CARDIO_PLAN = "cardio";
+    public static final int MAX_CARDIO = 40, MAX_CARDIO_SECONDS = 86400;
+    public static final java.util.List<String> CARDIO_KINDS = Arrays.asList("run", "walk", "cycle", "row", "elliptical", "stairs", "custom");
+    private static final Set<String> CARDIO_FIELDS = new HashSet<>(Arrays.asList("kind", "seconds"));
+    private static final Set<String> CARDIO_PLAN_FIELDS = new HashSet<>(Arrays.asList("planId", "planRev", "name", "slots"));
     private static final Set<String> BATCH_KEYS = new HashSet<>(Arrays.asList("v", "epoch", "workspace", "sessionId",
         "planId", "planRev", "packRev", "baselineRevision", "startedAt", "fromSeq", "ops"));
     private static final java.util.regex.Pattern UUID = java.util.regex.Pattern.compile(
@@ -46,8 +52,25 @@ public final class JournalRules {
         WearProtocol.require(key.length() <= MAX_KEY && !key.isEmpty() && keys.add(key), "set_key");
         WearProtocol.require(keys.size() <= MAX_PLAN_KEYS, "plan_keys");
     }
+    /** Rezervovaný popis samostatného kardio tréningu (bez slotov); prítomnosť v balíku znamená podporu kardia na telefóne. */
+    public static void cardioPlan(Object value) throws JSONException {
+        WearProtocol.require(value instanceof JSONObject, "cardio_plan");
+        JSONObject plan = (JSONObject) value;
+        Iterator<String> it = plan.keys();
+        while (it.hasNext()) WearProtocol.require(CARDIO_PLAN_FIELDS.contains(it.next()), "cardio_plan");
+        WearProtocol.require(CARDIO_PLAN.equals(WearProtocol.text(plan, "planId", MAX_ID)), "cardio_plan");
+        WearProtocol.text(plan, "planRev", MAX_ID); WearProtocol.text(plan, "name", MAX_NAME);
+        WearProtocol.require(plan.get("slots") instanceof JSONArray && plan.getJSONArray("slots").length() == 0, "cardio_plan");
+    }
+    public static boolean isCardioPlan(JSONObject plan) { return plan != null && CARDIO_PLAN.equals(plan.optString("planId")); }
+    /** Kľúče setov plánu; kardio plán nemá žiadne. */
+    public static Set<String> keys(JSONObject plan) throws JSONException {
+        if (isCardioPlan(plan)) { cardioPlan(plan); return new LinkedHashSet<>(); }
+        return planKeys(plan);
+    }
     /** Overí plán a vráti jeho kľúče v poradí zobrazenia. */
     public static Set<String> planKeys(JSONObject plan) throws JSONException {
+        WearProtocol.require(!CARDIO_PLAN.equals(plan.optString("planId")), "plan_reserved");
         WearProtocol.text(plan, "planId", MAX_ID); WearProtocol.text(plan, "planRev", MAX_ID); WearProtocol.text(plan, "name", MAX_NAME);
         JSONArray slots = plan.getJSONArray("slots");
         WearProtocol.require(slots.length() >= 1 && slots.length() <= MAX_SLOTS, "slots");
@@ -95,6 +118,7 @@ public final class JournalRules {
         WearProtocol.text(seed, "baselineRevision", MAX_ID);
         WearProtocol.require(WearProtocol.number(seed, "startedAt") > 0, "seed_started");
         JSONObject plan = seed.getJSONObject("plan");
+        WearProtocol.require(!CARDIO_PLAN.equals(planId), "plan_reserved");
         Set<String> keys = planKeys(plan);
         WearProtocol.require(plan.getString("planId").equals(planId) && plan.getString("planRev").equals(planRev), "seed_plan");
         JSONObject done = seed.getJSONObject("completedSets");
@@ -102,6 +126,10 @@ public final class JournalRules {
         while (it.hasNext()) {
             String key = it.next();
             WearProtocol.require(keys.contains(key) && Boolean.TRUE.equals(done.get(key)), "seed_marks");
+        }
+        if (seed.has("cardioCount")) {
+            long count = WearProtocol.number(seed, "cardioCount");
+            WearProtocol.require(count >= 0 && count <= MAX_CARDIO, "seed_cardio");
         }
     }
     /** @param skew povolená odchýlka createdAt do budúcnosti (ms). */
@@ -115,11 +143,14 @@ public final class JournalRules {
         WearProtocol.require(plans.length() <= MAX_PLANS, "pack_plans");
         Set<String> ids = new HashSet<>();
         for (int i = 0; i < plans.length(); i++) {
-            JSONObject plan = plans.getJSONObject(i); planKeys(plan);
+            JSONObject plan = plans.getJSONObject(i);
+            WearProtocol.require(!CARDIO_PLAN.equals(plan.optString("planId")), "plan_reserved");
+            planKeys(plan);
             WearProtocol.require(ids.add(plan.getString("planId")), "plan_dup");
         }
         if (!pack.isNull("active")) seed(pack.getJSONObject("active"));
         else WearProtocol.require(pack.has("active"), "active");
+        if (pack.has("cardioPlan")) cardioPlan(pack.get("cardioPlan"));
     }
 
     /* ---------- dávky a operácie ---------- */
@@ -131,15 +162,33 @@ public final class JournalRules {
         WearProtocol.require(seq >= 1 && seq <= MAX_OPS, "seq");
         String type = WearProtocol.text(op, "type", 16);
         boolean keyed = type.equals("mark") || type.equals("unmark");
-        WearProtocol.require(keyed || type.equals("start") || terminal(type), "op_type");
+        WearProtocol.require(keyed || type.equals("start") || type.equals("cardio") || terminal(type), "op_type");
         if (keyed) WearProtocol.text(op, "setKey", MAX_KEY); else WearProtocol.require(!op.has("setKey"), "op_key");
+        if (type.equals("cardio")) cardio(op.get("cardio")); else WearProtocol.require(!op.has("cardio"), "op_cardio");
         WearProtocol.require(WearProtocol.number(op, "at") > 0, "at");
         if (op.has("boot")) { long boot = WearProtocol.number(op, "boot"); WearProtocol.require(boot >= 0 && boot <= Integer.MAX_VALUE, "boot"); }
     }
+    /** Doba kardia: presne {kind, seconds}; bez názvu a metrík (vlastné kardio je nepomenované). */
+    public static void cardio(Object value) throws JSONException {
+        WearProtocol.require(value instanceof JSONObject, "op_cardio");
+        JSONObject c = (JSONObject) value;
+        Iterator<String> it = c.keys();
+        while (it.hasNext()) WearProtocol.require(CARDIO_FIELDS.contains(it.next()), "op_cardio");
+        WearProtocol.require(c.has("kind") && c.has("seconds"), "op_cardio");
+        WearProtocol.require(isCardioKind(c.get("kind")), "cardio_kind");
+        long seconds = WearProtocol.number(c, "seconds");
+        WearProtocol.require(seconds >= 1 && seconds <= MAX_CARDIO_SECONDS, "cardio_seconds");
+    }
+    public static boolean isCardioKind(Object kind) { return kind instanceof String && CARDIO_KINDS.contains(kind); }
     public static boolean sameOp(JSONObject a, JSONObject b) {
         return a.optString("opId").equals(b.optString("opId")) && a.optLong("seq") == b.optLong("seq")
             && a.optString("type").equals(b.optString("type")) && a.optString("setKey").equals(b.optString("setKey"))
-            && a.optLong("at") == b.optLong("at") && a.has("boot") == b.has("boot") && a.optLong("boot") == b.optLong("boot");
+            && a.optLong("at") == b.optLong("at") && a.has("boot") == b.has("boot") && a.optLong("boot") == b.optLong("boot")
+            && cardioKey(a).equals(cardioKey(b));
+    }
+    private static String cardioKey(JSONObject op) {
+        JSONObject c = op.optJSONObject("cardio");
+        return c == null ? "" : c.optString("kind") + ":" + c.optLong("seconds");
     }
     public static void batch(JSONObject b) throws JSONException {
         Iterator<String> it = b.keys();
@@ -176,11 +225,23 @@ public final class JournalRules {
         public final Set<String> marks;
         public String state = "new";
         public int next = 1;
-        public Replay(Set<String> base) { marks = new HashSet<>(base); }
+        /** Kardio z východiska (semienka) a kardio pridané operáciami; spolu najviac MAX_CARDIO. */
+        public final int cardioBase;
+        public int cardios;
+        private final boolean cardioCapable;
+        private final Set<String> opIds;
+        public Replay(Set<String> base) { this(base, 0, false); }
+        /** @param cardioCapable zachované dôkazy pôvodného balíka/semienka, že telefón kardio prijíma. */
+        public Replay(Set<String> base, int cardioBase, boolean cardioCapable) {
+            marks = new HashSet<>(base); this.cardioBase = cardioBase; this.cardioCapable = cardioCapable;
+            opIds = cardioCapable ? new HashSet<>() : null;
+        }
         public void apply(JSONObject op, Set<String> planKeys) throws JSONException {
             WearProtocol.require(op.getInt("seq") == next, "op_seq");
             String type = op.getString("type");
             if (state.equals("finished") || state.equals("discarded")) throw new JSONException("after_terminal");
+            String opId = cardioCapable ? op.getString("opId").toLowerCase(Locale.ROOT) : null;
+            WearProtocol.require(opIds == null || !opIds.contains(opId), "op_id_reused");
             if (type.equals("start")) {
                 WearProtocol.require(state.equals("new") && next == 1, "op_start");
                 state = "open";
@@ -191,10 +252,15 @@ public final class JournalRules {
                         WearProtocol.require(planKeys.contains(op.getString("setKey")) && marks.add(op.getString("setKey")), "op_mark"); break;
                     case "unmark":
                         WearProtocol.require(planKeys.contains(op.getString("setKey")) && marks.remove(op.getString("setKey")), "op_unmark"); break;
-                    case "finish": WearProtocol.require(!marks.isEmpty(), "op_empty"); state = "finished"; break;
+                    case "cardio":
+                        WearProtocol.require(cardioCapable, "cardio_unsupported");
+                        WearProtocol.require(cardioBase + cardios < MAX_CARDIO, "cardio_full");
+                        cardios++; break;
+                    case "finish": WearProtocol.require(!marks.isEmpty() || cardioBase + cardios > 0, "op_empty"); state = "finished"; break;
                     default: state = "discarded";
                 }
             }
+            if (opIds != null) opIds.add(opId);
             next++;
         }
     }

@@ -38,6 +38,8 @@ public class GymWearPlugin extends Plugin {
             JSArray output = new JSArray();
             for (Node node : nodes) output.put(new JSObject().put("id", node.getId()).put("name", node.getDisplayName()));
             JSObject result = new JSObject().put("nodes", output);
+            // Táto natívna zostava prijíma kardio operácie a pack.cardioPlan; JS smie balík s cardioPlan publikovať len ak je true.
+            result.put("cardio", true);
             result.put("configuration", phone.configuration() == null ? JSONObject.NULL : new JSONObject(phone.configuration().toString()));
             return result;
         });

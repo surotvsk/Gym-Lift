@@ -8,6 +8,7 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.SystemClock;
@@ -24,11 +25,21 @@ final class WatchTimer {
         return instance;
     }
     private static final long MAX = 86400000;
+    static final int[] PRESETS = {60, 90, 120};
+    private static final String AUTO_REST_SECONDS = "auto_rest_seconds";
     private static final String CHANNEL = "watch_rest";
     private final Context context;
     private final WearDisk disk;
+    private final SharedPreferences preferences;
     private JSONObject state;
-    private WatchTimer(Context c) { context = c; disk = new WearDisk(c, "gymwear-timer.json"); state = disk.readOrEmpty(); }
+    private WatchTimer(Context c) {
+        context = c;
+        disk = new WearDisk(c, "gymwear-timer.json");
+        state = disk.readOrEmpty();
+        preferences = c.getSharedPreferences("gymwear-timer-settings", Context.MODE_PRIVATE);
+    }
+    int autoRestSeconds() { return preferences.getInt(AUTO_REST_SECONDS, 0); }
+    void setAutoRestSeconds(int seconds) { preferences.edit().putInt(AUTO_REST_SECONDS, seconds).apply(); }
     synchronized JSONObject state() { reconcile(false); return state; }
     synchronized long remaining() {
         reconcile(false);

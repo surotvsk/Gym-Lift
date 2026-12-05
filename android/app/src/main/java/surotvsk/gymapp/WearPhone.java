@@ -44,6 +44,7 @@ final class WearPhone {
         inbox = new PhoneInbox(new WearDisk(c, "gymwear-inbox.json"), new WearEnv() {
             @Override public long wall() { return System.currentTimeMillis(); }
             @Override public int boot() { return WearProtocol.boot(app); }
+            @Override public long elapsed() { return android.os.SystemClock.elapsedRealtime(); }
             @Override public String uuid() { return UUID.randomUUID().toString(); }
         });
     }

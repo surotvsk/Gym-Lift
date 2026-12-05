@@ -142,13 +142,14 @@ public final class WatchJournal {
         if (sessions.length() >= JournalRules.MAX_OUTSTANDING) throw new JournalError("too_many");
     }
     private String create(Tx tx, JSONObject plan, String sessionId, String packRev, Object baselineRevision, long startedAt,
-                          JSONObject base) throws JSONException {
+                          JSONObject base, boolean cardio, int cardioBase) throws JSONException {
         JSONObject s = tx.s;
-        JournalRules.planKeys(plan);
+        JournalRules.keys(plan);
         JSONObject first = op(env.uuid(), 1, "start", null, env.wall(), env.boot());
         JSONObject session = new JSONObject().put("sessionId", sessionId).put("planId", plan.getString("planId"))
             .put("planRev", plan.getString("planRev")).put("packRev", packRev).put("baselineRevision", baselineRevision)
             .put("startedAt", startedAt).put("plan", copy(plan)).put("base", copy(base)).put("marks", copy(base))
+            .put("cardio", cardio).put("cardioBase", cardioBase)
             .put("ops", new JSONArray().put(first)).put("opBytes", JournalRules.size(first)).put("nextSeq", 2)
             .put("ackSeq", 0).put("highestSent", 0).put("state", "open").put("phone", "none").put("review", false)
             .put("error", "").put("provisional", baselineRevision == JSONObject.NULL);
@@ -166,9 +167,24 @@ public final class WatchJournal {
             for (int i = 0; i < plans.length(); i++) {
                 JSONObject plan = plans.getJSONObject(i);
                 if (plan.getString("planId").equals(planId))
-                    return create(tx, plan, env.uuid(), pack.getString("packRev"), JSONObject.NULL, env.wall(), new JSONObject());
+                    return create(tx, plan, env.uuid(), pack.getString("packRev"), JSONObject.NULL, env.wall(), new JSONObject(),
+                        pack.optJSONObject("cardioPlan") != null, 0);
             }
             throw new JournalError("unknown_plan");
+        });
+    }
+    /**
+     * Samostatný kardio tréning z uloženého balíka; funguje bez telefónu. Dostupný len ak balík nesie cardioPlan
+     * (prítomnosť = podpora kardia na telefóne); relácia sa na telefóne zapíše ako prázdny tréning bez sily.
+     */
+    public String startCardio() {
+        return commit(tx -> {
+            admit(tx.s);
+            JSONObject pack = pack();
+            if (pack == null || env.wall() >= pack.getLong("expiresAt")) throw new JournalError("pack_expired");
+            JSONObject plan = pack.optJSONObject("cardioPlan");
+            if (plan == null) throw new JournalError("cardio_unsupported");
+            return create(tx, plan, env.uuid(), pack.getString("packRev"), JSONObject.NULL, env.wall(), new JSONObject(), true, 0);
         });
     }
     /** Pokračovanie rozbehnutého tréningu z telefónu: rovnaké UUID, základné značky, väzba na verziu základu. */
@@ -181,16 +197,21 @@ public final class WatchJournal {
             String id = seed.getString("sessionId");
             if (tx.s.getJSONObject("sessions").has(id) || tx.s.getJSONObject("tombstones").has(id)) throw new JournalError("session_known");
             return create(tx, seed.getJSONObject("plan"), id, pack.getString("packRev"), seed.getString("baselineRevision"),
-                seed.getLong("startedAt"), seed.getJSONObject("completedSets"));
+                seed.getLong("startedAt"), seed.getJSONObject("completedSets"),
+                pack.optJSONObject("cardioPlan") != null && seed.has("cardioCount"), seed.optInt("cardioCount", 0));
         });
     }
-    private void append(JSONObject session, JSONObject op, boolean terminal) throws JSONException {
+    private void append(JSONObject session, JSONObject op, boolean terminal) throws JSONException { append(session, op, terminal, false); }
+    private void append(JSONObject session, JSONObject op, boolean terminal, boolean savesStopwatch) throws JSONException {
         JSONArray ops = session.getJSONArray("ops");
         int bytes = session.getInt("opBytes") + JournalRules.size(op);
         int countAfter = ops.length() + 1;
+        // Bežiace stopky majú vyhradené miesto na jednu kardio operáciu, aby ich uloženie nezlyhalo na plnom denníku.
+        boolean reserve = !terminal && !savesStopwatch && session.has("stopwatch");
+        int extraOps = reserve ? 1 : 0, extraBytes = reserve ? CARDIO_OP_BYTES : 0;
         // Rezerva: bežná operácia nesmie zjesť miesto pre záverečné finish/discard.
         if (terminal ? (countAfter > JournalRules.MAX_OPS || bytes > JournalRules.MAX_OP_BYTES)
-            : (countAfter > JournalRules.MAX_OPS - 1 || bytes > JournalRules.MAX_OP_BYTES - JournalRules.TERMINAL_RESERVE_BYTES))
+            : (countAfter + extraOps > JournalRules.MAX_OPS - 1 || bytes + extraBytes > JournalRules.MAX_OP_BYTES - JournalRules.TERMINAL_RESERVE_BYTES))
             throw new JournalError("journal_full");
         ops.put(op); session.put("opBytes", bytes).put("nextSeq", session.getLong("nextSeq") + 1);
     }
@@ -204,7 +225,7 @@ public final class WatchJournal {
     public boolean toggle(String sessionId, String setKey) {
         return commit(tx -> {
             JSONObject session = open(tx, sessionId);
-            Set<String> keys = JournalRules.planKeys(session.getJSONObject("plan"));
+            Set<String> keys = JournalRules.keys(session.getJSONObject("plan"));
             if (!keys.contains(setKey)) throw new JournalError("unknown_key");
             JSONObject marks = session.getJSONObject("marks");
             boolean marked = marks.has(setKey);
@@ -216,7 +237,9 @@ public final class WatchJournal {
     public void finish(String sessionId) {
         commit(tx -> {
             JSONObject session = open(tx, sessionId);
-            if (session.getJSONObject("marks").length() == 0) throw new JournalError("nothing_done");
+            // Bežiace kardio sa nikdy potichu nestratí: najprv sa musí vedome uložiť alebo zahodiť.
+            if (session.has("stopwatch")) throw new JournalError("stopwatch_active");
+            if (session.getJSONObject("marks").length() == 0 && cardioCount(session) == 0) throw new JournalError("nothing_done");
             append(session, op(env.uuid(), session.getLong("nextSeq"), "finish", null, env.wall(), env.boot()), true);
             session.put("state", "finished"); tx.dirty = true; return null;
         });
@@ -227,7 +250,124 @@ public final class WatchJournal {
             JSONObject session = open(tx, sessionId);
             if (session.getLong("highestSent") == 0) { remove(tx.s, sessionId); tx.dirty = true; return null; }
             append(session, op(env.uuid(), session.getLong("nextSeq"), "discard", null, env.wall(), env.boot()), true);
+            session.remove("stopwatch");
             session.put("state", "discarded"); tx.dirty = true; return null;
+        });
+    }
+
+    /* ---------- kardio stopky: lokálne v relácii, na telefón ide až uložená doba ---------- */
+    private static final long MAX_STOPWATCH_MS = JournalRules.MAX_CARDIO_SECONDS * 1000L;
+    /** Horná hranica veľkosti jednej kardio operácie; zaručuje miesto na uloženie bežiacich stopiek. */
+    private static final int CARDIO_OP_BYTES = 256;
+    /**
+     * Uplynulý čas: v rámci jedného štartu zariadenia monotónne hodiny, po reštarte (iný počet štartov) rozdiel nástenných hodín
+     * (nikdy záporný). Pozastavené stopky držia uložený súčet.
+     */
+    private long elapsedMs(JSONObject sw) {
+        long total = sw.optLong("accMs");
+        if ("running".equals(sw.optString("state"))) {
+            long now = env.elapsed(), anchor = sw.optLong("anchorElapsed"); int boot = env.boot();
+            long add = boot >= 0 && boot == sw.optInt("boot", -1) && now >= anchor ? now - anchor
+                : Math.max(0, env.wall() - sw.optLong("anchorWall"));
+            total += add;
+        }
+        return Math.max(0, Math.min(MAX_STOPWATCH_MS, total));
+    }
+    public synchronized long stopwatchMs(JSONObject session) {
+        JSONObject sw = session == null ? null : session.optJSONObject("stopwatch");
+        return sw == null ? 0 : elapsedMs(sw);
+    }
+    public static JSONObject stopwatchOf(JSONObject session) { return session == null ? null : session.optJSONObject("stopwatch"); }
+    public static boolean stopwatchRunning(JSONObject session) {
+        JSONObject sw = stopwatchOf(session); return sw != null && "running".equals(sw.optString("state"));
+    }
+    /** Kardio pridané na hodinkách (operácie) plus kardio z východiska telefónu. */
+    public static int cardioCount(JSONObject session) {
+        int n = session.optInt("cardioBase", 0); JSONArray ops = session.optJSONArray("ops");
+        for (int i = 0; ops != null && i < ops.length(); i++) if ("cardio".equals(ops.optJSONObject(i).optString("type"))) n++;
+        return n;
+    }
+    /** Uložené kardio z hodiniek v poradí (kind, seconds). */
+    public static List<JSONObject> cardioEntries(JSONObject session) {
+        List<JSONObject> out = new ArrayList<>(); JSONArray ops = session.optJSONArray("ops");
+        for (int i = 0; ops != null && i < ops.length(); i++) {
+            JSONObject op = ops.optJSONObject(i);
+            if (op != null && "cardio".equals(op.optString("type")) && op.optJSONObject("cardio") != null) out.add(op.optJSONObject("cardio"));
+        }
+        return out;
+    }
+    public static boolean cardioCapable(JSONObject session) { return session != null && session.optBoolean("cardio"); }
+    private static JSONObject stopwatchOf(JSONObject session, String id) {
+        JSONObject sw = session.optJSONObject("stopwatch");
+        if (sw == null || !sw.optString("id").equals(id)) throw new JournalError("stopwatch_stale");
+        return sw;
+    }
+    /** Spustí stopky. @return ID stopiek; ďalšie volania ich musia uviesť, takže oneskorené ťuknutie nikdy nezasiahne inú reláciu/stopky. */
+    public String startStopwatch(String sessionId, String kind) {
+        return commit(tx -> {
+            JSONObject session = open(tx, sessionId);
+            if (!session.optBoolean("cardio")) throw new JournalError("cardio_unsupported");
+            if (!JournalRules.isCardioKind(kind)) throw new JournalError("cardio_kind");
+            if (session.has("stopwatch")) throw new JournalError("stopwatch_exists");
+            if (cardioCount(session) >= JournalRules.MAX_CARDIO) throw new JournalError("cardio_full");
+            // Miesto na uloženie sa overí vopred, aby hotová doba nikdy nezlyhala na plnom denníku.
+            if (session.getJSONArray("ops").length() + 1 > JournalRules.MAX_OPS - 1
+                || session.getInt("opBytes") + CARDIO_OP_BYTES > JournalRules.MAX_OP_BYTES - JournalRules.TERMINAL_RESERVE_BYTES)
+                throw new JournalError("journal_full");
+            String id = env.uuid();
+            session.put("stopwatch", new JSONObject().put("id", id).put("kind", kind).put("state", "running").put("accMs", 0)
+                .put("anchorElapsed", env.elapsed()).put("anchorWall", env.wall()).put("boot", env.boot()).put("restored", false));
+            tx.dirty = true; return id;
+        });
+    }
+    public void pauseStopwatch(String sessionId, String stopwatchId) {
+        commit(tx -> {
+            JSONObject sw = stopwatchOf(open(tx, sessionId), stopwatchId);
+            if (!"running".equals(sw.optString("state"))) return null;
+            sw.put("accMs", elapsedMs(sw)).put("state", "paused"); tx.dirty = true; return null;
+        });
+    }
+    public void resumeStopwatch(String sessionId, String stopwatchId) {
+        commit(tx -> {
+            JSONObject sw = stopwatchOf(open(tx, sessionId), stopwatchId);
+            if (!"paused".equals(sw.optString("state"))) return null;
+            sw.put("state", "running").put("anchorElapsed", env.elapsed()).put("anchorWall", env.wall()).put("boot", env.boot());
+            tx.dirty = true; return null;
+        });
+    }
+    /** Uloží dobu ako jednu kardio operáciu a v tej istej atómovej zmene zruší stopky: opakované ťuknutie nič nezdvojí. @return uložené sekundy */
+    public int saveStopwatch(String sessionId, String stopwatchId) {
+        return commit(tx -> {
+            JSONObject session = open(tx, sessionId); JSONObject sw = stopwatchOf(session, stopwatchId);
+            long seconds = elapsedMs(sw) / 1000;
+            if (seconds < 1) throw new JournalError("cardio_too_short");
+            if (cardioCount(session) >= JournalRules.MAX_CARDIO) throw new JournalError("cardio_full");
+            JSONObject cardio = new JSONObject().put("kind", sw.getString("kind")).put("seconds", seconds);
+            JournalRules.cardio(cardio);
+            JSONObject o = op(env.uuid(), session.getLong("nextSeq"), "cardio", null, env.wall(), env.boot()).put("cardio", cardio);
+            append(session, o, false, true);
+            session.remove("stopwatch"); tx.dirty = true; return (int) seconds;
+        });
+    }
+    public void discardStopwatch(String sessionId, String stopwatchId) {
+        commit(tx -> {
+            JSONObject session = open(tx, sessionId); stopwatchOf(session, stopwatchId);
+            session.remove("stopwatch"); tx.dirty = true; return null;
+        });
+    }
+    /** Po reštarte zariadenia uloží súčet podľa nástenných hodín a ďalej meria monotónne; stopky sa označia ako obnovené. */
+    public boolean reconcileStopwatch() {
+        return commit(tx -> {
+            int boot = env.boot(); if (boot < 0) return false;
+            JSONObject sessions = tx.s.getJSONObject("sessions"); Iterator<String> it = sessions.keys();
+            while (it.hasNext()) {
+                JSONObject sw = sessions.getJSONObject(it.next()).optJSONObject("stopwatch");
+                if (sw == null || !"running".equals(sw.optString("state")) || sw.optInt("boot", -1) == boot) continue;
+                sw.put("accMs", elapsedMs(sw)).put("anchorElapsed", env.elapsed()).put("anchorWall", env.wall())
+                    .put("boot", boot).put("restored", true);
+                tx.dirty = true;
+            }
+            return tx.dirty;
         });
     }
     /** Relácia, ktorú telefón zamietol a nikdy neprijme, sa dá opustiť len vedome; po zrušení zostane len krátky záznam. */
@@ -264,7 +404,7 @@ public final class WatchJournal {
     public static int done(JSONObject session) { return session.optJSONObject("marks").length(); }
     public static int total(JSONObject session) { return JournalRules.totalSets(session.optJSONObject("plan")); }
     public static int totalKeys(JSONObject session) {
-        try { return JournalRules.planKeys(session.getJSONObject("plan")).size(); } catch (JSONException e) { return 0; }
+        try { return JournalRules.keys(session.getJSONObject("plan")).size(); } catch (JSONException e) { return 0; }
     }
     /** local = telefón o tom ešte nepočul; waiting = časť operácií čaká; staged = telefón má všetko; conflict/review. */
     public static String status(JSONObject s) {

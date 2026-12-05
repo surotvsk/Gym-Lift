@@ -1,6 +1,6 @@
 'use strict';
-/* Real Chrome: cardio-only and mixed sessions, workout history and v126 round-trip.
-   GQ_OLD_ROOT optionally points at a disposable v126 static checkout. */
+/* Real Chrome: cardio timer, manual logging, workout history and a legacy round-trip.
+   GQ_OLD_ROOT optionally points at a disposable pre-stopwatch static checkout. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -37,6 +37,7 @@ function controls(p) {
   const add = async (opener, kind, minutes, populate) => {
     await click(opener);
     await set('#cardio-kind', kind);
+    await click('#cardio-manual');
     await set('#cardio-minutes', String(minutes));
     if (populate) await populate();
     await click('#cardio-save');
@@ -61,12 +62,14 @@ function controls(p) {
     const { p, ev, click, set, visible, text, order, add, importJson } = n;
     await p.c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, mobile: true, deviceScaleFactor: 1 });
     await ev(`(switchTab('trening'), true)`);
+    assert.equal(await ev(`document.getElementById('btn-start-cardio').getBoundingClientRect().bottom < innerHeight`), true, 'cardio entry on the first mobile screen');
     const baseline = await ev(`({activities: state.activities.length, history: state.history.length})`);
     await click('#btn-start-cardio');
     assert.equal(await visible('#modal-cardio'), true);
     const kinds = await ev(`Array.from(document.querySelector('#cardio-kind').options, o => o.value)`);
     for (const kind of ['run', 'walk', 'cycle', 'row', 'elliptical', 'stairs', 'custom']) assert.ok(kinds.includes(kind), kind);
     await set('#cardio-kind', 'stairs');
+    await click('#cardio-manual');
     assert.equal(await visible('#cardio-distance'), false, 'stairs does not ask for distance');
     await set('#cardio-kind', 'custom');
     assert.equal(await visible('#cardio-custom'), true);
@@ -114,14 +117,14 @@ function controls(p) {
       const old = await newPage('old', oldRoot, port + 1, debug + 1);
       await old.importJson(backup);
       await old.ev(`(openHistoryEdit(${J(record.id)}), true)`);
-      await old.set('#he-note', 'Edited on v126');
+      await old.set('#he-note', 'Edited in the older release');
       await old.click('#btn-he-save');
       const oldSync = await old.ev('JSON.stringify(syncScope(state))');
       assert.deepEqual(JSON.parse(oldSync).history.at(-1).cardio, record.cardio);
       await importJson(oldSync);
-      assert.equal(await ev('state.history.at(-1).note'), 'Edited on v126');
+      assert.equal(await ev('state.history.at(-1).note'), 'Edited in the older release');
       assert.deepEqual(await ev('state.history.at(-1).cardio'), record.cardio);
-      console.log('PASS v126 JSON restore, history edit and legacy sync payload round-trip');
+      console.log('PASS older release JSON restore, history edit and legacy sync payload round-trip');
     }
 
     await ev(`(() => {
@@ -197,6 +200,7 @@ function controls(p) {
     if (await visible('#btn-result-close')) await click('#btn-result-close');
     await ev(`(switchTab('trening'), true)`);
     await click('#btn-start-cardio');
+    await click('#cardio-manual');
     await set('#cardio-minutes', '12');
     await set('#cardio-distance', '3');
     await ev(`document.getElementById('cardio-more').open = true`);
@@ -244,6 +248,7 @@ function controls(p) {
     assert.equal(await ev('cardioSheetCtx.mode'), 'add', 'running session opens Add cardio');
     await click('#btn-cardio-cancel');
     await click('#btn-add-cardio');
+    await click('#cardio-manual');
     await set('#cardio-minutes', '9');
     await ev('clearSession()');
     await click('#cardio-save');
@@ -257,8 +262,83 @@ function controls(p) {
     assert.deepEqual(await ev('savedCustomActivities()'), [lib]);
     assert.equal(await ev('stateMeaningful({ customActivities: savedCustomActivities() })'), true);
     console.log('PASS reusable custom cardio, preserved fields, duplicates, library entry and backup');
+
+    await ev(`(switchTab('trening'), true)`);
+    const clock = '#workout-cardio-clock';
+    const step = (ms) => ev(`(Date.now = (() => { const time = Date.now() + ${ms}; return () => time; })(), true)`);
+    const reloadAt = async (ms) => {
+      const time = await ev(`Date.now() + ${ms}`);
+      const { identifier } = await p.c.send('Page.addScriptToEvaluateOnNewDocument', { source: `Date.now = () => ${time};` });
+      await p.reload();
+      await p.c.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+      await ev(`(switchTab('trening'), true)`);
+    };
+    await step(0);
+    await click('#btn-start-cardio');
+    assert.equal(await visible('#cardio-minutes'), false, 'the activity and stopwatch are the first step');
+    for (const lang of ['sk', 'en', 'es', 'pt-BR', 'fr', 'ar']) {
+      await ev(`(setLang(${J(lang)}), true)`);
+      assert.notEqual(await text('#cardio-start-timer'), 'cardio.timerStart', lang);
+      assert.notEqual(await text('#cardio-manual'), 'cardio.manual', lang);
+      assert.equal(await ev(`document.querySelector('#cardio-start-timer').getBoundingClientRect().right <= innerWidth`), true, lang);
+    }
+    await ev(`(setLang('en'), true)`);
+    await set('#cardio-kind', 'cycle');
+    await click('#cardio-start-timer');
+    const timerId = await ev('getSession().cardioTimer.id');
+    await reloadAt(65000);
+    await click('#cardio-timer-toggle');
+    assert.equal(await text(clock), '1:05');
+    await reloadAt(180000);
+    assert.equal(await text(clock), '1:05', 'paused background time must not count');
+    await click('#cardio-timer-toggle');
+    await step(12000);
+    await click('#cardio-timer-finish');
+    assert.equal(await ev('getSession().cardioTimer.runningSince'), null);
+    assert.deepEqual(await ev(`['cardio-minutes', 'cardio-seconds'].map(id => document.getElementById(id).value)`), ['1', '17']);
+    await click('#btn-cardio-cancel');
+    await reloadAt(20000);
+    assert.equal(await text(clock), '1:17', 'cancel and reload leave the finished timer paused');
+    await click('#btn-finish-workout');
+    assert.equal(await visible('#modal-confirm'), false, 'no workout completion before the duration is saved');
+    const pausedDisk = await ev('JSON.parse(localStorage.getItem(STORAGE_KEY)).activeSession');
+    assert.equal(await ev(`Object.hasOwn(JSON.parse(backupPayload()), 'activeSession') || Object.hasOwn(syncScope(state), 'activeSession')`), false);
+    await ev(`(sessionStorage.setItem('gq_test_lsfail', JSON.stringify([STORAGE_KEY])), true)`);
+    try { await click('#cardio-save'); }
+    finally { await ev(`(sessionStorage.removeItem('gq_test_lsfail'), true)`); }
+    assert.equal(await visible('#modal-cardio'), true, 'failed save leaves details available to retry');
+    assert.equal(await visible('#cardio-error'), true);
+    assert.deepEqual(await ev('getSession().cardioTimer'), pausedDisk.cardioTimer);
+    assert.deepEqual(await ev('JSON.parse(localStorage.getItem(STORAGE_KEY)).activeSession'), pausedDisk);
+    assert.deepEqual(await ev('sessionCardio()'), []);
+    await click('#cardio-save');
+    assert.equal(await visible('#modal-confirm'), true);
+    await click('#btn-confirm-ok');
+    const timed = await ev('state.history.at(-1)');
+    assert.equal(timed.exercises.length, 0);
+    assert.deepEqual(timed.cardio, [{ id: timerId, kind: 'cycle', before: 0, seconds: 77 }]);
+    if (await visible('#btn-result-close')) await click('#btn-result-close');
+    await ev(`(switchTab('trening'), true)`);
+    await ev(`(startActivity('run'), true)`);
+    const standalone = await ev('getActiveActivity()');
+    await click('#btn-start-cardio');
+    await click('#cardio-start-timer');
+    await click('#btn-generic-cancel');
+    assert.deepEqual(await ev('getActiveActivity()'), standalone, 'declining leaves the existing standalone run intact');
+    assert.equal(await ev('getSession()'), null);
+    await click('#cardio-start-timer');
+    await click('#btn-generic-ok');
+    assert.equal(await ev('getActiveActivity()'), null);
+    await click('#cardio-timer-discard');
+    await click('#btn-generic-ok');
+    assert.equal(await ev('getSession()'), null, 'discard an otherwise-empty quick workout');
+    assert.equal(await ev('state.history.at(-1).id'), timed.id);
+    console.log('PASS mobile stopwatch, running and paused reload, save before finish, optional distance and discard');
     assert.deepEqual(p.errors, []);
-    assert.equal(p.console.some((line) => /^error:/.test(line)), false);
+    const storageErrors = p.console.filter(line => /^error:/.test(line));
+    assert.equal(storageErrors.length, 1);
+    assert.match(storageErrors[0], /Nepodarilo sa uložiť dáta.*QuotaExceededError/);
+    console.log('PASS failed write retained the paused timer; retry saved exactly once');
     console.log('PASS mixed cardio, custom label, strength totals and saved order');
   } finally {
     for (const b of browsers) b.killHard(true);

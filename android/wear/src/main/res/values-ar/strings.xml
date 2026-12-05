@@ -20,8 +20,8 @@
     <string name="phone_timer">مؤقت الهاتف</string>
     <string name="watch_only">ساعة فقط</string>
     <string name="choose_timer">اختر مكان تشغيل المؤقت. المؤقتان مستقلان.</string>
-    <string name="phone_timer_help">يتحكم في مؤقت الهاتف فقط. لا يوجد تحويل تلقائي إلى مؤقت الساعة.</string>
-    <string name="watch_timer_help">يعمل على هذه الساعة فقط، حتى بعد فصلها. لا يغيّر مؤقت الهاتف.</string>
+    <string name="phone_timer_help">يعرض مؤقت الهاتف ويتحكم فيه. أبقِ Gym-Lift مفتوحًا على هاتفك.</string>
+    <string name="watch_timer_help">يعمل على الساعة حتى دون اتصال. لا يغيّر مؤقت الهاتف.</string>
     <string name="start_seconds">بدء %1$d ث</string>
     <string name="add_time">+15 ثانية</string>
     <string name="pause">إيقاف مؤقت</string>
@@ -64,6 +64,11 @@
     <string name="stop_timer_title">هل تريد إيقاف مؤقت الساعة؟</string>
     <string name="stop_timer_message">يلغي منبه الساعة فقط. لا يتغير مؤقت الهاتف.</string>
     <string name="timer_options">إعدادات المؤقت</string>
+    <string name="auto_rest_help">يبدأ مؤقت الراحة على الساعة عند تسجيل مجموعة. في التمارين الجانبية، ينتظر اكتمال الجانبين.</string>
+    <string name="auto_rest_off">الراحة التلقائية: متوقفة</string>
+    <string name="auto_rest_seconds">الراحة التلقائية: %1$d ث</string>
+    <string name="workout_rest">راحة الساعة · %1$s</string>
+    <string name="workout_rest_paused">الراحة متوقفة مؤقتًا · %1$s</string>
     <string name="alerts_late">قد تتأخر التنبيهات</string>
     <string name="disconnected">الهاتف غير متاح</string>
     <string name="unsynced_workouts">تمارين لم تصل إلى الهاتف بعد: %1$d</string>
@@ -152,4 +157,32 @@
         <item quantity="many">%1$d تمرينًا لم تُستورد بعد إلى سجل الهاتف</item>
         <item quantity="other">%1$d تمرين لم يُستورد بعد إلى سجل الهاتف</item>
     </plurals>
+    <string name="cardio">الكارديو</string>
+    <string name="cardio_start_workout">بدء تمرين كارديو</string>
+    <string name="cardio_needs_link">يتطلب الكارديو هاتفًا مرتبطًا مع السماح بالتمارين دون اتصال في Gym-Lift.</string>
+    <string name="cardio_not_ready">الكارديو غير جاهز. أبقِ الهاتف مرتبطًا وافتح Gym-Lift مرة واحدة.</string>
+    <string name="cardio_phone_update">حدّث Gym-Lift على الهاتف لتسجيل الكارديو على الساعة.</string>
+    <string name="cardio_workout_unsupported">بدأ هذا التمرين قبل أن يدعم الهاتف الكارديو من الساعة. أنهِه ثم ابدأ تمرينًا جديدًا.</string>
+    <string name="cardio_choose">اختر نشاطًا. تعمل الساعة المؤقتة على الساعة حتى دون اتصال.</string>
+    <string name="cardio_running">كارديو · %1$s</string>
+    <string name="cardio_running_paused">كارديو متوقف مؤقتًا · %1$s</string>
+    <string name="cardio_save">حفظ الكارديو</string>
+    <string name="cardio_discard">تجاهل المؤقت</string>
+    <string name="cardio_discard_title">تجاهل مؤقت الكارديو؟</string>
+    <string name="cardio_discard_message">يحذف المدة المقاسة حتى الآن. لا يمكن التراجع.</string>
+    <string name="cardio_restored">بعد إعادة التشغيل، قُدّرت المدة من ساعة الجهاز.</string>
+    <string name="cardio_note">المدة فقط: دون GPS أو معدل ضربات القلب. مؤقت الهاتف لا يتأثر.</string>
+    <string name="cardio_full">لا يتسع التمرين لمزيد من الكارديو.</string>
+    <string name="cardio_too_short">سُجّلت أقل من ثانية. تابع القياس أو تجاهل.</string>
+    <string name="cardio_stale">تغيّر هذا المؤقت. تحقق من حالته الحالية.</string>
+    <string name="cardio_finish_blocked">احفظ مؤقت الكارديو أو تجاهله قبل الإنهاء.</string>
+    <string name="cardio_progress">الكارديو: %1$d</string>
+    <string name="cardio_entry">%1$s · %2$s</string>
+    <string name="cardio_kind_run">جري</string>
+    <string name="cardio_kind_walk">مشي</string>
+    <string name="cardio_kind_cycle">دراجة</string>
+    <string name="cardio_kind_row">تجديف</string>
+    <string name="cardio_kind_elliptical">إهليلجي</string>
+    <string name="cardio_kind_stairs">درج</string>
+    <string name="cardio_kind_custom">أخرى</string>
 </resources>

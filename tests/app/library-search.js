@@ -135,6 +135,7 @@ fs.writeFileSync(process.env.GQ_COMMUNITY_CONFIG, "window.GYMQUEST_COMMUNITY = {
     await click(`${picker} [data-library-cardio]`);
     assert.equal(await visible('#modal-cardio'), true);
     assert.equal(await ev(`document.querySelector('#cardio-kind').selectedOptions[0].textContent`), 'Jump rope');
+    await click('#cardio-manual');
     await set('#cardio-minutes', '5');
     await click('#cardio-save');
     assert.equal(await ev(`getSession().cardio[0].name`), 'Jump rope');

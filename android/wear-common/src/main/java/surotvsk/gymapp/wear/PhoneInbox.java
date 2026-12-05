@@ -212,6 +212,24 @@ public final class PhoneInbox {
                 if (known == null) archive.put(rev, new JSONObject().put("planId", plan.getString("planId")).put("plan", copy(plan)).put("template", copy(template)));
                 revs.put(rev); planMap.put(plan.getString("planId"), rev);
             }
+            // Kardio plán (bez slotov): archivuje sa revízia, členstvo v balíku aj dôveryhodná šablóna JS; prítomnosť = podpora kardia.
+            String cardioRev = null;
+            if (pack.has("cardioPlan")) {
+                JSONObject cardioPlan = pack.getJSONObject("cardioPlan"); cardioRev = cardioPlan.getString("planRev");
+                JSONObject template = templates == null ? null : templates.optJSONObject(cardioRev);
+                if (template == null) throw new JournalError("template_missing");
+                JSONObject tplPlan = template.optJSONObject("plan");
+                JSONArray rows = template.optJSONArray("rows");
+                if (tplPlan == null || !JournalRules.CARDIO_PLAN.equals(tplPlan.optString("id")) || rows == null || rows.length() != 0)
+                    throw new JournalError("template_invalid");
+                int size = (int) utf8(template);
+                if (size > JournalRules.MAX_TEMPLATE_BYTES) throw new JournalError("template_size");
+                total += size;
+                JSONObject known = archive.optJSONObject(cardioRev);
+                if (known != null && !known.getString("planId").equals(JournalRules.CARDIO_PLAN)) throw new JournalError("plan_rev_conflict");
+                if (known == null) archive.put(cardioRev, new JSONObject().put("planId", JournalRules.CARDIO_PLAN).put("plan", copy(cardioPlan)).put("template", copy(template)));
+                revs.put(cardioRev); planMap.put(JournalRules.CARDIO_PLAN, cardioRev);
+            }
             JSONObject activeTemplate = null;
             if (!pack.isNull("active")) {
                 activeTemplate = templates == null ? null : templates.optJSONObject("active");
@@ -221,12 +239,21 @@ public final class PhoneInbox {
             }
             if (total > JournalRules.MAX_TEMPLATES_BYTES) throw new JournalError("templates_size");
             String packRev = pack.getString("packRev");
+            JSONObject activeSeed = pack.optJSONObject("active");
+            String cardioSeed = cardioRev != null && activeSeed != null && activeSeed.has("cardioCount")
+                ? activeSeed.getString("sessionId") + "|" + activeSeed.getString("baselineRevision") : "";
             JSONObject packs = tx.s.getJSONObject("packs"), record = packs.optJSONObject(packRev);
             if (record == null) {
-                packs.put(packRev, new JSONObject().put("createdAt", pack.getLong("createdAt")).put("expiresAt", pack.getLong("expiresAt"))
-                    .put("planRevs", revs).put("plans", planMap));
+                record = new JSONObject().put("createdAt", pack.getLong("createdAt")).put("expiresAt", pack.getLong("expiresAt"))
+                    .put("planRevs", revs).put("plans", planMap);
+                if (cardioRev != null) record.put("cardioRev", cardioRev);
+                if (!cardioSeed.isEmpty()) record.put("cardioSeed", cardioSeed);
+                packs.put(packRev, record);
                 tx.s.getJSONArray("packOrder").put(packRev);
             } else {
+                // Rovnaká revízia musí niesť rovnaký dôkaz o podpore kardia; inak by sa dôkaz dal podstrčiť.
+                if (!(cardioRev == null ? !record.has("cardioRev") : cardioRev.equals(record.optString("cardioRev")))) throw new JournalError("pack_rev_conflict");
+                if (!cardioSeed.equals(record.optString("cardioSeed"))) throw new JournalError("pack_rev_conflict");
                 record.put("createdAt", Math.max(record.getLong("createdAt"), pack.getLong("createdAt")))
                     .put("expiresAt", Math.max(record.getLong("expiresAt"), pack.getLong("expiresAt")));
             }
@@ -237,8 +264,9 @@ public final class PhoneInbox {
                 JSONObject seed = pack.getJSONObject("active"); String id = seed.getString("sessionId");
                 String key = id + "|" + seed.getString("baselineRevision");
                 JSONObject seeds = tx.s.getJSONObject("seeds"), known = seeds.optJSONObject(key);
-                if (known != null) known.put("expiresAt", Math.max(seedExpiry(known), pack.getLong("expiresAt")));
-                else if (!tx.s.getJSONObject("sessions").has(id) && !tx.s.getJSONObject("tombstones").has(id)) {
+                if (known != null) {
+                    known.put("expiresAt", Math.max(seedExpiry(known), pack.getLong("expiresAt")));
+                } else if (!tx.s.getJSONObject("sessions").has(id) && !tx.s.getJSONObject("tombstones").has(id)) {
                     seeds.put(key, new JSONObject().put("seed", copy(seed)).put("template", copy(activeTemplate))
                         .put("packRev", packRev).put("expiresAt", pack.getLong("expiresAt")));
                     tx.s.getJSONArray("seedOrder").put(key);
@@ -272,7 +300,7 @@ public final class PhoneInbox {
     private static Accepted reject(JSONObject config, String id, long seq, String error) throws JSONException {
         return new Accepted(ack(config, id, seq, "rejected", error), false);
     }
-    private static Set<String> keys(JSONObject plan) throws JSONException { return JournalRules.planKeys(plan); }
+    private static Set<String> keys(JSONObject plan) throws JSONException { return JournalRules.keys(plan); }
 
     /** Prijme dávku od uzla `node`. Nikdy nepotvrdí dáta, ktoré sa nepodarilo trvalo uložiť. */
     public Accepted accept(JSONObject config, String node, JSONObject batch) {
@@ -324,7 +352,7 @@ public final class PhoneInbox {
         if (from > have + 1) return new Accepted(ack(config, id, have, "gap", null), false);
         JSONArray stored = rec.getJSONArray("ops");
         Set<String> planKeys = keys(rec.getJSONObject("plan"));
-        JournalRules.Replay replay = new JournalRules.Replay(new LinkedHashSet<String>());
+        JournalRules.Replay replay = new JournalRules.Replay(new LinkedHashSet<String>(), rec.optInt("cardioBase"), rec.optBoolean("cardio"));
         // Stav po už prijatých operáciách: základné značky + prehratie.
         JSONObject base = rec.getJSONObject("base"); Iterator<String> bi = base.keys();
         while (bi.hasNext()) replay.marks.add(bi.next());
@@ -353,28 +381,42 @@ public final class PhoneInbox {
     /** Nová relácia z dôveryhodného balíka; null ak plán/revízia/základ nie je známy. */
     private JSONObject open(JSONObject s, JSONObject b, String id) throws JSONException {
         JSONObject plan, template, base = new JSONObject(); Object baselineRevision = b.get("baselineRevision");
+        boolean cardio = false; int cardioBase = 0;
         if (b.isNull("baselineRevision")) {
             if (!JournalRules.isUuid(id)) return null;
             JSONObject entry = s.getJSONObject("archive").optJSONObject(b.getString("planRev"));
             if (entry == null || !entry.getString("planId").equals(b.getString("planId"))) return null;
             JSONObject packRecord = s.getJSONObject("packs").optJSONObject(b.getString("packRev"));
+            boolean standalone = JournalRules.CARDIO_PLAN.equals(b.getString("planId"));
+            // Samostatné kardio potrebuje zachovaný pôvodný balík; bez neho sa nikdy nepríjme.
+            if (standalone && packRecord == null) return null;
             if (packRecord != null) {
                 if (!b.getString("planRev").equals(packRecord.getJSONObject("plans").optString(b.getString("planId")))) return null;
                 // Nový štart platí najviac do konca platnosti balíka (7 dní).
                 if (b.getLong("startedAt") > packRecord.getLong("expiresAt") + 300000) return null;
             }
+            cardio = packRecord != null && packRecord.has("cardioRev");
+            if (standalone && !cardio) return null;
             plan = entry.getJSONObject("plan"); template = entry.getJSONObject("template");
         } else {
-            JSONObject entry = s.getJSONObject("seeds").optJSONObject(id + "|" + b.getString("baselineRevision"));
+            String seedKey = id + "|" + b.getString("baselineRevision");
+            JSONObject entry = s.getJSONObject("seeds").optJSONObject(seedKey);
             if (entry == null) return null;
             JSONObject seed = entry.getJSONObject("seed");
             if (!seed.getString("planId").equals(b.getString("planId")) || !seed.getString("planRev").equals(b.getString("planRev"))
                 || seed.getLong("startedAt") != b.getLong("startedAt")) return null;
             plan = seed.getJSONObject("plan"); template = entry.getJSONObject("template"); base = seed.getJSONObject("completedSets");
+            JSONObject originPack = s.getJSONObject("packs").optJSONObject(b.getString("packRev"));
+            cardioBase = seed.optInt("cardioCount", 0);
+            if (seed.has("cardioCount") && originPack != null) {
+                if (!seedKey.equals(originPack.optString("cardioSeed"))) return null;
+                cardio = true;
+            }
         }
         return new JSONObject().put("sessionId", id).put("planId", b.getString("planId")).put("planRev", b.getString("planRev"))
             .put("packRev", b.getString("packRev")).put("baselineRevision", baselineRevision).put("startedAt", b.getLong("startedAt"))
             .put("plan", copy(plan)).put("template", copy(template)).put("base", copy(base)).put("ops", new JSONArray())
+            .put("cardio", cardio).put("cardioBase", cardioBase)
             .put("opBytes", 0).put("ackSeq", 0).put("state", "open").put("result", "staged").put("appliedSeq", 0);
     }
 

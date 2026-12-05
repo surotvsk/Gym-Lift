@@ -44,6 +44,7 @@ final class WatchLink {
         final Context app = c;
         journal = new WatchJournal(new WearDisk(c, "gymwear-journal.json"), new WearEnv() {
             @Override public long wall() { return System.currentTimeMillis(); }
+            @Override public long elapsed() { return SystemClock.elapsedRealtime(); }
             @Override public int boot() { return WearProtocol.boot(app); }
             @Override public String uuid() { return UUID.randomUUID().toString(); }
         });
@@ -231,7 +232,20 @@ final class WatchLink {
     synchronized WatchJournal journal() { return journal; }
     synchronized String startPlan(String planId) { String id = journal.startPlan(planId); revision++; syncNow(); return id; }
     synchronized String continueActive() { String id = journal.continueActive(); revision++; syncNow(); return id; }
-    synchronized void toggle(String sessionId, String key) { journal.toggle(sessionId, key); revision++; syncNow(); }
+    synchronized String startCardio() { String id = journal.startCardio(); revision++; syncNow(); return id; }
+    /* Stopky sú lokálne v relácii; na telefón ide len uložená doba ako jedna operácia (save), nikdy priebežný stav. */
+    synchronized String startStopwatch(String sessionId, String kind) { String id = journal.startStopwatch(sessionId, kind); revision++; return id; }
+    synchronized void pauseStopwatch(String sessionId, String id) { journal.pauseStopwatch(sessionId, id); revision++; }
+    synchronized void resumeStopwatch(String sessionId, String id) { journal.resumeStopwatch(sessionId, id); revision++; }
+    synchronized int saveStopwatch(String sessionId, String id) { int seconds = journal.saveStopwatch(sessionId, id); revision++; syncNow(); return seconds; }
+    synchronized void discardStopwatch(String sessionId, String id) { journal.discardStopwatch(sessionId, id); revision++; }
+    synchronized void reconcileStopwatch() { if (journal.reconcileStopwatch()) revision++; }
+    synchronized boolean toggle(String sessionId, String key) {
+        boolean marked = journal.toggle(sessionId, key);
+        revision++;
+        syncNow();
+        return marked;
+    }
     synchronized void finishSession(String sessionId) { journal.finish(sessionId); revision++; lastSend.remove(sessionId); syncNow(); }
     synchronized void discardSession(String sessionId) { journal.discard(sessionId); revision++; lastSend.remove(sessionId); syncNow(); }
     /** Používateľ vedome opúšťa prácu, ktorú telefón odmietol; vždy po potvrdení v UI. */

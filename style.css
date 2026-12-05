@@ -4206,6 +4206,7 @@ html[data-theme="dark"] .bt-badge { background: #D6F35A; color: #121212; }
 .mini .mini-dark, .tr-detail #tr-start { background: #121212; color: #D6F35A; }
 html[data-theme="dark"] .tr-detail #tr-start { background: #D6F35A; color: #121212; }
 .tr-tiles { margin-bottom: 8px; }
+#btn-start-cardio { min-height: 44px; margin-block-end: var(--sp-2); }
 /* Úprava plánov: lišta nad plánmi – čo robiť + výrazné Hotovo (poradie sa ukladá hneď). */
 .plan-manage-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--sp-2); padding: 10px 10px 10px 14px; border-radius: 22px; background: var(--b-lime); color: var(--b-pastel-fg); }
 .plan-manage-bar[hidden] { display: none; }
@@ -5504,7 +5505,7 @@ html[dir="rtl"] .hr-note { direction: rtl; }
 .ex-settings .ex-settings-actions .btn { flex: 1 1 140px; min-height: 48px; white-space: normal; }
 .ex-settings .ex-settings-actions .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-/* Kardio v tréningu (ručný záznam): karta v zozname cvikov, list #modal-cardio, história a prehľad. Len témové tokeny, logické vlastnosti pre RTL. */
+/* Kardio v tréningu: karta, list, história a prehľad. */
 #btn-add-cardio { margin-block-start: var(--sp-2, 8px); }
 .exercise.cardio-exercise { min-height: 0; gap: 2px; }
 .cardio-exercise[data-cardio-done="true"] { background: var(--b-lime); color: var(--b-pastel-fg); box-shadow: none; }
@@ -5514,10 +5515,13 @@ html[dir="rtl"] .hr-note { direction: rtl; }
 .cardio-exercise .cardio-actions { margin-block-start: var(--sp-2, 8px); }
 .cardio-exercise .cardio-actions .set-count-btn { min-width: 44px; justify-content: center; white-space: normal; }
 .cardio-exercise .cardio-actions .set-count-btn:disabled { opacity: .45; cursor: default; }
+#workout-cardio-timer .cardio-actions { display: flex; flex-wrap: wrap; }
+#workout-cardio-timer .set-count-btn { min-height: 44px; }
+#workout-cardio-clock { white-space: nowrap; }
 .cardio-sheet .sheet-head h3 { overflow-wrap: anywhere; }
 .cardio-sheet .cardio-field { margin-block-start: var(--sp-2); min-width: 0; }
 .cardio-sheet .cardio-field[hidden] { display: none; }
-.cardio-sheet .cardio-field > .sheet-label, .cardio-sheet > .sheet-label { display: block; margin-block-start: var(--sp-2); }
+.cardio-sheet .cardio-field > .sheet-label, .cardio-sheet > .sheet-label, #cardio-details > .sheet-label { display: block; margin-block-start: var(--sp-2); }
 .cardio-sheet .modal-input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
 .cardio-sheet .custom-field input { min-height: 44px; box-sizing: border-box; }
 .cardio-sheet .cardio-more { margin-block-start: var(--sp-3); }
@@ -5529,6 +5533,7 @@ html[dir="rtl"] .hr-note { direction: rtl; }
 .cardio-sheet .cardio-error[hidden] { display: none; }
 .cardio-sheet :is(.cardio-sheet-actions, .cardio-new-actions) { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-block-start: var(--sp-3); }
 .cardio-sheet :is(.cardio-sheet-actions, .cardio-new-actions) .btn { flex: 1 1 140px; min-height: 48px; white-space: normal; }
+.cardio-sheet .cardio-sheet-actions .btn[hidden] { display: none; }
 .cardio-sheet .cardio-create { display: block; min-height: 44px; margin-block-start: var(--sp-2); white-space: normal; }
 .cardio-sheet .cardio-create[hidden] { display: none; }
 .cardio-sheet .cardio-new-field { border: 1px solid var(--border); border-radius: var(--r-sm); padding: var(--sp-3); margin-block-start: var(--sp-2); }

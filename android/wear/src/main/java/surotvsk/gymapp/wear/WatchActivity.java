@@ -12,6 +12,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.window.OnBackInvokedDispatcher;
 import android.provider.Settings;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -37,8 +38,10 @@ public final class WatchActivity extends Activity {
     private WatchTimer timer;
     private ScrollView scroll;
     private LinearLayout column;
-    private TextView countdown, commandStatus;
+    private TextView countdown, commandStatus, stopwatchView;
+    private long stopwatchSeconds = -1;
     private String page = "home", language = "";
+    private String localTimerBack = "rest";
     private boolean linkHelpOpen;
     /** Vybraná relácia (UUID, nie súkromný obsah). ID konverzácie žije len v poli, nikdy v uloženom stave okna. */
     private String sessionId = "", chatId = "";
@@ -78,11 +81,13 @@ public final class WatchActivity extends Activity {
     };
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::navigateBack);
         link = WatchLink.get(this); timer = WatchTimer.get(this);
         if (savedInstanceState != null) {
             page = savedInstanceState.getString("page", "home"); sessionId = savedInstanceState.getString("session", "");
+            localTimerBack = savedInstanceState.getString("localTimerBack", "rest");
             if (page.equals("chat")) page = "messages";
-            if (page.equals("session") && sessionId.isEmpty()) page = "workout";
+            if ((page.equals("session") || page.equals("cardio")) && sessionId.isEmpty()) page = "workout";
         }
         scroll = new ScrollView(this); scroll.setFillViewport(true); scroll.setClipToPadding(false);
         column = new LinearLayout(this); column.setOrientation(LinearLayout.VERTICAL); column.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -101,17 +106,31 @@ public final class WatchActivity extends Activity {
         setContentView(scroll); scroll.requestFocus(); render(false);
     }
     @Override protected void onResume() {
-        super.onResume(); timer.restore(); link.refresh(); handler.removeCallbacks(ticker); handler.post(ticker);
+        super.onResume(); timer.restore();
+        try { link.reconcileStopwatch(); } catch (RuntimeException e) { /* nečitateľný denník rieši UI; stopky sa nemenia */ }
+        link.refresh(); handler.removeCallbacks(ticker); handler.post(ticker);
     }
     @Override protected void onPause() { dismissPrivate(); handler.removeCallbacks(ticker); super.onPause(); }
     @Override protected void onSaveInstanceState(Bundle out) {
         out.putString("page", page.equals("chat") ? "messages" : page); out.putString("session", sessionId);
+        out.putString("localTimerBack", localTimerBack);
         super.onSaveInstanceState(out);
     }
-    @Override public void onBackPressed() {
-        if (page.equals("home")) super.onBackPressed(); else go(backTarget());
+    @Override public void onBackPressed() { navigateBack(); }
+    private void navigateBack() {
+        if (page.equals("home")) finish(); else go(backTarget());
     }
-    private String backTarget() { return page.equals("chat") ? "messages" : "home"; }
+    private String backTarget() {
+        return switch (page) {
+            case "chat" -> "messages";
+            case "phone" -> "rest";
+            case "local" -> localTimerBack;
+            case "cardio" -> "session";
+            case "timer-settings" -> "local";
+            default -> "home";
+        };
+    }
+    private void openLocalTimer() { localTimerBack = page; go("local"); }
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
     private void setLanguage(String tag) {
         language = tag;
@@ -146,7 +165,7 @@ public final class WatchActivity extends Activity {
     private void go(String next) { if (!next.equals("chat")) dismissPrivate(); if (!next.equals(page)) linkHelpOpen = false; page = next; render(false); scroll.scrollTo(0, 0); }
     private void render(boolean preserveScroll) {
         int oldY = preserveScroll ? scroll.getScrollY() : 0;
-        column.removeAllViews(); countdown = null; commandStatus = null; clockSeconds = -1;
+        column.removeAllViews(); countdown = null; stopwatchView = null; stopwatchSeconds = -1; commandStatus = null; clockSeconds = -1;
         JSONObject snapshot = link.visible();
         switch (page) {
             case "workout": workout(snapshot); break;
@@ -155,9 +174,14 @@ public final class WatchActivity extends Activity {
             case "chat": chat(); break;
             case "rest":
                 title(R.string.rest_timer);
-                button(R.string.phone_timer, () -> go("phone")); button(R.string.watch_only, () -> go("local")); break;
+                button(R.string.phone_timer, () -> go("phone"));
+                note(R.string.phone_timer_help);
+                button(R.string.watch_only, this::openLocalTimer);
+                note(R.string.watch_timer_help);
+                break;
             case "phone": phoneTimer(snapshot); break;
             case "local": localTimer(); break;
+            case "cardio": cardio(); break;
             case "timer-settings": timerPermissions(); break;
             case "calendar": calendar(snapshot); break;
             case "link": linking(snapshot); break;
@@ -174,7 +198,7 @@ public final class WatchActivity extends Activity {
         JSONObject open = journal.openSession();
         if (open != null) {
             text(planName(open), 17, LIME);
-            text(getString(R.string.session_progress, WatchJournal.done(open), WatchJournal.totalKeys(open)), 14, TEXT);
+            text(progressText(open), 14, TEXT);
             text(getString(statusText(open)), 12, statusColor(open));
         }
         Button start = styled(getString(open != null ? R.string.resume_workout : R.string.start_workout), true, true);
@@ -182,6 +206,7 @@ public final class WatchActivity extends Activity {
         column.addView(start, startParams);
         start.setOnClickListener(v -> { if (open != null) { sessionId = open.optString("sessionId"); go("session"); } else go("workout"); });
         if (open == null && link.unsynced() > 0) text(getString(R.string.unsynced_workouts, link.unsynced()), 12, WARN);
+        cardioHome(snapshot, open);
         button(R.string.rest_timer, () -> go("rest"));
         if (link.messages() != null || link.grant("messages")) button(unreadLabel(), true, () -> go("messages"));
         button(R.string.calendar, () -> go("calendar")); button(R.string.connect_phone, () -> go("link"));
@@ -206,11 +231,101 @@ public final class WatchActivity extends Activity {
         String code = e instanceof JournalError ? ((JournalError) e).code : "";
         switch (code) {
             case "open_exists": case "too_many": case "session_known": return R.string.start_refused;
+            case "cardio_unsupported": return R.string.cardio_phone_update;
+            case "cardio_full": return R.string.cardio_full;
+            case "cardio_too_short": return R.string.cardio_too_short;
+            case "stopwatch_stale": case "stopwatch_exists": return R.string.cardio_stale;
+            case "stopwatch_active": return R.string.cardio_finish_blocked;
             case "pack_expired": return R.string.cache_expired;
             case "journal_full": return R.string.journal_full;
             case "storage_unreadable": return R.string.journal_unreadable;
             default: return R.string.journal_save_error;
         }
+    }
+    private int kindLabel(String kind) {
+        switch (kind) {
+            case "run": return R.string.cardio_kind_run;
+            case "walk": return R.string.cardio_kind_walk;
+            case "cycle": return R.string.cardio_kind_cycle;
+            case "row": return R.string.cardio_kind_row;
+            case "elliptical": return R.string.cardio_kind_elliptical;
+            case "stairs": return R.string.cardio_kind_stairs;
+            default: return R.string.cardio_kind_custom;
+        }
+    }
+    private String digits(long value, int width) {
+        String raw = Long.toString(value); StringBuilder b = new StringBuilder();
+        for (int i = raw.length(); i < width; i++) b.append(zeroDigit);
+        for (int i = 0; i < raw.length(); i++) b.append((char) (zeroDigit + raw.charAt(i) - '0'));
+        return b.toString();
+    }
+    private String clockText(long seconds) {
+        long hours = seconds / 3600, minutes = seconds / 60 % 60;
+        StringBuilder b = new StringBuilder();
+        if (hours > 0) b.append(digits(hours, 1)).append(':').append(digits(minutes, 2)); else b.append(digits(minutes, 2));
+        return b.append(':').append(digits(seconds % 60, 2)).toString();
+    }
+    private String progressText(JSONObject s) {
+        if (WatchJournal.totalKeys(s) == 0) return getString(R.string.cardio_progress, WatchJournal.cardioCount(s));
+        return getString(R.string.session_progress, WatchJournal.done(s), WatchJournal.totalKeys(s));
+    }
+    /** Stav Cardia na úvodnej obrazovke: vždy pravdivý dôvod, prečo sa nedá začať; nikdy nespúšťa časovač ani GPS telefónu. */
+    private void cardioHome(JSONObject snapshot, JSONObject open) {
+        WatchJournal journal = link.journal();
+        if (open != null) {
+            if (WatchJournal.cardioCapable(open)) {
+                String id = open.optString("sessionId");
+                button(R.string.cardio, () -> { sessionId = id; go("cardio"); });
+            } else note(R.string.cardio_workout_unsupported);
+            return;
+        }
+        JSONObject pack = journal.pack();
+        if (!link.linkedGeneration() || (snapshot != null && !link.grant("offline"))) note(R.string.cardio_needs_link);
+        else if (pack == null) note(R.string.cardio_not_ready);
+        else if (!journal.packUsable()) note(R.string.cache_expired);
+        else if (pack.optJSONObject("cardioPlan") == null) note(R.string.cardio_phone_update);
+        else if (journal.outstanding() >= JournalRules.MAX_OUTSTANDING) note(R.string.start_refused);
+        else if (snapshot != null && snapshot.optJSONObject("session") != null) note(R.string.session_active);
+        else button(R.string.cardio_start_workout, () -> {
+            try { sessionId = link.startCardio(); go("cardio"); } catch (RuntimeException e) { failure(errorText(e)); render(true); }
+        });
+    }
+    private void cardioAction(Runnable action) {
+        try { action.run(); } catch (RuntimeException e) { failure(errorText(e)); }
+        render(true);
+    }
+    private void cardio() {
+        JSONObject s = link.journal().session(sessionId);
+        if (s == null) { page = "workout"; workout(link.visible()); return; }
+        if (!"open".equals(s.optString("state")) || !WatchJournal.cardioCapable(s)) { page = "session"; session(); return; }
+        String id = s.optString("sessionId");
+        title(R.string.cardio);
+        text(planName(s), 14, MUTED);
+        JSONObject sw = WatchJournal.stopwatchOf(s);
+        if (sw == null) {
+            if (WatchJournal.cardioCount(s) >= JournalRules.MAX_CARDIO) note(R.string.cardio_full);
+            else {
+                note(R.string.cardio_choose);
+                for (String kind : JournalRules.CARDIO_KINDS)
+                    button(getString(kindLabel(kind)), true, () -> cardioAction(() -> link.startStopwatch(id, kind)));
+            }
+        } else {
+            String swId = sw.optString("id"); boolean paused = "paused".equals(sw.optString("state"));
+            text(getString(kindLabel(sw.optString("kind"))), 17, LIME);
+            stopwatchView = text("", 48, LIME);
+            if (paused) note(R.string.paused);
+            if (sw.optBoolean("restored")) note(R.string.cardio_restored);
+            button(paused ? R.string.resume : R.string.pause, () -> cardioAction(() -> {
+                if (paused) link.resumeStopwatch(id, swId); else link.pauseStopwatch(id, swId);
+            }));
+            button(R.string.cardio_save, () -> cardioAction(() -> link.saveStopwatch(id, swId)));
+            button(R.string.cardio_discard, () -> new AlertDialog.Builder(this).setTitle(R.string.cardio_discard_title)
+                .setMessage(R.string.cardio_discard_message).setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.cardio_discard, (d, w) -> cardioAction(() -> link.discardStopwatch(id, swId))).show());
+        }
+        for (JSONObject entry : WatchJournal.cardioEntries(s))
+            text(getString(R.string.cardio_entry, getString(kindLabel(entry.optString("kind"))), clockText(entry.optLong("seconds"))), 13, MUTED);
+        note(R.string.cardio_note);
     }
     private int statusText(JSONObject s) {
         String code = WatchJournal.status(s); boolean open = "open".equals(s.optString("state"));
@@ -326,17 +441,35 @@ public final class WatchActivity extends Activity {
         params.setMargins(dp(parent == column ? 0 : 2), dp(3), dp(parent == column ? 0 : 2), dp(3));
         parent.addView(b, params); b.setOnClickListener(v -> action.run()); return b;
     }
-    private void toggle(String id, String key) {
-        try { link.toggle(id, key); render(true); }
-        catch (RuntimeException e) { failure(errorText(e)); render(true); }
+    private void toggle(String id, String key, String otherSide) {
+        boolean marked;
+        try { marked = link.toggle(id, key); }
+        catch (RuntimeException e) { failure(errorText(e)); render(true); return; }
+        int seconds = timer.autoRestSeconds();
+        if (marked && seconds > 0) {
+            try {
+                if (otherSide == null || link.journal().session(id).getJSONObject("marks").has(otherSide)) timer.start(seconds);
+            } catch (Exception e) { failure(R.string.timer_error); }
+        }
+        render(true);
     }
     private void session() {
         JSONObject s = link.journal().session(sessionId);
         if (s == null) { page = "workout"; workout(link.visible()); return; }
         boolean open = "open".equals(s.optString("state"));
         TextView name = text(planName(s), 19, LIME); name.setTypeface(null, Typeface.BOLD);
-        text(getString(R.string.session_progress, WatchJournal.done(s), WatchJournal.totalKeys(s)), 15, TEXT);
+        text(progressText(s), 15, TEXT);
         text(getString(statusText(s)), 12, statusColor(s));
+        if (open && timer.remaining() > 0) {
+            countdown = button(getString(R.string.watch_only), true, this::openLocalTimer);
+        }
+        if (open && WatchJournal.cardioCapable(s)) {
+            String cardioSession = s.optString("sessionId");
+            Button cardioButton = button(getString(R.string.cardio), true, () -> { sessionId = cardioSession; go("cardio"); });
+            if (WatchJournal.stopwatchOf(s) != null) stopwatchView = cardioButton;
+        }
+        for (JSONObject entry : WatchJournal.cardioEntries(s))
+            text(getString(R.string.cardio_entry, getString(kindLabel(entry.optString("kind"))), clockText(entry.optLong("seconds"))), 13, MUTED);
         JSONObject plan = s.optJSONObject("plan"); JSONObject marks = s.optJSONObject("marks");
         JSONArray slots = plan == null ? null : plan.optJSONArray("slots");
         for (int i = 0; slots != null && i < slots.length(); i++) {
@@ -349,7 +482,7 @@ public final class WatchActivity extends Activity {
                 String label = setLabel(j + 1, set);
                 if (!sided) {
                     String key = set.optString("setKey");
-                    setButton(column, label, marks.has(key), open, () -> toggle(s.optString("sessionId"), key));
+                    setButton(column, label, marks.has(key), open, () -> toggle(s.optString("sessionId"), key, null));
                 } else {
                     JSONObject keys = set.optJSONObject("setKeys");
                     if (keys == null) continue;
@@ -357,19 +490,21 @@ public final class WatchActivity extends Activity {
                     LinearLayout row = new LinearLayout(this); row.setOrientation(LinearLayout.HORIZONTAL);
                     column.addView(row, new LinearLayout.LayoutParams(-1, -2));
                     String left = keys.optString("L"), right = keys.optString("R");
-                    setButton(row, getString(R.string.side_left), marks.has(left), open, () -> toggle(s.optString("sessionId"), left));
-                    setButton(row, getString(R.string.side_right), marks.has(right), open, () -> toggle(s.optString("sessionId"), right));
+                    setButton(row, getString(R.string.side_left), marks.has(left), open, () -> toggle(s.optString("sessionId"), left, right));
+                    setButton(row, getString(R.string.side_right), marks.has(right), open, () -> toggle(s.optString("sessionId"), right, left));
                 }
             }
         }
         if (open) {
             String id = s.optString("sessionId");
-            boolean any = WatchJournal.done(s) > 0;
-            if (any) button(getString(R.string.finish_workout), true, () -> new AlertDialog.Builder(this)
+            boolean running = WatchJournal.stopwatchOf(s) != null;
+            boolean any = WatchJournal.done(s) > 0 || WatchJournal.cardioCount(s) > 0;
+            if (any) button(getString(R.string.finish_workout), !running, () -> new AlertDialog.Builder(this)
                 .setTitle(R.string.finish_title).setMessage(R.string.finish_message).setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.finish, (d, w) -> {
                     try { link.finishSession(id); go("workout"); } catch (RuntimeException e) { failure(errorText(e)); }
                 }).show());
+            if (any && running) note(R.string.cardio_finish_blocked);
             button(getString(R.string.discard_workout), true, () -> new AlertDialog.Builder(this)
                 .setTitle(R.string.discard_title).setMessage(R.string.discard_message).setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.discard, (d, w) -> {
@@ -477,7 +612,7 @@ public final class WatchActivity extends Activity {
         JSONObject rest = snapshot.optJSONObject("rest");
         if (rest == null || rest.optBoolean("done")) {
             note(R.string.timer_empty);
-            for (int duration : new int[]{60, 90, 120}) button(getString(R.string.start_seconds, duration), !link.busy(), () -> send("restStart", args("seconds", duration)));
+            for (int duration : WatchTimer.PRESETS) button(getString(R.string.start_seconds, duration), !link.busy(), () -> send("restStart", args("seconds", duration)));
         } else {
             countdown = text("", 48, LIME);
             if (rest.optLong("pausedLeftMs") > 0) note(R.string.paused);
@@ -506,7 +641,7 @@ public final class WatchActivity extends Activity {
                 .setPositiveButton(R.string.stop, (d, w) -> mutate(() -> timer.stop())).show());
         } else {
             note(state.optBoolean("done") ? R.string.rest_done : R.string.timer_empty);
-            for (int duration : new int[]{60, 90, 120}) button(getString(R.string.start_seconds, duration), true, () -> mutate(() -> timer.start(duration)));
+            for (int duration : WatchTimer.PRESETS) button(getString(R.string.start_seconds, duration), true, () -> mutate(() -> timer.start(duration)));
         }
         if (state.optBoolean("restored")) note(R.string.timer_restored);
         if (state.optBoolean("invalid")) note(R.string.timer_invalid);
@@ -515,6 +650,8 @@ public final class WatchActivity extends Activity {
     }
     private void timerPermissions() {
         title(R.string.timer_options);
+        note(R.string.auto_rest_help);
+        button(autoRestLabel(timer.autoRestSeconds()), true, this::chooseAutoRest);
         note(timer.exact() ? R.string.exact_allowed : R.string.exact_denied);
         if (!timer.exact()) button(R.string.exact_settings, () -> {
             if (Build.VERSION.SDK_INT >= 31) openSettings(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + getPackageName())));
@@ -526,13 +663,43 @@ public final class WatchActivity extends Activity {
             button(R.string.notification_settings, () -> openSettings(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())));
         }
     }
+    private String autoRestLabel(int seconds) {
+        return seconds == 0 ? getString(R.string.auto_rest_off) : getString(R.string.auto_rest_seconds, seconds);
+    }
+    private void chooseAutoRest() {
+        int[] presets = WatchTimer.PRESETS;
+        CharSequence[] options = new CharSequence[presets.length + 1];
+        options[0] = autoRestLabel(0);
+        int chosen = 0;
+        for (int i = 0; i < presets.length; i++) {
+            options[i + 1] = autoRestLabel(presets[i]);
+            if (presets[i] == timer.autoRestSeconds()) chosen = i + 1;
+        }
+        new AlertDialog.Builder(this).setSingleChoiceItems(options, chosen, (dialog, index) -> {
+            timer.setAutoRestSeconds(index == 0 ? 0 : presets[index - 1]);
+            dialog.dismiss();
+            render(true);
+        }).setNegativeButton(R.string.cancel, null).show();
+    }
     private void updateClocks() {
         if (commandStatus != null) commandStatus.setText(link.outcome());
+        if (stopwatchView != null) {
+            JSONObject s = link.journal().session(sessionId); JSONObject sw = WatchJournal.stopwatchOf(s);
+            if (sw == null) { render(true); return; }
+            long elapsed = link.journal().stopwatchMs(s) / 1000;
+            if (elapsed != stopwatchSeconds) {
+                stopwatchSeconds = elapsed;
+                String clock = clockText(elapsed);
+                stopwatchView.setText(page.equals("session")
+                    ? getString("paused".equals(sw.optString("state")) ? R.string.cardio_running_paused : R.string.cardio_running, clock) : clock);
+            }
+        }
         if (countdown == null) return;
         long left = 0;
-        if (page.equals("local")) {
+        if (page.equals("local") || page.equals("session")) {
             left = timer.remaining();
             if (timerWasLive && left <= 0) { timerWasLive = false; render(true); return; }
+            if (page.equals("session") && left <= 0) { render(true); return; }
         } else if (page.equals("phone")) {
             JSONObject s = link.visible(), rest = s == null ? null : s.optJSONObject("rest");
             if (rest != null && !rest.optBoolean("done")) left = rest.optLong("pausedLeftMs") > 0
@@ -550,7 +717,10 @@ public final class WatchActivity extends Activity {
             clockDigits[--pos] = (char) (zeroDigit + minutes % 10);
             minutes /= 10;
         } while (minutes > 0);
-        countdown.setText(clockDigits, pos, clockDigits.length - pos);
+        if (page.equals("session")) {
+            countdown.setText(getString(timer.state().optBoolean("paused") ? R.string.workout_rest_paused : R.string.workout_rest,
+                new String(clockDigits, pos, clockDigits.length - pos)));
+        } else countdown.setText(clockDigits, pos, clockDigits.length - pos);
     }
     private void calendar(JSONObject snapshot) {
         title(R.string.calendar); note(R.string.calendar_read_only);

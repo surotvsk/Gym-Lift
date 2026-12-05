@@ -32,9 +32,10 @@ public class OfflineJournalTest {
         }
     }
     static final class Env implements WearEnv {
-        long now = 1_700_000_000_000L; int boot = 7; long counter = 1;
+        long now = 1_700_000_000_000L; int boot = 7; long counter = 1; long mono = 5_000L;
         @Override public long wall() { return now; }
         @Override public int boot() { return boot; }
+        @Override public long elapsed() { return mono; }
         @Override public String uuid() { return new UUID(0xABCDL, counter++).toString(); }
     }
 

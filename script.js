@@ -20812,6 +20812,10 @@ const WORKOUT_CARDIO_I18N = {
     "cardio.errIncline": "Incline must be between 0 and 40 %.",
     "cardio.errLimit": "A workout can hold up to {n} cardio entries.",
     "cardio.errSave": "Could not save. Try again.",
+    "cardio.timerStart": "Start timer", "cardio.manual": "Enter time", "cardio.timerTitle": "Cardio timer",
+    "cardio.timerPause": "Pause", "cardio.timerResume": "Resume", "cardio.timerFinish": "Finish",
+    "cardio.timerDiscard": "Discard timer", "cardio.timerDiscardBody": "Discard the time on this cardio timer?",
+    "cardio.timerSaveFinish": "Save cardio and finish",
     "cardio.up": "Move cardio earlier",
     "cardio.down": "Move cardio later",
     "cardio.edit": "Edit cardio",
@@ -20861,6 +20865,10 @@ const WORKOUT_CARDIO_I18N = {
     "cardio.errIncline": "Sklon musí byť od 0 do 40 %.",
     "cardio.errLimit": "Tréning môže mať najviac {n} kardio záznamov.",
     "cardio.errSave": "Uloženie sa nepodarilo. Skús to znova.",
+    "cardio.timerStart": "Spustiť časovač", "cardio.manual": "Zadať čas", "cardio.timerTitle": "Časovač kardia",
+    "cardio.timerPause": "Pozastaviť", "cardio.timerResume": "Pokračovať", "cardio.timerFinish": "Dokončiť",
+    "cardio.timerDiscard": "Zahodiť časovač", "cardio.timerDiscardBody": "Zahodiť nameraný čas kardia?",
+    "cardio.timerSaveFinish": "Uložiť kardio a dokončiť",
     "cardio.up": "Posunúť kardio skôr",
     "cardio.down": "Posunúť kardio neskôr",
     "cardio.edit": "Upraviť kardio",
@@ -20911,6 +20919,10 @@ const WORKOUT_CARDIO_I18N = {
     "cardio.errIncline": "La inclinación debe estar entre 0 y 40 %.",
     "cardio.errLimit": "Un entrenamiento admite hasta {n} registros de cardio.",
     "cardio.errSave": "No se pudo guardar. Inténtalo de nuevo.",
+    "cardio.timerStart": "Iniciar cronómetro", "cardio.manual": "Introducir tiempo", "cardio.timerTitle": "Cronómetro de cardio",
+    "cardio.timerPause": "Pausar", "cardio.timerResume": "Reanudar", "cardio.timerFinish": "Terminar",
+    "cardio.timerDiscard": "Descartar cronómetro", "cardio.timerDiscardBody": "¿Descartar el tiempo de este cronómetro de cardio?",
+    "cardio.timerSaveFinish": "Guardar cardio y terminar",
     "cardio.up": "Mover el cardio antes",
     "cardio.down": "Mover el cardio después",
     "cardio.edit": "Editar cardio",
@@ -20960,6 +20972,10 @@ const WORKOUT_CARDIO_I18N = {
     "cardio.errIncline": "A inclinação deve ficar entre 0 e 40 %.",
     "cardio.errLimit": "Um treino comporta até {n} registros de cardio.",
     "cardio.errSave": "Não foi possível salvar. Tente novamente.",
+    "cardio.timerStart": "Iniciar cronômetro", "cardio.manual": "Inserir tempo", "cardio.timerTitle": "Cronômetro de cardio",
+    "cardio.timerPause": "Pausar", "cardio.timerResume": "Retomar", "cardio.timerFinish": "Concluir",
+    "cardio.timerDiscard": "Descartar cronômetro", "cardio.timerDiscardBody": "Descartar o tempo deste cronômetro de cardio?",
+    "cardio.timerSaveFinish": "Salvar cardio e concluir",
     "cardio.up": "Mover o cardio para antes",
     "cardio.down": "Mover o cardio para depois",
     "cardio.edit": "Editar cardio",
@@ -21009,6 +21025,10 @@ const WORKOUT_CARDIO_I18N = {
     "cardio.errIncline": "L’inclinaison doit être comprise entre 0 et 40 %.",
     "cardio.errLimit": "Une séance peut contenir jusqu’à {n} entrées de cardio.",
     "cardio.errSave": "Enregistrement impossible. Réessayez.",
+    "cardio.timerStart": "Lancer le chrono", "cardio.manual": "Saisir la durée", "cardio.timerTitle": "Chrono cardio",
+    "cardio.timerPause": "Mettre en pause", "cardio.timerResume": "Reprendre", "cardio.timerFinish": "Terminer",
+    "cardio.timerDiscard": "Abandonner le chrono", "cardio.timerDiscardBody": "Abandonner le temps mesuré par ce chrono cardio ?",
+    "cardio.timerSaveFinish": "Enregistrer le cardio et terminer",
     "cardio.up": "Déplacer le cardio plus tôt",
     "cardio.down": "Déplacer le cardio plus tard",
     "cardio.edit": "Modifier le cardio",
@@ -21058,6 +21078,10 @@ const WORKOUT_CARDIO_I18N = {
     "cardio.errIncline": "يجب أن يكون الميل بين 0 و40 %.",
     "cardio.errLimit": "يتسع التمرين لما يصل إلى {n} من سجلات الكارديو.",
     "cardio.errSave": "تعذّر الحفظ. حاول مرة أخرى.",
+    "cardio.timerStart": "ابدأ المؤقت", "cardio.manual": "أدخل المدة", "cardio.timerTitle": "مؤقت الكارديو",
+    "cardio.timerPause": "إيقاف مؤقت", "cardio.timerResume": "استئناف", "cardio.timerFinish": "إنهاء",
+    "cardio.timerDiscard": "تجاهل المؤقت", "cardio.timerDiscardBody": "هل تريد تجاهل المدة التي سجّلها مؤقت الكارديو؟",
+    "cardio.timerSaveFinish": "احفظ الكارديو وأنهِ التمرين",
     "cardio.up": "تقديم الكارديو",
     "cardio.down": "تأخير الكارديو",
     "cardio.edit": "تعديل الكارديو",
@@ -22250,9 +22274,11 @@ function normalizeActiveSession(raw) {
   if (programPlan) out.programPlan = programPlan;
   const cardio = cleanWorkoutCardio(raw.cardio, CARDIO_SESSION_MAX_BEFORE);
   if (cardio.length) out.cardio = cardio;
+  const cardioTimer = cleanCardioTimer(raw.cardioTimer);
+  if (cardioTimer && !cardio.some(c => c.id === cardioTimer.id)) out.cardioTimer = cardioTimer;
   if (planId === 'quick') {
     const quick = cleanExercises(raw.quick && raw.quick.exercises);
-    if (!quick.length && !cardio.length) return null;   // rýchly tréning bez cvikov a bez kardia nemá čo zobraziť
+    if (!quick.length && !cardio.length && !out.cardioTimer) return null;
     out.quick = { exercises: quick };
   }
   const wear = raw.wearJournal;
@@ -24935,8 +24961,8 @@ function ensureSession(plan) {
   return state.activeSession;
 }
 
-function clearSession() {
-  workoutPhaseCancelOwner();
+function clearSession(owner = getSession()) {
+  workoutPhaseCancelOwner(owner);
   if (state) state.activeSession = null;
   if (selectedPlan === 'quick') selectedPlan = recommendedPlan() || activePlanIds()[0] || null;
   setSessionNote(null, 0);
@@ -25330,6 +25356,36 @@ function cardioCleanName(v) {
   return typeof v === 'string' ? v.normalize('NFC').trim().replace(/\s+/g, ' ').slice(0, 40).trim() : '';
 }
 
+function cleanCardioTimer(raw) {
+  if (!raw || typeof raw.id !== 'string' || !/^[A-Za-z0-9_.:-]{1,64}$/.test(raw.id)
+      || !CARDIO_KINDS.includes(raw.kind) || !Number.isSafeInteger(raw.activeMs) || raw.activeMs < 0
+      || !(raw.runningSince === null || (Number.isSafeInteger(raw.runningSince) && raw.runningSince > 0))
+      || !Number.isInteger(raw.before)) return null;
+  const timer = { id: raw.id, kind: raw.kind, activeMs: Math.min(CARDIO_MAX_SECONDS * 1000, raw.activeMs),
+    runningSince: raw.runningSince, before: Math.max(0, Math.min(CARDIO_SESSION_MAX_BEFORE, raw.before)) };
+  const name = raw.kind === 'custom' && cardioCleanName(raw.name);
+  if (name) timer.name = name;
+  return timer;
+}
+
+function cardioElapsedMs(timer, now = Date.now()) {
+  return Math.min(CARDIO_MAX_SECONDS * 1000, timer.activeMs + (
+    timer.runningSince === null ? 0 : Math.max(0, now - timer.runningSince)));
+}
+
+function cardioTimerSession(sessionId, timerId) {
+  const sess = getSession();
+  return !appYielded && sess?.id === sessionId && sess.cardioTimer?.id === timerId ? sess : null;
+}
+
+function cardioSetTimer(sess, next) {
+  const prev = sess.cardioTimer;
+  sess.cardioTimer = next;
+  if (saveState()) return true;
+  if (prev) sess.cardioTimer = prev; else delete sess.cardioTimer;
+  return false;
+}
+
 /* Platné záznamy kardia (najviac CARDIO_MAX_ENTRIES), vždy nové pole, nikdy null. Neplatný záznam sa zahodí, neplatná
    hranica sa orezá na 0..maxBefore (chýbajúca = na koniec), chýbajúce alebo opakované id sa odvodí deterministicky.
    Výsledok je stabilne zoradený podľa `before` a čistenie je idempotentné. */
@@ -25562,6 +25618,94 @@ function buildCardioBlock(c, list, layout) {
   return div;
 }
 
+function buildCardioTimerBlock(sess) {
+  const timer = sess.cardioTimer, sessionId = sess.id, timerId = timer.id;
+  const running = timer.runningSince !== null;
+  const card = document.createElement('div');
+  card.id = 'workout-cardio-timer';
+  card.className = 'exercise cardio-exercise';
+  card.dataset.cardioId = timerId;
+  const title = document.createElement('div');
+  title.className = 'compare-hint bt-l';
+  title.textContent = t('cardio.timerTitle');
+  const head = document.createElement('div');
+  head.className = 'exercise-head';
+  const name = document.createElement('span');
+  name.className = 'exercise-name';
+  name.textContent = cardioDisplayName(timer);
+  const clock = document.createElement('bdi');
+  clock.id = 'workout-cardio-clock';
+  clock.className = 'exercise-meta';
+  clock.dir = 'ltr';
+  clock.textContent = cardioClock(cardioElapsedMs(timer) / 1000);
+  head.append(name, clock);
+  const actions = document.createElement('div');
+  actions.className = 'mini set-count-row cardio-actions';
+  const action = (id, key, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = id;
+    b.className = 'set-count-btn';
+    b.textContent = t(key);
+    b.addEventListener('click', fn);
+    actions.appendChild(b);
+  };
+  action('cardio-timer-toggle', running ? 'cardio.timerPause' : 'cardio.timerResume', () => {
+    if (cardioSheetOpen() || isOpen('modal-generic')) return;
+    const current = cardioTimerSession(sessionId, timerId);
+    if (current?.cardioTimer !== timer) return;
+    const now = Date.now();
+    const next = Object.assign({}, timer, { activeMs: cardioElapsedMs(timer, now), runningSince: running ? null : now });
+    if (!cardioSetTimer(current, next)) return;
+    renderTrening();
+    restoreSheetFocus(cardioEl('cardio-timer-toggle'));
+  });
+  action('cardio-timer-finish', 'cardio.timerFinish', () => finishCardioTimer(sessionId, timerId, false));
+  action('cardio-timer-discard', 'cardio.timerDiscard', () => {
+    if (!cardioTimerSession(sessionId, timerId) || cardioSheetOpen() || isOpen('modal-generic')) return;
+    showGeneric(t('cardio.timerDiscard'), t('cardio.timerDiscard'), () => discardCardioTimer(sessionId, timerId, false),
+      esc(t('cardio.timerDiscardBody')), undefined, cardioEl('cardio-timer-discard'));
+    restoreSheetFocus(cardioEl('btn-generic-cancel'));
+  });
+  card.append(title, head, actions);
+  return card;
+}
+
+function finishCardioTimer(sessionId, timerId, finishWorkoutAfter) {
+  if (cardioSheetOpen() || isOpen('modal-generic')) return;
+  const sess = cardioTimerSession(sessionId, timerId);
+  if (!sess) return;
+  const timer = sess.cardioTimer;
+  if (timer.runningSince !== null) {
+    if (!cardioSetTimer(sess, Object.assign({}, timer, { activeMs: cardioElapsedMs(timer), runningSince: null }))) return;
+    renderTrening();
+  }
+  openCardioSheet({ mode: 'timer', id: timerId, sessionId, finishWorkoutAfter,
+    opener: cardioEl(finishWorkoutAfter ? 'btn-finish-workout' : 'cardio-timer-finish') });
+}
+
+function discardCardioTimer(sessionId, timerId, finishWorkoutAfter) {
+  const sess = cardioTimerSession(sessionId, timerId);
+  if (!sess) return;
+  const timer = sess.cardioTimer;
+  const emptyQuick = sess.planId === 'quick' && !exerciseSlots(currentPlan()).length && !sessionCardio().length;
+  delete sess.cardioTimer;
+  if (emptyQuick) state.activeSession = null;
+  if (!saveState()) {
+    state.activeSession = sess;
+    sess.cardioTimer = timer;
+    if (cardioSheetOpen()) cardioShowError('cardio.errSave');
+    return;
+  }
+  if (emptyQuick) { clearSession(sess); stopTimer(); }
+  renderTrening();
+  if (finishWorkoutAfter) {
+    closeCardioSheet();
+    if (!emptyQuick && hasWorkoutWork()) { requestFinishWorkout(); return; }
+  }
+  restoreSheetFocus(cardioEl(emptyQuick ? 'btn-start-cardio' : 'btn-add-cardio'));
+}
+
 function cardioCardFor(id) {
   return Array.from(document.querySelectorAll('#exercise-list .cardio-exercise')).find((el) => el.dataset.cardioId === id) || null;
 }
@@ -25588,15 +25732,15 @@ function requestRemoveSessionCardio(id) {
   const sess = getSession();
   const c = sess && Array.isArray(sess.cardio) ? sess.cardio.find((x) => x.id === id) : null;
   if (!c) return;
-  const only = !!(sess.quick && !sess.quick.exercises.length && sess.cardio.length === 1);
-  showGeneric(t('cardio.removeTitle'), t('cardio.remove'), () => removeSessionCardio(id),
+  const only = !!(sess.quick && !exerciseSlots(currentPlan()).length && sess.cardio.length === 1 && !sess.cardioTimer);
+  showGeneric(t('cardio.removeTitle'), t('cardio.remove'), () => removeSessionCardio(id, sess.id),
     esc(t(only ? 'cardio.removeLast' : 'cardio.removeConfirm', { name: cardioDisplayName(c), summary: cardioSummaryText(c) })));
 }
-function removeSessionCardio(id) {
+function removeSessionCardio(id, sessionId) {
   const sess = getSession();
-  if (!sess || !Array.isArray(sess.cardio) || !sess.cardio.some((c) => c.id === id)) return;
+  if (sess?.id !== sessionId || !Array.isArray(sess.cardio) || !sess.cardio.some((c) => c.id === id)) return;
   const next = sess.cardio.filter((c) => c.id !== id);
-  if (sess.quick && !sess.quick.exercises.length && !next.length) {
+  if (sess.quick && !exerciseSlots(currentPlan()).length && !next.length && !sess.cardioTimer) {
     clearSession();
     stopTimer();
     saveState();
@@ -25611,8 +25755,8 @@ function removeSessionCardio(id) {
   restoreSheetFocus(first || document.getElementById('btn-add-cardio'));
 }
 
-/* ----- List „Kardio“ (#modal-cardio): pridanie, úprava v tréningu aj úprava z histórie ----- */
-let cardioSheetCtx = null;   // { mode: 'start' | 'add' | 'edit' | 'history', id, workoutId, opener }
+/* Cardio sheet: picker, manual entry, paused timer details, or edit. */
+let cardioSheetCtx = null;
 let cardioSheetReady = false;
 const CARDIO_SHEET_FIELDS = ['cardio-minutes', 'cardio-seconds', 'cardio-distance', 'cardio-calories', 'cardio-hr', 'cardio-speed', 'cardio-incline'];
 
@@ -25647,6 +25791,14 @@ function cardioSheetSync() {
   }
   cardioEl('cardio-distance-label').textContent = t('act.distance') + ' (' + t('units.' + distanceUnit()) + ')';
   cardioEl('cardio-speed-label').textContent = t('cardio.speed', { unit: t(state.settings.bodyUnits === 'imperial' ? 'units.mph' : 'units.kmh') });
+  const ctx = cardioSheetCtx;
+  const details = !!ctx?.details;
+  cardioEl('cardio-details').hidden = !details;
+  cardioEl('cardio-manual').hidden = details;
+  cardioEl('cardio-start-timer').hidden = details || !!getSession()?.cardioTimer;
+  cardioEl('cardio-save').hidden = !details;
+  cardioEl('cardio-save').textContent = t(ctx?.finishWorkoutAfter ? 'cardio.timerSaveFinish' : 'common.save');
+  cardioEl('cardio-discard-timer').hidden = !ctx?.finishWorkoutAfter;
 }
 
 /* Uložené kardio aktivity majú v zozname vlastnú hodnotu 'saved:<id>'; do záznamu idú ako { kind: 'custom', name }. */
@@ -25724,28 +25876,34 @@ function cardioFillSheet(c) {
   cardioEl('cardio-more').open = !!(c && (c.calories || c.heartRate || c.speedKmh || c.incline));
 }
 
-/* Otvorí list. mode: 'start' (nový cardio tréning), 'add' (do rozbehnutého), 'edit' (záznam v tréningu),
-   'history' (záznam uloženého tréningu). Nič sa nemení, kým sa neuloží. */
+/* Opening a picker never changes the session. Timer details require a durably paused timer. */
 function openCardioSheet(ctx) {
   const modal = cardioEl('modal-cardio');
   if (!modal) return false;
   const c = Object.assign({ mode: 'add', id: null, workoutId: null, opener: document.activeElement }, ctx);
   if (c.mode !== 'history') {
-    c.sessionId = getSession()?.id ?? null;
+    const currentId = getSession()?.id ?? null;
+    if (c.mode === 'timer' && c.sessionId !== currentId) return false;
+    c.sessionId = currentId;
     if ((c.mode === 'start') !== (c.sessionId === null)) return false;
   }
   let entry = null;
   if (c.mode === 'edit') {
     entry = sessionCardio().find((x) => x.id === c.id) || null;
     if (!entry) return false;
+  } else if (c.mode === 'timer') {
+    const timer = cardioTimerSession(c.sessionId, c.id)?.cardioTimer;
+    if (!timer || timer.runningSince !== null) return false;
+    entry = Object.assign({}, timer, { seconds: Math.max(1, Math.floor(timer.activeMs / 1000)) });
   } else if (c.mode === 'history') {
     const w = state.history.find((x) => x.id === c.workoutId);
     entry = w ? cleanWorkoutCardio(w.cardio, Array.isArray(w.exercises) ? w.exercises.length : 0).find((x) => x.id === c.id) || null : null;
     if (!entry) return false;
   }
+  c.details = !!entry;
   closeSetWeightEditor();
   cardioSheetCtx = c;
-  cardioEl('cardio-title').textContent = t(entry ? 'cardio.editTitle' : 'cardio.title');
+  cardioEl('cardio-title').textContent = t(c.mode === 'timer' ? 'cardio.timerTitle' : entry ? 'cardio.editTitle' : 'cardio.title');
   cardioFillSheet(entry);
   if (!entry && c.preselect) {
     const sel = cardioEl('cardio-kind'), want = 'saved:' + c.preselect;
@@ -25754,22 +25912,25 @@ function openCardioSheet(ctx) {
   cardioSheetSync();
   cardioShowError(null);
   modal.hidden = false;
-  const first = cardioEl('cardio-kind');
+  const first = cardioEl(c.mode === 'timer' ? 'cardio-minutes' : 'cardio-kind');
   try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
   return true;
 }
 
-/* Kam sa vráti fokus: pôvodné tlačidlo, ak ešte je na obrazovke, inak karta alebo riadok upraveného záznamu. */
-function cardioFocusTarget(ctx, id) {
-  const op = ctx && ctx.opener;
-  if (op && op.isConnected && !(op.closest && op.closest('[hidden]'))) return op;
-  if (id) {
-    const card = cardioCardFor(id);
-    if (card) return card.querySelector('.cardio-edit');
-    const row = Array.from(document.querySelectorAll('#he-cardio [data-he-cardio]')).find((el) => el.dataset.heCardio === id);
-    if (row) return row;
+function cardioFocusTarget(ctx, id, saved = false) {
+  const op = ctx?.opener;
+  const opener = op?.isConnected && !op.closest('[hidden]') ? op : null;
+  if (ctx?.mode === 'history') {
+    return opener || Array.from(document.querySelectorAll('#he-cardio [data-he-cardio]'))
+      .find(el => el.dataset.heCardio === id);
   }
-  return document.getElementById('btn-add-cardio');
+  const sess = getSession();
+  if (!saved && (sess?.id ?? null) !== ctx?.sessionId) return null;
+  const card = id && cardioCardFor(id);
+  if (saved && card) return card.querySelector('.cardio-edit, #cardio-timer-toggle');
+  if (opener) return opener;
+  if (card) return card.querySelector('.cardio-edit, #cardio-timer-finish');
+  return cardioEl(sess ? 'btn-add-cardio' : 'btn-start-cardio');
 }
 
 /* Zrušenie nič nemení. */
@@ -25820,9 +25981,9 @@ function cardioParseSheet() {
   return { entry };
 }
 
-function cardioNewId(list) {
+function cardioNewId(list, reserved) {
   let id;
-  do { id = 'cd-' + uid(); } while (list.some((c) => c.id === id));
+  do { id = 'cd-' + uid(); } while (id === reserved || list.some(c => c.id === id));
   return id;
 }
 
@@ -25835,7 +25996,7 @@ function cardioSheetDone(ctx, id) {
   renderTrening();
   if (ctx.mode === 'start') window.scrollTo(0, 0);
   refreshUpdateBanner();
-  restoreSheetFocus(cardioFocusTarget(ctx, id));
+  restoreSheetFocus(cardioFocusTarget(ctx, id, true));
 }
 
 function cardioSaveHistory(ctx, entry) {
@@ -25862,42 +26023,92 @@ function cardioSaveSession(ctx, entry) {
   const i = prev.findIndex((c) => c.id === ctx.id);
   if (i < 0) { closeCardioSheet(); return; }
   const next = prev.slice();
-  next[i] = Object.assign({}, entry, { id: prev[i].id, before: prev[i].before });
+  next[i] = Object.assign(entry, { id: prev[i].id, before: prev[i].before });
   sess.cardio = next;
   if (!saveState()) { sess.cardio = prev; cardioShowError('cardio.errSave'); return; }
   cardioSheetDone(ctx, prev[i].id);
 }
 
-function cardioAppendToSession(ctx, entry) {
-  const sess = getSession();
+function cardioAppendToSession(ctx, entry, sess) {
+  const timer = sess.cardioTimer, timed = ctx.mode === 'timer';
+  if (timed && (timer?.id !== ctx.id || timer.runningSince !== null)) { cardioShowError('cardio.workoutChanged'); return; }
   const had = Array.isArray(sess.cardio);
   const prev = had ? sess.cardio : [];
-  if (prev.length >= CARDIO_MAX_ENTRIES) { cardioShowError('cardio.errLimit', { n: CARDIO_MAX_ENTRIES }); return; }
-  const added = Object.assign({}, entry, { id: cardioNewId(prev), before: cardioLayout(currentPlan()).n });
-  sess.cardio = prev.concat([added]);
-  if (!saveState()) { if (had) sess.cardio = prev; else delete sess.cardio; cardioShowError('cardio.errSave'); return; }
+  const n = cardioLayout(currentPlan()).n;
+  if (prev.length + (!timed && timer ? 1 : 0) >= CARDIO_MAX_ENTRIES) {
+    cardioShowError('cardio.errLimit', { n: CARDIO_MAX_ENTRIES }); return;
+  }
+  const added = Object.assign(entry, { id: timed ? timer.id : cardioNewId(prev, timer?.id),
+    before: timed ? Math.min(n, timer.before) : n });
+  if (timed && prev.some(c => c.id === timer.id)) { cardioShowError('cardio.workoutChanged'); return; }
+  sess.cardio = prev.concat(added);
+  if (timed) delete sess.cardioTimer;
+  if (!saveState()) {
+    if (had) sess.cardio = prev; else delete sess.cardio;
+    if (timed) sess.cardioTimer = timer;
+    cardioShowError('cardio.errSave');
+    return;
+  }
   cardioSheetDone(ctx, added.id);
+  if (ctx.finishWorkoutAfter && getSession()?.id === ctx.sessionId) requestFinishWorkout();
 }
 
-/* Nový tréning len s kardiom: rýchly tréning bez cvikov. Rozbehnutá samostatná aktivita sa nikdy nezruší potichu. */
-function cardioStartSession(ctx, entry) {
-  const added = Object.assign({}, entry, { id: cardioNewId([]), before: 0 });
-  const sess = { id: wearRandomId(), startedAt: Date.now(), planId: 'quick', planName: t('quick.name'),
-    completedSets: {}, actualFailureSets: {}, quick: { exercises: [] }, cardio: [added] };
-  ensureWorkoutPhases(sess);
-  const prevPlan = selectedPlan;
-  state.activeSession = sess;
-  selectedPlan = 'quick';
-  if (!saveState()) { state.activeSession = null; selectedPlan = prevPlan; return false; }
-  if (tourOpen()) closeTour('yield');
-  cardioSheetDone(ctx, added.id);
-  return true;
+/* A cardio-only workout uses the same empty quick plan for manual and timed entries. */
+function cardioStartSession(ctx, item, timed) {
+  const active = getActiveActivity();
+  const begin = () => {
+    if (cardioSheetCtx !== ctx) return;
+    if (appYielded || getSession() || getActiveActivity() !== active) { cardioShowError('cardio.workoutChanged'); return; }
+    const now = Date.now();
+    if (timed) item.runningSince = now;
+    const sess = { id: wearRandomId(), startedAt: now, planId: 'quick', planName: t('quick.name'),
+      completedSets: {}, actualFailureSets: {}, quick: { exercises: [] } };
+    if (timed) sess.cardioTimer = item; else sess.cardio = [item];
+    ensureWorkoutPhases(sess);
+    const prevPlan = selectedPlan;
+    state.activeSession = sess;
+    state.activeActivity = null;
+    selectedPlan = 'quick';
+    if (!saveState()) {
+      state.activeSession = null; state.activeActivity = active; selectedPlan = prevPlan;
+      cardioShowError('cardio.errSave');
+      return;
+    }
+    if (tourOpen()) closeTour('yield');
+    cardioSheetDone(ctx, item.id);
+  };
+  if (active) {
+    if (!isOpen('modal-generic')) {
+      showActivityConflict(active, begin, cardioEl(timed ? 'cardio-start-timer' : 'cardio-save'));
+      restoreSheetFocus(cardioEl('btn-generic-cancel'));
+    }
+  } else begin();
+}
+
+function cardioStartTimer() {
+  const ctx = cardioSheetCtx, sess = getSession();
+  if (!ctx || ctx.details || isOpen('modal-generic') || !cardioEl('cardio-new-field').hidden) return;
+  if (appYielded || ctx.sessionId !== (sess?.id ?? null) || sess?.cardioTimer) {
+    cardioShowError('cardio.workoutChanged'); return;
+  }
+  const choice = cardioKindChoice();
+  if (!CARDIO_KINDS.includes(choice.kind)) { cardioShowError('cardio.workoutChanged'); return; }
+  const list = sessionCardio();
+  if (list.length >= CARDIO_MAX_ENTRIES) { cardioShowError('cardio.errLimit', { n: CARDIO_MAX_ENTRIES }); return; }
+  const timer = { id: cardioNewId(list), kind: choice.kind, activeMs: 0, runningSince: Date.now(),
+    before: sess ? cardioLayout(currentPlan()).n : 0 };
+  const name = choice.kind === 'custom' && cardioCleanName(choice.name ?? cardioEl('cardio-custom').value);
+  if (name) timer.name = name;
+  if (!sess) { cardioStartSession(ctx, timer, true); return; }
+  if (!cardioSetTimer(sess, timer)) { cardioShowError('cardio.errSave'); return; }
+  cardioSheetDone(ctx, timer.id);
 }
 
 function cardioSheetSave() {
   const ctx = cardioSheetCtx;
-  if (!ctx || !cardioEl('cardio-new-field').hidden) return;
-  if (ctx.mode !== 'history' && ctx.sessionId !== (getSession()?.id ?? null)) {
+  if (!ctx?.details || isOpen('modal-generic') || !cardioEl('cardio-new-field').hidden) return;
+  const sess = getSession();
+  if (ctx.mode !== 'history' && (appYielded || ctx.sessionId !== (sess?.id ?? null))) {
     cardioShowError('cardio.workoutChanged');
     return;
   }
@@ -25907,15 +26118,8 @@ function cardioSheetSave() {
   const entry = parsed.entry;
   if (ctx.mode === 'history') { cardioSaveHistory(ctx, entry); return; }
   if (ctx.mode === 'edit') { cardioSaveSession(ctx, entry); return; }
-  if (ctx.mode === 'add') { cardioAppendToSession(ctx, entry); return; }
-  const active = getActiveActivity();
-  const begin = () => {
-    if (cardioSheetCtx !== ctx) return;
-    if (getSession() || getActiveActivity() !== active) { cardioShowError('cardio.workoutChanged'); return; }
-    if (active) state.activeActivity = null;
-    if (!cardioStartSession(ctx, entry)) { if (active) state.activeActivity = active; cardioShowError('cardio.errSave'); }
-  };
-  if (active) showActivityConflict(active, begin); else begin();
+  if (sess) { cardioAppendToSession(ctx, entry, sess); return; }
+  cardioStartSession(ctx, Object.assign(entry, { id: cardioNewId([]), before: 0 }), false);
 }
 
 function initCardioSheet() {
@@ -25925,6 +26129,19 @@ function initCardioSheet() {
   on('btn-cardio-close', closeCardioSheet);
   on('btn-cardio-cancel', closeCardioSheet);
   on('cardio-save', cardioSheetSave);
+  on('cardio-start-timer', cardioStartTimer);
+  on('cardio-manual', () => {
+    if (!cardioSheetCtx || isOpen('modal-generic')) return;
+    cardioSheetCtx.details = true;
+    cardioSheetSync();
+    cardioShowError(null);
+    restoreSheetFocus(cardioEl('cardio-minutes'));
+  });
+  on('cardio-discard-timer', () => {
+    const ctx = cardioSheetCtx;
+    if (!ctx?.finishWorkoutAfter || isOpen('modal-generic')) return;
+    discardCardioTimer(ctx.sessionId, ctx.id, true);
+  });
   on('cardio-kind', cardioSheetSync, 'change');
   on('cardio-create-btn', () => {
     cardioEl('cardio-new-field').hidden = false;
@@ -25942,7 +26159,10 @@ function initCardioSheet() {
   modal.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || !e.target || e.target.tagName !== 'INPUT' || e.isComposing) return;
     e.preventDefault();
-    if (e.target.id === 'cardio-new-name') cardioNewSave(); else cardioSheetSave();
+    if (e.target.id === 'cardio-new-name') cardioNewSave();
+    else if (cardioSheetCtx?.details) cardioSheetSave();
+    else if (!cardioEl('cardio-start-timer').hidden) cardioStartTimer();
+    else cardioEl('cardio-manual').click();
   });
 }
 
@@ -26102,6 +26322,12 @@ function updateDurationDisplay() {
   /* Bento: krátky zápis ako v návrhu (0:07, 12:30, 1:02:15) */
   const secs = sessionElapsedSeconds(sess), hh = Math.floor(secs / 3600), mm = Math.floor((secs % 3600) / 60), ss = secs % 60;
   document.getElementById('duration-value').textContent = (hh ? hh + ':' + String(mm).padStart(2, '0') : String(mm)) + ':' + String(ss).padStart(2, '0');
+  const timer = sess.cardioTimer;
+  const clock = timer && timer.runningSince !== null && cardioEl('workout-cardio-clock');
+  if (clock && clock.closest('#workout-cardio-timer')?.dataset.cardioId === timer.id) {
+    const text = cardioClock(cardioElapsedMs(timer) / 1000);
+    if (clock.textContent !== text) clock.textContent = text;
+  }
   /* Bento: dlaždica Ďalší tréning na obrazovke Dnes ukazuje bežiaci čas tréningu */
   if (activeTab === 'dnes') bentoSetText('bt-next-label', t('bento.inProgress', { time: formatDurationClock(sessionElapsedSeconds(sess)) }));
 }
@@ -26466,7 +26692,12 @@ function renderTrening() {
   const cardioList = sessionCardio();
   const cardioLay = cardioLayout(plan);
   const cardioAt = cardioGroupByBoundary(cardioList, cardioLay);
-  const placeCardio = (b) => { for (const c of cardioAt[b] || []) list.appendChild(buildCardioBlock(c, cardioList, cardioLay)); };
+  const sess = getSession(), timer = sess?.cardioTimer;
+  const timerBoundary = timer ? cardioSafeBoundary(cardioLay, timer.before) : -1;
+  const placeCardio = (b) => {
+    for (const c of cardioAt[b] || []) list.appendChild(buildCardioBlock(c, cardioList, cardioLay));
+    if (timerBoundary === b) list.appendChild(buildCardioTimerBlock(sess));
+  };
   slots.forEach((info, si) => {
     const gi = groups.get(si);
     if (!gi || gi.pos === 0) placeCardio(si);   // kardio nikdy nerozdelí supersériu
@@ -26512,6 +26743,7 @@ function bentoTrainMode() {
   document.getElementById('tr-pick').hidden = !!sess && !trainShowPlans;
   document.getElementById('tr-detail').hidden = !!sess;
   document.querySelector('#tr-pick .tr-tiles').hidden = !!sess;
+  document.getElementById('btn-start-cardio').hidden = !!sess || planManageMode;
   document.getElementById('tr-session').hidden = !sess;
   renderWorkoutTourInvite();
   const fbar = document.getElementById('finish-bar');
@@ -26588,7 +26820,7 @@ function requestDiscardSession() {
    už otvorené (alebo sa práve ukladá), sa ignoruje – história sa zapíše najviac raz. */
 function requestFinishWorkout() {
   const m = document.getElementById('modal-confirm');
-  if (!m || !m.hidden || !hasWorkoutWork() || !getSession()) return;
+  if (!m || !m.hidden || !getSession() || cardioSheetOpen() || isOpen('modal-generic')) return;
   finishWorkout();
 }
 
@@ -28260,7 +28492,7 @@ function updateSummary() {
   const cardioLine = cardioNow.length ? cardioSubtotalText(cardioNow) : '';
   document.getElementById('summary-bar').innerHTML = total === 0 && cardioLine ? esc(cardioLine)
     : t('trening.setsDone', { done, total, msg }) + (cardioLine ? ' · ' + esc(cardioLine) : '');
-  setFinishDisabled(!hasWorkoutWork());
+  setFinishDisabled(!getSession()?.cardioTimer && !hasWorkoutWork());
   const xpEl = document.getElementById('tr-finish-xp');
   if (xpEl) xpEl.textContent = ' · +' + xpForNewWorkout(done, todayISO(), phaseSnapshotForHistory(getSession())) + ' ' + t('units.xp');
   bentoMarkExercises();
@@ -38114,12 +38346,18 @@ function switchTab(tab) {
 
 /* ---------- Ukončenie tréningu ---------- */
 
+let finishSessionId = null;
+
 function finishWorkout() {
+  const sess = getSession();
+  if (!sess || appYielded || cardioSheetOpen() || isOpen('modal-generic')) return;
+  if (sess.cardioTimer) { finishCardioTimer(sess.id, sess.cardioTimer.id, true); return; }
+  if (!hasWorkoutWork()) return;
   const plan = currentPlan();
   if (!plan) return;
   const doneCount = totalSetsDone();
   const totalSets = planExerciseCount(plan);
-  const xp = xpForNewWorkout(doneCount, todayISO(), phaseSnapshotForHistory(getSession()));
+  const xp = xpForNewWorkout(doneCount, todayISO(), phaseSnapshotForHistory(sess));
   const limited = xp === 0 && workoutXpFor(doneCount) > 0;   // 0 XP kvôli dennému limitu
 
   const confirmText = document.getElementById('confirm-text');
@@ -38131,6 +38369,7 @@ function finishWorkout() {
   confirmText.innerHTML = strengthText + (cardioLine ? '<br>' + esc(cardioLine) : '');
   document.getElementById('confirm-note').value = '';
   document.getElementById('confirm-error').hidden = true;
+  finishSessionId = sess.id;
   document.getElementById('modal-confirm').hidden = false;
   document.getElementById('confirm-note').focus();
 }
@@ -38372,7 +38611,7 @@ function finishSaveFailed() {
 /* Spoločný kanonický zápis: explicitná session a pôvodná šablóna, nikdy výmena aktívnej session.
    Jediný trvalý zápis obsahuje históriu, ciele, pamäť aj úspechy; pri chybe sa všetko vráti. */
 function commitCanonicalWorkout(sess, template, date, endedAt, note) {
-  if (sess && state.history.some(w => w.id === sess.id)) return null;
+  if (sess && (sess.cardioTimer || state.history.some(w => w.id === sess.id))) return null;
   const plan = template.plan, remembered = template.remembered || {};
   const entry = { id: sess ? sess.id : wearRandomId(), planId: plan.id, planName: template.planName || recordedPlanName(plan),
     date, endedAt, note: note || '', exercises: template.exercises,
@@ -38444,10 +38683,17 @@ function commitCanonicalEntry(entry, plan, remembered) {
 }
 function confirmFinish() {
   /* Ochrana pred dvojitým uložením: potvrdzovacie okno je otvorené práve do prvého uloženia. */
-  if (document.getElementById('modal-confirm').hidden) return;
+  const modal = document.getElementById('modal-confirm');
+  if (modal.hidden || cardioSheetOpen() || isOpen('modal-generic')) return;
+  const sess = getSession();
+  if (appYielded || !sess || sess.id !== finishSessionId) { modal.hidden = true; return; }
+  if (sess.cardioTimer) {
+    modal.hidden = true;
+    finishCardioTimer(sess.id, sess.cardioTimer.id, true);
+    return;
+  }
   const plan = currentPlan();
   if (!plan) return;
-  const sess = getSession();
   if (sess && state.history.some(w => w.id === sess.id)) {
     /* Záznam tohto tréningu v histórii už je (druhý zápis nedobehol alebo prišiel zo synchronizácie): nezapíše sa znova.
        Session sa zruší až po úspešnom zápise stavu. */
@@ -38458,6 +38704,7 @@ function confirmFinish() {
     saveState(); renderAll();
     return;
   }
+  if (!hasWorkoutWork()) { modal.hidden = true; return; }
   const prevRecommended = recommendedPlan();
   const beforeUnlocked = Object.keys(state.achievements);
   const beforeAchXP = achievementXP();
@@ -39301,10 +39548,11 @@ function requestResetData() {
 /* ---------- Generický modal ---------- */
 
 let genericCallback = null;
+let genericReturnFocus = null;
 
 /* `cancelLabel` (voliteľné) – text druhého tlačidla, keď "Zrušiť" nestačí: napr. pri
    "Resetovať tréning?" musia byť obe tlačidlá jasné ("Resetovať tréning" / "Späť na tréning"). */
-function showGeneric(title, okLabel, onOk, text, cancelLabel) {
+function showGeneric(title, okLabel, onOk, text, cancelLabel, returnFocus) {
   document.getElementById('generic-title').textContent = title || t('common.confirmTitle');
   document.getElementById('generic-text').innerHTML = text || '';
   const okBtn = document.getElementById('btn-generic-ok');
@@ -39314,12 +39562,20 @@ function showGeneric(title, okLabel, onOk, text, cancelLabel) {
   okBtn.classList.remove('btn-danger-solid');   // krok 2 zahodenia tréningu ho pridá znova
   document.getElementById('btn-generic-cancel').textContent = cancelLabel || t('common.cancel');
   genericCallback = onOk || null;
+  genericReturnFocus = returnFocus || null;
   document.getElementById('modal-generic').hidden = false;
+}
+
+function restoreGenericFocus() {
+  const target = genericReturnFocus;
+  genericReturnFocus = null;
+  if (target && !target.closest('[hidden]')) restoreSheetFocus(target);
 }
 
 function closeGeneric() {
   document.getElementById('modal-generic').hidden = true;
   genericCallback = null;
+  restoreGenericFocus();
   refreshUpdateBanner();
 }
 
@@ -39328,6 +39584,7 @@ function confirmGeneric() {
   const cb = genericCallback;
   document.getElementById('modal-generic').hidden = true;
   genericCallback = null;
+  restoreGenericFocus();
   if (cb) cb();
 }
 
@@ -39654,8 +39911,8 @@ function workoutPhaseInterrupt(reason, missingNativeAuthority) {
     remainingMs: 0, sampledAt: Date.now(), revision: p.revision + 1, interruptedReason: reason }), workoutPhaseEpoch);
   workoutPhasePerf = null; stopActiveChime();
 }
-function workoutPhaseCancelOwner() {
-  const sess = getSession(), old = sess && sess.phaseTimer;
+function workoutPhaseCancelOwner(sess = getSession()) {
+  const old = sess && sess.phaseTimer;
   ++workoutPhaseEpoch; workoutPhasePerf = null;
   if (sess) delete sess.phaseTimer; // Invalidate synchronously, before ANY workspace/session mutation.
   stopActiveChime();
@@ -41049,9 +41306,9 @@ function chooseMode(mode) {
 }
 
 /* Konflikt: nikdy potichu nezruší rozbehnutú session. */
-function showActivityConflict(existing, onDiscard) {
+function showActivityConflict(existing, onDiscard, returnFocus) {
   showGeneric(t('conflict.title'), t('conflict.discard'), onDiscard,
-    esc(t('conflict.text', { activity: activityKindLabel(existing.kind) })));
+    esc(t('conflict.text', { activity: activityKindLabel(existing.kind) })), undefined, returnFocus);
 }
 function showWorkoutConflict(onDiscard) {
   showGeneric(t('conflict.title'), t('conflict.discard'), onDiscard, esc(t('conflict.textWorkout')));
@@ -48128,6 +48385,7 @@ let wearNativeQueue = Promise.resolve(), wearCommandQueue = Promise.resolve();
 let wearRevision = 0, wearDirty = true, wearPayload = null, wearPayloadDay = '', wearSentContent = '';
 const wearMemoryResults = new Map();
 let wearPackContent = '', wearPackAt = 0;
+let wearCardioCapable = false;
 const wearPendingRecords = new Map();
 let wearDrainQueue = Promise.resolve();
 
@@ -48249,6 +48507,7 @@ async function wearRefreshStatus(plugin) {
   const status = await plugin.status();
   if (plugin !== wearPlugin || revision !== wearRevision) return;
   wearError = false;
+  wearCardioCapable = status.cardio === true;
   wearNodes = (status.nodes || []).filter(n => n && typeof n.id === 'string' && n.id
     && typeof n.name === 'string').map(n => ({ id: n.id, name: n.name }));
   if (b && (!wearOwns(b) || !wearSameConfiguration(status.configuration, b))) {
@@ -48439,7 +48698,7 @@ function wearTemplate(plan, active) {
     planFingerprint: wearPlanFingerprint(getPlan(plan.id)), programFingerprint: wearStable(state.program || null), baseline,
     baselineRevision: baseline ? wearSessionRevision(baseline) : null, rows, slots };
   /* Kardio nie je v slotoch hodiniek; šablóna nesie len hranice, aby dokončenie z hodiniek zachovalo kardio a poradie. */
-  if (active && baseline && Array.isArray(baseline.cardio) && baseline.cardio.length) {
+  if (active) {
     template.cardioStarts = cardioNormalizeStarts(starts, cardioLayout(plan));
   }
   return template;
@@ -48466,27 +48725,41 @@ function wearPackPlanFits(plan, template) {
     && JSON.stringify(template).length <= 131072;
 }
 async function wearPublishPack(plugin, b) {
-  const source = wearStable([state.plans, state.program, getSession(), activeLang(), activePlanIds()]);
+  const cardioCapable = wearCardioCapable;
+  const currentSource = () => wearStable([state.plans, state.program, getSession(), activeLang(), activePlanIds(), wearCardioCapable]);
+  const source = currentSource();
   if (source === wearPackContent && Date.now() - wearPackAt < 3600000) return;
   const templates = {}, plans = [], now = Date.now();
   const pack = { v: 1, epoch: b.epoch, workspace: b.workspace, packRev: '', createdAt: now,
     expiresAt: now + 7 * 86400000, plans, active: null, truncated: false };
-  const sess = getSession(), activePlan = sess ? currentPlan() : null;
-  if (sess && activePlan && exerciseSlots(activePlan).length) {   // tréning len s kardiom nemá sety pre hodinky
-    const template = wearTemplate(activePlan, true), plan = await wearFinalizeTemplate(template);
+  const sess = getSession(), activePlan = sess && !sess.cardioTimer ? currentPlan() : null;
+  const activeTemplate = activePlan && exerciseSlots(activePlan).length ? wearTemplate(activePlan, true) : null;
+  if (cardioCapable) {
+    const cardioName = t('cardio.label');
+    const cardioTemplate = { v: 1, plan: { id: 'cardio', name: cardioName, exercises: [] }, planName: cardioName,
+      planFingerprint: wearPlanFingerprint(null), programFingerprint: wearStable(null), baseline: null,
+      baselineRevision: null, rows: [], slots: [] };
+    pack.cardioPlan = await wearFinalizeTemplate(cardioTemplate);
+    templates[pack.cardioPlan.planRev] = cardioTemplate;
+  }
+  if (activeTemplate) {
+    const template = activeTemplate, plan = await wearFinalizeTemplate(template);
     if (!wearPackPlanFits(plan, template)) throw new Error('active_pack_full');
     const completedSets = {};
     for (const row of template.rows) for (const k of row.keys) if (template.baseline.completedSets[k.local]) completedSets[k.key] = true;
     const known = new Set(template.rows.flatMap(r => r.keys.map(k => k.local)));
     if (Object.keys(template.baseline.completedSets).some(k => template.baseline.completedSets[k] && !known.has(k))) throw new Error('unmapped_seed');
+    const cardioCount = cardioCapable ? template.baseline.cardio?.length || 0 : undefined;
     templates.active = template;
     pack.active = { sessionId: sess.id, planId: plan.planId, planRev: plan.planRev,
-      baselineRevision: await wearHash(template.baselineRevision), startedAt: sess.startedAt, completedSets, plan };
+      baselineRevision: await wearHash(cardioCapable ? [template.baselineRevision, cardioCount] : template.baselineRevision),
+      startedAt: sess.startedAt, completedSets, plan };
+    if (cardioCapable) template.cardioCount = pack.active.cardioCount = cardioCount;
     template.baselineRevision = pack.active.baselineRevision;
   }
   for (const id of activePlanIds()) {
     const original = getPlan(id);
-    if (!original) continue;
+    if (!original || id === 'cardio') continue;
     const template = wearTemplate(original, false), plan = await wearFinalizeTemplate(template);
     if (!wearPackPlanFits(plan, template)) { pack.truncated = true; continue; }
     plans.push(plan);
@@ -48496,8 +48769,8 @@ async function wearPublishPack(plugin, b) {
     templates[plan.planRev] = template;
   }
   if (new TextEncoder().encode(JSON.stringify(pack)).length > 90000) throw new Error('pack_full');
-  pack.packRev = await wearHash({ plans, active: pack.active });
-  if (!wearOwns(b) || !b.grants?.offline || source !== wearStable([state.plans, state.program, getSession(), activeLang(), activePlanIds()])) return;
+  pack.packRev = await wearHash({ plans, active: pack.active, cardioPlan: pack.cardioPlan });
+  if (!wearOwns(b) || !b.grants?.offline || source !== currentSource()) return;
   await plugin.publishPack({ pack, templates });
   if (!wearOwns(b)) return;
   wearPackContent = source; wearPackAt = now;
@@ -48514,15 +48787,33 @@ async function wearRecordResult(plugin, b, record, status, error) {
   else wearPendingRecords.set(record.sessionId, { record, status });
   renderWearReview(); wearPublishSoon();
 }
+function wearCardioOperation(op) {
+  const c = op.cardio;
+  return typeof op.opId === 'string' && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(op.opId)
+    && Number.isSafeInteger(op.at) && op.at > 0
+    && (!Object.hasOwn(op, 'boot') || (Number.isInteger(op.boot) && op.boot >= 0 && op.boot <= 2147483647))
+    && Object.keys(op).every(k => k === 'opId' || k === 'seq' || k === 'type' || k === 'at' || k === 'boot' || k === 'cardio')
+    && c && typeof c === 'object' && !Array.isArray(c) && Object.keys(c).length === 2
+    && Object.hasOwn(c, 'kind') && CARDIO_KINDS.includes(c.kind)
+    && Object.hasOwn(c, 'seconds') && Number.isInteger(c.seconds) && c.seconds >= 1 && c.seconds <= CARDIO_MAX_SECONDS;
+}
+
 function wearReconstruct(record) {
   const template = record.template;
   if (!template || template.v !== 1 || !template.plan || template.plan.id !== record.planId
       || !Array.isArray(template.rows) || !Array.isArray(record.ops) || !record.ops.length) throw new Error('invalid_record');
   if (template.baseline ? record.baselineRevision !== template.baselineRevision : record.baselineRevision !== null) throw new Error('invalid_baseline');
+  const standalone = record.planId === 'cardio';
+  if (template.baseline?.cardioTimer || (standalone && (template.baseline || template.rows.length))) throw new Error('invalid_baseline');
   const sess = template.baseline ? wearCopy(template.baseline) : {
     id: record.sessionId, planId: record.planId, planName: template.planName, startedAt: record.startedAt,
     completedSets: {}, actualFailureSets: {} };
   if (sess.id !== record.sessionId || !Number.isFinite(sess.startedAt)) throw new Error('invalid_record');
+  const baselineCount = sess.cardio?.length || 0;
+  if (template.cardioCount !== undefined && template.cardioCount !== baselineCount) throw new Error('invalid_baseline');
+  const cardioBoundary = template.baseline ? (template.cardioStarts?.length || 0) - 1 : template.rows.length;
+  const cardioIds = new Set(sess.cardio?.map(c => c.id));
+  const watchCardioIds = [];
   const keys = new Map();
   for (const row of template.rows) for (const key of row.keys) {
     if (keys.has(key.key)) throw new Error('invalid_template');
@@ -48537,6 +48828,15 @@ function wearReconstruct(record) {
       if (!key) throw new Error('unknown_set');
       if (op.type === 'mark') sess.completedSets[key.local] = true;
       else { delete sess.completedSets[key.local]; delete sess.actualFailureSets[key.local]; }
+    } else if (op.type === 'cardio') {
+      // The native inbox has already checked the retained originating pack/seed.
+      if (!wearCardioOperation(op) || cardioBoundary < 0 || cardioIds.size >= CARDIO_MAX_ENTRIES
+          || (template.baseline && template.cardioCount === undefined)) throw new Error('invalid_cardio');
+      const id = 'w-' + op.opId;
+      if (cardioIds.has(id)) throw new Error('invalid_cardio');
+      cardioIds.add(id);
+      watchCardioIds.push(id);
+      (sess.cardio ||= []).push({ id, kind: op.cardio.kind, seconds: op.cardio.seconds, before: cardioBoundary });
     } else if (op.type === 'finish' || op.type === 'discard') terminal = op.type;
     else if (op.type !== 'start') throw new Error('invalid_record');
   }
@@ -48566,47 +48866,63 @@ function wearReconstruct(record) {
     if (weights.length) entry.weight = entry.assisted ? Math.min(...weights) : Math.max(...weights);
     exercises.push(entry);
   }
+  if (terminal === 'finish' && !doneCount && !sess.cardio?.length) throw new Error('empty_workout');
   if (Object.keys(sess.completedSets).some(k => sess.completedSets[k] && !allLocal.has(k))) throw new Error('unknown_set');
   rowStarts.push(exercises.length);
   const starts = Array.isArray(template.cardioStarts) ? template.cardioStarts.map(i => rowStarts[i]) : [];
   const cardio = cardioForHistory(sess.cardio, starts, exercises.length);
-  return { sess, template: { plan: template.plan, planName: template.planName, exercises, doneCount, cardio },
-    terminal, endedAt: record.ops[record.ops.length - 1].at };
+  const plan = standalone ? { id: 'quick', quick: true, exercises: [] } : template.plan;
+  return { sess, template: { plan, planName: standalone ? recordedPlanName(plan) : template.planName, exercises, doneCount, cardio },
+    terminal, endedAt: record.ops[record.ops.length - 1].at, watchCardioIds };
 }
 async function wearConsumeRecord(plugin, record, force) {
   const b = wearBinding;
   if (!wearRecordOwned(record, b)) return;
-  if (state.history.some(w => w.id === record.sessionId)) {
-    if (record.ops?.[record.ops.length - 1]?.type === 'finish') {
-      const cleanupError = wearRetireOwnSession(record, b);
-      if (cleanupError === 'phone_changed') {
-        await wearRecordResult(plugin, b, record, 'conflict', cleanupError); return;
-      }
-      if (cleanupError) throw new Error(cleanupError);
-      await wearRecordResult(plugin, b, record, 'duplicate');
-    } else await wearRecordResult(plugin, b, record, 'conflict', 'phone_finished');
-    return;
-  }
+  const reviewId = 'w-' + record.sessionId;
   let rebuilt;
   try { rebuilt = wearReconstruct(record); }
   catch (e) { await wearRecordResult(plugin, b, record, 'conflict', 'invalid_record'); return; }
-  const { sess, template, terminal, endedAt } = rebuilt;
+  const { sess, template, terminal, endedAt, watchCardioIds } = rebuilt;
+  if (terminal === 'finish' && state.history.some(w => w.id === reviewId)) {
+    await wearRecordResult(plugin, b, record, 'duplicate');
+    return;
+  }
+  const existing = state.history.find(w => w.id === record.sessionId);
+  if (existing && terminal !== 'finish') {
+    await wearRecordResult(plugin, b, record, 'conflict', 'phone_finished'); return;
+  }
   if (terminal === 'discard') { await wearRecordResult(plugin, b, record, 'discarded'); return; }
   const current = getSession(), original = record.template;
-  const planChanged = wearPlanFingerprint(getPlan(record.planId)) !== original.planFingerprint
-    || wearStable(state.program || null) !== original.programFingerprint;
+  const standalone = record.planId === 'cardio';
+  const planChanged = wearPlanFingerprint(standalone ? null : getPlan(record.planId)) !== original.planFingerprint
+    || (!standalone && wearStable(state.program || null) !== original.programFingerprint);
   const continuing = !!original.baseline;
-  const marker = current && current.wearJournal;
-  const ownMarker = marker && marker.epoch === b.epoch && marker.sessionId === record.sessionId;
-  const expected = ownMarker ? marker.revision : original.baseline && wearSessionRevision(original.baseline);
-  const baselineConflict = continuing && (!current || current.id !== record.sessionId || wearSessionRevision(current) !== expected);
+  const ownMarker = wearContinuationMarker(record, b, current);
+  if (ownMarker && ownMarker.appliedSeq > record.ackSeq) return;
+  const matchingPhone = current?.id === record.sessionId;
+  const baselineConflict = continuing ? !wearContinuationMatches(record, b, current) : matchingPhone;
+  const phoneFinished = existing && (watchCardioIds.some(id => !existing.cardio?.some(c => c.id === id))
+    || (original.cardioCount !== undefined && existing.endedAt !== endedAt));
+  if (existing && !phoneFinished) {
+    const cleanupError = wearRetireOwnSession(record, b);
+    if (cleanupError === 'phone_changed') {
+      await wearRecordResult(plugin, b, record, 'conflict', cleanupError); return;
+    }
+    if (cleanupError) throw new Error(cleanupError);
+    renderAll();
+    await wearRecordResult(plugin, b, record, 'duplicate');
+    return;
+  }
+  if (!force && phoneFinished) {
+    await wearRecordResult(plugin, b, record, 'conflict', 'phone_finished'); return;
+  }
   if (!force && (planChanged || baselineConflict || record.resultStatus === 'conflict')) {
     await wearRecordResult(plugin, b, record, 'conflict', planChanged ? 'plan_changed' : 'phone_changed'); return;
   }
   if (force && terminal !== 'finish') return;
   if (!terminal && !force) {
     if (!continuing) { await wearRecordResult(plugin, b, record, 'staged'); return; }
-    if (ownMarker && marker.appliedSeq >= record.ackSeq) {
+    if (ownMarker?.appliedSeq === record.ackSeq) {
       await wearRecordResult(plugin, b, record, 'active'); return;
     }
     const before = state.activeSession;
@@ -48616,10 +48932,13 @@ async function wearConsumeRecord(plugin, record, force) {
     syncNoteLocalChange(); renderAll();
     await wearRecordResult(plugin, b, record, 'active'); return;
   }
-  if (!wearRecordOwned(record, b)) return;
+  if (!wearRecordOwned(record, b) || getSession() !== current) return;
+  // Explicit review can keep a separate watch copy without retiring the edited phone session.
+  const fork = force && (phoneFinished || (matchingPhone && baselineConflict));
+  if (fork) sess.id = reviewId;
   const entry = commitCanonicalWorkout(sess, template, localDateKey(new Date(endedAt)), endedAt, '');
   if (!entry) throw new Error('state_write_failed');
-  const cleanupError = wearRetireOwnSession(record, b);
+  const cleanupError = fork ? '' : wearRetireOwnSession(record, b);
   if (cleanupError === 'phone_changed') {
     await wearRecordResult(plugin, b, record, 'conflict', cleanupError); return;
   }
@@ -48627,18 +48946,27 @@ async function wearConsumeRecord(plugin, record, force) {
   renderAll();
   await wearRecordResult(plugin, b, record, 'imported');
 }
+
+function wearContinuationMarker(record, b, current) {
+  const marker = current?.wearJournal;
+  return marker?.epoch === b.epoch && marker.sessionId === record.sessionId ? marker : null;
+}
+
+function wearContinuationMatches(record, b, current) {
+  const baseline = record.template?.baseline;
+  if (!baseline || baseline.cardioTimer || current?.id !== record.sessionId || current.cardioTimer) return false;
+  const marker = wearContinuationMarker(record, b, current);
+  return (!marker || marker.appliedSeq <= record.ackSeq)
+    && wearSessionRevision(current) === (marker?.revision ?? wearSessionRevision(baseline));
+}
 function wearRetireOwnSession(record, b) {
-  const current = getSession(), baseline = record.template?.baseline;
+  const current = getSession();
   if (!wearRecordOwned(record, b)) return 'ownership_changed';
   if (!current || current.id !== record.sessionId) return '';
-  if (!baseline) return 'phone_changed';
-  const marker = current.wearJournal;
-  const expected = marker && marker.epoch === b.epoch && marker.sessionId === record.sessionId
-    ? marker.revision : wearSessionRevision(baseline);
-  if (wearSessionRevision(current) !== expected) return 'phone_changed';
+  if (!wearContinuationMatches(record, b, current)) return 'phone_changed';
   state.activeSession = null;
   if (!persistState()) { state.activeSession = current; return 'state_write_failed'; }
-  syncNoteLocalChange(); workoutPhaseCancelOwner(); stopTimer();
+  syncNoteLocalChange(); clearSession(current); stopTimer();
   return '';
 }
 function wearQueueJournals(plugin, records) {

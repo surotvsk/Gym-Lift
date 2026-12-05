@@ -20,8 +20,8 @@
     <string name="phone_timer">Temporizador del teléfono</string>
     <string name="watch_only">Solo reloj</string>
     <string name="choose_timer">Elija dónde se ejecuta el temporizador. Ambos son independientes.</string>
-    <string name="phone_timer_help">Controla solo el temporizador del teléfono. No cambia automáticamente al reloj.</string>
-    <string name="watch_timer_help">Funciona solo en este reloj, incluso sin vinculación. No cambia el temporizador del teléfono.</string>
+    <string name="phone_timer_help">Muestra y controla el temporizador del teléfono. Deja Gym-Lift abierto en el teléfono.</string>
+    <string name="watch_timer_help">Funciona en el reloj incluso sin conexión. No cambia el temporizador del teléfono.</string>
     <string name="start_seconds">Iniciar %1$d s</string>
     <string name="add_time">+15 seg</string>
     <string name="pause">Pausa</string>
@@ -64,6 +64,11 @@
     <string name="stop_timer_title">¿Detener el temporizador del reloj?</string>
     <string name="stop_timer_message">Cancela la alarma solo del reloj. El temporizador del teléfono no cambia.</string>
     <string name="timer_options">Ajustes del temporizador</string>
+    <string name="auto_rest_help">Inicia el descanso en el reloj al marcar una serie. Si hay dos lados, espera a que completes ambos.</string>
+    <string name="auto_rest_off">Descanso automático: desactivado</string>
+    <string name="auto_rest_seconds">Descanso automático: %1$d s</string>
+    <string name="workout_rest">Descanso en el reloj · %1$s</string>
+    <string name="workout_rest_paused">Descanso en pausa · %1$s</string>
     <string name="alerts_late">Los avisos pueden retrasarse</string>
     <string name="disconnected">Teléfono no disponible</string>
     <string name="unsynced_workouts">Entrenamientos aún no en el teléfono: %1$d</string>
@@ -146,4 +151,32 @@
         <item quantity="many">%1$d de entrenamientos aún no importados al historial del teléfono</item>
         <item quantity="other">%1$d entrenamientos aún no importados al historial del teléfono</item>
     </plurals>
+    <string name="cardio">Cardio</string>
+    <string name="cardio_start_workout">Empezar entrenamiento de cardio</string>
+    <string name="cardio_needs_link">El cardio necesita un teléfono vinculado con entrenamientos sin conexión permitidos en Gym-Lift.</string>
+    <string name="cardio_not_ready">El cardio aún no está listo. Mantén el teléfono vinculado y abre Gym-Lift una vez.</string>
+    <string name="cardio_phone_update">Actualiza Gym-Lift en el teléfono para registrar cardio en el reloj.</string>
+    <string name="cardio_workout_unsupported">Este entrenamiento empezó antes de que el teléfono admitiera cardio desde el reloj. Termínalo y empieza otro.</string>
+    <string name="cardio_choose">Elige una actividad. El cronómetro funciona en el reloj, incluso sin conexión.</string>
+    <string name="cardio_running">Cardio · %1$s</string>
+    <string name="cardio_running_paused">Cardio en pausa · %1$s</string>
+    <string name="cardio_save">Guardar cardio</string>
+    <string name="cardio_discard">Descartar cronómetro</string>
+    <string name="cardio_discard_title">¿Descartar el cronómetro de cardio?</string>
+    <string name="cardio_discard_message">Elimina el tiempo medido hasta ahora. No se puede deshacer.</string>
+    <string name="cardio_restored">Tras un reinicio, el tiempo se estimó con el reloj del dispositivo.</string>
+    <string name="cardio_note">Solo tiempo: sin GPS ni frecuencia cardíaca. El temporizador del teléfono no cambia.</string>
+    <string name="cardio_full">No cabe más cardio en este entrenamiento.</string>
+    <string name="cardio_too_short">Se registró menos de un segundo. Sigue midiendo o descarta.</string>
+    <string name="cardio_stale">Este cronómetro cambió. Revisa su estado actual.</string>
+    <string name="cardio_finish_blocked">Guarda o descarta el cronómetro de cardio antes de terminar.</string>
+    <string name="cardio_progress">Cardio: %1$d</string>
+    <string name="cardio_entry">%1$s · %2$s</string>
+    <string name="cardio_kind_run">Correr</string>
+    <string name="cardio_kind_walk">Caminar</string>
+    <string name="cardio_kind_cycle">Bicicleta</string>
+    <string name="cardio_kind_row">Remo</string>
+    <string name="cardio_kind_elliptical">Elíptica</string>
+    <string name="cardio_kind_stairs">Escaleras</string>
+    <string name="cardio_kind_custom">Otro</string>
 </resources>

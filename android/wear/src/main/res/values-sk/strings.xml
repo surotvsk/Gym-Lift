@@ -20,8 +20,8 @@
     <string name="phone_timer">Časovač telefónu</string>
     <string name="watch_only">Len hodinky</string>
     <string name="choose_timer">Vyberte, kde má bežať časovač. Časovače sú nezávislé.</string>
-    <string name="phone_timer_help">Ovláda len časovač telefónu. Bez automatického prepnutia na hodinky.</string>
-    <string name="watch_timer_help">Beží iba na týchto hodinkách, aj bez prepojenia. Nemení časovač telefónu.</string>
+    <string name="phone_timer_help">Zobrazuje a ovláda časovač telefónu. Nechaj Gym-Lift otvorený v telefóne.</string>
+    <string name="watch_timer_help">Beží na hodinkách aj bez pripojenia. Časovač telefónu sa nemení.</string>
     <string name="start_seconds">Spustiť %1$d s</string>
     <string name="add_time">+15 sek</string>
     <string name="pause">Pauza</string>
@@ -64,6 +64,11 @@
     <string name="stop_timer_title">Zastaviť časovač hodiniek?</string>
     <string name="stop_timer_message">Zruší alarm iba na hodinkách. Časovač telefónu sa nezmení.</string>
     <string name="timer_options">Nastavenia časovača</string>
+    <string name="auto_rest_help">Po označení série spustí oddych na hodinkách. Pri jednostrannom cviku počká na obe strany.</string>
+    <string name="auto_rest_off">Automatický oddych: vypnutý</string>
+    <string name="auto_rest_seconds">Automatický oddych: %1$d s</string>
+    <string name="workout_rest">Oddych na hodinkách · %1$s</string>
+    <string name="workout_rest_paused">Oddych pozastavený · %1$s</string>
     <string name="alerts_late">Upozornenie môže meškať</string>
     <string name="disconnected">Telefón je nedostupný</string>
     <string name="unsynced_workouts">Tréningy ešte nie sú v telefóne: %1$d</string>
@@ -148,4 +153,32 @@
         <item quantity="many">%1$d tréningu ešte nie je importovaných do histórie v telefóne</item>
         <item quantity="other">%1$d tréningov ešte nie je importovaných do histórie v telefóne</item>
     </plurals>
+    <string name="cardio">Kardio</string>
+    <string name="cardio_start_workout">Začať kardio tréning</string>
+    <string name="cardio_needs_link">Kardio vyžaduje prepojený telefón s povolenými offline tréningami v Gym-Lift.</string>
+    <string name="cardio_not_ready">Kardio nie je pripravené. Nechaj telefón prepojený a raz otvor Gym-Lift.</string>
+    <string name="cardio_phone_update">Aktualizuj Gym-Lift v telefóne, aby sa dalo zaznamenať kardio na hodinkách.</string>
+    <string name="cardio_workout_unsupported">Tréning sa začal skôr, než telefón podporoval kardio z hodiniek. Dokonči ho a začni nový.</string>
+    <string name="cardio_choose">Vyber aktivitu. Stopky bežia na hodinkách, aj offline.</string>
+    <string name="cardio_running">Kardio · %1$s</string>
+    <string name="cardio_running_paused">Kardio pozastavené · %1$s</string>
+    <string name="cardio_save">Uložiť kardio</string>
+    <string name="cardio_discard">Zahodiť stopky</string>
+    <string name="cardio_discard_title">Zahodiť stopky kardia?</string>
+    <string name="cardio_discard_message">Odstráni doteraz nameraný čas. Nedá sa to vrátiť.</string>
+    <string name="cardio_restored">Po reštarte sa čas odhadol podľa hodín hodiniek.</string>
+    <string name="cardio_note">Len čas: bez GPS a tepovej frekvencie. Časovač telefónu sa nemení.</string>
+    <string name="cardio_full">Do tohto tréningu sa už viac kardia nezmestí.</string>
+    <string name="cardio_too_short">Zaznamenaná je menej než sekunda. Pokračuj v meraní alebo zahoď.</string>
+    <string name="cardio_stale">Tieto stopky sa zmenili. Skontroluj ich aktuálny stav.</string>
+    <string name="cardio_finish_blocked">Pred dokončením ulož alebo zahoď stopky kardia.</string>
+    <string name="cardio_progress">Kardio: %1$d</string>
+    <string name="cardio_entry">%1$s · %2$s</string>
+    <string name="cardio_kind_run">Beh</string>
+    <string name="cardio_kind_walk">Chôdza</string>
+    <string name="cardio_kind_cycle">Bicykel</string>
+    <string name="cardio_kind_row">Veslovanie</string>
+    <string name="cardio_kind_elliptical">Eliptický trenažér</string>
+    <string name="cardio_kind_stairs">Schody</string>
+    <string name="cardio_kind_custom">Iné</string>
 </resources>

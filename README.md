@@ -83,10 +83,11 @@ everything on your own device.
   **Change exercise** is on the exercise card, and **Add drop set** is under each working set. The **⋯** sheet
   still holds **Plates**, **Exercise settings** and **Progress**. Light practice sets are in **Manage** at the
   top of the workout. The plan editor's **More options** holds controls such as linking supersets and assigning muscles.
-- **Cardio in a workout** — use **Start cardio workout** or **Add cardio** to log each machine or activity.
-  Enter the duration and any optional details, then add the next machine. Cardio and strength can share
-  one workout. **Create custom cardio** below Activity saves a reusable activity and returns to
-  the same form without clearing it. You only need a duration; distance and other metrics are optional.
+- **Cardio in a workout** — in **Workout**, tap **Start cardio workout** (or **Add cardio** during a workout), choose an activity
+  such as running or cycling, then tap **Start timer**. Pause and resume from the workout and
+  finish to review the measured duration before saving. You can also enter a completed activity
+  manually. Cardio and strength can share one workout. **Create custom cardio** saves a reusable
+  activity. Only duration is required; the stopwatch does not measure distance, GPS, or heart rate.
   History and Calendar keep the entry order, and **Cardio in workouts** under Stats shows time
   and distance by activity. Use JSON backup for cardio; Strong / Hevy CSV remains for strength.
 - **Exercise progress** — open **Progress** from the ⋯ sheet, or tap a record, an exercise in your history, or
@@ -261,16 +262,25 @@ original recorded plan or explicitly discarded. Repeated delivery does not dupli
 Unlinking warns before deleting unsynced watch work. Account/workspace changes revoke access; an
 offline watch can erase its cache only when it receives that revocation.
 
+On a linked watch with **Offline workouts** enabled and a compatible phone app, use **Start cardio workout**
+on the watch home screen, or open **Cardio** during a workout.
+Pause, resume and save the duration on the watch, then finish the workout to send it to the phone.
+It works offline once the watch has received a compatible workout pack. It does not record distance,
+heart rate or a route, or control the phone's stopwatch.
+
 **Messages** mirrors a small phone inbox with short, online-only replies. Previews expire within
 60 seconds and disappear when disconnected; message text is not stored in the watch's offline cache.
 An uncertain reply is never retried automatically. Live phone-timer and reply commands expire after
 ten seconds and require the phone app to be active.
 
 **Phone timer** and **Watch only** remain independent. The local watch timer works offline even when
-unlinked, supports pause/resume and +15 seconds, and survives an app restart. **Timer settings** explains
-alarm and notification permissions; without precise-alarm access, screen-off alerts are best-effort.
-Sound and vibration follow watch/system settings. The read-only calendar shows saved completed
-workouts; the recommended plan rotation is not an invented date schedule.
+unlinked, supports pause/resume and +15 seconds, and survives an app restart. Under **Rest timer → Watch only →
+Timer settings**, set **Auto rest** to 60, 90 or 120 seconds to start a watch-only countdown when you
+log a set on the watch. It is off by default, waits for both sides of a two-sided set, and does not
+start when you unmark a set. Tap the countdown in the workout to control it. The phone timer is unchanged.
+**Timer settings** also explains alarm and notification permissions; without precise-alarm access, screen-off
+alerts are best-effort. Sound and vibration follow watch/system settings. The read-only calendar shows saved
+completed workouts; the recommended plan rotation is not an invented date schedule.
 
 **If a watch file is damaged** (rare): the apps start with empty state instead of crashing. The phone-side inbox and the watch
 journal are re-read on every use and never overwritten automatically. The small link and timer state files are different: a damaged

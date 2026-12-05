@@ -20,8 +20,8 @@
     <string name="phone_timer">Phone timer</string>
     <string name="watch_only">Watch only</string>
     <string name="choose_timer">Choose where the timer runs. These timers are independent.</string>
-    <string name="phone_timer_help">Controls the phone timer only. No automatic watch-only fallback.</string>
-    <string name="watch_timer_help">Runs on this watch only, even when unlinked. It does not change your phone timer.</string>
+    <string name="phone_timer_help">Shows and controls the phone timer. Keep Gym-Lift open on your phone.</string>
+    <string name="watch_timer_help">Runs on this watch, even offline. The phone timer stays unchanged.</string>
     <string name="start_seconds">Start %1$d s</string>
     <string name="add_time">+15 seconds</string>
     <string name="pause">Pause</string>
@@ -64,6 +64,11 @@
     <string name="stop_timer_title">Stop watch timer?</string>
     <string name="stop_timer_message">This cancels the watch-only alarm. The phone timer is unchanged.</string>
     <string name="timer_options">Timer settings</string>
+    <string name="auto_rest_help">Starts a watch-only rest when you log a set. For two-sided sets, it waits for both sides.</string>
+    <string name="auto_rest_off">Auto rest: Off</string>
+    <string name="auto_rest_seconds">Auto rest: %1$d s</string>
+    <string name="workout_rest">Watch rest · %1$s</string>
+    <string name="workout_rest_paused">Watch rest paused · %1$s</string>
     <string name="alerts_late">Alerts may be delayed</string>
     <string name="disconnected">Phone unavailable</string>
     <string name="unsynced_workouts">Workouts not yet on phone: %1$d</string>
@@ -144,4 +149,32 @@
         <item quantity="one">%1$d workout not yet imported into phone history</item>
         <item quantity="other">%1$d workouts not yet imported into phone history</item>
     </plurals>
+    <string name="cardio">Cardio</string>
+    <string name="cardio_start_workout">Start cardio workout</string>
+    <string name="cardio_needs_link">Cardio needs a linked phone with offline workouts allowed in Gym-Lift.</string>
+    <string name="cardio_not_ready">Cardio is not ready. Keep the phone linked and open Gym-Lift once.</string>
+    <string name="cardio_phone_update">Update Gym-Lift on your phone to record cardio on the watch.</string>
+    <string name="cardio_workout_unsupported">This workout started before your phone supported watch cardio. Finish it, then start a new one.</string>
+    <string name="cardio_choose">Choose an activity. The stopwatch runs on this watch, even offline.</string>
+    <string name="cardio_running">Cardio · %1$s</string>
+    <string name="cardio_running_paused">Cardio paused · %1$s</string>
+    <string name="cardio_save">Save cardio</string>
+    <string name="cardio_discard">Discard timer</string>
+    <string name="cardio_discard_title">Discard cardio timer?</string>
+    <string name="cardio_discard_message">Deletes the time measured so far. This cannot be undone.</string>
+    <string name="cardio_restored">After a restart, the time was estimated from the watch clock.</string>
+    <string name="cardio_note">Time only: no GPS or heart rate. The phone timer is not affected.</string>
+    <string name="cardio_full">No more cardio fits in this workout.</string>
+    <string name="cardio_too_short">Less than one second recorded. Keep timing or discard.</string>
+    <string name="cardio_stale">This timer changed. Check its current state.</string>
+    <string name="cardio_finish_blocked">Save or discard the cardio timer before finishing.</string>
+    <string name="cardio_progress">Cardio: %1$d</string>
+    <string name="cardio_entry">%1$s · %2$s</string>
+    <string name="cardio_kind_run">Run</string>
+    <string name="cardio_kind_walk">Walk</string>
+    <string name="cardio_kind_cycle">Cycle</string>
+    <string name="cardio_kind_row">Row</string>
+    <string name="cardio_kind_elliptical">Elliptical</string>
+    <string name="cardio_kind_stairs">Stairs</string>
+    <string name="cardio_kind_custom">Other</string>
 </resources>
