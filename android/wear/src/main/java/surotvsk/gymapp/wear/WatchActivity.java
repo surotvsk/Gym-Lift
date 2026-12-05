@@ -19,6 +19,7 @@ import android.text.InputType;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -165,6 +166,7 @@ public final class WatchActivity extends Activity {
     private void go(String next) { if (!next.equals("chat")) dismissPrivate(); if (!next.equals(page)) linkHelpOpen = false; page = next; render(false); scroll.scrollTo(0, 0); }
     private void render(boolean preserveScroll) {
         int oldY = preserveScroll ? scroll.getScrollY() : 0;
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         column.removeAllViews(); countdown = null; stopwatchView = null; stopwatchSeconds = -1; commandStatus = null; clockSeconds = -1;
         JSONObject snapshot = link.visible();
         switch (page) {
@@ -313,6 +315,7 @@ public final class WatchActivity extends Activity {
             String swId = sw.optString("id"); boolean paused = "paused".equals(sw.optString("state"));
             text(getString(kindLabel(sw.optString("kind"))), 17, LIME);
             stopwatchView = text("", 48, LIME);
+            if (!paused) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             if (paused) note(R.string.paused);
             if (sw.optBoolean("restored")) note(R.string.cardio_restored);
             button(paused ? R.string.resume : R.string.pause, () -> cardioAction(() -> {
