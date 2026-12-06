@@ -54,6 +54,7 @@ android {
         }
     }
     sourceSets.main.java.srcDir '../wear-common/src/main/java'
+    sourceSets.main.res.srcDir '../launcher-res'
 }
 
 repositories {

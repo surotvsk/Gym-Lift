@@ -27,8 +27,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 and images (no WebM, no service worker, no tests or tools), about 34 MB. `node tests/android/build-www.js`
 checks it.
 
-Icons and splash are generated from `icon-512.png` with `python3 tools/android/make-icons.py`
-(Pillow). Re-run it after changing the icon.
+The phone and Wear OS apps use the same launcher icon. To regenerate it and the phone splash
+from `icon-512.png`, run `python3 tools/android/make-icons.py` (Pillow).
 
 ## Never commit
 

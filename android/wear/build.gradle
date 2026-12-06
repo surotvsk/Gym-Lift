@@ -43,6 +43,7 @@ android {
         }
     }
     sourceSets.main.java.srcDir '../wear-common/src/main/java'
+    sourceSets.main.res.srcDir '../launcher-res'
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21

@@ -3,15 +3,16 @@
 
     python3 tools/android/make-icons.py
 
-Zapisuje do android/app/src/main/res: mipmap-*/ic_launcher*.png (adaptívna aj stará ikona),
-drawable*/splash.png (Android < 12), drawable-*/ic_splash_icon.png (Android 12+ splash) a
-drawable-*/ic_stat_gq.png (biela silueta pre notifikácie). Pozadie = farba pozadia ikony.
+Zapisuje spoločné ikony pre telefón a hodinky do android/launcher-res.
+Telefónne drawable*/splash.png, drawable-*/ic_splash_icon.png a drawable-*/ic_stat_gq.png
+zapisuje do android/app/src/main/res. Pozadie = farba pozadia ikony.
 """
 import os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 RES = os.path.join(ROOT, 'android', 'app', 'src', 'main', 'res')
+LAUNCHER_RES = os.path.join(ROOT, 'android', 'launcher-res')
 SRC = Image.open(os.path.join(ROOT, 'icon-512.png')).convert('RGBA')
 BG = SRC.getpixel((5, 5))[:3]                       # pozadie ikony (farba v rohu)
 DENS = {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}
@@ -43,8 +44,8 @@ def centered(size, frac, bg=None, img=GLYPH):
     return c
 
 
-def save(img, sub, name):
-    d = os.path.join(RES, sub)
+def save(img, sub, name, *, res=RES):
+    d = os.path.join(res, sub)
     os.makedirs(d, exist_ok=True)
     img.save(os.path.join(d, name), optimize=True)
 
@@ -61,15 +62,15 @@ def rounded(img, radius_frac):
 for name, k in DENS.items():
     # adaptívna ikona: 108dp, viditeľných ~72dp; glyf (nápis) na 34 % = rovnaký pomer ako v návrhu
     # (nápis ≈ 51 % ikony) a aj rohy textu ostanú vnútri kruhovej masky (polomer 33dp)
-    save(centered(round(108 * k), 0.34), 'mipmap-' + name, 'ic_launcher_foreground.png')
+    save(centered(round(108 * k), 0.34), 'mipmap-' + name, 'ic_launcher_foreground.png', res=LAUNCHER_RES)
     # stará ikona (Android < 8) = presne návrh, len zaoblený / kruhový
     full = SRC.resize((round(48 * k), round(48 * k)), Image.LANCZOS)
-    save(rounded(full, 0.18), 'mipmap-' + name, 'ic_launcher.png')
+    save(rounded(full, 0.18), 'mipmap-' + name, 'ic_launcher.png', res=LAUNCHER_RES)
     circ = Image.new('L', full.size, 0)
     ImageDraw.Draw(circ).ellipse((0, 0, full.width - 1, full.height - 1), fill=255)
     rnd = full.copy()
     rnd.putalpha(circ)
-    save(rnd, 'mipmap-' + name, 'ic_launcher_round.png')
+    save(rnd, 'mipmap-' + name, 'ic_launcher_round.png', res=LAUNCHER_RES)
     # Android 12+ splash ikona (240dp plátno, ikona v kruhu 160dp → nápis na 42 %, rohy vnútri kruhu)
     save(centered(round(240 * k), 0.42), 'drawable-' + name, 'ic_splash_icon.png')
     # notifikácia: biela silueta 24dp
@@ -87,7 +88,7 @@ base = Image.new('RGBA', (480, 480), BG + (255,))
 base.alpha_composite(centered(480, 0.45))
 save(base, 'drawable', 'splash.png')
 
-with open(os.path.join(RES, 'values', 'ic_launcher_background.xml'), 'w') as f:
+with open(os.path.join(LAUNCHER_RES, 'values', 'ic_launcher_background.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
             '    <color name="ic_launcher_background">#%02X%02X%02X</color>\n</resources>\n' % BG)
 print('icons + splash written, background #%02X%02X%02X' % BG)
