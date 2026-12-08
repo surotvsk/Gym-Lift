@@ -235,8 +235,9 @@ final class WatchLink {
     synchronized String continueActive() { String id = journal.continueActive(); revision++; syncNow(); return id; }
     synchronized String startCardio() { String id = journal.startCardio(); revision++; syncNow(); return id; }
     /* Stopky sú lokálne v relácii; na telefón ide len uložená doba ako jedna operácia (save), nikdy priebežný stav. */
-    synchronized String startStopwatch(String sessionId, String kind) {
-        String id = journal.startStopwatch(sessionId, kind); revision++; syncCardioIndicator(); return id;
+    synchronized String startStopwatch(String sessionId, String kind) { return startStopwatch(sessionId, kind, null); }
+    synchronized String startStopwatch(String sessionId, String kind, String label) {
+        String id = journal.startStopwatch(sessionId, kind, label); revision++; syncCardioIndicator(); return id;
     }
     synchronized void pauseStopwatch(String sessionId, String id) {
         journal.pauseStopwatch(sessionId, id); revision++; syncCardioIndicator();

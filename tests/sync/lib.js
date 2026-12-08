@@ -169,6 +169,8 @@ class Page {
     await this.c.send('Page.enable');
     await this.c.send('Runtime.enable');
     await this.c.send('Network.enable');
+    /* Testy nikdy nezapisujú súbory (napr. zálohy) do systémového priečinka Stiahnuté. */
+    await this.c.send('Page.setDownloadBehavior', { behavior: 'deny' }).catch(() => {});
     await this.c.send('Page.addScriptToEvaluateOnNewDocument', { source: HOOK_SRC });
   }
   async eval(expr, timeoutMs) {

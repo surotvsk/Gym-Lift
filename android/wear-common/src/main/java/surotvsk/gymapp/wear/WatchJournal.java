@@ -258,7 +258,7 @@ public final class WatchJournal {
     /* ---------- kardio stopky: lokálne v relácii, na telefón ide až uložená doba ---------- */
     private static final long MAX_STOPWATCH_MS = JournalRules.MAX_CARDIO_SECONDS * 1000L;
     /** Horná hranica veľkosti jednej kardio operácie; zaručuje miesto na uloženie bežiacich stopiek. */
-    private static final int CARDIO_OP_BYTES = 256;
+    private static final int CARDIO_OP_BYTES = 512;
     /**
      * Uplynulý čas: v rámci jedného štartu zariadenia monotónne hodiny, po reštarte (iný počet štartov) rozdiel nástenných hodín
      * (nikdy záporný). Pozastavené stopky držia uložený súčet.
@@ -302,12 +302,18 @@ public final class WatchJournal {
         if (sw == null || !sw.optString("id").equals(id)) throw new JournalError("stopwatch_stale");
         return sw;
     }
-    /** Spustí stopky. @return ID stopiek; ďalšie volania ich musia uviesť, takže oneskorené ťuknutie nikdy nezasiahne inú reláciu/stopky. */
-    public String startStopwatch(String sessionId, String kind) {
+    public String startStopwatch(String sessionId, String kind) { return startStopwatch(sessionId, kind, null); }
+    /**
+     * Spustí stopky. @param label voliteľný názov vlastného kardia; uloží sa len ak balík telefónu nesie `cardioNames`
+     * (starý telefón názov nepozná, takže ho nikdy nedostane).
+     * @return ID stopiek; ďalšie volania ich musia uviesť, takže oneskorené ťuknutie nikdy nezasiahne inú reláciu/stopky.
+     */
+    public String startStopwatch(String sessionId, String kind, String label) {
         return commit(tx -> {
             JSONObject session = open(tx, sessionId);
             if (!session.optBoolean("cardio")) throw new JournalError("cardio_unsupported");
             if (!JournalRules.isCardioKind(kind)) throw new JournalError("cardio_kind");
+            if (label != null && (!"custom".equals(kind) || !JournalRules.isCardioLabel(label))) throw new JournalError("cardio_label");
             if (session.has("stopwatch")) throw new JournalError("stopwatch_exists");
             if (cardioCount(session) >= JournalRules.MAX_CARDIO) throw new JournalError("cardio_full");
             // Miesto na uloženie sa overí vopred, aby hotová doba nikdy nezlyhala na plnom denníku.
@@ -315,8 +321,11 @@ public final class WatchJournal {
                 || session.getInt("opBytes") + CARDIO_OP_BYTES > JournalRules.MAX_OP_BYTES - JournalRules.TERMINAL_RESERVE_BYTES)
                 throw new JournalError("journal_full");
             String id = env.uuid();
-            session.put("stopwatch", new JSONObject().put("id", id).put("kind", kind).put("state", "running").put("accMs", 0)
-                .put("anchorElapsed", env.elapsed()).put("anchorWall", env.wall()).put("boot", env.boot()).put("restored", false));
+            JSONObject stopwatch = new JSONObject().put("id", id).put("kind", kind).put("state", "running").put("accMs", 0)
+                .put("anchorElapsed", env.elapsed()).put("anchorWall", env.wall()).put("boot", env.boot()).put("restored", false);
+            JSONObject pack = pack();
+            if (label != null && pack != null && pack.has("cardioNames")) stopwatch.put("label", label);
+            session.put("stopwatch", stopwatch);
             tx.dirty = true; return id;
         });
     }
@@ -343,6 +352,7 @@ public final class WatchJournal {
             if (seconds < 1) throw new JournalError("cardio_too_short");
             if (cardioCount(session) >= JournalRules.MAX_CARDIO) throw new JournalError("cardio_full");
             JSONObject cardio = new JSONObject().put("kind", sw.getString("kind")).put("seconds", seconds);
+            if (sw.has("label")) cardio.put("label", sw.getString("label"));
             JournalRules.cardio(cardio);
             JSONObject o = op(env.uuid(), session.getLong("nextSeq"), "cardio", null, env.wall(), env.boot()).put("cardio", cardio);
             append(session, o, false, true);

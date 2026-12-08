@@ -17,6 +17,7 @@
     <string name="start_plan">Spustiť %1$s</string>
     <string name="session_progress">Série: %1$d / %2$d</string>
     <string name="session_active">Na telefóne už prebieha tréning.</string>
+    <string name="cardio_continue_phone">Na telefóne prebieha tréning. Pokračuj v ňom tu a pridaj kardio.</string>
     <string name="phone_timer">Časovač telefónu</string>
     <string name="watch_only">Len hodinky</string>
     <string name="choose_timer">Vyberte, kde má bežať časovač. Časovače sú nezávislé.</string>

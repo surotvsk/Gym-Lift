@@ -38,3 +38,12 @@ The watch app is the companion of the phone app and is installed from Google Pla
 - Bundles: phone `GymLift-1.0.0-v130-vc33.aab` and Wear `GymLift-WearOS-1.0.0-v130-vc1000033.aab`.
 - Allow notifications on the watch to see the cardio stopwatch indicator on compatible watch faces. Tap it to reopen the stopwatch. The app launcher's Recents can show the elapsed time, including while paused. Wear OS controls how each surface displays it.
 - The indicator disappears after saving or discarding. With notifications off, the stopwatch still works inside Gym-Lift.
+
+## v132: watch-face complication, named custom cardio, cardio during a phone workout
+
+- Bundles: phone `GymLift-1.0.0-v132-vc35.aab` and Wear `GymLift-WearOS-1.0.0-v132-vc1000035.aab`.
+- New **Cardio** watch-face complication (short text): running stopwatch counts up on the face, paused shows the frozen time. Verified in the emulator on the Utility face.
+- The phone adds an optional top-level `cardioNames` to the watch pack (saved custom cardio names, at most 8) and the watch may send `label` on a `custom` cardio op. Old phones never receive a label (the watch sends one only when the pack has `cardioNames`); old watches ignore the new pack field.
+- The watch **Cardio** button now continues an active phone workout on the watch (needs a cardio-capable phone pack).
+- Test browsers no longer write backup files to Downloads (`tests/sync/lib.js`).
+- Not verified: continuing a phone workout on the watch with a real phone, real-device Bluetooth sync.

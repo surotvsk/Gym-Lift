@@ -17,6 +17,7 @@
     <string name="start_plan">Start %1$s</string>
     <string name="session_progress">%1$d / %2$d sets</string>
     <string name="session_active">A workout is already active on your phone.</string>
+    <string name="cardio_continue_phone">A workout is active on your phone. Continue it here to add cardio.</string>
     <string name="phone_timer">Phone timer</string>
     <string name="watch_only">Watch only</string>
     <string name="choose_timer">Choose where the timer runs. These timers are independent.</string>

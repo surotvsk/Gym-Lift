@@ -17,6 +17,7 @@
     <string name="start_plan">Démarrer %1$s</string>
     <string name="session_progress">%1$d / %2$d séries</string>
     <string name="session_active">Un entraînement est déjà actif sur le téléphone.</string>
+    <string name="cardio_continue_phone">Un entraînement est actif sur le téléphone. Continue-le ici pour ajouter du cardio.</string>
     <string name="phone_timer">Minuteur du téléphone</string>
     <string name="watch_only">Montre uniquement</string>
     <string name="choose_timer">Choisissez où fonctionne le minuteur. Les deux sont indépendants.</string>

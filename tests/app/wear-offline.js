@@ -215,7 +215,7 @@ module.exports = async function ({ ev, check, reload, flush, link, waitFor }) {
   })()`);
   await link();
   await flush();
-  check('old native phone plugins are sent a v1 pack without cardio capability', await ev(`!Object.hasOwn(wearTest.pack.pack, 'cardioPlan')`));
+  check('old native phone plugins are sent a v1 pack without cardio capability', await ev(`!Object.hasOwn(wearTest.pack.pack, 'cardioPlan') && !Object.hasOwn(wearTest.pack.pack, 'cardioNames')`));
   await ev(`(async () => { wearTest.cardio = true; await wearResume(wearPlugin); return true; })()`);
   check('cardio descriptor is outside the v1 plans and has a trusted empty template', await ev(`(() => {
     const { pack, templates } = wearTest.pack;
@@ -255,6 +255,43 @@ module.exports = async function ({ ev, check, reload, flush, link, waitFor }) {
     const w = state.history.find(w => w.id === timedMixed.sessionId);
     return w?.exercises.reduce((n, ex) => n + ex.setsDone, 0) === 1 && w.cardio?.length === 1
       && w.cardio[0].before === w.exercises.length && w.cardio[0].seconds === 130;
+  })()`));
+  await ev(`(async () => {
+    state.history.push({ id: 'names-old', date: '2020-01-01', exercises: [], cardio: [{ id: 'n1', kind: 'custom', name: 'Sauna', seconds: 60, before: 0 }] });
+    for (const n of ['Rowing ergo', 'Sauna', 'Boxing']) registerCustomActivity(n, 'cardio');
+    await wearResume(wearPlugin); return true;
+  })()`);
+  check('pack publishes saved custom cardio names top-level (not in cardioPlan), most recently used first', await ev(`(() => {
+    const p = wearTest.pack.pack;
+    return JSON.stringify(p.cardioNames) === JSON.stringify(['Sauna', 'Boxing', 'Rowing ergo']) && !('cardioNames' in p.cardioPlan);
+  })()`));
+  await ev(`(async () => {
+    window.timedLabel = { ...offlineFixture.record(false, false), planId: 'cardio', planRev: wearTest.pack.pack.cardioPlan.planRev,
+      template: wearCopy(wearTest.pack.templates[wearTest.pack.pack.cardioPlan.planRev]), startedAt: Date.now() - 450000, ops: [] };
+    offlineFixture.add(timedLabel, 'start');
+    offlineFixture.add(timedLabel, 'cardio');
+    timedLabel.ops.at(-1).cardio = { kind: 'custom', seconds: 300, label: 'Padel' };
+    offlineFixture.add(timedLabel, 'cardio');
+    timedLabel.ops.at(-1).cardio = { kind: 'custom', seconds: 60 };
+    offlineFixture.add(timedLabel, 'finish');
+    await offlineFixture.consume(timedLabel);
+    return true;
+  })()`);
+  check('custom cardio op label imports as the entry name and becomes a reusable activity; unlabeled custom stays unnamed', await ev(`(() => {
+    const w = state.history.find(w => w.id === timedLabel.sessionId), c = w?.cardio || [];
+    return c.length === 2 && c[0].kind === 'custom' && c[0].name === 'Padel' && c[1].name === undefined
+      && savedCustomActivities().some(a => a.type === 'cardio' && a.name === 'Padel');
+  })()`));
+  check('label validation: only custom kind, trimmed 1..40, no control chars, no extra keys', await ev(`(() => {
+    const op = (cardio) => ({ opId: '12345678-1234-1234-1234-123456789abc', seq: 2, type: 'cardio', at: 1000, cardio });
+    return wearCardioOperation(op({ kind: 'custom', seconds: 5, label: 'Padel' }))
+      && wearCardioOperation(op({ kind: 'custom', seconds: 5 }))
+      && !wearCardioOperation(op({ kind: 'run', seconds: 5, label: 'Padel' }))
+      && !wearCardioOperation(op({ kind: 'custom', seconds: 5, label: ' Padel' }))
+      && !wearCardioOperation(op({ kind: 'custom', seconds: 5, label: '' }))
+      && !wearCardioOperation(op({ kind: 'custom', seconds: 5, label: 'a'.repeat(41) }))
+      && !wearCardioOperation(op({ kind: 'custom', seconds: 5, label: 'a\\u0007' }))
+      && !wearCardioOperation(op({ kind: 'custom', seconds: 5, label: 'x', extra: 1 }));
   })()`));
 
   await ev(`(async () => {

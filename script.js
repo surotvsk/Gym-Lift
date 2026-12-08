@@ -48726,7 +48726,7 @@ function wearPackPlanFits(plan, template) {
 }
 async function wearPublishPack(plugin, b) {
   const cardioCapable = wearCardioCapable;
-  const currentSource = () => wearStable([state.plans, state.program, getSession(), activeLang(), activePlanIds(), wearCardioCapable]);
+  const currentSource = () => wearStable([state.plans, state.program, getSession(), activeLang(), activePlanIds(), wearCardioCapable, wearCardioCapable ? wearCardioNames() : null]);
   const source = currentSource();
   if (source === wearPackContent && Date.now() - wearPackAt < 3600000) return;
   const templates = {}, plans = [], now = Date.now();
@@ -48740,6 +48740,7 @@ async function wearPublishPack(plugin, b) {
       planFingerprint: wearPlanFingerprint(null), programFingerprint: wearStable(null), baseline: null,
       baselineRevision: null, rows: [], slots: [] };
     pack.cardioPlan = await wearFinalizeTemplate(cardioTemplate);
+    pack.cardioNames = wearCardioNames();
     templates[pack.cardioPlan.planRev] = cardioTemplate;
   }
   if (activeTemplate) {
@@ -48769,7 +48770,7 @@ async function wearPublishPack(plugin, b) {
     templates[plan.planRev] = template;
   }
   if (new TextEncoder().encode(JSON.stringify(pack)).length > 90000) throw new Error('pack_full');
-  pack.packRev = await wearHash({ plans, active: pack.active, cardioPlan: pack.cardioPlan });
+  pack.packRev = await wearHash({ plans, active: pack.active, cardioPlan: pack.cardioPlan, ...(pack.cardioNames ? { cardioNames: pack.cardioNames } : {}) });
   if (!wearOwns(b) || !b.grants?.offline || source !== currentSource()) return;
   await plugin.publishPack({ pack, templates });
   if (!wearOwns(b)) return;
@@ -48787,15 +48788,42 @@ async function wearRecordResult(plugin, b, record, status, error) {
   else wearPendingRecords.set(record.sessionId, { record, status });
   renderWearReview(); wearPublishSoon();
 }
+/* Názov vlastného kardia v operácii/balíku: 1..40 znakov, bez okrajových medzier a riadiacich znakov (zhodne s JournalRules). */
+function wearCardioLabelOk(v) {
+  return typeof v === 'string' && v.length >= 1 && v.length <= 40 && v === v.trim() && !/[\u0000-\u001f\u007f-\u009f]/.test(v);
+}
 function wearCardioOperation(op) {
   const c = op.cardio;
   return typeof op.opId === 'string' && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(op.opId)
     && Number.isSafeInteger(op.at) && op.at > 0
     && (!Object.hasOwn(op, 'boot') || (Number.isInteger(op.boot) && op.boot >= 0 && op.boot <= 2147483647))
     && Object.keys(op).every(k => k === 'opId' || k === 'seq' || k === 'type' || k === 'at' || k === 'boot' || k === 'cardio')
-    && c && typeof c === 'object' && !Array.isArray(c) && Object.keys(c).length === 2
+    && c && typeof c === 'object' && !Array.isArray(c)
+    && Object.keys(c).every(k => k === 'kind' || k === 'seconds' || k === 'label')
     && Object.hasOwn(c, 'kind') && CARDIO_KINDS.includes(c.kind)
-    && Object.hasOwn(c, 'seconds') && Number.isInteger(c.seconds) && c.seconds >= 1 && c.seconds <= CARDIO_MAX_SECONDS;
+    && Object.hasOwn(c, 'seconds') && Number.isInteger(c.seconds) && c.seconds >= 1 && c.seconds <= CARDIO_MAX_SECONDS
+    && (!Object.hasOwn(c, 'label') || (c.kind === 'custom' && wearCardioLabelOk(c.label)));
+}
+
+/* Uložené vlastné kardio názvy pre hodinky: 0..8, najnedávnejšie použité prvé, bez duplicít (bez ohľadu na veľkosť písmen). */
+function wearCardioNames() {
+  const saved = savedCustomActivities().filter(a => a.type === 'cardio' && wearCardioLabelOk(a.name));
+  const byFold = new Map(saved.map(a => [customActivityFold(a.name), a.name]));
+  const out = [], seen = new Set();
+  const add = (fold) => {
+    if (out.length >= 8 || seen.has(fold) || !byFold.has(fold)) return;
+    seen.add(fold); out.push(byFold.get(fold));
+  };
+  for (let i = state.history.length - 1; i >= 0 && out.length < 8 && seen.size < byFold.size; i--) {
+    const list = state.history[i] && state.history[i].cardio;
+    if (!Array.isArray(list)) continue;
+    for (let j = list.length - 1; j >= 0; j--) {
+      const c = list[j];
+      if (c && c.kind === 'custom' && c.name) add(customActivityFold(c.name));
+    }
+  }
+  for (let i = saved.length - 1; i >= 0; i--) add(customActivityFold(saved[i].name));
+  return out;
 }
 
 function wearReconstruct(record) {
@@ -48836,7 +48864,9 @@ function wearReconstruct(record) {
       if (cardioIds.has(id)) throw new Error('invalid_cardio');
       cardioIds.add(id);
       watchCardioIds.push(id);
-      (sess.cardio ||= []).push({ id, kind: op.cardio.kind, seconds: op.cardio.seconds, before: cardioBoundary });
+      const entry = { id, kind: op.cardio.kind, seconds: op.cardio.seconds, before: cardioBoundary };
+      if (op.cardio.label) entry.name = op.cardio.label;
+      (sess.cardio ||= []).push(entry);
     } else if (op.type === 'finish' || op.type === 'discard') terminal = op.type;
     else if (op.type !== 'start') throw new Error('invalid_record');
   }
@@ -48938,6 +48968,8 @@ async function wearConsumeRecord(plugin, record, force) {
   if (fork) sess.id = reviewId;
   const entry = commitCanonicalWorkout(sess, template, localDateKey(new Date(endedAt)), endedAt, '');
   if (!entry) throw new Error('state_write_failed');
+  // Názov z hodiniek sa stane aj opakovane použiteľnou vlastnou aktivitou (zlyhanie registra import neblokuje).
+  for (const op of record.ops) if (op.type === 'cardio' && op.cardio.label) registerCustomActivity(op.cardio.label, 'cardio');
   const cleanupError = fork ? '' : wearRetireOwnSession(record, b);
   if (cleanupError === 'phone_changed') {
     await wearRecordResult(plugin, b, record, 'conflict', cleanupError); return;

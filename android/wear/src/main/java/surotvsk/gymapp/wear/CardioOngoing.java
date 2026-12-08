@@ -33,6 +33,7 @@ final class CardioOngoing {
     }
 
     static void sync(Context context, WatchJournal journal) {
+        CardioComplicationService.refresh(context);
         NotificationManager manager = context.getSystemService(NotificationManager.class);
         JSONObject session = journal.openSession();
         if (WatchJournal.stopwatchOf(session) == null) {

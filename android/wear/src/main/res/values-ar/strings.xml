@@ -17,6 +17,7 @@
     <string name="start_plan">بدء %1$s</string>
     <string name="session_progress">%1$d / %2$d مجموعات</string>
     <string name="session_active">هناك تمرين نشط بالفعل على الهاتف.</string>
+    <string name="cardio_continue_phone">هناك تمرين نشط على الهاتف. تابعه هنا لإضافة الكارديو.</string>
     <string name="phone_timer">مؤقت الهاتف</string>
     <string name="watch_only">ساعة فقط</string>
     <string name="choose_timer">اختر مكان تشغيل المؤقت. المؤقتان مستقلان.</string>

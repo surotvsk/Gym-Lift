@@ -44,6 +44,7 @@ public final class WatchActivity extends Activity {
     private TextView countdown, commandStatus, stopwatchView;
     private long stopwatchSeconds = -1;
     private String page = "home", language = "";
+    private boolean customPicker;
     private String localTimerBack = "rest";
     private boolean linkHelpOpen;
     /** Vybraná relácia (UUID, nie súkromný obsah). ID konverzácie žije len v poli, nikdy v uloženom stave okna. */
@@ -185,7 +186,7 @@ public final class WatchActivity extends Activity {
         column.addView(button, params); button.setOnClickListener(v -> action.run()); return button;
     }
     private void button(int label, Runnable action) { button(getString(label), true, action); }
-    private void go(String next) { if (!next.equals("chat")) dismissPrivate(); if (!next.equals(page)) linkHelpOpen = false; page = next; render(false); scroll.scrollTo(0, 0); }
+    private void go(String next) { if (!next.equals("chat")) dismissPrivate(); if (!next.equals(page)) { linkHelpOpen = false; customPicker = false; } page = next; render(false); scroll.scrollTo(0, 0); }
     private void render(boolean preserveScroll) {
         int oldY = preserveScroll ? scroll.getScrollY() : 0;
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -277,6 +278,16 @@ public final class WatchActivity extends Activity {
             default: return R.string.cardio_kind_custom;
         }
     }
+    /** Názov kardia: uložený názov vlastnej aktivity, inak názov druhu. */
+    private String cardioName(JSONObject entry) {
+        String label = entry.optString("label");
+        return label.isEmpty() ? getString(kindLabel(entry.optString("kind"))) : label;
+    }
+    /** Uložené názvy vlastného kardia z balíka telefónu; prázdne pre starý telefón (vtedy sa Vlastné správa ako doteraz). */
+    private JSONArray cardioNames() {
+        JSONObject pack = link.journal().pack(); JSONArray names = pack == null ? null : pack.optJSONArray("cardioNames");
+        return names == null ? new JSONArray() : names;
+    }
     private String digits(long value, int width) {
         String raw = Long.toString(value); StringBuilder b = new StringBuilder();
         for (int i = raw.length(); i < width; i++) b.append(zeroDigit);
@@ -309,7 +320,18 @@ public final class WatchActivity extends Activity {
         else if (!journal.packUsable()) note(R.string.cache_expired);
         else if (pack.optJSONObject("cardioPlan") == null) note(R.string.cardio_phone_update);
         else if (journal.outstanding() >= JournalRules.MAX_OUTSTANDING) note(R.string.start_refused);
-        else if (snapshot != null && snapshot.optJSONObject("session") != null) note(R.string.session_active);
+        else if (snapshot != null && snapshot.optJSONObject("session") != null) {
+            // Aktívny tréning telefónu: kardio sa dá pridať len pokračovaním presne toho istého tréningu na hodinkách.
+            JSONObject seed = pack.optJSONObject("active");
+            boolean same = seed != null && seed.has("cardioCount") && journal.session(seed.optString("sessionId")) == null
+                && seed.optString("sessionId").equals(snapshot.optJSONObject("session").optString("id"));
+            if (same) {
+                note(R.string.cardio_continue_phone);
+                button(R.string.cardio, () -> {
+                    try { sessionId = link.continueActive(); go("cardio"); } catch (RuntimeException e) { failure(errorText(e)); render(true); }
+                });
+            } else note(R.string.session_active);
+        }
         else button(R.string.cardio_start_workout, () -> {
             try { sessionId = link.startCardio(); go("cardio"); } catch (RuntimeException e) { failure(errorText(e)); render(true); }
         });
@@ -328,14 +350,26 @@ public final class WatchActivity extends Activity {
         JSONObject sw = WatchJournal.stopwatchOf(s);
         if (sw == null) {
             if (WatchJournal.cardioCount(s) >= JournalRules.MAX_CARDIO) note(R.string.cardio_full);
-            else {
+            else if (customPicker && cardioNames().length() > 0) {
                 note(R.string.cardio_choose);
-                for (String kind : JournalRules.CARDIO_KINDS)
-                    button(getString(kindLabel(kind)), true, () -> cardioAction(() -> link.startStopwatch(id, kind)));
+                JSONArray names = cardioNames();
+                for (int i = 0; i < names.length(); i++) {
+                    String label = names.optString(i);
+                    button(label, true, () -> cardioAction(() -> { customPicker = false; link.startStopwatch(id, "custom", label); }));
+                }
+                button(getString(kindLabel("custom")), true, () -> cardioAction(() -> { customPicker = false; link.startStopwatch(id, "custom"); }));
+            } else {
+                note(R.string.cardio_choose);
+                boolean named = cardioNames().length() > 0;
+                for (String kind : JournalRules.CARDIO_KINDS) {
+                    if (kind.equals("custom") && named) {
+                        button(getString(kindLabel(kind)), true, () -> { customPicker = true; render(false); scroll.scrollTo(0, 0); });
+                    } else button(getString(kindLabel(kind)), true, () -> cardioAction(() -> link.startStopwatch(id, kind)));
+                }
             }
         } else {
             String swId = sw.optString("id"); boolean paused = "paused".equals(sw.optString("state"));
-            text(getString(kindLabel(sw.optString("kind"))), 17, LIME);
+            text(cardioName(sw), 17, LIME);
             stopwatchView = text("", 48, LIME);
             if (!paused) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             if (paused) note(R.string.paused);
@@ -357,7 +391,7 @@ public final class WatchActivity extends Activity {
             }
         }
         for (JSONObject entry : WatchJournal.cardioEntries(s))
-            text(getString(R.string.cardio_entry, getString(kindLabel(entry.optString("kind"))), clockText(entry.optLong("seconds"))), 13, MUTED);
+            text(getString(R.string.cardio_entry, cardioName(entry), clockText(entry.optLong("seconds"))), 13, MUTED);
         note(R.string.cardio_note);
     }
     private int statusText(JSONObject s) {
@@ -502,7 +536,7 @@ public final class WatchActivity extends Activity {
             if (WatchJournal.stopwatchOf(s) != null) stopwatchView = cardioButton;
         }
         for (JSONObject entry : WatchJournal.cardioEntries(s))
-            text(getString(R.string.cardio_entry, getString(kindLabel(entry.optString("kind"))), clockText(entry.optLong("seconds"))), 13, MUTED);
+            text(getString(R.string.cardio_entry, cardioName(entry), clockText(entry.optLong("seconds"))), 13, MUTED);
         JSONObject plan = s.optJSONObject("plan"); JSONObject marks = s.optJSONObject("marks");
         JSONArray slots = plan == null ? null : plan.optJSONArray("slots");
         for (int i = 0; slots != null && i < slots.length(); i++) {

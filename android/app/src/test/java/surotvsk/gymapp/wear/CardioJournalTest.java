@@ -432,4 +432,69 @@ public class CardioJournalTest {
         assertNull(WatchJournal.stopwatchOf(again.session(id)));
         assertEquals("discarded", again.session(id).getString("state"));
     }
+
+    /* ---------- pomenované vlastné kardio ---------- */
+    void publishNamed(String rev, JSONArray names) throws Exception {
+        JSONObject p = pack(rev, null, true);
+        if (names != null) p.put("cardioNames", names);
+        assertTrue(watch.acceptPack(inbox.publishPack(config, p, templates(false, true))));
+    }
+    static JSONObject labelOp(Object kind, Object label) throws Exception {
+        JSONObject op = cardioOp(2, "custom", 60);
+        op.getJSONObject("cardio").put("kind", kind).put("label", label);
+        return op;
+    }
+
+    @Test public void cardioLabelIsOptionalCustomOnlyAndBounded() throws Exception {
+        assertNull(reason(cardioOp(2, "custom", 60)));                                       // starý tvar bez názvu
+        assertNull(reason(labelOp("custom", "Yoga")));
+        assertNull(reason(labelOp("custom", "x".repeat(40))));
+        assertEquals("cardio_label", reason(labelOp("custom", "x".repeat(41))));
+        assertEquals("cardio_label", reason(labelOp("custom", "")));
+        assertEquals("cardio_label", reason(labelOp("custom", " Yoga")));
+        assertEquals("cardio_label", reason(labelOp("custom", "Yo\nga")));
+        assertEquals("cardio_label", reason(labelOp("custom", 5)));
+        assertEquals("cardio_label", reason(labelOp("run", "Yoga")));
+        assertEquals("op_cardio", reason(cardioOp(2, "custom", 60).put("cardio",
+            new JSONObject().put("kind", "custom").put("seconds", 60).put("label", "Yoga").put("name", "x"))));
+    }
+
+    @Test public void cardioNamesPackFieldIsValidatedAndOptional() throws Exception {
+        JournalRules.pack(pack("p", null, true), env.now, 60000);                              // chýba = starý telefón
+        JournalRules.pack(pack("p", null, true).put("cardioNames", new JSONArray()), env.now, 60000);
+        JSONArray eight = new JSONArray(); for (int i = 0; i < 8; i++) eight.put("n" + i);
+        JournalRules.pack(pack("p", null, true).put("cardioNames", eight), env.now, 60000);
+        Object[] bad = {eight.put("n8"), new JSONArray().put("Yoga").put("yoga"), new JSONArray().put(" Yoga"), new JSONArray().put(""),
+            new JSONArray().put("x".repeat(41)), new JSONArray().put("a\tb"), new JSONArray().put(1), "Yoga", JSONObject.NULL};
+        for (Object value : bad)
+            assertThrows(String.valueOf(value), JSONException.class, () -> JournalRules.pack(pack("p", null, true).put("cardioNames", value), env.now, 60000));
+    }
+
+    @Test public void labelRoundTripsThroughWatchJournalAndPhoneReplay() throws Exception {
+        publishNamed("pack-1", new JSONArray().put("Yoga"));
+        String id = watch.startCardio();
+        env.mono += 0; String sw = watch.startStopwatch(id, "custom", "Yoga");
+        assertEquals("Yoga", WatchJournal.stopwatchOf(watch.session(id)).getString("label"));
+        env.mono += 90_000; env.now += 90_000;
+        assertEquals(90, watch.saveStopwatch(id, sw));
+        assertEquals("Yoga", WatchJournal.cardioEntries(watch.session(id)).get(0).getString("label"));
+        String plain = watch.startStopwatch(id, "custom");
+        env.mono += 5_000; env.now += 5_000; watch.saveStopwatch(id, plain);
+        assertFalse(WatchJournal.cardioEntries(watch.session(id)).get(1).has("label"));
+        watch.finish(id);
+        assertEquals(1, sync());
+        JSONArray ops = inbox.drain(config).getJSONObject(0).getJSONArray("ops");
+        assertEquals("Yoga", ops.getJSONObject(1).getJSONObject("cardio").getString("label"));
+        assertFalse(ops.getJSONObject(2).getJSONObject("cardio").has("label"));
+    }
+
+    @Test public void oldPhonePackWithoutCardioNamesNeverReceivesLabel() throws Exception {
+        publishNamed("pack-1", null);
+        String id = watch.startCardio();
+        String sw = watch.startStopwatch(id, "custom", "Yoga");
+        assertFalse(WatchJournal.stopwatchOf(watch.session(id)).has("label"));
+        env.mono += 10_000; env.now += 10_000; watch.saveStopwatch(id, sw);
+        assertFalse(WatchJournal.cardioEntries(watch.session(id)).get(0).has("label"));
+        assertEquals("cardio_label", code(() -> watch.startStopwatch(id, "run", "Yoga")));
+    }
 }
