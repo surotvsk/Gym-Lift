@@ -13,7 +13,7 @@ const { startServer, Browser, Observer, loadCreds, readPublicConfig, waitFor } =
 const HELPERS = require('./helpers');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const PORT = 8124;
+const PORT = Number(process.env.GQ_TEST_PORT) || 8124;
 /* GQ_BASE runs the scenarios against a deployed frontend (e.g. the production URL) instead of
    the local server. Scenarios that need to swap builds (migration, update path) only run locally. */
 const BASE = process.env.GQ_BASE || 'http://localhost:' + PORT + '/';

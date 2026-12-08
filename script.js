@@ -39275,6 +39275,24 @@ function backupFileName(now) {
     + '-' + p(d.getHours()) + p(d.getMinutes()) + '.json';
 }
 
+/* Odtlačok obsahu zálohy bez údajov o samotných ponukách zálohy. Drží sa len na tomto zariadení
+   (mimo state a synchronizácie), aby automatika nestiahla ten istý obsah znova. */
+const BACKUP_HASH_KEY = 'gymquest_last_backup_hash';
+function backupContentHash() {
+  const snapshot = JSON.parse(backupPayload());
+  if (snapshot.settings) { delete snapshot.settings.autoBackupOfferedAt; delete snapshot.settings.autoBackupWorkoutCount; }
+  const text = JSON.stringify(snapshot);
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h.toString(16) + ':' + text.length;
+}
+function backupUnchanged() {
+  try { return localStorage.getItem(BACKUP_HASH_KEY) === backupContentHash(); } catch (e) { return false; }
+}
+function rememberBackupContent() {
+  try { localStorage.setItem(BACKUP_HASH_KEY, backupContentHash()); } catch (e) {}
+}
+
 /* Odovzdanie súboru prehliadaču. true = akcia sa vykonala, NIE "súbor je uložený". */
 function downloadBackupFile(text, filename) {
   try {
@@ -39309,6 +39327,7 @@ function saveBackupNow() {
   const filename = backupFileName();
   let usedShare = false;
   markBackupOffered();
+  rememberBackupContent();
   if (isNativeApp()) {
     nativeSaveAndShare(filename, 'application/json', text);
     usedShare = true;
@@ -39420,6 +39439,8 @@ function refreshBackupOffer() {
   /* Už zobrazená ponuka sa neprekresľuje ani neopakuje. */
   if (backupStripState) return;
   if (!backupDue()) return;
+  /* Obsah sa od poslednej zálohy nezmenil: bez nového súboru, len sa posunie ponuka. */
+  if (backupUnchanged()) { markBackupOffered(); return; }
   const filename = backupFileName();
   /* Na Apple mobile sa tiché sťahovanie Zámerne neskúša – je neoveriteľné a
      môže otvoriť náhľad namiesto uloženia, takže používateľ dostane tlačidlo. */
@@ -39430,6 +39451,7 @@ function refreshBackupOffer() {
   }
   const ok = downloadBackupFile(backupPayload(), filename);
   markBackupOffered();
+  if (ok) rememberBackupContent();
   showBackupStrip(ok ? 'sent' : 'due', filename, false);
 }
 

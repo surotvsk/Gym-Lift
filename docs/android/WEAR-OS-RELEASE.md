@@ -47,3 +47,8 @@ The watch app is the companion of the phone app and is installed from Google Pla
 - The watch **Cardio** button now continues an active phone workout on the watch (needs a cardio-capable phone pack).
 - Test browsers no longer write backup files to Downloads (`tests/sync/lib.js`).
 - Not verified: continuing a phone workout on the watch with a real phone, real-device Bluetooth sync.
+
+## v133: backup de-duplication
+
+- Bundles: phone `GymLift-1.0.0-v133-vc36.aab` and Wear `GymLift-WearOS-1.0.0-v133-vc1000036.aab`. No Wear code changed since v132; the Wear build only carries the new version code.
+- The automatic JSON backup is skipped when the data matches the last backup made on the device; the manual *Save backup now* always saves.

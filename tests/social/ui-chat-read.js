@@ -21,7 +21,7 @@ const HELPERS = require('../sync/helpers');
 const { check, section, sql, sqlVal, lit, errText } = L;
 
 const REPO = path.resolve(__dirname, '..', '..');
-const PORT = 8124;
+const PORT = Number(process.env.GQ_TEST_PORT) || 8124;
 const BASE = 'http://localhost:' + PORT + '/';
 const WORK = process.env.GQ_WORK || path.join(os.tmpdir(), 'gq-social-chatread');
 const PROFILES = path.join(WORK, 'profiles');

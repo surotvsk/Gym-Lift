@@ -1639,6 +1639,9 @@ days**. If a backup is already due the next time you open the app, you are offer
 then. Nothing is offered during an active workout, while you are entering exercise data, or while a
 dialog is open — the app waits until you are done.
 
+If your data is exactly the same as in the last backup file made on this device, no new file is
+created; the offer simply moves forward. *Save backup now* always creates a file.
+
 ### The one honest limitation: iPhones cannot save a file without a tap
 
 | | Desktop / Android | iPhone (Safari and Home Screen) |

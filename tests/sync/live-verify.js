@@ -15,7 +15,7 @@ const { startServer, Browser, Observer, loadCreds, readPublicConfig, waitFor } =
 const HELPERS = require('./helpers');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const PORT = 8124;
+const PORT = Number(process.env.GQ_TEST_PORT) || 8124;
 const BASE = process.env.GQ_BASE || 'http://localhost:' + PORT + '/';
 const WORK = process.env.GQ_WORK || path.join(os.tmpdir(), 'gq-sync-work');
 const PROFILES = path.join(WORK, 'profiles');

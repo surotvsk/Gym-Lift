@@ -23,7 +23,7 @@ const { startMock, device: pushDevice, decrypt, received } = require('./push-moc
 const { check, section, sql, sqlVal, lit, errText } = L;
 
 const REPO = path.resolve(__dirname, '..', '..');
-const PORT = 8124;
+const PORT = Number(process.env.GQ_TEST_PORT) || 8124;
 const ORIGIN = 'http://localhost:' + PORT;
 const BASE = ORIGIN + '/';
 const WORK = process.env.GQ_WORK || path.join(os.tmpdir(), 'gq-social-push');

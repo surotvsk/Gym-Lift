@@ -14,7 +14,7 @@ const path = require('path');
 const { startServer, Browser, waitFor } = require('../sync/lib');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const PORT = 8124;
+const PORT = Number(process.env.GQ_TEST_PORT) || 8124;
 const BASE = 'http://localhost:' + PORT + '/';
 const WORK = process.env.GQ_WORK || path.join(os.tmpdir(), 'gq-app-bento');
 const J = JSON.stringify;
@@ -199,8 +199,11 @@ const CONTRAST_JS = `(() => {
       for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) {
         const [a, A] = rs[i], [c, B] = rs[j];
         if (a.contains(c) || c.contains(a)) continue;
+        /* Text a odkaz v jednom odseku sa zalamujú v jednom toku; ich obdĺžniky sa nikdy nepretínajú reálne */
+        const flow = (e) => getComputedStyle(e).display.startsWith('inline') && e.closest('p,div,li,label,summary');
+        if (flow(a) && flow(a) === flow(c)) continue;
         const ox = Math.min(A.right, B.right) - Math.max(A.left, B.left), gy = Math.max(B.top - A.bottom, A.top - B.bottom);
-        if (ox > 2 && gy < -2) out.overlap.push((a.id || a.className) + ' x ' + (c.id || c.className));
+        if (ox > 2 && gy < -2) out.overlap.push(((a.id || a.className) || (a.tagName + ':' + a.textContent.trim().slice(0, 24))) + ' x ' + ((c.id || c.className) || (c.tagName + ':' + c.textContent.trim().slice(0, 24))));
         if (ox > 8 && gy >= -1 && gy < 4 && a.matches('button,.btn') && c.matches('button,.btn')) out.touch.push((a.id || a.className) + ' | ' + (c.id || c.className));
       }
       const gs = [...root.querySelectorAll('.set-group')].filter(vis);
