@@ -100,7 +100,7 @@ Deno.serve(async (req: Request) => {
     if (!allowedEndpoint(s.endpoint)) { skipped++; return; }
     if (suppressForViewing(data.viewing, s.endpoint)) { skipped++; return; }
     const text = (TEXT[s.lang] || TEXT.en).replace('{name}', name);
-    const payload = { type: 'chat', title: 'GymQuest', body: text, conv, tag: 'gq-chat-' + conv };
+    const payload = { type: 'chat', title: 'Gym-Lift', body: text, conv, tag: 'gq-chat-' + conv };
     try {
       const status = await sendPush(s, payload, vapid, { ttl: 86400, urgency: 'high', topic: conv.replace(/-/g, '') });
       if (status >= 200 && status < 300) sent++;

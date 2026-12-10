@@ -121,7 +121,7 @@ export async function deliverFcm(targets: FcmTarget[], name: string, conv: strin
         priority: 'HIGH',
         collapse_key: conv,
         ttl: '86400s',
-        notification: { title: 'GymQuest', body, tag: 'gq-chat-' + conv, channel_id: 'messages', icon: 'ic_stat_gq' },
+        notification: { title: 'Gym-Lift', body, tag: 'gq-chat-' + conv, channel_id: 'messages', icon: 'ic_stat_gq' },
       },
     };
     try {

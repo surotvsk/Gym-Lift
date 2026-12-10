@@ -129,7 +129,7 @@ scenario('a message notifies the friend: encrypted, signed, name only, in their 
     let p = null;
     try { p = decrypt(db, g.body); } catch (e) { p = { error: String(e) }; }
     check('payload decrypts', p && !p.error, J(p));
-    check('payload: Slovak text with the sender\'s name', p && p.body === 'Nová správa od ' + a.name && p.title === 'GymQuest', J(p));
+    check('payload: Slovak text with the sender\'s name', p && p.body === 'Nová správa od ' + a.name && p.title === 'Gym-Lift', J(p));
     check('payload: chat id and tag', p && p.conv === conv && p.tag === 'gq-chat-' + conv && p.type === 'chat', J(p));
     check('the message text is never sent', !J(p).includes(text) && !g.body.toString('latin1').includes(text));
   }

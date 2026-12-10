@@ -234,7 +234,7 @@ async function member(tag, name) {
     const regId = pB.regs.filter((r) => r.scopeURL === BASE && !r.isDeleted).pop().registrationId;
     await pB.c.send('ServiceWorker.deliverPushMessage', { origin: ORIGIN, registrationId: regId, data: J(payload) });
     const shown = await waitFor(() => pB.eval(`navigator.serviceWorker.getRegistration().then((r) => r.getNotifications()).then((ns) => ns.length ? ns.map((n) => ({ title: n.title, body: n.body, tag: n.tag, conv: n.data && n.data.conv })) : null)`), 10000, 'notification');
-    check('notification shown: GymQuest, name, one per chat (tag)', shown.length === 1 && shown[0].title === 'GymQuest' && shown[0].body === payload.body
+    check('notification shown: Gym-Lift, name, one per chat (tag)', shown.length === 1 && shown[0].title === 'Gym-Lift' && shown[0].body === payload.body
       && shown[0].tag === 'gq-chat-' + conv && shown[0].conv === conv, J(shown));
     await pB.eval(`(navigator.serviceWorker.dispatchEvent(new MessageEvent('message', { data: { type: 'OPEN_CHAT', conv: ${J(conv)} } })), true)`);
     await waitFor(() => pB.eval(`communityView === 'chat' && !!document.getElementById('community-chat-msgs')`), 30000, 'chat opened');

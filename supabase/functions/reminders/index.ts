@@ -88,7 +88,7 @@ Deno.serve(async (req: Request) => {
       if (!allowedEndpoint(s.endpoint)) { skipped++; continue; }
       for (const c of custom) {
         jobs.push((async () => {
-          const payload = { type: 'reminder', kind: 'custom', title: 'GymQuest', body: c.text, tag: 'gq-reminder-custom-' + c.id };
+          const payload = { type: 'reminder', kind: 'custom', title: 'Gym-Lift', body: c.text, tag: 'gq-reminder-custom-' + c.id };
           try {
             const status = await sendPush(s, payload, vapid, { ttl: 1800, urgency: 'normal', topic: ('remc' + c.id).slice(0, 32) });
             if (status >= 200 && status < 300) sent++;
@@ -99,7 +99,7 @@ Deno.serve(async (req: Request) => {
       }
       for (const kind of kinds) {
         jobs.push((async () => {
-          const payload = { type: 'reminder', kind, title: 'GymQuest', body: (TEXT[kind][s.lang] || TEXT[kind].en), tag: 'gq-reminder-' + kind };
+          const payload = { type: 'reminder', kind, title: 'Gym-Lift', body: (TEXT[kind][s.lang] || TEXT[kind].en), tag: 'gq-reminder-' + kind };
           try {
             const status = await sendPush(s, payload, vapid, { ttl: 1800, urgency: 'normal', topic: 'reminder' + kind });
             if (status >= 200 && status < 300) sent++;

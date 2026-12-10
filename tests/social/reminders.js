@@ -328,7 +328,7 @@ scenario('0019: end to end — own reminder text and exact-time water reach the 
   const ps = got.map((g) => { try { return decrypt(d, g.body); } catch (e) { return { error: String(e) }; } });
   const w = ps.find((p) => p.kind === 'water'), c = ps.find((p) => p.kind === 'custom');
   check('water at the exact time: Slovak text, tag', w && w.type === 'reminder' && w.body === '💧 Čas napiť sa vody' && w.tag === 'gq-reminder-water', J(w));
-  check('own reminder: its text verbatim as plain text, own tag, no HTML wrapping', c && c.type === 'reminder' && c.body === txt && c.tag === 'gq-reminder-custom-e1' && c.title === 'GymQuest', J(c));
+  check('own reminder: its text verbatim as plain text, own tag, no HTML wrapping', c && c.type === 'reminder' && c.body === txt && c.tag === 'gq-reminder-custom-e1' && c.title === 'Gym-Lift', J(c));
   check('all signatures valid', got.every((g) => vapidOk(g.headers.authorization) === ''));
   check('marked as sent (a second dispatch sends nothing new)', sqlVal(`select sent ? 'c:e1:${t3}' from public.push_reminders where user_id = ${lit(a.id)}`) === 't');
   const before = received.filter((x) => x.id === d.id).length;

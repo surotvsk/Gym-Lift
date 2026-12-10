@@ -298,3 +298,14 @@ posts, feed visibility, profile, reports, blocking, quotas, and account deletion
 - Feed is paginated and only ever requests thumbnails for cards; signed photo links last **10 minutes**
   and are refreshed when a feed reloads. Shares point to the original post — nothing is copied and
   there are no public or external links.
+
+### Notification title "Gym-Lift" (Edge Functions only; prepared, NOT deployed)
+
+Source change: the visible title of chat alerts (`push/index.ts` Web Push, `push/fcm.ts` Android FCM) and of reminder alerts (`reminders/index.ts`) is now `Gym-Lift` instead of `GymQuest`. No database change, no migration, no new secret, no client change (the web service worker and the Android app show whatever title they receive). Tests: `node tests/social/push-fcm-ef.js` passes (25/25); `tests/social/push.js`, `reminders.js` and `ui-push.js` assertions are updated and need the local stack.
+
+Production protocol (needs separate owner approval; a source push does not deploy anything):
+1. **Pre-check:** note the currently deployed versions: `supabase functions list`; confirm a chat alert and a reminder arrive with the title `GymQuest`.
+2. **Exact change:** `supabase functions deploy push` (keep JWT verification on) and `supabase functions deploy reminders --no-verify-jwt`. Nothing else.
+3. **Impact:** only the title text of new notifications changes. Notifications already delivered are not changed. A failed deploy leaves the previous function running.
+4. **Post-check:** send a chat message between two test accounts on the local or approved test pair and confirm the title `Gym-Lift` on web and on Android; wait for one reminder run and confirm its title.
+5. **Rollback:** check out the commit before this change (`git show df6c110:supabase/functions/push/index.ts` etc.), redeploy the same two functions, and confirm the title is `GymQuest` again.

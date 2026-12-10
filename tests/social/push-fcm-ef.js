@@ -7,7 +7,7 @@
    Checks: the config comes only from FCM_SERVICE_ACCOUNT (missing / broken → FCM off, Web Push
    unchanged); test URLs are honoured only for a localhost SUPABASE_URL; the OAuth assertion is a
    valid RS256 JWT for the service account (scope firebase.messaging, aud = token URL, 1 h) and the
-   access token is cached; each message goes to one token with high priority, title GymQuest, the
+   access token is cached; each message goes to one token with high priority, title Gym-Lift, the
    "new message from <name>" text in the recipient's language, tag gq-chat-<conv>, channel
    'messages', data {type:'chat', conv} — never the message text; UNREGISTERED / 404 tokens are
    reported as gone; at most 10 tokens; a failing token endpoint fails the FCM part without
@@ -103,7 +103,7 @@ function verifyJwt(jwt) {
     check('Bearer access token used', (seen.send[0] || {}).auth === 'Bearer ya29.test-token');
     check('high priority, collapse per chat', m.android && m.android.priority === 'HIGH' && m.android.collapse_key === conv, m.android);
     const n = (m.android && m.android.notification) || {};
-    check('title GymQuest, French text with name', n.title === 'GymQuest' && n.body === 'Nouveau message de Ana', n);
+    check('title Gym-Lift, French text with name', n.title === 'Gym-Lift' && n.body === 'Nouveau message de Ana', n);
     check('tag gq-chat-<conv>, channel messages, small icon', n.tag === 'gq-chat-' + conv && n.channel_id === 'messages' && n.icon === 'ic_stat_gq', n);
     check('data {type: chat, conv}', m.data && m.data.type === 'chat' && m.data.conv === conv, m.data);
     const unknownLang = (seen.send.find((s) => s.msg.token === 'tok-500') || {}).msg;
