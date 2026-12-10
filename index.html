@@ -35,12 +35,12 @@
     }, 4000);
   </script>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=136">
+  <link rel="stylesheet" href="style.css?v=137">
 </head>
 <body data-tab="dnes">
 
   <header class="app-header">
-    <h1 class="app-title">GymQuest</h1>
+    <h1 class="app-title">Gym-Lift</h1>
     <div class="header-actions">
       <button class="btn-icon" id="btn-settings" data-i18n-title="header.settingsTitle">⚙️</button>
       <div class="header-level" id="header-level" data-i18n-title="header.levelTitle">Úr. 0</div>
@@ -52,7 +52,7 @@
     <p class="storage-warning" id="app-storage-warning" data-i18n="app.storageError" hidden></p>
 
     <div class="update-banner" id="update-banner" hidden>
-      <span class="update-text" data-i18n="update.available">Je dostupná nová verzia GymQuestu.</span>
+      <span class="update-text" data-i18n="update.available">Je dostupná nová verzia Gym-Liftu.</span>
       <button class="btn btn-primary update-btn" id="btn-update" data-i18n="update.now">Aktualizovať</button>
     </div>
 
@@ -354,7 +354,7 @@
 
         <div class="card" id="calorie-off">
           <h3 class="card-title" data-i18n="calorie.title">Odhad dennej energie</h3>
-          <p class="card-sub" data-i18n="calorie.offHint">Voliteľné a predvolene skryté. GymQuest nič neodhaduje, kým to sám nezapneš.</p>
+          <p class="card-sub" data-i18n="calorie.offHint">Voliteľné a predvolene skryté. Gym-Lift nič neodhaduje, kým to sám nezapneš.</p>
           <button class="btn btn-secondary btn-block" id="btn-calorie-enable" data-i18n="calorie.enable">Zobraziť odhad</button>
         </div>
 
@@ -405,7 +405,7 @@
         <p class="storage-notice" id="food-storage-notice" hidden></p>
 
         <div class="card" id="food-off">
-          <p class="card-sub" data-i18n="food.offHint">Denník jedla je voliteľný a predvolene vypnutý. GymQuest nemá žiadnu databázu potravín – všetko si zapisuješ sám.</p>
+          <p class="card-sub" data-i18n="food.offHint">Denník jedla je voliteľný a predvolene vypnutý. Gym-Lift nemá žiadnu databázu potravín – všetko si zapisuješ sám.</p>
           <button class="btn btn-primary btn-block" id="btn-food-enable" data-i18n="food.enable">Zapnúť denník jedla</button>
         </div>
 
@@ -427,7 +427,7 @@
             <button class="btn btn-secondary btn-block" id="btn-food-new-template" data-i18n="food.newTemplate">+ Nová potravina</button>
           </div>
 
-          <p class="card-note" data-i18n="food.disclaimer">Hodnoty si zapísal ty. GymQuest ich neoveruje a nemá žiadnu databázu potravín.</p>
+          <p class="card-note" data-i18n="food.disclaimer">Hodnoty si zapísal ty. Gym-Lift ich neoveruje a nemá žiadnu databázu potravín.</p>
           <button class="btn btn-secondary btn-block" id="btn-food-disable" data-i18n="food.disable">Vypnúť denník jedla</button>
         </div>
 
@@ -578,7 +578,7 @@
   </div>
 
 
-  <nav class="tab-bar" aria-label="GymQuest">
+  <nav class="tab-bar" aria-label="Gym-Lift">
     <button class="tab active" data-tab="dnes"><span class="tab-icon"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg></span><span data-i18n="tab.dnes">Dnes</span></button>
     <button class="tab" data-tab="trening"><span class="tab-icon"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg></span><span data-i18n="tab.trening">Tréning</span></button>
     <button class="tab" data-tab="pokrok"><span class="tab-icon"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span data-i18n="tab.pokrok">Pokrok</span></button>
@@ -1484,7 +1484,7 @@
       </div>
       <p class="photo-viewer-count" id="photo-viewer-count"></p>
       <p class="modal-note" id="photo-viewer-note" hidden></p>
-      <p class="card-note" data-i18n="photos.saveHint">Uloží optimalizovanú kópiu z GymQuestu, nie pôvodný súbor.</p>
+      <p class="card-note" data-i18n="photos.saveHint">Uloží optimalizovanú kópiu z Gym-Liftu, nie pôvodný súbor.</p>
       <div class="plan-actions">
         <button type="button" class="btn btn-secondary" id="btn-photo-viewer-save" data-i18n="photos.saveToDevice">Uložiť do zariadenia</button>
         <button type="button" class="btn btn-secondary" id="btn-photo-viewer-edit" data-i18n="photos.edit">Upraviť</button>
@@ -1541,7 +1541,7 @@
     <div class="modal modal-invite" role="dialog" aria-modal="true" aria-labelledby="community-invite-title">
       <button type="button" class="btn-icon modal-invite-close" id="btn-community-invite-close" data-i18n-title="common.close" data-i18n-aria="common.close" aria-label="Zavrieť">✕</button>
       <div class="modal-invite-icon" aria-hidden="true">🏆</div>
-      <h3 id="community-invite-title" data-i18n="community.inviteTitle">Pridaj sa ku GymQuest Community</h3>
+      <h3 id="community-invite-title" data-i18n="community.inviteTitle">Pridaj sa ku Gym-Lift Community</h3>
       <p data-i18n="community.inviteText">Zdieľaj svoj pokrok, sleduj priateľov, píš si s nimi a zabojuj o miesto v Top 20.</p>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary" id="btn-community-invite-later" data-i18n="community.inviteLater">Teraz nie</button>
@@ -1671,8 +1671,8 @@
     <button type="button" class="btn btn-sm" id="btn-csv-undo" data-i18n="csv.undo">Undo import</button>
   </div>
 
-  <script src="community-config.js?v=136"></script>
-  <script src="vendor/supabase-js.js?v=136"></script>
-  <script src="script.js?v=136"></script>
+  <script src="community-config.js?v=137"></script>
+  <script src="vendor/supabase-js.js?v=137"></script>
+  <script src="script.js?v=137"></script>
 </body>
 </html>

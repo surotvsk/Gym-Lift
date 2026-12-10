@@ -73,3 +73,9 @@ The watch app is the companion of the phone app and is installed from Google Pla
 - The Health Connect rationale screen now opens the live privacy policy (`surotvsk.github.io/Gym-Lift/privacy.html`), not the old `Gymquest` site. Use the Gym-Lift URL in Play Console.
 - The privacy policy now says the app is Gym-Lift and describes offline watch workouts, cardio data on the watch and saved cardio names.
 - The store listing, data-safety and health docs are rewritten for Gym-Lift. Screenshots and the feature graphic are in `docs/android/screenshots/`.
+
+## v137: Gym-Lift name in the app text
+
+- Bundles: phone `GymLift-1.0.0-v137-vc40.aab` and Wear `GymLift-WearOS-1.0.0-v137-vc1000040.aab`. No watch behaviour changed.
+- User-visible text in the app (all six languages), share titles, reminder notification title and the web notification default now say Gym-Lift instead of GymQuest. Push titles sent by the server still say GymQuest until the Edge Functions are redeployed.
+- Store screenshots refreshed (sample user, watch face with the ring complication, Cardio tile).

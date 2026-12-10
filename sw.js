@@ -6,7 +6,7 @@
    so no update would ever be offered.
    Bump it and the new worker installs, re-fetches everything and deletes the old cache. */
 
-const CACHE_VERSION = 'v136';
+const CACHE_VERSION = 'v137';
 const CACHE_PREFIX = 'gymquest-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -23,10 +23,10 @@ const mediaKey = (url) => url.origin + url.pathname;
    Cache kľúč je celá URL, takže "style.css" a "style.css?v=27" sú dve rôzne položky. */
 const PRECACHE = [
   'index.html',
-  'style.css?v=136',
-  'script.js?v=136',
-  'community-config.js?v=136',
-  'vendor/supabase-js.js?v=136',
+  'style.css?v=137',
+  'script.js?v=137',
+  'community-config.js?v=137',
+  'vendor/supabase-js.js?v=137',
   'body-anatomy.webp',
   'body-anatomy-rear.jpg',
   'manifest.json',
@@ -125,7 +125,7 @@ self.addEventListener('push', (event) => {
       infos = wins.map((c) => ({ url: c.url, focused: !!c.focused, visibilityState: c.visibilityState }));
     } catch (e) { infos = []; }
     if (!shouldShowPush(infos, d, self.navigator && self.navigator.userAgent)) return;
-    await self.registration.showNotification(String(d.title || 'GymQuest'), {
+    await self.registration.showNotification(String(d.title || 'Gym-Lift'), {
       body: String(d.body || ''),
       tag: d.tag ? String(d.tag) : 'gq',
       renotify: !!d.tag,

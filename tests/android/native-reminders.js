@@ -60,7 +60,7 @@ const DATA = { water_on: true, water_every: 60, water_from: '08:00', water_to: '
     const cu = l.filter((n) => n.id >= 3100);
     check('own reminders: daily (3100), Mon+Sun weekday ones (3109 → Android 2, 3115 → Android 1); invalid ones skipped',
       JSON.stringify(cu.map((n) => [n.id, n.schedule.on.weekday || 0, n.schedule.on.hour, n.schedule.on.minute])) === '[[3100,0,9,15],[3109,2,21,30],[3115,1,21,30]]', cu.map((n) => n.id));
-    check('own reminder text is plain text (cleaned) in the body; other fields as for the rest', cu[0].body === 'Take creatine' && cu[1].body === 'Stretch' && cu.every((n) => n.channelId === 'reminders' && n.title === 'GymQuest' && n.isExactNotification === false));
+    check('own reminder text is plain text (cleaned) in the body; other fields as for the rest', cu[0].body === 'Take creatine' && cu[1].body === 'Stretch' && cu.every((n) => n.channelId === 'reminders' && n.title === 'Gym-Lift' && n.isExactNotification === false));
     check('all ids unique and in 1000–3999', new Set(l.map((n) => n.id)).size === l.length && l.every((n) => n.id >= 1000 && n.id < 4000));
     l = await sched(Object.assign({}, DATA, { water_mode: 'times', water_times: Array.from({ length: 12 }, (_, i) => String(i + 6).padStart(2, '0') + ':07'),
       custom: Array.from({ length: 10 }, (_, i) => ({ id: 'z' + i, text: 'n' + i, time: '07:00', days: [1, 2, 3, 4, 5, 6] })) }));
