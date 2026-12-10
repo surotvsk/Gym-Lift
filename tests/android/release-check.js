@@ -279,7 +279,7 @@ function verifyPhonePlugins(aab, r) {
     const en = await p.eval(`document.body.innerText`);
     check('privacy: Health Connect section (heart rate, never shared)', /Health Connect/.test(en) && /heart rate/i.test(en) && /never/i.test(en));
     check('privacy: notifications / Firebase', /Firebase/i.test(en) && /notification/i.test(en));
-    check('privacy: account deletion steps (real button label)', /Delete my community account/.test(en) && /surotvsk\.github\.io\/Gymquest/.test(en));
+    check('privacy: account deletion steps (real button label)', /Delete my community account/.test(en) && /surotvsk\.github\.io\/Gym-Lift/.test(en));
     check('privacy: contact section', /Contact/.test(en));
     check('privacy: mentions Android\'s own backup to Google Drive', /Android backup|Android.s backup/i.test(en) && /Google Drive/.test(en));
     await p.eval(`(document.querySelector('[data-lang="sk"]') && document.querySelector('[data-lang="sk"]').click(), true)`);

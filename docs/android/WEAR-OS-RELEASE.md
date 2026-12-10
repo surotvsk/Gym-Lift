@@ -66,3 +66,10 @@ The watch app is the companion of the phone app and is installed from Google Pla
 
 - Bundles: phone `GymLift-1.0.0-v135-vc38.aab` and Wear `GymLift-WearOS-1.0.0-v135-vc1000038.aab`.
 - The Cardio complication also comes as a ring that fills toward a fixed 30-minute goal, with the stopwatch time in the middle. On watch faces that support dynamic values the system moves it by itself; on others it only refreshes when the stopwatch changes. Verified on the Classic face in the emulator (ring drawn, time ticking); ring growth over time not measured. Reviewed by Opus.
+
+## v136: store and privacy fixes
+
+- Bundles: phone `GymLift-1.0.0-v136-vc39.aab` and Wear `GymLift-WearOS-1.0.0-v136-vc1000039.aab`. No watch behaviour changed.
+- The Health Connect rationale screen now opens the live privacy policy (`surotvsk.github.io/Gym-Lift/privacy.html`), not the old `Gymquest` site. Use the Gym-Lift URL in Play Console.
+- The privacy policy now says the app is Gym-Lift and describes offline watch workouts, cardio data on the watch and saved cardio names.
+- The store listing, data-safety and health docs are rewritten for Gym-Lift. Screenshots and the feature graphic are in `docs/android/screenshots/`.

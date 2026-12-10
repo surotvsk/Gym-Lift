@@ -35,7 +35,7 @@ The upload key signs every Android release. It lives **outside the repo**:
 ## 2. Website (needs approval)
 
 `privacy.html` must be live before the store listing can point to it:
-<https://surotvsk.github.io/Gymquest/privacy.html>. It is a separate page, not part of the app
+<https://surotvsk.github.io/Gym-Lift/privacy.html>. It is a separate page, not part of the app
 cache, so no `CACHE_VERSION` bump is needed for it alone.
 
 ## 3. Production backend (needs approval, production write protocol)
@@ -72,12 +72,12 @@ GQ_SKIP_BUILD=1 node tests/android/release-check.js
 
 ## 5. Play Console: create the app (you)
 
-1. *Create app* → name **GymQuest**, default language English (en-US), App, Free.
+1. *Create app* → name **Gym-Lift**, default language English (en-US), App, Free.
 2. **Store listing**: texts from `docs/android/store-listing.md` (English + Slovak), icon 512×512
    (`icon-512.png`), feature graphic 1024×500 and phone screenshots (from `docs/android/screenshots/`
    once taken on a phone or emulator).
 3. **App content**:
-   - Privacy policy URL: `https://surotvsk.github.io/Gymquest/privacy.html`
+   - Privacy policy URL: `https://surotvsk.github.io/Gym-Lift/privacy.html`
    - Ads: **No ads**
    - App access: all features work without an account; Community needs a free account (give
      reviewers a test account if asked — do NOT use the permanent test accounts' passwords in public
@@ -88,7 +88,7 @@ GQ_SKIP_BUILD=1 node tests/android/release-check.js
    - **Data safety**: answers in `docs/android/data-safety.md`.
    - **Health apps declaration** + **Health Connect permissions**: answers in
      `docs/android/health-declaration.md`.
-   - Account deletion: URL `https://surotvsk.github.io/Gymquest/privacy.html#delete` → points to
+   - Account deletion: URL `https://surotvsk.github.io/Gym-Lift/privacy.html#delete` → points to
      the deletion steps; in-app path Settings → Community → Delete my community account.
 4. **Testing → Closed testing**: create a track, upload `app-release.aab`, add at least
    **12 testers** (their Google account e-mails or a Google Group). New personal developer accounts

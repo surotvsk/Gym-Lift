@@ -19,6 +19,6 @@ class HealthPrivacyActivity : Activity() {
     }
 
     companion object {
-        const val PRIVACY_URL = "https://surotvsk.github.io/Gymquest/privacy.html"
+        const val PRIVACY_URL = "https://surotvsk.github.io/Gym-Lift/privacy.html"
     }
 }

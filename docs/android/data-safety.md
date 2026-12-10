@@ -1,4 +1,4 @@
-# Play Console — Data safety answers (GymQuest Android, first release)
+# Play Console — Data safety answers (Gym-Lift Android, first release)
 
 Basis: what the code does today (`script.js`, Supabase migrations 0001–0016, `push` / `reminders` /
 `delete-account` Edge Functions). Re-check when features change.
@@ -12,7 +12,7 @@ Basis: what the code does today (`script.js`, Supabase migrations 0001–0016, `
 | Do you provide a way for users to request that their data is deleted? | **Yes** — in-app (Settings → Community → Delete my community account) and on the website |
 
 "Shared" in Play's sense = transferred to a third party for its own use. Supabase, Firebase and
-GitHub act as service providers for GymQuest, which Play does **not** count as sharing.
+GitHub act as service providers for Gym-Lift, which Play does **not** count as sharing.
 → Nothing is **shared**.
 
 ## Data types collected
@@ -39,3 +39,9 @@ For every collected type: **processed ephemerally?** No · **required or optiona
 - Data encrypted in transit: Yes
 - Users can request deletion: Yes
 - Independent security review: No
+
+## Wear OS companion
+
+The watch app stores data only on the user's own watch and exchanges it with the user's own phone through
+Google Play services Data Layer. The developer does not receive it, so it adds no collected data type. The
+privacy policy ("Optional Wear OS watch") lists what is sent to the watch and how it is removed.
