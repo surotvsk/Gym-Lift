@@ -271,7 +271,7 @@ With watch notifications allowed, the stopwatch adds a tappable icon to compatib
 Tap it to return directly to the stopwatch. Wear OS can also show the elapsed time in the app launcher's
 Recents. The icon remains while paused and goes away when you save or discard the timer.
 Add the **Cardio** complication to a watch face to see the elapsed time there. Saved custom cardio
-activities from the phone (up to eight) are offered when you choose **Other** on the watch, and a name you pick is saved with that session. During a workout running on the phone, **Cardio** on the watch home screen continues it on the watch and opens the stopwatch.
+activities from the phone (up to eight) are offered when you choose **Other** on the watch, and a name you pick is saved with that session. The first three saved names also appear as quick-start buttons at the top of the activity list. Add the **Cardio** tile to the watch's tile carousel to start or reopen the stopwatch in one tap; the complication also comes as a two-line (long text) style. During a workout running on the phone, **Cardio** on the watch home screen continues it on the watch and opens the stopwatch.
 
 **Messages** mirrors a small phone inbox with short, online-only replies. Previews expire within
 60 seconds and disappear when disconnected; message text is not stored in the watch's offline cache.

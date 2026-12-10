@@ -15,6 +15,8 @@ import org.json.JSONObject;
 /** Stopky meria denník; systém vykresľuje čas aj bez bežiaceho procesu. */
 final class CardioOngoing {
     static final String OPEN = "surotvsk.gymapp.wear.OPEN_CARDIO";
+    /** Extra, ktorým dlaždica otvorí stránku kardia (LaunchAction nemôže nastaviť akciu zámeru). */
+    static final String EXTRA_OPEN = "surotvsk.gymapp.wear.OPEN_CARDIO";
     private static final String CHANNEL = "cardio_stopwatch";
     private static final int ID = 23;
 
@@ -34,6 +36,7 @@ final class CardioOngoing {
 
     static void sync(Context context, WatchJournal journal) {
         CardioComplicationService.refresh(context);
+        CardioTileService.refresh(context);
         NotificationManager manager = context.getSystemService(NotificationManager.class);
         JSONObject session = journal.openSession();
         if (WatchJournal.stopwatchOf(session) == null) {

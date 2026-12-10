@@ -62,7 +62,7 @@ function check(name, ok, info) {
 
     console.log('== Finish bar and buttons');
     check('sticky bar is visible during a session', await vis('finish-bar'));
-    check('exactly one Finish button (no second one under the exercises)', (await p.eval(`document.querySelectorAll('#btn-finish-workout-end, #tr-session button.btn-primary').length`)) === 0 && (await p.eval(`document.querySelectorAll('#btn-finish-workout').length`)) === 1);
+    check('exactly one Finish button (no second one under the exercises)', (await p.eval(`document.querySelectorAll('#btn-finish-workout-end, #tr-session button.btn-primary:not(#btn-workout-tour-start)').length`)) === 0 && (await p.eval(`document.querySelectorAll('#btn-finish-workout').length`)) === 1);
     check('Finish is disabled with no completed set', await p.eval(`${$('btn-finish-workout')}.disabled`));
     await click('btn-finish-workout');
     check('clicking disabled Finish (no sets) does nothing', !(await confirmOpen()));

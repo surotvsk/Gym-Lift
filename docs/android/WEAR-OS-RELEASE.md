@@ -52,3 +52,12 @@ The watch app is the companion of the phone app and is installed from Google Pla
 
 - Bundles: phone `GymLift-1.0.0-v133-vc36.aab` and Wear `GymLift-WearOS-1.0.0-v133-vc1000036.aab`. No Wear code changed since v132; the Wear build only carries the new version code.
 - The automatic JSON backup is skipped when the data matches the last backup made on the device; the manual *Save backup now* always saves.
+
+## v134: watch tile, quick-start activities, long-text complication
+
+- Bundles: phone `GymLift-1.0.0-v134-vc37.aab` and Wear `GymLift-WearOS-1.0.0-v134-vc1000037.aab`.
+- New **Cardio** tile (Gym-Lift colours): idle shows a start button, running shows the kind and a ticking time, paused shows the frozen time. Add it via the tile carousel's *+*. Verified in the emulator (tile shown with ticking time; opening the stopwatch page from the tile's launch extra).
+- The first three phone-saved custom names are quick-start buttons in the watch activity list.
+- The Cardio complication also supports the long-text type. A ranged (progress) complication was deliberately not added: it cannot tick between updates.
+- `finish-discard.js` no longer counts the tutorial's start button as a second Finish button.
+- `docs/android/TESTERS.md` explains how to find the 12 closed-test testers Play requires.

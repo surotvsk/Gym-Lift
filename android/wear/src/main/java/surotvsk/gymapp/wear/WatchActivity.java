@@ -115,9 +115,13 @@ public final class WatchActivity extends Activity {
         if (selectStopwatch(intent)) { render(false); scroll.scrollTo(0, 0); }
     }
     private boolean selectStopwatch(Intent intent) {
-        if (!CardioOngoing.OPEN.equals(intent.getAction())) return false;
+        // Oznam, komplikácia aj dlaždica otvárajú stránku kardia; dlaždica nevie nastaviť akciu, preto nesie príznak v extre.
+        boolean tile = intent.getBooleanExtra(CardioOngoing.EXTRA_OPEN, false);
+        if (!CardioOngoing.OPEN.equals(intent.getAction()) && !tile) return false;
         JSONObject session = link.journal().openSession();
-        if (WatchJournal.stopwatchOf(session) == null) return false;
+        // Bez bežiacich stopiek vedie len dlaždica, a to na výber aktivity otvoreného tréningu s kardiom.
+        if (session == null || (WatchJournal.stopwatchOf(session) == null
+            && !(tile && "open".equals(session.optString("state")) && WatchJournal.cardioCapable(session)))) return false;
         dismissPrivate();
         sessionId = session.optString("sessionId"); page = "cardio";
         return true;
@@ -360,7 +364,13 @@ public final class WatchActivity extends Activity {
                 button(getString(kindLabel("custom")), true, () -> cardioAction(() -> { customPicker = false; link.startStopwatch(id, "custom"); }));
             } else {
                 note(R.string.cardio_choose);
-                boolean named = cardioNames().length() > 0;
+                JSONArray saved = cardioNames();
+                boolean named = saved.length() > 0;
+                // Rýchly štart: prvé uložené názvy hneď navrchu (rovnako ako Iné → názov).
+                for (int i = 0; i < Math.min(3, saved.length()); i++) {
+                    String label = saved.optString(i);
+                    button(label, true, () -> cardioAction(() -> link.startStopwatch(id, "custom", label)));
+                }
                 for (String kind : JournalRules.CARDIO_KINDS) {
                     if (kind.equals("custom") && named) {
                         button(getString(kindLabel(kind)), true, () -> { customPicker = true; render(false); scroll.scrollTo(0, 0); });
