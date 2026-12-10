@@ -1,6 +1,7 @@
 package surotvsk.gymapp.wear;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -144,6 +145,8 @@ public final class WatchActivity extends Activity {
         out.putString("localTimerBack", localTimerBack);
         super.onSaveInstanceState(out);
     }
+    /* Od API 33 vracia Späť OnBackInvokedCallback (registrovaný v onCreate); onBackPressed ostáva pre staršie hodinky. */
+    @SuppressLint("GestureBackNavigation")
     @Override public void onBackPressed() { navigateBack(); }
     private void navigateBack() {
         if (page.equals("home")) finish(); else go(backTarget());

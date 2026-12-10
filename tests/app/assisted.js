@@ -153,7 +153,7 @@ const LANGS = ['sk', 'en', 'es', 'pt-BR', 'fr', 'ar'];
     await E(`(localStorage.removeItem('gymquest_theme'), applyTheme(), setLang('en'), true)`); await view(393);
 
     console.log('== finish: next working weight, history entry, no PR / milestone / Best lift');
-    await E(`(() => { document.getElementById('modal-confirm').hidden = false; confirmFinish(); return true; })()`); await wait(250);
+    await E(`(() => { finishSessionId = getSession().id; document.getElementById('modal-confirm').hidden = false; confirmFinish(); return true; })()`); await wait(250);
     const after = await E(`({ w0: state.plans.atest.exercises[0].weight, mem: state.settings.exerciseMemory['assisted-pull-ups'],
       hist: state.history.find((h) => h.id !== 'h-base' && h.id !== 'h-prev'),
       rec: personalRecords().map((r) => r.name + ':' + r.weight), ach: Object.keys(evaluateAchievements()).sort(), pr: prStats().prEvents,
@@ -225,11 +225,11 @@ const LANGS = ['sk', 'en', 'es', 'pt-BR', 'fr', 'ar'];
       selectedPlan = 'atest'; renderTrening(); const b = [...document.querySelectorAll('#exercise-list .exercise')[2].querySelectorAll('.set-heads .set-cap')].map((c) => { const f = c.querySelector('.cap-f'); return (getComputedStyle(f).display === 'none' ? c.querySelector('.cap-s') : f).textContent; });
       return a[0] === 'Assistance' && b[0] === 'Weight'; })()`));
     await E(`(() => { selectedPlan = 'atest3'; ensureSession(getPlan('atest3')); const a = state.plans.atest3.exercises[0]; toggleSetMark('done', a, 0, true); toggleSetMark('done', a, 1, true);
-      document.getElementById('modal-confirm').hidden = false; confirmFinish(); return true; })()`); await wait(250);
+      finishSessionId = getSession().id; document.getElementById('modal-confirm').hidden = false; confirmFinish(); return true; })()`); await wait(250);
     check('finishing it does not write the ordinary Dips memory or the ordinary Dips row', await E(`!(state.settings.exerciseMemory || {}).dips && state.plans.atest.exercises[2].weight === 10`), await E(`J = JSON.stringify, [(state.settings.exerciseMemory || {}).dips, state.plans.atest.exercises[2].weight]`));
     /* Scenár A: obyčajné Dips sa dokončia s 60 kg – asistovaný riadok "Dips" sa nezmení. */
     await E(`(() => { state.plans.atest.exercises[2].weight = 60; saveState(); selectedPlan = 'atest'; ensureSession(getPlan('atest')); const d = state.plans.atest.exercises[2]; toggleSetMark('done', d, 0, true); toggleSetMark('done', d, 1, true);
-      document.getElementById('modal-confirm').hidden = false; confirmFinish(); return true; })()`); await wait(250);
+      finishSessionId = getSession().id; document.getElementById('modal-confirm').hidden = false; confirmFinish(); return true; })()`); await wait(250);
     check('A: finishing ordinary Dips (60 kg) writes memory "dips" but NOT into the assisted "Dips" row (keeps 18, assisted)', await E(`state.settings.exerciseMemory.dips.weight === 60 && state.plans.atest3.exercises[0].weight === 18 && state.plans.atest3.exercises[0].assisted === true`), await E(`[state.settings.exerciseMemory.dips, state.plans.atest3.exercises[0]]`));
     check('B: seeding a new ordinary Dips row comes from ordinary memory, assisted false', await E(`(() => { const src = exerciseSharedSource('dips', 'atest3'); const row = exerciseOtherPlanRow('dips', 'x'); return src.weight === 60 && src.assisted === false && (!row || row.assisted !== true); })()`));
     check('B: adding the library Dips in the editor of the assisted plan gives weight 60, not assisted', await E(`(() => { startEditPlan('atest3'); const row = { id: 'dips', name: 'Dips', sets: 3, reps: 8, weight: 0, builtin: true }; editDraft.push(row); seedDraftRow(row); const ok = row.weight === 60 && row.assisted !== true; cancelEditPlan(); return ok; })()`));

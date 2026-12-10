@@ -48,7 +48,7 @@ function check(name, ok, info) {
   const rowW = (pid, i) => E(`state.plans[${J(pid)}].exercises[${i}].weight`);
   const wi = (pid) => `state.plans[${J(pid)}]`;
   const shownWeights = (idx) => E(`(() => { const ex = document.querySelectorAll('#exercise-list .exercise')[${idx}]; return ex ? Array.from(ex.querySelectorAll('.set-weight')).map((e) => (e.value !== undefined && e.value !== '' ? e.value : e.textContent).trim()) : null; })()`);
-  const finish = () => E(`(() => { document.getElementById('modal-confirm').hidden = false; confirmFinish(); return true; })()`);
+  const finish = () => E(`(() => { finishSessionId = getSession().id; document.getElementById('modal-confirm').hidden = false; confirmFinish(); return true; })()`);
   try {
     await p.navigate(BASE);
     await E(`(() => { const ok = document.getElementById('btn-setup-ok'); if (ok && !document.getElementById('modal-setup').hidden) ok.click(); setLang('en'); return true; })()`);

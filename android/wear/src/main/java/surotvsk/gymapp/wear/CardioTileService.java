@@ -2,7 +2,7 @@ package surotvsk.gymapp.wear;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
-import androidx.concurrent.futures.ResolvableFuture;
+import androidx.concurrent.futures.CallbackToFutureAdapter;
 import androidx.wear.protolayout.ActionBuilders;
 import androidx.wear.protolayout.ColorBuilders;
 import androidx.wear.protolayout.DimensionBuilders;
@@ -33,24 +33,26 @@ public final class CardioTileService extends TileService {
 
     @NonNull @Override
     protected ListenableFuture<TileBuilders.Tile> onTileRequest(@NonNull RequestBuilders.TileRequest request) {
-        ResolvableFuture<TileBuilders.Tile> future = ResolvableFuture.create();
-        try {
-            LayoutElementBuilders.LayoutElement root = layout();
-            future.set(new TileBuilders.Tile.Builder().setResourcesVersion(VERSION)
-                .setTileTimeline(TimelineBuilders.Timeline.fromLayoutElement(root)).build());
-        } catch (Exception e) {
-            future.setException(e);
-        }
-        return future;
+        return CallbackToFutureAdapter.getFuture(completer -> {
+            try {
+                LayoutElementBuilders.LayoutElement root = layout();
+                completer.set(new TileBuilders.Tile.Builder().setResourcesVersion(VERSION)
+                    .setTileTimeline(TimelineBuilders.Timeline.fromLayoutElement(root)).build());
+            } catch (Exception e) {
+                completer.setException(e);
+            }
+            return "cardio-tile";
+        });
     }
 
     @NonNull @Override
     protected ListenableFuture<ResourceBuilders.Resources> onTileResourcesRequest(@NonNull RequestBuilders.ResourcesRequest request) {
-        ResolvableFuture<ResourceBuilders.Resources> future = ResolvableFuture.create();
-        future.set(new ResourceBuilders.Resources.Builder().setVersion(VERSION).addIdToImageMapping(ICON,
-            new ResourceBuilders.ImageResource.Builder().setAndroidResourceByResId(
-                new ResourceBuilders.AndroidImageResourceByResId.Builder().setResourceId(R.drawable.ic_cardio_stopwatch).build()).build()).build());
-        return future;
+        return CallbackToFutureAdapter.getFuture(completer -> {
+            completer.set(new ResourceBuilders.Resources.Builder().setVersion(VERSION).addIdToImageMapping(ICON,
+                new ResourceBuilders.ImageResource.Builder().setAndroidResourceByResId(
+                    new ResourceBuilders.AndroidImageResourceByResId.Builder().setResourceId(R.drawable.ic_cardio_stopwatch).build()).build()).build());
+            return "cardio-tile-resources";
+        });
     }
 
     private LayoutElementBuilders.LayoutElement layout() {

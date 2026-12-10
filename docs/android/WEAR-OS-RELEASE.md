@@ -79,3 +79,13 @@ The watch app is the companion of the phone app and is installed from Google Pla
 - Bundles: phone `GymLift-1.0.0-v137-vc40.aab` and Wear `GymLift-WearOS-1.0.0-v137-vc1000040.aab`. No watch behaviour changed.
 - User-visible text in the app (all six languages), share titles, reminder notification title and the web notification default now say Gym-Lift instead of GymQuest. Push titles sent by the server still say GymQuest until the Edge Functions are redeployed.
 - Store screenshots refreshed (sample user, watch face with the ring complication, Cardio tile).
+
+## v138: Wear OS 3 fix and lint clean-up
+
+- Bundles: phone `GymLift-1.0.0-v138-vc41.aab` and Wear `GymLift-WearOS-1.0.0-v138-vc1000041.aab`.
+- **Fix:** the progress-ring complication (v135 to v137) used an API 33 call without a guard. On Wear OS 3 watches (API 30 to 32) the complication service could crash when the ring was added during a running stopwatch. The dynamic ring is now only used from API 33; older watches get a fixed ring value. The complication also refreshes every 5 minutes, so faces without dynamic values still move.
+- Android lint (`:wear:lintRelease`, `:app:lintRelease`) now passes with no errors: the tile uses the public `CallbackToFutureAdapter`, and the Back handling is annotated.
+- The watch picker in Settings uses 16 px text so iPhone Safari does not zoom in when it is tapped.
+- Test fixes: `weight-memory.js` and `assisted.js` set the finish-dialog session the way the real dialog does. `assisted.js`, `warmups.js`, `suggest-ui.js` and `bento-update.js` fail or time out on the v128 build too and are unchanged.
+- Server notification titles ("GymQuest" to "Gym-Lift") are prepared in `supabase/functions` but NOT deployed; see `supabase/README.md`.
+- New `docs/android/play-console-answers.md` with drafts for the Play Console forms.

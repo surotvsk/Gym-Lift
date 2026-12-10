@@ -5,6 +5,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Icon;
+import android.os.Build;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.wear.protolayout.expression.DynamicBuilders.DynamicFloat;
@@ -72,7 +73,8 @@ public final class CardioComplicationService extends ComplicationDataSourceServi
             } else if (type == ComplicationType.RANGED_VALUE) {
                 float fallback = Math.min(GOAL_SECONDS, elapsedMs / 1000f);
                 RangedValueComplicationData.Builder ring;
-                if (runningStart != null) {
+                if (runningStart != null && Build.VERSION.SDK_INT >= 33) {
+                    // Dynamické hodnoty vyžadujú Wear OS 4 (API 33); staršie hodinky dostanú pevnú hodnotu a obnovu každých 5 minút.
                     // Systém sám posúva prstenec podľa platformového času; aplikácia ho neprepisuje.
                     DynamicFloat raw = DynamicInstant.withSecondsPrecision(runningStart)
                         .durationUntil(DynamicInstant.platformTimeWithSecondsPrecision()).toIntSeconds().asFloat();
