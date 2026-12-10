@@ -7,6 +7,8 @@ import android.content.Intent;
 import android.graphics.drawable.Icon;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.wear.protolayout.expression.DynamicBuilders.DynamicFloat;
+import androidx.wear.protolayout.expression.DynamicBuilders.DynamicInstant;
 import androidx.wear.watchface.complications.data.ComplicationData;
 import androidx.wear.watchface.complications.data.ComplicationText;
 import androidx.wear.watchface.complications.data.ComplicationType;
@@ -14,6 +16,7 @@ import androidx.wear.watchface.complications.data.CountUpTimeReference;
 import androidx.wear.watchface.complications.data.LongTextComplicationData;
 import androidx.wear.watchface.complications.data.MonochromaticImage;
 import androidx.wear.watchface.complications.data.PlainComplicationText;
+import androidx.wear.watchface.complications.data.RangedValueComplicationData;
 import androidx.wear.watchface.complications.data.ShortTextComplicationData;
 import androidx.wear.watchface.complications.data.TimeDifferenceComplicationText;
 import androidx.wear.watchface.complications.data.TimeDifferenceStyle;
@@ -26,6 +29,8 @@ import org.json.JSONObject;
 /** Komplikácia ciferníka: uplynulý čas kardio stopiek (bežia = systémový stopky text, pozastavené = pevný čas). */
 public final class CardioComplicationService extends ComplicationDataSourceService {
     private static final int REQUEST_CODE = 24;
+    /** Pevný cieľ prstenca: 30 minút. */
+    private static final float GOAL_SECONDS = 1800f;
 
     /** Požiada systém o novú hodnotu komplikácie; volá sa pri každej zmene stopiek. */
     static void refresh(Context context) {
@@ -36,7 +41,7 @@ public final class CardioComplicationService extends ComplicationDataSourceServi
     @Override public void onComplicationRequest(@NonNull ComplicationRequest request, @NonNull ComplicationRequestListener listener) {
         try {
             ComplicationType type = request.getComplicationType();
-            if (type != ComplicationType.SHORT_TEXT && type != ComplicationType.LONG_TEXT) { listener.onComplicationData(null); return; }
+            if (type != ComplicationType.SHORT_TEXT && type != ComplicationType.LONG_TEXT && type != ComplicationType.RANGED_VALUE) { listener.onComplicationData(null); return; }
             WatchJournal journal = WatchLink.get(this).journal();
             JSONObject session = journal.openSession();
             JSONObject sw = WatchJournal.stopwatchOf(session);
@@ -44,17 +49,19 @@ public final class CardioComplicationService extends ComplicationDataSourceServi
             ComplicationText title = new PlainComplicationText.Builder(cardio).build();
             ComplicationText time = title;
             String description = cardio;
+            long elapsedMs = 0;
+            Instant runningStart = null;
             if (sw != null) {
-                long elapsed = journal.stopwatchMs(session);
+                elapsedMs = journal.stopwatchMs(session);
                 String label = sw.optString("label");
                 description = label.isEmpty() ? kindName(sw.optString("kind")) : label;
                 title = new PlainComplicationText.Builder(description).build();
                 if (WatchJournal.stopwatchRunning(session)) {
                     // Začiatok sa odvodí z denníka (uplynulý čas bez pozastavení), takže pauzy sa nezapočítajú.
-                    Instant start = Instant.ofEpochMilli(System.currentTimeMillis() - elapsed);
-                    time = new TimeDifferenceComplicationText.Builder(TimeDifferenceStyle.STOPWATCH, new CountUpTimeReference(start)).build();
+                    runningStart = Instant.ofEpochMilli(System.currentTimeMillis() - elapsedMs);
+                    time = new TimeDifferenceComplicationText.Builder(TimeDifferenceStyle.STOPWATCH, new CountUpTimeReference(runningStart)).build();
                 } else {
-                    time = new PlainComplicationText.Builder(clock(elapsed / 1000)).build();
+                    time = new PlainComplicationText.Builder(clock(elapsedMs / 1000)).build();
                 }
             }
             ComplicationText desc = new PlainComplicationText.Builder(description).build();
@@ -62,6 +69,20 @@ public final class CardioComplicationService extends ComplicationDataSourceServi
             if (type == ComplicationType.LONG_TEXT) {
                 data = new LongTextComplicationData.Builder(time, desc).setTitle(title)
                     .setMonochromaticImage(image()).setTapAction(open()).build();
+            } else if (type == ComplicationType.RANGED_VALUE) {
+                float fallback = Math.min(GOAL_SECONDS, elapsedMs / 1000f);
+                RangedValueComplicationData.Builder ring;
+                if (runningStart != null) {
+                    // Systém sám posúva prstenec podľa platformového času; aplikácia ho neprepisuje.
+                    DynamicFloat raw = DynamicInstant.withSecondsPrecision(runningStart)
+                        .durationUntil(DynamicInstant.platformTimeWithSecondsPrecision()).toIntSeconds().asFloat();
+                    DynamicFloat low = DynamicFloat.onCondition(raw.lt(0f)).use(0f).elseUse(raw);
+                    DynamicFloat value = DynamicFloat.onCondition(low.gt(GOAL_SECONDS)).use(GOAL_SECONDS).elseUse(low);
+                    ring = new RangedValueComplicationData.Builder(value, fallback, 0f, GOAL_SECONDS, desc);
+                } else {
+                    ring = new RangedValueComplicationData.Builder(fallback, 0f, GOAL_SECONDS, desc);
+                }
+                data = ring.setText(time).setMonochromaticImage(image()).setTapAction(open()).build();
             } else {
                 data = new ShortTextComplicationData.Builder(time, desc).setMonochromaticImage(image()).setTapAction(open()).build();
             }
@@ -76,6 +97,10 @@ public final class CardioComplicationService extends ComplicationDataSourceServi
         ComplicationText cardio = new PlainComplicationText.Builder(getString(R.string.cardio)).build();
         if (type == ComplicationType.LONG_TEXT) {
             return new LongTextComplicationData.Builder(time, cardio).setTitle(cardio).setMonochromaticImage(image()).build();
+        }
+        if (type == ComplicationType.RANGED_VALUE) {
+            return new RangedValueComplicationData.Builder(754f, 0f, GOAL_SECONDS, cardio)
+                .setText(time).setMonochromaticImage(image()).build();
         }
         if (type != ComplicationType.SHORT_TEXT) return null;
         return new ShortTextComplicationData.Builder(time, cardio).setMonochromaticImage(image()).build();

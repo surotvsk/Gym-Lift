@@ -61,3 +61,8 @@ The watch app is the companion of the phone app and is installed from Google Pla
 - The Cardio complication also supports the long-text type. A ranged (progress) complication was deliberately not added: it cannot tick between updates.
 - `finish-discard.js` no longer counts the tutorial's start button as a second Finish button.
 - `docs/android/TESTERS.md` explains how to find the 12 closed-test testers Play requires.
+
+## v135: progress-ring complication
+
+- Bundles: phone `GymLift-1.0.0-v135-vc38.aab` and Wear `GymLift-WearOS-1.0.0-v135-vc1000038.aab`.
+- The Cardio complication also comes as a ring that fills toward a fixed 30-minute goal, with the stopwatch time in the middle. On watch faces that support dynamic values the system moves it by itself; on others it only refreshes when the stopwatch changes. Verified on the Classic face in the emulator (ring drawn, time ticking); ring growth over time not measured. Reviewed by Opus.
