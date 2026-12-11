@@ -81,7 +81,13 @@ function check(name, ok, info) {
     await p.eval(`(state.settings.showSuggestions = false, renderTrening(), true)`);
     await wait(200);
     const hWithout = await tileH(0);
-    check('tile height with chip == without chip (' + hWith + ' vs ' + hWithout + ')', Math.abs(hWith - hWithout) < 0.5, [hWith, hWithout]);
+    /* Obe merania po prekreslení rovnakej obrazovky: prvé vykreslenie relácie nemá tlačidlo Zmeniť cvik v hlavičke. */
+    await p.eval(`(state.settings.showSuggestions = true, renderTrening(), true)`);
+    await wait(200);
+    const hWithRerender = await tileH(0);
+    await p.eval(`(state.settings.showSuggestions = false, renderTrening(), true)`);
+    await wait(200);
+    check('tile height with chip == without chip (' + hWithRerender + ' vs ' + hWithout + ')', Math.abs(hWithRerender - hWithout) < 0.5, [hWith, hWithRerender, hWithout]);
     check('setting off: no chip', (await chipOf(0)) === null);
     await p.eval(`(state.settings.showSuggestions = undefined, renderTrening(), true)`);
     await wait(200);

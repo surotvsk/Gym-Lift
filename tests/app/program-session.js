@@ -18,7 +18,7 @@ function check(name, ok, info) {
   const cfg = path.join(WORK, 'community-config.empty.js');
   fs.writeFileSync(cfg, "window.GYMQUEST_COMMUNITY = { supabaseUrl: '', supabaseAnonKey: '' };\n");
   process.env.GQ_COMMUNITY_CONFIG = cfg;
-  const server = await startServer(8124, { new: REPO });
+  const server = await startServer(Number(process.env.GQ_TEST_PORT) || 8124, { new: REPO });
   const browser = new Browser('programsession-' + Date.now().toString(36), 9884, path.join(WORK, 'profiles'));
   const p = await browser.launch();
   const logs = [];
@@ -45,7 +45,7 @@ function check(name, ok, info) {
   })()`);
   const start = () => ev(`(document.getElementById('tr-start').click(), true)`);
   try {
-    await p.navigate('http://localhost:8124/');
+    await p.navigate('http://localhost:' + (Number(process.env.GQ_TEST_PORT) || 8124) + '/');
     await ev(`(() => { const ok = document.getElementById('btn-setup-ok'); if (ok && !document.getElementById('modal-setup').hidden) ok.click(); setLang('en'); return true; })()`);
     await p.c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 

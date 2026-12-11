@@ -122,6 +122,8 @@ native run to JavaScript. No direct battery-exemption permission is declared.
 
 See [Android native phase guidance](README.md#native-workout-phases-gymphase).
 
+A 15-minute real-device test for the phone and watch is in [REAL-DEVICE-CHECKLIST.md](REAL-DEVICE-CHECKLIST.md). Draft answers for the other Play forms are in [play-console-answers.md](play-console-answers.md).
+
 ## 6. Every later update
 
 1. Web changes are released to the website as usual.

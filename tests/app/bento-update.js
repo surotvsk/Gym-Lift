@@ -1,7 +1,7 @@
 'use strict';
 /* GymQuest — updating an installed app to the Bento design (v78) keeps every piece of data.
    Real headless Chrome, no accounts. The previous release (git HEAD~N tree, GQ_OLD_ROOT, default:
-   exported from git ref GQ_OLD_REF or HEAD) is installed and filled with data, then updated through
+   exported from git ref GQ_OLD_REF or the newest commit with a different CACHE_VERSION) is installed and filled with data, then updated through
    its service worker to this build.
 
      node tests/app/bento-update.js
@@ -33,7 +33,19 @@ function check(name, ok, info) {
   const OLD = process.env.GQ_OLD_ROOT || path.join(WORK, 'old-build');
   if (!process.env.GQ_OLD_ROOT) {
     fs.rmSync(OLD, { recursive: true, force: true }); fs.mkdirSync(OLD, { recursive: true });
-    require('child_process').execSync('git archive ' + (process.env.GQ_OLD_REF || 'HEAD') + ' | tar -x -C ' + JSON.stringify(OLD), { cwd: REPO, shell: '/bin/bash' });
+    /* Predchádzajúce vydanie = najnovší commit s inou verziou cache než súčasná; inak by sa služba nikdy neaktualizovala. */
+    const cp = require('child_process');
+    const versionOf = (txt) => (/CACHE_VERSION\s*=\s*'(v\d+)'/.exec(txt) || [])[1];
+    const current = versionOf(fs.readFileSync(path.join(REPO, 'sw.js'), 'utf8'));
+    let ref = process.env.GQ_OLD_REF;
+    if (!ref) {
+      ref = 'HEAD';
+      for (const sha of cp.execSync('git log --format=%H -n 80 -- sw.js', { cwd: REPO }).toString().split('\n').filter(Boolean)) {
+        const v = versionOf(cp.execSync('git show ' + sha + ':sw.js', { cwd: REPO }).toString());
+        if (v && v !== current) { ref = sha; break; }
+      }
+    }
+    cp.execSync('git archive ' + ref + ' | tar -x -C ' + JSON.stringify(OLD), { cwd: REPO, shell: '/bin/bash' });
   }
   const emptyCfg = path.join(WORK, 'community-config.empty.js');
   fs.writeFileSync(emptyCfg, "window.GYMQUEST_COMMUNITY = { supabaseUrl: '', supabaseAnonKey: '' };\n");

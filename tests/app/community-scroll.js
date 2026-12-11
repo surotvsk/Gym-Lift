@@ -12,6 +12,7 @@ const REPO = path.resolve(__dirname, '../..');
 const PORT = Number(process.env.GQ_TEST_PORT) || 8346;
 const DEBUG = Number(process.env.GQ_DEBUG_PORT) || 9946;
 const BASE = 'http://localhost:' + PORT + '/';
+fs.mkdirSync(process.env.GQ_WORK || os.tmpdir(), { recursive: true });
 const WORK = fs.mkdtempSync(path.join(process.env.GQ_WORK || os.tmpdir(), 'gq-community-scroll-'));
 const cfg = path.join(WORK, 'community.empty.js');
 fs.writeFileSync(cfg, "window.GYMQUEST_COMMUNITY = { supabaseUrl: '', supabaseAnonKey: '' };\n");

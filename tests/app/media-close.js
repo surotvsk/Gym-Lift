@@ -16,12 +16,12 @@ const check = (n, ok, info) => { if (ok) pass++; else fail++; console.log((ok ? 
   const cfg = path.join(WORK, 'cfg.js'); fs.mkdirSync(WORK, { recursive: true });
   fs.writeFileSync(cfg, "window.GYMQUEST_COMMUNITY = { supabaseUrl: '', supabaseAnonKey: '' };\n");
   process.env.GQ_COMMUNITY_CONFIG = cfg;
-  const server = await startServer(8124, { new: REPO });
+  const server = await startServer(Number(process.env.GQ_TEST_PORT) || 8124, { new: REPO });
   const b = new Browser('media-' + Date.now().toString(36), 9905, path.join(WORK, 'profiles'));
   const p = await b.launch();
   await p.c.send('Emulation.setAutoplayPolicy', { autoplayPolicy: 'no-user-gesture-required' }).catch(() => {});
   try {
-    await p.navigate('http://localhost:8124/');
+    await p.navigate('http://localhost:' + (Number(process.env.GQ_TEST_PORT) || 8124) + '/');
     await p.eval(`(() => { const ok = document.getElementById('btn-setup-ok'); if (ok && !document.getElementById('modal-setup').hidden) ok.click(); return true; })()`);
     await wait(3000);   // štart appky (načítanie vlastných médií) prekreslí okno cviku – počká sa naň
     const playing = () => p.eval(`Array.from(document.querySelectorAll('#modal-exercise video')).some((v) => !v.paused)`);

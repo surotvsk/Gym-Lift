@@ -90,6 +90,8 @@ function check(name, ok, info) {
     const actIn = async (el, sel) => {
       if (/warmup/.test(sel)) { await openPractice(); return p.eval(`(() => { const b = ${practice(el)}.querySelector(${J(sel)}); b.focus(); b.click(); return true; })()`); }
       await closePractice();
+      /* Tlačidlo Zmeniť cvik je v hlavičke cviku, nie v ponuke ⋯. */
+      if (sel === '.exercise-swap') return p.eval(`(${el}.querySelector('.exercise-swap').click(), true)`);
       return p.eval(`(${el}.querySelector('.btn-ex-more').click(), document.querySelector('#modal-ex-actions ' + ${J(sel)}).click(), true)`);
     };
     const tickRamp = async (scope, idx, on) => {

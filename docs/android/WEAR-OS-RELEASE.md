@@ -89,3 +89,10 @@ The watch app is the companion of the phone app and is installed from Google Pla
 - Test fixes: `weight-memory.js` and `assisted.js` set the finish-dialog session the way the real dialog does. `assisted.js`, `warmups.js`, `suggest-ui.js` and `bento-update.js` fail or time out on the v128 build too and are unchanged.
 - Server notification titles ("GymQuest" to "Gym-Lift") are prepared in `supabase/functions` but NOT deployed; see `supabase/README.md`.
 - New `docs/android/play-console-answers.md` with drafts for the Play Console forms.
+
+## v139: test fixes and the real-device checklist
+
+- Bundles: phone `GymLift-1.0.0-v139-vc42.aab` and Wear `GymLift-WearOS-1.0.0-v139-vc1000042.aab`. No app behaviour changed since v138; only the version code and docs differ.
+- Fixed tests: `assisted.js` (test server no longer hangs on lingering connections), `warmups.js` (the Change exercise button is in the exercise header), `suggest-ui.js` (compares two renders of the same screen), `bento-update.js` (installs the newest release with a different cache version as the "old" app; before, a clean checkout compared a build with itself), `program-session.js`, `media-close.js` and `community-scroll.js` (honour `GQ_TEST_PORT` / create the work folder).
+- The whole `tests/app` suite was also run on a clean v134 checkout. Its failures were the same set (the four stale tests above plus `weight-memory`, `ios-zoom`) plus parallel-load flakes that pass when run alone, and `bento-parity`, which needs a git checkout.
+- New `docs/android/REAL-DEVICE-CHECKLIST.md` (about 15 minutes on your own phone and watch).

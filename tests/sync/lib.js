@@ -62,7 +62,7 @@ function startServer(port, roots) {
   });
   return new Promise((resolve) => srv.listen(port, '127.0.0.1', () => resolve({
     requests, sent,
-    setRoot(r) { current = r; }, root() { return current; }, close() { return new Promise((r) => srv.close(r)); },
+    setRoot(r) { current = r; }, root() { return current; }, close() { return new Promise((r) => { srv.close(r); if (srv.closeAllConnections) srv.closeAllConnections(); }); },
   })));
 }
 
