@@ -96,3 +96,9 @@ The watch app is the companion of the phone app and is installed from Google Pla
 - Fixed tests: `assisted.js` (test server no longer hangs on lingering connections), `warmups.js` (the Change exercise button is in the exercise header), `suggest-ui.js` (compares two renders of the same screen), `bento-update.js` (installs the newest release with a different cache version as the "old" app; before, a clean checkout compared a build with itself), `program-session.js`, `media-close.js` and `community-scroll.js` (honour `GQ_TEST_PORT` / create the work folder).
 - The whole `tests/app` suite was also run on a clean v134 checkout. Its failures were the same set (the four stale tests above plus `weight-memory`, `ios-zoom`) plus parallel-load flakes that pass when run alone, and `bento-parity`, which needs a git checkout.
 - New `docs/android/REAL-DEVICE-CHECKLIST.md` (about 15 minutes on your own phone and watch).
+
+## v140: tester page and links
+
+- Bundles: phone `GymLift-1.0.0-v140-vc43.aab` and Wear `GymLift-WearOS-1.0.0-v140-vc1000043.aab`. No watch behaviour changed.
+- New `testers.html` (English and Slovak) with the Google Group link and the Play test link, excluded from the service worker like `privacy.html`. New web-only Settings link "Help test the Android app" (hidden in the Android app). README header now says Gym-Lift with the tester link.
+- `docs/android/TESTERS.md` uses the real links; new `docs/android/tester-posts.md` has ready-to-paste posts for each site.

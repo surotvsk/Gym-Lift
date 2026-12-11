@@ -33,6 +33,10 @@ const check = (n, ok, info) => { if (ok) pass++; else fail++; console.log((ok ? 
     const priv = await p.eval(`({ contact: !!document.getElementById('contact-en'), app: !!document.getElementById('bento-grid'), title: document.title })`);
     check('privacy.html shows the privacy policy, not the app', priv.contact && !priv.app, priv);
 
+    await p.navigate(BASE + 'testers.html', { noReady: true }); await wait(500);
+    const tst = await p.eval(`({ guide: !!document.querySelector('[data-doc=en] a[href*="gymlift-closed-testers"]'), app: !!document.getElementById('bento-grid') })`);
+    check('testers.html shows the tester page with the group link, not the app', tst.guide && !tst.app, tst);
+
     await p.navigate(BASE + 'design-concepts/index.html', { noReady: true }); await wait(500);
     check('design-concepts/ is not answered with the app', !(await p.eval(`!!document.getElementById('bento-grid')`)));
 

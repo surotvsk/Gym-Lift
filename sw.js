@@ -6,7 +6,7 @@
    so no update would ever be offered.
    Bump it and the new worker installs, re-fetches everything and deletes the old cache. */
 
-const CACHE_VERSION = 'v139';
+const CACHE_VERSION = 'v140';
 const CACHE_PREFIX = 'gymquest-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -23,10 +23,10 @@ const mediaKey = (url) => url.origin + url.pathname;
    Cache kľúč je celá URL, takže "style.css" a "style.css?v=27" sú dve rôzne položky. */
 const PRECACHE = [
   'index.html',
-  'style.css?v=139',
-  'script.js?v=139',
-  'community-config.js?v=139',
-  'vendor/supabase-js.js?v=139',
+  'style.css?v=140',
+  'script.js?v=140',
+  'community-config.js?v=140',
+  'vendor/supabase-js.js?v=140',
   'body-anatomy.webp',
   'body-anatomy-rear.jpg',
   'manifest.json',
@@ -164,6 +164,8 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('/design-concepts/')) return;
   // Zásady ochrany súkromia sú samostatná stránka (odkaz z Google Play a z Health Connect), nie appka.
   if (url.pathname.endsWith('/privacy.html')) return;
+  // Stránka pre testerov (odkaz z príspevkov a z README) je tiež samostatná, nie appka.
+  if (url.pathname.endsWith('/testers.html')) return;
 
   // Navigácia (otvorenie appky, obnovenie stránky): z cache, aby fungovala aj offline.
   if (request.mode === 'navigate') {

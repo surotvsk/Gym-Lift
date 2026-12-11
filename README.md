@@ -1,13 +1,16 @@
-# GymQuest 🏋️
+# Gym-Lift 🏋️
 
 **A free, offline personal workout tracker for planning workouts, tracking progress, building
 streaks, earning XP, and staying consistent.**
 
-GymQuest is a small static web app — no account, no sign-up, no server. Open it and train. It shows
+Gym-Lift (formerly GymQuest) is a small static web app — no account, no sign-up, no server. Open it and train. It shows
 you today's workout, remembers what you lifted last time, rewards you for showing up, and keeps
 everything on your own device.
 
-**Live version:** https://surotvsk.github.io/Gymquest/
+**Live version:** https://surotvsk.github.io/Gym-Lift/
+
+**Android testers wanted.** The Android and Wear OS apps are in closed testing on Google Play and need
+testers for 14 days. Join in two minutes: https://surotvsk.github.io/Gym-Lift/testers.html
 
 ---
 
@@ -241,7 +244,7 @@ for each guide is remembered separately on this device. Both support all six lan
 
 ## How to run it
 
-**Online:** open https://surotvsk.github.io/Gymquest/
+**Online:** open https://surotvsk.github.io/Gym-Lift/
 
 **Android app:** in preparation for Google Play (closed testing first). It is the same app with native
 message alerts, reminders scheduled on the phone and optional Health Connect (heart rate from a watch
