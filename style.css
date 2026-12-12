@@ -4058,7 +4058,7 @@ html[dir="rtl"] body, body:lang(ar) { font-family: "Noto Sans Arabic", "Geeza Pr
 /* Hlavička aplikácie z predošlej verzie nie je v referencii: ostáva v DOM (nastavenia a level sú v dlaždiciach) */
 .app-header { display: none; }
 /* main: 50px 12px 110px */
-.app-main { padding: max(50px, calc(env(safe-area-inset-top, 0px) + 16px)) 12px calc(110px + env(safe-area-inset-bottom, 0px)); max-width: 600px; }
+.app-main { padding: max(50px, calc(env(safe-area-inset-top, 0px) + 16px)) 12px calc(110px + env(safe-area-inset-bottom, 0px)); max-width: 600px; overflow-x: clip; }
 .screen { animation: none; }
 /* .hd { display:flex; align-items:flex-end; justify-content:space-between; padding:0 4px 12px } h1 30px −1px */
 .hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 0 4px 12px; margin: 0; }
@@ -4279,7 +4279,7 @@ html[data-theme="dark"] .tr-detail #tr-start { background: #D6F35A; color: #1212
 .k-x { background: none; border: 0; color: var(--k-fg); padding: 6px; margin: -6px 0 -6px -4px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; min-width: 34px; min-height: 34px; }
 [dir="rtl"] .k-x .kico { transform: scaleX(-1); }
 #screen-pokrok.sheet-open > .subview:not([hidden]), #screen-kalendar, #screen-komunita.sheet-open #community-body {
-  position: fixed; inset: 0; z-index: 15; overflow-y: auto; background: var(--k-bg); color: var(--k-fg);
+  position: fixed; inset: 0; z-index: 15; overflow-y: auto; overflow-x: hidden; overscroll-behavior-x: none; background: var(--k-bg); color: var(--k-fg);
   padding: 0 16px max(26px, env(safe-area-inset-bottom, 0px)); -webkit-overflow-scrolling: touch;
 }
 /* Telo je zvislý list: diagonálny dotyk nesmie rozbehnúť vodorovné posúvanie.
@@ -4645,7 +4645,7 @@ html[data-theme="dark"] .ty-pill { color: #F4F3EF; }
 .ty-actions .btn { flex: 1 1 0; min-width: 0; min-height: 40px; border-radius: 12px; padding: 8px 10px; background: var(--k-card); }
 .ty-actions .btn[hidden] { display: none; }
 /* filtre */
-.ty-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 16px -16px 10px; padding: 2px 16px; }
+.ty-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 16px -12px 10px; padding: 2px 12px; }
 .ty-filters::-webkit-scrollbar { display: none; }
 .ty-filter { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 0; background: var(--b-tile); color: var(--b-fg); box-shadow: var(--b-tile-shadow); font: 600 14px 'Space Grotesk', system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
 .ty-filter.on { background: var(--k-acc); color: var(--k-acc-fg); box-shadow: none; }
@@ -4811,7 +4811,7 @@ html[data-theme="dark"] .ty-hist-date { color: #F4F3EF; }
   min-inline-size: 0; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
 }
 #screen-komunita.sheet-open #community-body { overscroll-behavior-x: none; }
-html:has(#screen-komunita:not([hidden])) { overscroll-behavior-x: none; }
+html { overscroll-behavior-x: none; }
 
 /* v91: rozostupy – horný okraj, Nastavenia, Stats (hodnoty z rozstupov --sp-*, bez záporných okrajov) */
 /* Hlavička hlavných obrazoviek (hlásenie majiteľa 2026-11-03: dátum a týždeň pri výreze / Dynamic Island).

@@ -32157,7 +32157,8 @@ let communitySearchTimer = null;
 let communitySearchSeq = 0;
 let communityJoinedFor = null;          // účet, pre ktorý už prebehlo community_join
 let communityVisibility = 'public';     // voľba v editore príspevku
-let communitySending = false;
+let communityChatSending = false;      // odosiela sa správa v chate
+let communityCommentSending = false;   // odosiela sa komentár
 
 function communityV2() { return communitySocial === true && communityVersion >= 2; }
 
@@ -32357,6 +32358,7 @@ function openMessagesTab() {
   communityReturnTab = null;
   communityBack = [];
   communityView = 'chats';
+  communitySetMessage('');
   const body = document.getElementById('community-body');
   if (body && communityV2() && communityProfile) {
     const cached = communityCachedChats();
@@ -32627,15 +32629,31 @@ async function communityCommentsHtml(sb) {
 async function communitySendComment() {
   const sb = communityClient();
   const el = document.getElementById('community-comment-text');
-  if (!sb || !communityProfile || !el || communitySending || !communityPostId) return;
+  if (!sb || !communityProfile || !el || communityCommentSending || !communityPostId) return;
   const body = el.value.trim();
   if (!body) return;
-  communitySending = true;
-  let res;
-  try { res = await sb.from('post_comments').insert({ post_id: communityPostId, user_id: communityProfile.id, body: body.slice(0, COMMUNITY_COMMENT_MAX) }); }
-  catch (e) { res = { error: e }; }
-  communitySending = false;
-  if (res.error) { communitySetMessageText(communityErrText(res.error)); communityShowStatus(); return; }
+  const sentPostId = communityPostId;
+  communityCommentSending = true;
+  const row = { post_id: sentPostId, user_id: communityProfile.id, body: body.slice(0, COMMUNITY_COMMENT_MAX) };
+  const { res, timedOut, late } = await communityRequestWithTimeout((async () => sb.from('post_comments').insert(row))());
+  communityCommentSending = false;
+  const stillThere = () => communityView === 'comments' && communityPostId === sentPostId;
+  if (res.error) {
+    if (!timedOut || stillThere()) { communitySetMessageText(communityErrText(res.error)); communityShowStatus(); }
+    /* Žiadosť sa len prestala čakať; ak ju server predsa uložil, komentár sa dotiahne (bez upozornenia – komentáre nenotifikujú). */
+    if (timedOut) late.then((r) => {
+      if (!r || r.error || !stillThere()) return;
+      const box = document.getElementById('community-comment-text');
+      const typed = box && box.value.trim() !== body ? box.value : '';
+      if (box && !typed) box.value = '';
+      communitySetMessage(''); communityShowStatus();
+      Promise.resolve(renderCommunity()).then(() => {
+        const b = document.getElementById('community-comment-text');
+        if (typed && b && !b.value) b.value = typed;
+      });
+    });
+    return;
+  }
   communitySetMessage('');
   renderCommunity();
 }
@@ -32767,14 +32785,15 @@ async function communityFriendsHtml(sb) {
 
 /* ---------- Správy (chat medzi priateľmi) ---------- */
 async function communityMessageUser(uid) {
-  const sb = communityClient(); if (!sb || !uid) return;
+  const sb = communityClient();
+  if (!sb || !uid) { communitySetMessageText(t('community.errNetwork')); communityShowStatus(); return; }
   let r;
   try { r = await sb.rpc('open_chat', { p_friend: uid }); } catch (e) { r = { error: e }; }
   if (r.error) { communitySetMessageText(communityErrText(r.error)); renderCommunity(); return; }
   communityOpenChat(r.data);
 }
 function communityOpenChat(cid) {
-  if (!cid) return;
+  if (!cid) { communitySetMessageText(t('community.errNetwork')); communityShowStatus(); return; }
   communityReplyTo = null; communityMsgActions = null; communityReactions = {}; communitySharePickerOpen = false;
   communityGo('chat', () => { communityChatId = cid; communityChatMeta = null; communityChatMsgs = []; });
 }
@@ -32907,6 +32926,25 @@ function communityChatScrollToEnd() {
 function communityChatVisible() {
   return !tourOpen() && activeTab === 'komunita' && communityView === 'chat' && !!communityChatId && document.visibilityState === 'visible';   // návod prekrýva obrazovku: chat sa nepovažuje za videný (žiadne mark_read)
 }
+/* Odosielanie (správa, komentár, zdieľanie): po limite sa len PRESTANE ČAKAŤ (žiadne AbortController/abortSignal –
+   žiadosť dobehne a uložený riadok sa dá ešte zobraziť). Vráti { res, timedOut, late }: pri vypršaní res = { error: { message: 'timeout' } }
+   a `late` je pôvodná žiadosť (nikdy nezamietne); inak timedOut = false a late = null.
+   Testovací háčik: window.__communityTimeoutMs (ms, čítané pri každom volaní; predvolene 20000). */
+function communityTimeoutMs() {
+  const v = Number(typeof window !== 'undefined' ? window.__communityTimeoutMs : 0);
+  return v > 0 ? v : 20000;
+}
+function communityRequestWithTimeout(promise, ms) {
+  const limit = ms > 0 ? ms : communityTimeoutMs();
+  const p = Promise.resolve(promise);
+  let timer;
+  return Promise.race([
+    p.then((res) => ({ res, timedOut: false, late: null }), (e) => ({ res: { error: e }, timedOut: false, late: null })),
+    new Promise((resolve) => {
+      timer = setTimeout(() => resolve({ res: { error: { message: 'timeout' } }, timedOut: true, late: p.then((r) => r, (e) => ({ error: e })) }), limit);
+    })
+  ]).finally(() => clearTimeout(timer));
+}
 /* Krátky serverový prenájom: iba viditeľný chat, 20 s obnovenie / 30 s expirácia.
    Poradie RPC je sériové, aby pomalý heartbeat neobnovil už zatvorený chat. */
 let communityViewingTimer = null, communityViewingTarget = null, communityViewingViewer = null;
@@ -33024,27 +33062,52 @@ function communityInsertMessage(sb, row) {
   return sb.from('messages').insert(row)
     .select(communityV5() ? 'id,conversation_id,sender_id,body,created_at,reply_to,attachment' : 'id,conversation_id,sender_id,body,created_at').single();
 }
+/* Volá sa len z ťuknutia na Odoslať / Enter (nikdy automaticky), preto chýbajúci klient ukáže chybu. */
 async function communitySendMessage() {
   const sb = communityClient();
   const el = document.getElementById('community-chat-text');
-  if (!sb || !communityProfile || !el || communitySending || !communityChatId) return;
+  if (!el || !communityProfile || !communityChatId || communityChatSending) return;
   const body = el.value.trim();
   if (!body) return;
-  communitySending = true;
-  let res;
-  try {
-    const row = { conversation_id: communityChatId, sender_id: communityProfile.id, body: body.slice(0, COMMUNITY_MESSAGE_MAX) };
-    if (communityV5() && communityReplyTo) row.reply_to = communityReplyTo.id;
-    res = await communityInsertMessage(sb, row);
-  } catch (e) { res = { error: e }; }
-  communitySending = false;
-  if (res.error) { communitySetMessageText(communityErrText(res.error)); communityShowStatus(); return; }
-  el.value = '';
-  communityReplyTo = null;
-  communitySetMessage(''); communityShowStatus();
-  communityAddChatMsg(res.data, true);
-  const bar = document.getElementById('community-reply-bar');
-  if (bar) bar.outerHTML = communityReplyBarHtml();
+  if (!sb) { communitySetMessageText(t('community.errNetwork')); communityShowStatus(); return; }
+  const cid = communityChatId;
+  const replyId = communityV5() && communityReplyTo ? communityReplyTo.id : null;
+  communityChatSending = true;
+  const { res, timedOut, late } = await communityRequestWithTimeout((async () => {
+    const row = { conversation_id: cid, sender_id: communityProfile.id, body: body.slice(0, COMMUNITY_MESSAGE_MAX) };
+    if (replyId) row.reply_to = replyId;
+    return communityInsertMessage(sb, row);
+  })());
+  communityChatSending = false;
+  const inChat = () => communityChatId === cid && communityView === 'chat';
+  if (res.error) {
+    if (!timedOut || inChat()) { communitySetMessageText(communityErrText(res.error)); communityShowStatus(); }
+    /* Žiadosť sa len prestala čakať; ak ju server predsa uložil, správa sa zobrazí a príde upozornenie (práve raz). */
+    if (timedOut) late.then((r) => {
+      if (!r || r.error || !r.data) return;
+      if (inChat()) {
+        const box = document.getElementById('community-chat-text');
+        if (box && box.value.trim() === body) box.value = '';
+        if (replyId && communityReplyTo && communityReplyTo.id === replyId) {
+          communityReplyTo = null;
+          const bar = document.getElementById('community-reply-bar');
+          if (bar) bar.outerHTML = communityReplyBarHtml();
+        }
+        communitySetMessage(''); communityShowStatus();
+        communityAddChatMsg(r.data, true);
+      }
+      pushNotifyMessage(sb, r.data.id);
+    });
+    return;
+  }
+  if (communityChatId === cid) {   // používateľ medzitým neprešiel do iného chatu
+    el.value = '';
+    communityReplyTo = null;
+    communitySetMessage(''); communityShowStatus();
+    communityAddChatMsg(res.data, true);
+    const bar = document.getElementById('community-reply-bar');
+    if (bar) bar.outerHTML = communityReplyBarHtml();
+  }
   pushNotifyMessage(sb, res.data && res.data.id);
 }
 function communityOnChatRead(r) {
@@ -34247,20 +34310,46 @@ function communityToggleSharePicker() {
 }
 async function communityShareToChat(attachment) {
   const sb = communityClient();
-  if (!sb || !communityProfile || !communityChatId || !attachment || communityShareBusy) return;
+  if (!communityProfile || !communityChatId || !attachment || communityShareBusy) return;
+  if (!sb) { communitySetMessageText(t('community.errNetwork')); communityShowStatus(); return; }
+  const cid = communityChatId;
   communityShareBusy = true;
-  let res;
-  try {
-    res = await sb.from('messages').insert({ conversation_id: communityChatId, sender_id: communityProfile.id, body: shareSummaryText(attachment).slice(0, COMMUNITY_MESSAGE_MAX), attachment })
-      .select('id,conversation_id,sender_id,body,created_at,reply_to,attachment').single();
-  } catch (e) { res = { error: e }; }
+  const { res, timedOut, late } = await communityRequestWithTimeout((async () => sb.from('messages')
+    .insert({ conversation_id: cid, sender_id: communityProfile.id, body: shareSummaryText(attachment).slice(0, COMMUNITY_MESSAGE_MAX), attachment })
+    .select('id,conversation_id,sender_id,body,created_at,reply_to,attachment').single())());
   communityShareBusy = false;
+  const inChat = () => communityChatId === cid && communityView === 'chat';
+  const redrawPicker = () => {
+    const el = document.getElementById('community-share-picker');
+    if (el) el.outerHTML = communitySharePickerHtml();
+  };
+  if (res.error) {
+    if (timedOut) {   // výber ostáva otvorený, tlačidlá sa znova povolia
+      if (inChat()) { redrawPicker(); communitySetMessageText(communityErrText(res.error)); communityShowStatus(); }
+      /* Žiadosť sa len prestala čakať; ak ju server predsa uložil, správa sa zobrazí a príde upozornenie (práve raz). */
+      late.then((r) => {
+        if (!r || r.error || !r.data) return;
+        if (inChat()) {
+          communitySharePickerOpen = false;
+          redrawPicker();
+          communitySetMessage(''); communityShowStatus();
+          communityAddChatMsg(r.data, true);
+        }
+        pushNotifyMessage(sb, r.data.id);
+      });
+      return;
+    }
+    communitySharePickerOpen = false;
+    redrawPicker();
+    communitySetMessageText(communityErrText(res.error)); communityShowStatus();
+    return;
+  }
   communitySharePickerOpen = false;
-  const el = document.getElementById('community-share-picker');
-  if (el) el.outerHTML = communitySharePickerHtml();
-  if (res.error) { communitySetMessageText(communityErrText(res.error)); communityShowStatus(); return; }
-  communitySetMessage(''); communityShowStatus();
-  communityAddChatMsg(res.data, true);
+  redrawPicker();
+  if (communityChatId === cid) {   // používateľ medzitým neprešiel do iného chatu
+    communitySetMessage(''); communityShowStatus();
+    communityAddChatMsg(res.data, true);
+  }
   pushNotifyMessage(sb, res.data && res.data.id);
 }
 
@@ -34691,6 +34780,7 @@ function communityHeadGo(view) {
 function communityFeedFootHtml() {
   const f = communityFeed;
   if (f.loading && f.items.length) return '<div class="cfeed-foot" id="community-foot"><span class="cfeed-spin" aria-hidden="true"></span>' + esc(t('community.loading')) + '</div>';
+  if (f.loading) return '<div id="community-foot"></div>';   // prvé načítanie: kostra je už viditeľná, tlačidlo Načítať viac nie
   if (f.error && f.items.length) return '<div class="cfeed-foot" id="community-foot"><span>' + esc(t(navigator.onLine === false ? 'cfeed.offlineMore' : 'cfeed.errorMore')) + '</span>'
     + '<button type="button" class="btn btn-secondary btn-sm" id="community-more" data-community-action="more">' + esc(t('cfeed.retry')) + '</button></div>';
   if (f.done) return f.items.length ? '<div class="cfeed-foot cfeed-end" id="community-foot">' + esc(t('cfeed.end')) + '</div>' : '<div id="community-foot"></div>';
@@ -34872,7 +34962,10 @@ async function communityLoadSocialFeed(sb, reset) {
   if (feed === communityFeed && communityV2()) {   // ukáž načítavanie (prvá strana: kostra, ďalšie: riadok na konci)
     const foot = document.getElementById('community-foot');
     if (foot && feed.items.length) foot.outerHTML = communityFeedFootHtml();
-    else if (!feed.items.length) { const box = document.getElementById('community-feed'); if (box && !feed.grid) box.innerHTML = communityFeedItemsHtml(); }
+    else if (!feed.items.length) {
+      const box = document.getElementById('community-feed'); if (box && !feed.grid) box.innerHTML = communityFeedItemsHtml();
+      if (foot) foot.outerHTML = communityFeedFootHtml();   // pod kostrou nesmie byť „Načítať ďalšie“
+    }
   }
   const last = reset ? null : feed.items[feed.items.length - 1];
   let res;
@@ -35267,6 +35360,7 @@ function shareWorkoutToCommunity(workoutId) {
   communityDraftReleaseUrls();
   communityDraft = { text: t('share.postAfterWorkout', { name: a.name }), photos: [], share: a };
   communityPickerOpen = false; communityComposePickOpen = false;
+  communityMode = 'community'; communityReturnTab = null; communityChatId = null;   // nikdy nie v režime Správy
   communityBack = [];
   communityView = 'compose';
   communitySetMessage('');
@@ -35364,24 +35458,31 @@ function communitySubmitPost() {
   if (communityPosting) return;
   communityPosting = true;
   renderCommunity();
-  communitySubmitPostNow().catch(() => { communitySetMessage('community.errUpload'); })
-    .finally(() => { communityPosting = false; renderCommunity(); });
+  communitySubmitPostNow().catch(() => { if (communityPostStillComposing()) communitySetMessage('community.errUpload'); })
+    .finally(() => {
+      communityPosting = false;
+      if (activeTab === 'komunita' && (communityView === 'compose' || communityView === 'myposts')) renderCommunity();
+    });
 }
+/* Vedľajšie účinky odoslania sa ukážu len vtedy, keď je používateľ stále v editore (vyhodnocuje sa v okamihu účinku). */
+function communityPostStillComposing() { return activeTab === 'komunita' && communityView === 'compose'; }
 async function communitySubmitPostNow() {
+  const d = communityDraft;
   const sb = communityClient(); if (!sb || !communityProfile) return;
+  const still = communityPostStillComposing;
   /* Príspevok len so zdieľaným plánom / tréningom dostane krátky text automaticky. */
-  const text = String(communityDraft.text || '').trim() || (communityV5() && communityDraft.share ? shareSummaryText(communityDraft.share) : '');
-  if (!text && !communityDraft.photos.length) { communitySetMessage('community.errEmptyPost'); return; }
+  const text = String(d.text || '').trim() || (communityV5() && d.share ? shareSummaryText(d.share) : '');
+  if (!text && !d.photos.length) { communitySetMessage('community.errEmptyPost'); return; }
   if (text.length > COMMUNITY_TEXT_MAX) { communitySetMessageText(t('community.errTextTooLong', { n: COMMUNITY_TEXT_MAX })); return; }
   const folder = communityProfile.id + '/' + uid();
   const uploaded = [];
   const photos = [];
   const fail = async (key) => {
     if (uploaded.length) { try { await sb.storage.from('community').remove(uploaded); } catch (e) {} }   // nič osirotené
-    communitySetMessageText(key);
+    if (still()) communitySetMessageText(key);
   };
-  for (let i = 0; i < communityDraft.photos.length; i++) {
-    const ph = communityDraft.photos[i];
+  for (let i = 0; i < d.photos.length; i++) {
+    const ph = d.photos[i];
     let src = ph.file || null;
     if (!src && ph.progressId) { try { const rec = await idbGetProgress(ph.progressId); src = rec && rec.blob; } catch (e) {} }
     const dec = src ? await decodeImageForProgress(src) : null;
@@ -35401,15 +35502,22 @@ async function communitySubmitPostNow() {
   }
   const args = { p_text: text, p_photos: photos };
   if (communityV2()) args.p_visibility = communityVisibility === 'friends' ? 'friends' : 'public';
-  const shared = communityV5() && communityDraft.share ? communityDraft.share : null;
+  const shared = communityV5() && d.share ? d.share : null;
   if (shared) { args.p_visibility = args.p_visibility || 'public'; args.p_attachment = shared; }
   const res = await sb.rpc(shared ? 'create_post_shared' : 'create_post', args);
   if (res.error) { await fail(communityErrText(res.error, 'community.errUpload')); return; }
-  communityDraftReleaseUrls();
-  communityDraft = { text: '', photos: [] }; communityPickerOpen = false; communityComposePickOpen = false;
-  communityVisibility = 'public';
-  communityView = 'myposts';
-  communitySetMessage('community.submitted');
+  /* Príspevok je uložený: koncept sa zahodí len ak medzitým nevznikol nový; Tvoj profil sa obnoví vždy. */
+  if (communityDraft === d) {
+    communityDraftReleaseUrls();
+    communityDraft = { text: '', photos: [] }; communityPickerOpen = false; communityComposePickOpen = false;
+    communityVisibility = 'public';
+  }
+  tyLoadedAt = 0;
+  communityRefreshBadges();
+  if (still()) {
+    communityView = 'myposts';
+    communitySetMessage('community.submitted');
+  }
 }
 async function communityModerateHtml(sb, user) {
   if (communitySocial) return communityModerateSocialHtml(sb);
@@ -38166,31 +38274,45 @@ async function dayShareLoadFriends(picker, workoutId) {
 }
 async function dayShareToFriend(picker, workoutId, friendId, name) {
   const a = shareFromWorkout(state.history.find((x) => x.id === workoutId));
+  if (!a) return;
   const sb = communityClient();
-  if (!a || !sb) return;
-  picker.querySelectorAll('button').forEach((b) => { b.disabled = true; });
-  let res;
-  try {
-    const user = await syncSessionUser();
-    const chat = user ? await sb.rpc('open_chat', { p_friend: friendId }) : { error: { message: 'not_signed_in' } };
-    res = chat.error ? chat : await sb.from('messages').insert({ conversation_id: chat.data, sender_id: user.id,
-      body: shareSummaryText(a).slice(0, COMMUNITY_MESSAGE_MAX), attachment: a }).select('id,conversation_id').single();
-  } catch (e) { res = { error: e }; }
-  if (res.error) {
+  const showError = (error) => {
     picker.querySelectorAll('button').forEach((b) => { b.disabled = false; });
     let err = picker.querySelector('.day-share-error');
     if (!err) { err = document.createElement('p'); err.className = 'card-note day-share-error'; picker.appendChild(err); }
-    err.textContent = communityErrText(res.error);
+    err.textContent = communityErrText(error);
+  };
+  if (!sb) { showError({ message: 'no_client' }); return; }
+  picker.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+  const showSent = (cid) => {
+    picker.innerHTML = `<p class="day-share-sent">✓ ${esc(t('share.sentTo', { name }))}</p>`;
+    const open = document.createElement('button');
+    open.type = 'button'; open.className = 'btn btn-secondary btn-sm day-share-open';
+    open.textContent = t('share.goToChat');
+    /* Karta Správy (nie Community): Späť vedie na zoznam rozhovorov, nie na zvyšky editora */
+    open.addEventListener('click', () => { closeDay(); openMessagesTab(); communityOpenChat(cid); });
+    picker.appendChild(open);
+  };
+  const { res, timedOut, late } = await communityRequestWithTimeout((async () => {
+    try {
+      const user = await syncSessionUser();
+      const chat = user ? await sb.rpc('open_chat', { p_friend: friendId }) : { error: { message: 'not_signed_in' } };
+      return chat.error ? chat : await sb.from('messages').insert({ conversation_id: chat.data, sender_id: user.id,
+        body: shareSummaryText(a).slice(0, COMMUNITY_MESSAGE_MAX), attachment: a }).select('id,conversation_id').single();
+    } catch (e) { return { error: e }; }
+  })());
+  if (res.error) {
+    showError(res.error);
+    /* Žiadosť sa len prestala čakať; ak ju server predsa uložil, ukáže sa „Odoslané“ (len keď výber ešte existuje) a príde upozornenie. */
+    if (timedOut) late.then((r) => {
+      if (!r || r.error || !r.data) return;
+      pushNotifyMessage(sb, r.data.id);
+      if (picker.isConnected) showSent(r.data.conversation_id);
+    });
     return;
   }
   pushNotifyMessage(sb, res.data.id);
-  const cid = res.data.conversation_id;
-  picker.innerHTML = `<p class="day-share-sent">✓ ${esc(t('share.sentTo', { name }))}</p>`;
-  const open = document.createElement('button');
-  open.type = 'button'; open.className = 'btn btn-secondary btn-sm day-share-open';
-  open.textContent = t('share.goToChat');
-  open.addEventListener('click', () => { closeDay(); switchTab('komunita'); communityOpenChat(cid); });
-  picker.appendChild(open);
+  showSent(res.data.conversation_id);
 }
 
 function activityBlock(a) {
@@ -38335,6 +38457,9 @@ function switchTab(tab) {
   if (tab === 'kalendar') renderKalendar();
   if (tab === 'komunita') {
     document.getElementById('screen-komunita').classList.toggle('msg-mode', communityMode === 'messages');
+    /* Zvyšok obsahu z druhého režimu (zoznam rozhovorov ↔ Community) sa nesmie ukázať pod novou hlavičkou, kým sa načíta nový obsah. */
+    const cbody = document.getElementById('community-body');
+    if (cbody && !cbody.querySelector('.k-head, .csub-head') && !!cbody.querySelector('.chats-hd') !== (communityMode === 'messages')) cbody.innerHTML = '';
     renderCommunity();
   }
   if (tab === 'ty') {
@@ -46743,6 +46868,7 @@ function setupEvents() {
     /* Bento: ťuknutie na kartu v menu otvorí jej prehľad (listy štatistík sa zatvoria) */
     tab.addEventListener('click', () => {
       communityReturnTab = null;
+      if (tab.dataset.tab === 'spravy' || tab.dataset.tab === 'komunita') communitySetMessage('');   // stavový text z iného toku sa nesmie ukázať ako prvý
       if (tab.dataset.tab === 'spravy') { openMessagesTab(); window.scrollTo(0, 0); return; }
       if (tab.dataset.tab === 'komunita' && communityMode === 'messages') { communityMode = 'community'; communityBack = []; communityView = 'feed'; }
       if (tab.dataset.tab === 'pokrok') pokrokView = 'stats';

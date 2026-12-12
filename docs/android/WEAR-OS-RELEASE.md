@@ -102,3 +102,9 @@ The watch app is the companion of the phone app and is installed from Google Pla
 - Bundles: phone `GymLift-1.0.0-v140-vc43.aab` and Wear `GymLift-WearOS-1.0.0-v140-vc1000043.aab`. No watch behaviour changed.
 - New `testers.html` (English and Slovak) with the Google Group link and the Play test link, excluded from the service worker like `privacy.html`. New web-only Settings link "Help test the Android app" (hidden in the Android app). README header now says Gym-Lift with the tester link.
 - `docs/android/TESTERS.md` uses the real links; new `docs/android/tester-posts.md` has ready-to-paste posts for each site.
+
+## v141: Community messaging and sideways scroll fixes
+
+- Bundles: phone `GymLift-1.0.0-v141-vc44.aab` and Wear `GymLift-WearOS-1.0.0-v141-vc1000044.aab`. No watch behaviour changed.
+- The page could be panned left and right on the You tab (filter chips were 4 px wider than the page). Fixed, plus extra overflow guards; the page now scrolls only up and down.
+- Community: the Messages and Community screens no longer show at once, a late-finishing post no longer hijacks Messages, sends time out after 20 s instead of getting stuck, and "Open chat" after sharing a workout lands in Messages. New tests: `tests/app/page-axis.js`, `tests/app/community-flow.js`.
