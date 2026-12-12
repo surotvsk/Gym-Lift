@@ -66,6 +66,12 @@ function check(name, ok, info) {
     await tick(0, 0);
     await wait(300);
     check('first tap starts the workout', !!(await p.eval('getSession()')));
+    /* Rozloženie po prvom ťuknutí je rovnaké ako po ľubovoľnom neskoršom prekreslení (žiadny skok o „Zmeniť cvik“ a riadok sérií). */
+    const layoutSig = () => p.eval(`JSON.stringify(Array.from(document.querySelectorAll('#exercise-list .exercise')).map((e) => [Math.round(e.getBoundingClientRect().height), Math.round(e.querySelector('.exercise-head').getBoundingClientRect().height), !!e.querySelector('.exercise-swap')]))`);
+    const sigAfterTap = await layoutSig();
+    await p.eval('(renderTrening(), true)');
+    await wait(150);
+    check('layout right after the first tap == layout after a re-render (no later shift)', sigAfterTap === (await layoutSig()), [sigAfterTap, await layoutSig()]);
 
     console.log('== chip in a running session');
     check('bench shows "Try 102.5 kg"', (await chipOf(0)) === 'Try 102.5 kg', await chipOf(0));

@@ -3752,6 +3752,8 @@ button.cstat:hover { background: var(--surface-2); }
 .day-share-friends[hidden] { display: none; }
 .day-share-friends .modal-label { margin-top: 0; }
 .day-share-to { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-share-picker { margin-top: var(--sp-2); }
+.tr-share-picker .day-share-to { background: var(--surface); border: 1px solid var(--border); }
 .day-share-sent { margin: 0 0 var(--sp-2); color: var(--ok); font-weight: var(--fw-bold); overflow-wrap: anywhere; }
 
 .btn-add-drop { justify-self: start; align-self: flex-start; min-height: 44px; margin-inline-start: 6px; padding: 2px 9px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; font-size: .82rem; text-decoration: underline; cursor: pointer; }
@@ -4645,8 +4647,7 @@ html[data-theme="dark"] .ty-pill { color: #F4F3EF; }
 .ty-actions .btn { flex: 1 1 0; min-width: 0; min-height: 40px; border-radius: 12px; padding: 8px 10px; background: var(--k-card); }
 .ty-actions .btn[hidden] { display: none; }
 /* filtre */
-.ty-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 16px -12px 10px; padding: 2px 12px; }
-.ty-filters::-webkit-scrollbar { display: none; }
+.ty-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 10px; padding: 2px 0; }
 .ty-filter { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 0; background: var(--b-tile); color: var(--b-fg); box-shadow: var(--b-tile-shadow); font: 600 14px 'Space Grotesk', system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
 .ty-filter.on { background: var(--k-acc); color: var(--k-acc-fg); box-shadow: none; }
 .ty-filter .kico { width: 15px; height: 15px; }

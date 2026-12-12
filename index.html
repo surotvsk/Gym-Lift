@@ -35,7 +35,7 @@
     }, 4000);
   </script>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=141">
+  <link rel="stylesheet" href="style.css?v=142">
 </head>
 <body data-tab="dnes">
 
@@ -182,7 +182,9 @@
           <div class="mini">
             <button type="button" class="mini-dark" id="tr-start"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></svg><span data-i18n="bento.start">Štart</span></button>
             <button type="button" class="plan-edit-btn" id="btn-plan-rename"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg><span data-i18n="bento.edit">Upraviť</span></button>
+            <button type="button" class="plan-edit-btn" id="btn-plan-share" aria-expanded="false" aria-controls="tr-share-picker" hidden><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg><span data-i18n="share.toFriend">Poslať priateľovi</span></button>
           </div>
+          <div class="day-share-friends tr-share-picker" id="tr-share-picker" hidden></div>
         </div>
         <div class="bento-grid tr-tiles">
           <button type="button" class="bt w2" id="btn-manage-plans" aria-pressed="false"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="bt-line bt-bottom" data-i18n="trening.managePlans">Upraviť plány</span></button>
@@ -1672,8 +1674,8 @@
     <button type="button" class="btn btn-sm" id="btn-csv-undo" data-i18n="csv.undo">Undo import</button>
   </div>
 
-  <script src="community-config.js?v=141"></script>
-  <script src="vendor/supabase-js.js?v=141"></script>
-  <script src="script.js?v=141"></script>
+  <script src="community-config.js?v=142"></script>
+  <script src="vendor/supabase-js.js?v=142"></script>
+  <script src="script.js?v=142"></script>
 </body>
 </html>

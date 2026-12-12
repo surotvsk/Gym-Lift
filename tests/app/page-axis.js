@@ -107,7 +107,7 @@ const METRICS = `(() => {
   const sheet = document.getElementById('screen-komunita').classList.contains('sheet-open') ? document.getElementById('community-body') : null;
   return { sw: r.scrollWidth, cw: r.clientWidth, vw: innerWidth, x: scrollX, pageLeft: visualViewport.pageLeft,
     sheetSw: sheet ? sheet.scrollWidth : 0, sheetCw: sheet ? sheet.clientWidth : 0,
-    segOut: !!(sb && sb.width && !document.getElementById('screen-ty').hidden && (sb.left < -.5 || sb.right > innerWidth + .5)),
+    segOut: !!(sb && sb.width && !document.getElementById('screen-ty').hidden && (sb.left < -.5 || sb.right > innerWidth + .5 || seg.scrollWidth > seg.clientWidth + 1)),   // aj samotný riadok filtrov sa nesmie posúvať do strán (zalamuje sa)
     wide: wide.slice(0, 6) };
 })()`;
 const FITS = m => m.sw <= m.cw && m.sheetSw <= m.sheetCw && !m.segOut;

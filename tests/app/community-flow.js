@@ -2,7 +2,7 @@
 /* Community / Správy: toky medzi kartami, oneskorené odpovede servera, zaseknuté odosielanie a "Otvoriť chat" po zdieľaní.
    Iba syntetický hosť a falošný klient (žiadne účty, žiadna sieť, žiadne screenshoty). Port GQ_TEST_PORT (8412), ladenie GQ_DEBUG_PORT (9412).
    Falošný klient modeluje skutočný: vkladania a open_chat NEDOSTANÚ žiadny abort signál; ak ho appka na nich zavolá, zapíše sa do
-   window.__abortCalls a test zlyhá. Časový limit odosielania sa skracuje cez window.__communityTimeoutMs (appka ho číta pri každom volaní). */
+   window.__abortCalls a test zlyhá. Časový limit odosielania sa skracuje priamo: communitySendTimeoutMs = ... (script-scoped `let` v appke). */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -34,7 +34,7 @@ const FIXTURE = `(() => {
   const me = '00000000-0000-4000-8000-000000000116';
   const now = new Date().toISOString();
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  window.__communityTimeoutMs = ${TIMEOUT_MS};
+  communitySendTimeoutMs = ${TIMEOUT_MS};
   window.__rpcLog = []; window.__inv = []; window.__abortCalls = []; window.__inserts = []; window.__commentFetch = [];
   window.__msgs = []; window.__comments = {}; window.__nextId = 500;
   window.__beh = { messages: [], post_comments: [], open_chat: [] };
@@ -51,7 +51,7 @@ const FIXTURE = `(() => {
   const insertBuilder = (table, row) => {
     let started = null;
     const run = () => started || (started = (async () => {
-      window.__inserts.push({ table, body: row.body, conv: row.conversation_id });
+      window.__inserts.push({ table, body: row.body, conv: row.conversation_id, attachment: row.attachment || null });
       if (navigator.onLine === false) return { data: null, error: { message: 'TypeError: Failed to fetch' } };
       const b = next(table);
       if (b.delay) await wait(b.delay);
@@ -618,7 +618,7 @@ const SNAP = `(() => {
 
     /* ---------- B7: príznaky odosielania sú nezávislé (komentár nezablokuje chat a naopak) ---------- */
     await scenario('B7 flags independent: comment in flight does not block chat', async () => {
-      await fresh('window.__communityTimeoutMs = 5000');
+      await fresh('communitySendTimeoutMs = 5000');
       await toFeed();
       await openComments('p1');
       await beh('post_comments', [{ delay: LATE_MS }]);
@@ -633,7 +633,7 @@ const SNAP = `(() => {
       await sleep(LATE_MS);
     });
     await scenario('B7 flags independent: chat in flight does not block comments', async () => {
-      await fresh('window.__communityTimeoutMs = 5000');
+      await fresh('communitySendTimeoutMs = 5000');
       await openChat('c1');
       await beh('messages', [{ delay: LATE_MS, id: 777 }]);
       await sendInChat('slow');
@@ -655,7 +655,7 @@ const SNAP = `(() => {
       const picker = document.createElement('div'); picker.id = 'tp';
       picker.innerHTML = '<button type="button" class="btn day-share-to">Vera</button><button type="button" class="btn day-share-to">Ondrej</button>';
       document.body.append(picker); window.__dayDone = false;
-      window.__dayPromise = dayShareToFriend(picker, 'w1', 'u1', 'Vera').then(() => { window.__dayDone = true; });
+      window.__dayPromise = dayShareToFriend(picker, () => shareFromWorkout(state.history.find((x) => x.id === 'w1')), 'u1', 'Vera').then(() => { window.__dayDone = true; });
       return true; })()`);
     const dayState = () => ev(`(() => { const pk = document.getElementById('tp');
       return { connected: !!pk && pk.isConnected, sent: !!document.querySelector('#tp .day-share-sent'), open: !!document.querySelector('#tp .day-share-open'),
@@ -748,6 +748,74 @@ const SNAP = `(() => {
       const end = await dayState();
       check('B8 late failure: the timeout error stays (single), buttons enabled, nothing sent', before.errCount === 1 && end.errCount === 1 && end.err === before.err && !end.sent && end.buttons.every(b => b === false), { before, end });
       check('B8 late failure: no notification', end.inv.length === 0, end.inv);
+    });
+
+    /* ---------- B9: zdieľanie plánu priamo z karty Tréning ---------- */
+    const planShare = () => ev(`(() => { const b = document.getElementById('btn-plan-share'), pk = document.getElementById('tr-share-picker');
+      const at = window.__inserts.map(i => i.attachment).filter(Boolean);
+      return { btnHidden: !b || b.hidden, expanded: b ? b.getAttribute('aria-expanded') : null, pkHidden: !pk || pk.hidden,
+        friends: Array.from(document.querySelectorAll('#tr-share-picker .day-share-to')).map(x => x.textContent),
+        buttons: Array.from(document.querySelectorAll('#tr-share-picker .day-share-to')).map(x => x.disabled),
+        sent: !!document.querySelector('#tr-share-picker .day-share-sent'), open: !!document.querySelector('#tr-share-picker .day-share-open'),
+        errCount: document.querySelectorAll('#tr-share-picker .day-share-error').length,
+        inv: window.__inv.slice(), aborts: window.__abortCalls.slice(), plan: selectedPlan,
+        at: at.map(a => ({ kind: a.kind, name: a.name, n: a.exercises.length })), expected: shareFromPlan(getPlan(selectedPlan)).name }; })()`);
+    const toWorkoutTab = async () => {
+      await ev(`(switchTab('trening'), renderTrening(), true)`);
+      check('B9 before the server version is known the share button stays hidden', await ev(`document.getElementById('btn-plan-share').hidden`));
+      await ev(`(communityDetectSocial(communityClient(), true), true)`);   // rovnaká cesta ako pri štarte: bez ďalšieho renderu
+      await wf(`!document.getElementById('btn-plan-share').hidden`, 'plan share button visible', 3000);
+    };
+    await scenario('B9 plan share from the Workout tab', async () => {
+      await fresh();
+      await toWorkoutTab();
+      let s = await planShare();
+      check('B9 the share button shows with the picker closed', !s.btnHidden && s.pkHidden && s.expanded === 'false', s);
+      await click('#btn-plan-share');
+      await wf(`document.querySelectorAll('#tr-share-picker .day-share-to').length === 2`, 'friends listed');
+      s = await planShare();
+      check('B9 the picker lists the friends and is expanded', !s.pkHidden && s.expanded === 'true' && s.friends.join() === 'Vera,Ondrej', s);
+      await click('#tr-share-picker .day-share-to');
+      await wf(`!!document.querySelector('#tr-share-picker .day-share-open')`, 'sent state');
+      s = await planShare();
+      check('B9 exactly one plan message went to the chat with the selected plan', s.at.length === 1 && s.at[0].kind === 'plan' && s.at[0].name === s.expected && s.at[0].n > 0, s);
+      check('B9 one notification, no abort, "Sent" shown', s.inv.length === 1 && s.aborts.length === 0 && s.sent && s.open, s);
+      await click('#tr-share-picker .day-share-open');
+      await wf(`communityView === 'chat' && communityChatId === 'c1' && !!document.getElementById('community-chat-text')`, 'chat via Open chat');
+      const c = await snap();
+      check('B9 Open chat lands in Messages mode with Messages highlighted and the plan card visible', c.mode === 'messages' && c.nav === 'spravy' && await ev(`document.querySelectorAll('#community-chat-msgs .cshare-card[data-kind="plan"]').length === 1`), c);
+    });
+    await scenario('B9 error and hidden states', async () => {
+      await fresh();
+      await toWorkoutTab();
+      await beh('messages', [{ error: { message: 'nope' } }]);
+      await click('#btn-plan-share');
+      await wf(`document.querySelectorAll('#tr-share-picker .day-share-to').length === 2`, 'friends listed');
+      await click('#tr-share-picker .day-share-to');
+      await wf(`document.querySelectorAll('#tr-share-picker .day-share-error').length === 1`, 'error shown');
+      let s = await planShare();
+      check('B9 insert error: buttons re-enabled, no notification, nothing marked as sent', s.buttons.every(b => b === false) && s.inv.length === 0 && !s.sent, s);
+      await ev(`(state.settings.communityOptIn = false, renderTrening(), true)`);
+      s = await planShare();
+      check('B9 Community off: the share button and picker are hidden', s.btnHidden && s.pkHidden, s);
+      await ev(`(state.settings.communityOptIn = true, renderTrening(), true)`);
+      s = await planShare();
+      check('B9 Community back on: the button is back with the picker closed', !s.btnHidden && s.pkHidden, s);
+    });
+    await scenario('B9 late success after switching plans writes nothing for the other plan', async () => {
+      await fresh();
+      await toWorkoutTab();
+      await beh('messages', [{ delay: LATE_MS, id: 777 }]);
+      await click('#btn-plan-share');
+      await wf(`document.querySelectorAll('#tr-share-picker .day-share-to').length === 2`, 'friends listed');
+      const t0 = Date.now();
+      await click('#tr-share-picker .day-share-to');
+      await sleep(300);
+      await ev(`(() => { const ids = activePlanIds(); selectedPlan = ids.find(id => id !== selectedPlan && getPlan(id).exercises.length) || selectedPlan; renderTrening(); return true; })()`);
+      await sleep(Math.max(0, t0 + AFTER_LATE - Date.now()));
+      const s = await planShare();
+      check('B9 switched plan: the picker is closed and empty, no stale "Sent" or error', s.pkHidden && !s.sent && !s.open && s.errCount === 0 && s.friends.length === 0, s);
+      check('B9 switched plan: the late message is still notified exactly once', s.inv.length === 1 && Number(s.inv[0]) === 777 && s.aborts.length === 0, s);
     });
 
     /* ---------- B5: kúr (smoke) – nové správy po zdieľaní vo všetkých jazykoch ---------- */

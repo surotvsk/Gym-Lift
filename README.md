@@ -571,6 +571,10 @@ post with that workout attached; it is reviewed by a moderator as usual) and **S
 takes you there).
 
 ### Workout
+When Community is on, the selected plan card also has **Send to a friend**: pick a friend and the plan
+arrives in your chat with them as a card (they can save it to their plans); **Open chat** takes you
+there. The button appears once the app has confirmed that Community sharing is available.
+
 The selected plan name with a **✏️ Edit plan** button, and a **two-column grid of plan cards** for
 switching between plans. Each card is just the plan's name — centred, equal in width, and given the
 full card so long custom names wrap cleanly instead of being squeezed — with the currently selected

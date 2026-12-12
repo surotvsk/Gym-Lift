@@ -26675,6 +26675,7 @@ function renderTrening() {
   const plan = getSession() ? currentPlan() : getPlan(selectedPlan);   // session ukazuje vždy svoj plán (aj keď sa upravuje iný)
   document.getElementById('plan-title').textContent = plan ? planDisplayName(plan) : t('pokrok.workoutFallback');
   renderTrainDetail(plan);
+  renderPlanShare(plan);
   const list = document.getElementById('exercise-list');
   list.innerHTML = '';
   /* Poznámka: značky sérií sa tu Zámerne NEmažú – žijú v state.activeSession,
@@ -26830,6 +26831,35 @@ function requestFinishWorkout() {
   finishWorkout();
 }
 
+/* Zdieľanie plánu priamo z karty Tréning: tlačidlo je len keď je Community zapnutá a plán má cviky.
+   Výber priateľa sa pri zmene plánu zavrie (a stará odpoveď sa už nezobrazí). */
+function renderPlanShare(plan) {
+  const btn = document.getElementById('btn-plan-share');
+  const picker = document.getElementById('tr-share-picker');
+  if (!btn || !picker) return;
+  const ok = !!plan && Array.isArray(plan.exercises) && plan.exercises.length > 0 && dayShareAvailable();
+  btn.hidden = !ok;
+  if (!ok || picker.dataset.plan !== String(plan.id)) {
+    picker.hidden = true; picker.innerHTML = ''; picker.dataset.plan = ''; picker._shareSession = null;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+}
+function refreshPlanShare() {
+  renderPlanShare(getSession() ? currentPlan() : getPlan(selectedPlan));
+}
+function togglePlanSharePicker() {
+  const plan = getPlan(selectedPlan);
+  const btn = document.getElementById('btn-plan-share');
+  const picker = document.getElementById('tr-share-picker');
+  if (!plan || !btn || !picker || btn.hidden) return;
+  const open = picker.hidden;
+  picker.hidden = !open;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (!open) return;
+  const planId = plan.id;
+  picker.dataset.plan = String(planId);
+  dayShareLoadFriends(picker, () => shareFromPlan(getPlan(planId)));
+}
 function renderTrainDetail(plan) {
   const box = document.getElementById('tr-detail-rows');
   if (!box) return;
@@ -27093,7 +27123,9 @@ function buildSetItem(ex, index, plannedFailure, side, readOnly) {
         }
         if (!moved && (blk?.dataset.slot === undefined || nextInGroup(currentPlan(), Number(blk.dataset.slot)) === null)) revealNextWorkoutExercise(blk);
       }
-      if (!hadSession && sessionSnapshotFor(ex)?.program) renderTrening();
+      /* Prvé ťuknutie rozbehne tréning: karty sa hneď prekreslia do rozbehnutého tvaru („Zmeniť cvik“, riadok sérií),
+         aby sa rozloženie nezmenilo až pri nejakom neskoršom prekreslení. */
+      if (!hadSession) renderTrening();
     });
   }
 
@@ -27120,7 +27152,9 @@ function buildSetItem(ex, index, plannedFailure, side, readOnly) {
       toggleSetMark('failure', ex, index, !setMark('failure', ex, index, side), side);
       setSessionNote(null, 0);
       syncFail();
-      if (!hadSession && sessionSnapshotFor(ex)?.program) renderTrening();
+      /* Prvé ťuknutie rozbehne tréning: karty sa hneď prekreslia do rozbehnutého tvaru („Zmeniť cvik“, riadok sérií),
+         aby sa rozloženie nezmenilo až pri nejakom neskoršom prekreslení. */
+      if (!hadSession) renderTrening();
     });
   }
 
@@ -32013,6 +32047,7 @@ async function communityDetectSocial(sb, force) {
     leaderboardSentSig = ''; profileAchSentSig = null;
   }
   renderWorkoutPhaseCommunityPending();
+  refreshPlanShare();   // tlačidlo „Poslať priateľovi“ na karte Tréning sa objaví, až keď server vie zdieľať
   return r && !r.error ? communitySocial : false;
 }
 async function communityLoadConsent(sb) {
@@ -32929,13 +32964,10 @@ function communityChatVisible() {
 /* Odosielanie (správa, komentár, zdieľanie): po limite sa len PRESTANE ČAKAŤ (žiadne AbortController/abortSignal –
    žiadosť dobehne a uložený riadok sa dá ešte zobraziť). Vráti { res, timedOut, late }: pri vypršaní res = { error: { message: 'timeout' } }
    a `late` je pôvodná žiadosť (nikdy nezamietne); inak timedOut = false a late = null.
-   Testovací háčik: window.__communityTimeoutMs (ms, čítané pri každom volaní; predvolene 20000). */
-function communityTimeoutMs() {
-  const v = Number(typeof window !== 'undefined' ? window.__communityTimeoutMs : 0);
-  return v > 0 ? v : 20000;
-}
+   Limit je `let`, aby ho testy vedeli skrátiť priamo (communitySendTimeoutMs = 700) – bez globálneho háčika vo `window`. */
+let communitySendTimeoutMs = 20000;
 function communityRequestWithTimeout(promise, ms) {
-  const limit = ms > 0 ? ms : communityTimeoutMs();
+  const limit = ms > 0 ? ms : communitySendTimeoutMs;
   const p = Promise.resolve(promise);
   let timer;
   return Promise.race([
@@ -38247,13 +38279,14 @@ function dayShareBlock(w) {
     const open = picker.hidden;
     picker.hidden = !open;
     toFriend.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) dayShareLoadFriends(picker, w.id);
+    if (open) dayShareLoadFriends(picker, () => shareFromWorkout(state.history.find((x) => x.id === w.id)), closeDay);
   });
   row.append(toCommunity, toFriend);
   box.append(row, picker);
   return box;
 }
-async function dayShareLoadFriends(picker, workoutId) {
+/* getAttachment() vráti zdieľanú položku (tréning z kalendára alebo plán z karty Tréning). */
+async function dayShareLoadFriends(picker, getAttachment, afterOpen) {
   picker.innerHTML = `<p class="card-note">${esc(t('community.loading'))}</p>`;
   const sb = communityClient();
   let r;
@@ -38268,15 +38301,19 @@ async function dayShareLoadFriends(picker, workoutId) {
     b.type = 'button'; b.className = 'btn btn-secondary btn-sm day-share-to';
     b.dataset.user = f.user_id;
     b.textContent = f.username || t('community.unknownUser');
-    b.addEventListener('click', () => dayShareToFriend(picker, workoutId, f.user_id, f.username || t('community.unknownUser')));
+    b.addEventListener('click', () => dayShareToFriend(picker, getAttachment, f.user_id, f.username || t('community.unknownUser'), afterOpen));
     list.appendChild(b);
   }
 }
-async function dayShareToFriend(picker, workoutId, friendId, name) {
-  const a = shareFromWorkout(state.history.find((x) => x.id === workoutId));
+async function dayShareToFriend(picker, getAttachment, friendId, name, afterOpen) {
+  const a = getAttachment();
   if (!a) return;
   const sb = communityClient();
+  const token = {};
+  picker._shareSession = token;
+  const live = () => picker.isConnected && picker._shareSession === token;   // výber sa medzitým nezavrel ani neprekreslil pre iný plán
   const showError = (error) => {
+    if (!live()) return;
     picker.querySelectorAll('button').forEach((b) => { b.disabled = false; });
     let err = picker.querySelector('.day-share-error');
     if (!err) { err = document.createElement('p'); err.className = 'card-note day-share-error'; picker.appendChild(err); }
@@ -38285,12 +38322,13 @@ async function dayShareToFriend(picker, workoutId, friendId, name) {
   if (!sb) { showError({ message: 'no_client' }); return; }
   picker.querySelectorAll('button').forEach((b) => { b.disabled = true; });
   const showSent = (cid) => {
+    if (!live()) return;
     picker.innerHTML = `<p class="day-share-sent">✓ ${esc(t('share.sentTo', { name }))}</p>`;
     const open = document.createElement('button');
     open.type = 'button'; open.className = 'btn btn-secondary btn-sm day-share-open';
     open.textContent = t('share.goToChat');
     /* Karta Správy (nie Community): Späť vedie na zoznam rozhovorov, nie na zvyšky editora */
-    open.addEventListener('click', () => { closeDay(); openMessagesTab(); communityOpenChat(cid); });
+    open.addEventListener('click', () => { if (afterOpen) afterOpen(); openMessagesTab(); communityOpenChat(cid); });
     picker.appendChild(open);
   };
   const { res, timedOut, late } = await communityRequestWithTimeout((async () => {
@@ -38307,7 +38345,7 @@ async function dayShareToFriend(picker, workoutId, friendId, name) {
     if (timedOut) late.then((r) => {
       if (!r || r.error || !r.data) return;
       pushNotifyMessage(sb, r.data.id);
-      if (picker.isConnected) showSent(r.data.conversation_id);
+      showSent(r.data.conversation_id);
     });
     return;
   }
@@ -46978,6 +47016,7 @@ function setupEvents() {
   setupEditRowDrag();
   setupChipDrag();
   on('btn-plan-rename', () => startEditPlan(selectedPlan));
+  on('btn-plan-share', togglePlanSharePicker);
   on('btn-plan-left', () => movePlan(editingPlan, -1));
   on('btn-plan-right', () => movePlan(editingPlan, 1));
   on('btn-plan-delete', requestDeletePlan);
