@@ -12,9 +12,9 @@
 -- captions or excerpts). A moderator is not notified about their own post / their own report.
 -- Opt-out: mod_notify_prefs (no row = ON). OFF = no push AND no badge/dot in the app (the app hides
 -- the indicator from mod_queue_counts().notify); the Moderation page itself is unchanged.
--- Needs 0021 + 0022 (capability 14); production most likely answers 12 until 0021 / 0022 are applied.
--- Release order: Edge Function `reminders` first, then the app (v143), then 0021 -> 0022 -> 0023.
--- Run once, as one transaction, never with `supabase db push`; separate owner approval for production.
+-- Needs 0021 + 0022 (capability 14); applied to production on 2026-12-14 (it answered 14 beforehand).
+-- Release order: Edge Function `reminders` first, then the app (v143), then 0023 (and 0021 -> 0022 first on a project below 14).
+-- Run once, as one transaction, never with `supabase db push`.
 -- Afterwards: NOTIFY pgrst, 'reload schema';
 -- Rollback: supabase/rollback/0023_down.sql (BEFORE rolling back the `reminders` function).
 --
