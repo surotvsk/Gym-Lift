@@ -12,6 +12,10 @@
 // from Firebase (project settings → service accounts → generate key). Without it FCM is off and
 // the function sends Web Push only. FCM_TOKEN_URL / FCM_SEND_URL are read ONLY when
 // SUPABASE_URL is a local stack (tests); production always talks to Google.
+//
+// deliverFcm() sends the chat notification; deliverFcmMessages() sends any other notification built
+// per device language (moderator alerts, migration 0023) through the same access token and the same
+// unregistered-token handling.
 // ============================================================================
 
 export type FcmConfig = {
@@ -23,6 +27,17 @@ export type FcmConfig = {
 };
 export type FcmTarget = { token: string; lang: string };
 export type FcmResult = { sent: number; gone: number; failed: number };
+/* One ready-made notification for deliverFcmMessages(); `ttl` ('3600s') and `icon` are optional. */
+export type FcmMessage = {
+  title: string;
+  body: string;
+  data: Record<string, string>;
+  collapse_key: string;
+  tag: string;
+  channel_id: string;
+  ttl?: string;
+  icon?: string;
+};
 
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const SCOPE = 'https://www.googleapis.com/auth/firebase.messaging';
@@ -125,6 +140,38 @@ export async function deliverFcm(targets: FcmTarget[], name: string, conv: strin
       },
     };
     try {
+      const res = await fetch(cfg.sendUrl, { method: 'POST', headers: { Authorization: 'Bearer ' + access, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message }) });
+      if (res.ok) out.sent++;
+      else if (await isUnregistered(res)) { out.gone++; try { await onGone(t.token); } catch (_e) { /* best effort */ } }
+      else out.failed++;
+    } catch (_e) { out.failed++; }
+  }));
+  return out;
+}
+
+/* Sends build(lang) to at most 10 tokens, one message each (the notification can differ per language).
+   Same rules as deliverFcm: onGone(token) is awaited for every unregistered token; never throws. */
+export async function deliverFcmMessages(targets: FcmTarget[], build: (lang: string) => FcmMessage, cfg: FcmConfig,
+  onGone: (token: string) => Promise<unknown>, nowSec?: number): Promise<FcmResult> {
+  const list = (Array.isArray(targets) ? targets : []).filter((t) => t && typeof t.token === 'string' && t.token).slice(0, MAX_TOKENS);
+  const out: FcmResult = { sent: 0, gone: 0, failed: 0 };
+  if (!list.length) return out;
+  let access: string;
+  try { access = await fcmAccessToken(cfg, nowSec); } catch (_e) { out.failed = list.length; return out; }
+  await Promise.all(list.map(async (t) => {
+    try {
+      const m = build(t.lang);
+      const message = {
+        token: t.token,
+        data: m.data,
+        android: {
+          priority: 'HIGH',
+          collapse_key: m.collapse_key,
+          ttl: m.ttl || '86400s',
+          notification: { title: m.title, body: m.body, tag: m.tag, channel_id: m.channel_id, icon: m.icon || 'ic_stat_gq' },
+        },
+      };
       const res = await fetch(cfg.sendUrl, { method: 'POST', headers: { Authorization: 'Bearer ' + access, 'Content-Type': 'application/json' },
         body: JSON.stringify({ message }) });
       if (res.ok) out.sent++;

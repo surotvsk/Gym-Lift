@@ -44,6 +44,9 @@ node tests/social/extras.js           # 0011: replies, reactions, shared plans/w
 GQ_COMMUNITY_CONFIG=<local community-config.js> node tests/social/ui-extras.js       # real Chrome: the same in the app (+ share after a workout)
 # 0012 reminders: functions served with REMINDER_SECRET (reminders with verify_jwt = false), Vault secrets gq_reminders_url / gq_reminders_secret
 GQ_REMINDER_SECRET=<secret> node tests/social/reminders.js   # settings, who is due, end to end cron → pg_net → function → push, rollback
+# 0023 moderator notifications: same served functions + Vault secrets as reminders.js (and the fake FCM endpoint the file starts on port 9873; GQ_SKIP_FCM=1 skips it)
+GQ_REMINDER_SECRET=<secret> node tests/social/mod-notify.js  # access, counts, switch, claiming, end to end → push, FCM, guards, rollback
+node tests/social/push-moderation.js  # Node only (no stack): moderation texts, FCM message fields, reminders routing; port 9875
 node tests/app/set-weights.js         # different weights per set in a workout (no accounts, no network)
 ```
 
@@ -75,6 +78,8 @@ The existing suites (`tests/auth`, `tests/sync`) run against the same local stac
 | `extras.js` | 0011: replies only within the same chat (cleared when the original is deleted); shared plan / workout format validated (kind, sizes, numbers, per-set weights); reactions: one per person, participants only, never moderators or strangers, closed chats refuse new ones, not in Realtime; posts with a shared item are atomic, reviewed, follow the post's visibility, cannot be added after review or to someone else's post; profile achievements keep only real ids that match the workout count, top 3, hide, block, leave cleanup; older app calls still work; rollback |
 | `ui-extras.js` | the app in Chrome: share a plan and a workout in chat, the friend sees the card in their language and saves it as a plan, reply with quote, ❤️ → 🔥 → removed, attach the current plan to a post, moderator sees it in the queue, feed card + save ("(2)" names), Share to Community after finishing a workout, top 3 achievements on own and friend's profile + hide, 6 languages, fallback when 0011 is rolled back, no errors |
 | `reminders.js` | 0012: settings validation (time zone, times, intervals, days), access (functions only), who is due (water interval, meal/workout 20-minute windows, weekday, never twice, needs a registered device), end to end: `reminders_dispatch()` → pg_net → `reminders` function (secret checked) → encrypted, signed notification, leave cleanup, rollback (cron job removed / restored) |
+| `mod-notify.js` | 0023: moderators only (anon, non-moderators and suspended moderators refused; `mod_notify_due` / `mod_dispatch` not executable by `anon` / `authenticated`; no direct table access); queue counts of pending posts and open reports (post, comment, chat message, user) and how approving / rejecting / resolving reduce them; the switch (default on, persisted, null refused); `mod_notify_due` claims each item once, leaves out own items, skips opted-out / suspended / no-device moderators (their items are still claimed), ignores items older than 2 hours; end to end `mod_dispatch()` → pg_net → `reminders` function → encrypted count-only notification per language (no names, captions or reasons), FCM, gone devices deleted; the 0023 guards; rollback and re-apply with content untouched. Switches the minutely cron job off while it runs |
+| `push-moderation.js` | Node only: `moderation.ts` texts in six languages, `deliverFcmMessages()` fields (channel, collapse key, data, ttl, gone tokens), `deliverFcm()` unchanged, `reminders/index.ts` routing with stubbed Deno / Supabase (wrong secret → 401 before any database call, `action: moderation` vs reminders, dead devices deleted, database error → 500 without content) |
 | `../app/set-weights.js` | per-set weights: carry-over to later sets, comma input, empty value refused, reload, history `setWeights` / `plannedWeight` / top completed set as `weight`, records and comparison, history/calendar text, editing history, 6 languages, 390 px |
 
 ## Results — v47 release candidate (2026-10-10, local stack, Fedora 44, Docker 29.7)
@@ -146,6 +151,10 @@ support before sending; this is covered by `tests/android/native-phase7.js`.
 
 2026-11-14 screenshot-free rollback correction: `native-phase7` 29/29 and `ui-push` 61/61.
 The prior `chat_viewing` rollback-console failure is resolved without filtering console errors.
+
+## Capability 15 (0023) and the older suites
+
+`version-probe.js`, `phase-badges.js` and `leaderboard.js` pin capability 13 or 14, so each rolls 0023 back first (`L.rollbackFrom(23)`, or 22 for `phase-badges.js`) and re-applies it in `finally`; the stack ends at the capability it started with. Run database suites one at a time. `L.rollbackFrom(n)` / `L.reapply()` know 0023 (`lib.js` STACK).
 
 ## Schema-version probe hardening (0021, local candidate)
 

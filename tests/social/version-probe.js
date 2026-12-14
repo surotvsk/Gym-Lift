@@ -1,12 +1,13 @@
 'use strict';
 /* GymQuest — 0021/0022: the prepared plan must not carry the right to read the version between roles (kept by 0022,
-   which raises the capability to 14). Local stack only, own temporary account; 0022-only rollback to 13, then 0021 to 12, with reapply. */
+   which raises the capability to 14). Local stack only, own temporary account; 0022-only rollback to 13, then 0021 to 12, with reapply.
+   This suite pins capability 14, so it first rolls 0023 (moderator notifications, capability 15) back and re-applies it in finally. */
 const path = require('path');
 const L = require('./lib');
 const { check, section, sql, sqlVal, lit, results } = L;
 const up = path.resolve(__dirname, '..', '..', 'supabase', 'migrations', '0021_version_probe.sql');
 const up22 = path.resolve(__dirname, '..', '..', 'supabase', 'migrations', '0022_phase_badges.sql');
-let user, undone;
+let user, undone, up23 = [];
 
 async function probe(label, expected) {
   const signed = await user.c.rpc('community_social_version');
@@ -32,6 +33,7 @@ async function probe(label, expected) {
 
 (async () => {
   try {
+    up23 = L.rollbackFrom(23);   // 0023 → capability 15: undo it first (no-op on a stack without it)
     section('0022 installed (capability 14, 0021 probe semantics retained)');
     if (sqlVal('select public.community_social_version()') !== '14') throw new Error('apply local migrations 0021 and 0022 first (tests/social/phase-badges.js needs capability 13, so run it before applying 0022)');
     user = await L.newUser('version-probe');
@@ -58,8 +60,12 @@ async function probe(label, expected) {
     L.reapply(undone); undone = null;
     await probe('reapplied', 14);
   } finally {
-    if (undone) L.reapply(undone);
-    if (user) sql(`delete from auth.users where id = ${lit(user.id)};`);
+    try {
+      if (undone) L.reapply(undone);
+    } finally {
+      L.reapply(up23);   // 0023 last (capability 15 again)
+      if (user) sql(`delete from auth.users where id = ${lit(user.id)};`);
+    }
   }
   console.log('\n==== checks: ' + results.pass + ' passed, ' + results.fail + ' failed ====');
   process.exitCode = results.fail ? 1 : 0;

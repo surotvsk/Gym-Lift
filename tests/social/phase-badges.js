@@ -1,8 +1,10 @@
 'use strict';
-/* 0022 phase badges: LOCAL DISPOSABLE stack only, initially through 0021 (version 13).
+/* 0022 phase badges: LOCAL DISPOSABLE stack only, through 0021 (version 13) or newer.
    No production URL is accepted by lib.js. Run serially: this temporarily changes the schema.
    Usage: node tests/social/phase-badges.js
-   Removes its accounts and restores version 13, including on assertion failure. */
+   It first rolls back 0023 and 0022 (rollbackFrom(22); nothing happens on a stack that is already at 13),
+   runs its own 0022 up/down, and in finally re-applies what it rolled back (0022, then 0023), including on
+   assertion failure. Removes its accounts. */
 const path = require('path');
 const L = require('./lib');
 const { check, section, sql, sqlVal, lit, errText, results } = L;
@@ -73,10 +75,11 @@ async function probe(version) {
 }
 
 (async () => {
-  if (sqlVal('select public.community_social_version()') !== '13') {
-    throw new Error('requires disposable local stack through 0021 / capability 13; do not auto-downgrade');
-  }
+  const undone = L.rollbackFrom(22);
   try {
+    if (sqlVal('select public.community_social_version()') !== '13') {
+      throw new Error('requires disposable local stack through 0021 / capability 13 (0022 and newer are rolled back by this suite)');
+    }
     for (const name of ['max', 'mid', 'min', 'low']) {
       const u = await L.newUser('phase-badges-' + name);
       users.push(u);
@@ -191,9 +194,13 @@ async function probe(version) {
   } finally {
     // Delete only these fixtures BEFORE restoring 5725, avoiding a clamp on discarded fixture rows.
     try {
-      for (const u of users) sql(`delete from auth.users where id = ${lit(u.id)};`);
+      try {
+        for (const u of users) sql(`delete from auth.users where id = ${lit(u.id)};`);
+      } finally {
+        if (upgraded) { L.sqlFile(down); sql("notify pgrst, 'reload schema';"); }
+      }
     } finally {
-      if (upgraded) { L.sqlFile(down); sql("notify pgrst, 'reload schema';"); }
+      L.reapply(undone);   // 0022, then 0023 (capability 15 again)
     }
   }
   console.log('\n==== checks: ' + results.pass + ' passed, ' + results.fail + ' failed ====');

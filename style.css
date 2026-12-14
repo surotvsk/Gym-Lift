@@ -250,6 +250,15 @@ body {
   font-size: var(--fs-sm);
   margin-top: var(--sp-2);
 }
+/* Standard „Prihlásiť sa cez Google“ vzhľad: biele tlačidlo, farebné G, tmavý text; v tmavej téme ostáva biele. */
+.btn-google {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: #fff; color: #1f1f1f; border: 1px solid #747775; font-weight: 600;
+}
+.btn-google:hover:not(:disabled) { background: #f6f8fc; }
+.btn-google:disabled { opacity: .6; }
+.btn-google .google-g { flex: 0 0 auto; }
+.auth-divider { height: 1px; background: var(--border); margin: var(--sp-4, 16px) 0; }
 
 /* ===== Streak card: value + supporting line on narrow phones =====
    #streak-value is a flex item inside .card-head and was white-space: nowrap, so its
@@ -4227,7 +4236,7 @@ html[data-theme="dark"] .tr-detail #tr-start { background: #D6F35A; color: #1212
 .bt-session .mini > button:disabled { opacity: .5; cursor: default; }
 .bt-session .duration-note { font-size: 12px; opacity: .7; }
 .tr-session[hidden] { display: none; }
-.failure-hint { margin: 0 4px 8px; font-size: 12px; color: var(--b-hd-small); background: none; border: 0; padding: 0; }
+.failure-hint { margin: 0 4px 8px; font-size: 13px; color: var(--b-hd-small); background: none; border: 0; padding: 0; }
 /* cviky = dlaždice w4: aktuálny levanduľový, hotový limetkový */
 .exercise-list { display: flex; flex-direction: column; gap: 8px; }
 .exercise { position: relative; display: flex; flex-direction: column; border-radius: 22px; padding: 14px; background: var(--b-tile); color: var(--b-fg); border: 0; box-shadow: var(--b-tile-shadow); margin: 0; min-height: 176px; }
@@ -5587,3 +5596,56 @@ html[dir="rtl"] .hr-note { direction: rtl; }
 #workout-tour-invite { margin-block-end: 10px; }
 #workout-tour-invite p { margin: 0; }
 #workout-tour-invite .tour-invite-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.flame-tip {
+  position: absolute;
+  z-index: 60;
+  max-width: 240px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.35;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  pointer-events: none;
+}
+
+.flame-tip::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border: inherit;
+  border-right: 0;
+  border-bottom: 0;
+  transform: rotate(45deg);
+  inset-inline-start: 14px;
+  top: -6px;
+}
+
+.flame-tip:not(.below)::before {
+  /* tip above the button: arrow at the bottom */
+  top: auto;
+  bottom: -6px;
+  transform: rotate(225deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flame-tip {
+    animation: flame-tip-in .18s ease-out;
+  }
+
+  @keyframes flame-tip-in {
+    from {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

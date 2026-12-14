@@ -8,7 +8,9 @@
    leaves it off with the existing "denied" note and no server call; a server without 0016
    (missing function) hides the switch; signing out / switching off unregisters the token on the
    server and in FCM and cancels reminders; a new FCM token (refresh) is re-registered; language
-   change re-registers; tapping an alert opens that chat; the web path still uses Web Push. */
+   change re-registers; tapping an alert opens that chat; the web path still uses Web Push.
+   Moderator alerts (v143): the native channel `moderation` is created; a tap on {type:'moderation'} opens Moderation for a
+   moderator only; a received moderation alert refreshes the badge. */
 const { counter, startServerOnce, openApp, closeAll, nativeCalls, clearNativeCalls, fireNative } = require('./lib-native');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const t = counter();
@@ -23,6 +25,7 @@ const FAKE_SB = `(() => {
   window.__fakeSb = { rpc: async (fn, args) => {
     window.__rpc.push({ fn, args });
     if (window.__rpcMissing && /^push_fcm_/.test(fn)) return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.' + fn } };
+    if (fn === 'mod_queue_counts') return { data: { posts: 2, reports: 1, notify: true }, error: null };
     return { data: null, error: null };
   } };
   communityClient = () => window.__fakeSb;
@@ -43,6 +46,9 @@ const rpcs = (p, fn) => p.eval(`window.__rpc.filter((r) => r.fn === ${JSON.strin
     await p.eval(FAKE_SB);
 
     check('messages channel created', (await nativeCalls(p, 'PushNotifications', 'createChannel')).some((c) => c.args[0].id === 'messages'));
+    const modCh = (await nativeCalls(p, 'PushNotifications', 'createChannel')).filter((c) => c.args[0].id === 'moderation');
+    check('moderation channel created once (importance 4, name = mod.channel)', modCh.length === 1 && modCh[0].args[0].importance === 4
+      && modCh[0].args[0].name === 'Moderation' && modCh[0].args[0].name === await p.eval(`t('mod.channel')`), modCh);
     check('native: push available without a VAPID key', await p.eval(`pushAvailable() === true`));
     check('state off before enabling', await p.eval(`pushState() === 'off'`));
 
@@ -92,6 +98,32 @@ const rpcs = (p, fn) => p.eval(`window.__rpc.filter((r) => r.fn === ${JSON.strin
     await fireNative(p, 'PushNotifications', 'pushNotificationActionPerformed', { actionId: 'tap', notification: { data: { type: 'other' } } });
     check('other data ignored', (await p.eval(`window.__opened.length`)) === 1);
 
+    /* moderátorské upozornenie: ťuknutie otvorí Moderovanie (len moderátor), prijatie pri otvorenej appke obnoví odznak, chat ostáva */
+    await p.eval(`(window.__ccOrig = communityConfigured, window.__optOrig = state.settings.communityOptIn, communityConfigured = () => true, state.settings.communityOptIn = true, communitySocial = true, communityVersion = 15, communityMode = 'community', communityView = 'feed', true)`);
+    await p.eval(`(communityProfile = { id: ${JSON.stringify(ME)}, role: 'user', suspended: false }, switchTab('dnes'), true)`);
+    await fireNative(p, 'PushNotifications', 'pushNotificationActionPerformed', { actionId: 'tap', notification: { data: { type: 'moderation' } } });
+    check('moderation tap by a non-moderator is ignored (no view change, no tab switch)', await p.eval(`communityView === 'feed' && activeTab === 'dnes'`));
+    await p.eval(`(communityProfile = { id: ${JSON.stringify(ME)}, role: 'moderator', suspended: true }, true)`);
+    await fireNative(p, 'PushNotifications', 'pushNotificationActionPerformed', { actionId: 'tap', notification: { data: { type: 'moderation' } } });
+    check('moderation tap by a suspended moderator is ignored', await p.eval(`communityView === 'feed' && activeTab === 'dnes'`));
+    await p.eval(`(communityProfile = { id: ${JSON.stringify(ME)}, role: 'moderator', suspended: false }, communityBack = [{ view: 'feed' }], true)`);
+    await fireNative(p, 'PushNotifications', 'pushNotificationActionPerformed', { actionId: 'tap', notification: { data: { type: 'moderation' } } });
+    check('moderation tap by a moderator opens Moderation in Community mode with an empty back stack', await p.eval(`communityView === 'moderate' && communityMode === 'community' && communityBack.length === 0 && activeTab === 'komunita'`));
+    check('moderation tap does not open any chat and the chat tap is unchanged', JSON.stringify(await p.eval(`window.__opened`)) === JSON.stringify([CONV]));
+    await p.eval(`(communityView = 'feed', true)`);
+    await fireNative(p, 'PushNotifications', 'pushNotificationActionPerformed', { actionId: 'tap', notification: { data: { type: 'chat', conv: CONV } } });
+    check('chat tap still opens the chat, not Moderation', (await p.eval(`window.__opened.length`)) === 2 && await p.eval(`communityView === 'feed'`));
+    await p.eval(`(window.__rpc = [], true)`);
+    await fireNative(p, 'PushNotifications', 'pushNotificationReceived', { id: 'n1', data: { type: 'chat', conv: CONV } });
+    await wait(150);
+    check('a received chat alert does not query the moderation counter', (await rpcs(p, 'mod_queue_counts')).length === 0);
+    await fireNative(p, 'PushNotifications', 'pushNotificationReceived', { id: 'n2', data: { type: 'moderation' } });
+    await wait(300);
+    check('a received moderation alert (app open) refreshes the counter once via mod_queue_counts', (await rpcs(p, 'mod_queue_counts')).length === 1);
+    check('…and the badge shows posts + reports = 3', await p.eval(`communityBadges.mod === 3 && document.getElementById('tab-community-badge').textContent === '3' && !document.getElementById('tab-community-badge').hidden`));
+    await p.eval(`(communityConfigured = window.__ccOrig, state.settings.communityOptIn = window.__optOrig, communityVersion = 6, communitySocial = null, communityProfile = { id: ${JSON.stringify(ME)} }, switchTab('dnes'), true)`);
+    await p.eval(`(communityBadges.mod = 0, communityShowBadges(), true)`);
+
     /* odhlásenie / vypnutie */
     await p.eval(`(window.__rpc = [], true)`);
     await clearNativeCalls(p);
@@ -117,7 +149,7 @@ const rpcs = (p, fn) => p.eval(`window.__rpc.filter((r) => r.fn === ${JSON.strin
     await wait(200);
     await fireNative(p, 'PushNotifications', 'registration', { value: TOK });
     await p.eval(`window.__en`);
-    check('server without 0016: switch hidden, state off', await p.eval(`pushAvailable() === false && pushCardHtml() === '' && pushState() === 'off'`));
+    check('server without 0016: switch hidden, state off', await p.eval(`pushAvailable() === false && !pushCardHtml().includes('community-push') && pushCardHtml().includes(t('rem.unavailable')) && pushState() === 'off'`));
     check('server without 0016: FCM unregistered again', (await nativeCalls(p, 'PushNotifications', 'unregister')).length >= 1);
 
     check('no console errors', errors.length === 0, errors.slice(0, 5));

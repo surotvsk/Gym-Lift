@@ -83,11 +83,11 @@ the app shows an "update available" notice and never reloads during an active wo
   production. The test harness installs `window.__GQ_TEST__` to turn the hooks into deterministic
   barriers and failure injections.
 - **Single tab:** Web Locks allow only one active tab per device. Other tabs show "Use here".
-- **Supabase backend** (`supabase/`): migrations `0001`–`0017` (there is no `0007`; `0016` = phone tokens for the Android app's message alerts, it does not change the version) and rollbacks in
+- **Supabase backend** (`supabase/`): migrations `0001`–`0023` (there is no `0007`; `0016` = phone tokens for the Android app's message alerts, it does not change the version) and rollbacks in
   `supabase/rollback/`; never put rollbacks in `migrations/`. Production has no CLI migration history
   and "auto-expose new tables" is off. Apply each new migration once, as one transaction, never with
   `supabase db push`. Grants are explicit (see `0002` and `0006`). The app detects which schema
-  release is live (e.g. `community_social_version()`: 2 = 0008, 3 = 0009 leaderboard, 4 = 0010 push, 5 = 0011 replies/reactions/sharing/achievements, 6 = 0012 reminders, 7 = 0014 train together, 8 = 0015 chat Seen, 9 = 0017 leaderboard v2: new XP rules, `p_rules`) and falls back, so the release order is app
+  release is live (e.g. `community_social_version()`: 2 = 0008, 3 = 0009 leaderboard, 4 = 0010 push, 5 = 0011 replies/reactions/sharing/achievements, 6 = 0012 reminders, 7 = 0014 train together, 8 = 0015 chat Seen, 9 = 0017 leaderboard v2: new XP rules, `p_rules`, 10 = 0018, 11 = 0019, 12 = 0020 Google age ticket, 13 = 0021, 14 = 0022 phase badges, 15 = 0023 moderator notifications: the moderator client uses it only at 15 or more, after 0021 → 0022 → 0023) and falls back, so the release order is app
   first, then migration, then the `delete-account` Edge Function. `supabase/README.md` holds the
   authoritative release and rollback steps.
 - **`community-config.js`** holds only the public project URL, the publishable (anon) key and the
@@ -95,7 +95,7 @@ the app shows an "update available" notice and never reloads during an active wo
   or passwords in the repo or in test output.
 - **Edge Functions** (`supabase/functions/`): `delete-account`, `push` (chat notifications, Web Push
   with VAPID; `webpush.ts` is dependency-free WebCrypto and is imported directly by Node tests) and
-  `reminders` (called only by the `pg_cron` job through `pg_net`, JWT verification off, shared secret).
+  `reminders` (called only by the `pg_cron` jobs through `pg_net`, JWT verification off, shared secret; body `{"action":"moderation"}` = moderator push from 0023, any other body = reminders).
   Tests that roll back a migration use `L.rollbackFrom(n)` / `L.reapply()` (newest first, then in order).
 - **Android app** (`android/`, `capacitor.config.json`, `tools/android/`, `docs/android/`, `tests/android/`): Capacitor wraps a
   copy of the web files (`www/`, built by `tools/android/build-www.sh`, gitignored). `script.js` has native branches behind

@@ -29,6 +29,34 @@ use Supabase's identity-linking rules; for a different email, sign in with the e
 and use Connect Google. The app never merges workout records. Optional web OAuth is not
 implemented; web users retain the existing email/password flow.
 
+## Owner checklist (status 2026-12-14)
+
+Native (Android) Google sign-in needs **no new migration and no new app code**. What is ours (migration 0020, `googleWebClientId` in `community-config.js`) is already in place; the rest is dashboard settings only the owner can see or change. Nothing here was changed from code. 0021 / 0022 / 0023 are not needed for Google.
+
+| Requirement | Where | Status 2026-12-14 |
+|---|---|---|
+| Migration 0020 (`age_tickets`, `age_ticket_create`, `age_ticket_supported`, Google branch of `handle_new_user`) | SQL | Live in production (the signed-out `age_ticket_supported()` probe answers true). |
+| Google provider enabled | Supabase → Authentication → Providers → Google | Enabled (the public `/auth/v1/settings` answers `external.google: true`). |
+| Provider Client ID = `googleWebClientId` | Supabase dashboard | Matches (the authorize redirect carries the same client id). |
+| Provider **Client Secret** = the Web client's secret in Google Cloud | Supabase dashboard + Google Cloud (owner only) | Not verifiable without a real sign-in. **Owner to confirm.** |
+| **Skip nonce checks** OFF (the app sends a nonce; Google receives its SHA-256) | Supabase → Providers → Google | Not verifiable. **Owner to confirm it is OFF.** |
+| **Allow manual linking** ON (Settings → Connect Google uses `linkIdentity`) | Supabase → Authentication → Sign In / Providers | Not verifiable. **Owner to confirm it is ON.** |
+| Web client has redirect URI `https://mbjbtprkwvoqgqphgudq.supabase.co/auth/v1/callback` | Google Cloud | Looks right (Google's page for that client and redirect loads without `redirect_uri_mismatch`). |
+| Android OAuth clients for package `surotvsk.gymapp` with the SHA-1 of the Play app-signing, upload and debug keys | Google Cloud (owner only) | Not visible from the repo. **Owner to confirm;** without them Credential Manager returns no credential. |
+| Consent screen published, or the tester's Google account in "Test users"; scopes only `openid`, `email`, `profile` | Google Cloud | Unknown. In "Testing" only listed test users can sign in. **Owner to confirm.** |
+
+Then one real-device pass with a designated Google test account (see *Verification and limits*): existing account, new account with and without the 16+ tick, Connect Google, cancel, offline. Never delete `gqsync-c`, `gqsocial-a` or `gqsocial-b`.
+
+### Web Google sign-in: deferred (not in v143)
+
+The web app has no Google button: it shows the Google button only inside the Android app, and the web client keeps `detectSessionInUrl: false`, so a redirect return would be ignored. Server side it is feasible (same provider, same Web client, same Supabase callback), but it is a separate release, not part of v143, because it needs code that does not exist yet and owner decisions:
+
+- the client would need PKCE with an explicit `?code=` exchange on load and must bind the returned session to the per-account workspace (with the sync queue quiesced) before the first render, the highest-risk part;
+- the 16+ rule for NEW users: with a redirect the e-mail is unknown beforehand, so either the typed e-mail plus the 16+ tick are required first (`age_ticket_create`, `login_hint`), or web is limited to existing users while new users register by e-mail;
+- owner steps: the web app URL (`https://surotvsk.github.io/Gymquest/`) in Supabase Authentication → URL Configuration → Redirect URLs, and the consent-screen status above.
+
+Until the owner decides, web users keep the e-mail / password flow; nothing needs to be configured for this.
+
 ## Owner setup (outside this code change)
 
 1. In Google Cloud project `gymquest-5bf0a`, configure an External consent screen for Gym-Lift,

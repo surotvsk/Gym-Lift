@@ -6,7 +6,7 @@
    so no update would ever be offered.
    Bump it and the new worker installs, re-fetches everything and deletes the old cache. */
 
-const CACHE_VERSION = 'v142';
+const CACHE_VERSION = 'v143';
 const CACHE_PREFIX = 'gymquest-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -23,10 +23,10 @@ const mediaKey = (url) => url.origin + url.pathname;
    Cache kľúč je celá URL, takže "style.css" a "style.css?v=27" sú dve rôzne položky. */
 const PRECACHE = [
   'index.html',
-  'style.css?v=142',
-  'script.js?v=142',
-  'community-config.js?v=142',
-  'vendor/supabase-js.js?v=142',
+  'style.css?v=143',
+  'script.js?v=143',
+  'community-config.js?v=143',
+  'vendor/supabase-js.js?v=143',
   'body-anatomy.webp',
   'body-anatomy-rear.jpg',
   'manifest.json',
@@ -124,6 +124,13 @@ self.addEventListener('push', (event) => {
       const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       infos = wins.map((c) => ({ url: c.url, focused: !!c.focused, visibilityState: c.visibilityState }));
     } catch (e) { infos = []; }
+    // Moderátorské upozornenie: otvorená appka si hneď obnoví počítadlo (bez čakania na 60 s časovač).
+    if (d.type === 'moderation') {
+      try {
+        const wins2 = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        wins2.forEach((c) => { try { c.postMessage({ type: 'MOD_REFRESH' }); } catch (e) { /* okno medzitým zaniklo */ } });
+      } catch (e) { /* bez okien niet komu oznámiť */ }
+    }
     if (!shouldShowPush(infos, d, self.navigator && self.navigator.userAgent)) return;
     await self.registration.showNotification(String(d.title || 'Gym-Lift'), {
       body: String(d.body || ''),
@@ -131,7 +138,7 @@ self.addEventListener('push', (event) => {
       renotify: !!d.tag,
       icon,
       badge: icon,
-      data: { conv: d.conv ? String(d.conv) : null },
+      data: { conv: d.conv ? String(d.conv) : null, type: d.type ? String(d.type) : null },
     });
   })());
 });
@@ -139,14 +146,16 @@ self.addEventListener('push', (event) => {
 /* Ťuknutie na upozornenie: otvorená appka sa vytiahne dopredu a otvorí chat, inak sa spustí s ?chat=. */
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const conv = event.notification.data && event.notification.data.conv;
-  const url = new URL(conv ? './?chat=' + encodeURIComponent(conv) : './', self.registration.scope).href;
+  const nd = event.notification.data || {};
+  const conv = nd.conv;
+  const moderation = nd.type === 'moderation';
+  const url = new URL(moderation ? './?moderate=1' : conv ? './?chat=' + encodeURIComponent(conv) : './', self.registration.scope).href;
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const c of wins) {
       if (new URL(c.url).origin !== self.location.origin) continue;
       try { await c.focus(); } catch (e) { /* niektoré prehliadače focus odmietnu – správa aj tak príde */ }
-      c.postMessage({ type: 'OPEN_CHAT', conv });
+      c.postMessage(moderation ? { type: 'OPEN_MODERATE' } : { type: 'OPEN_CHAT', conv });
       return;
     }
     await self.clients.openWindow(url);

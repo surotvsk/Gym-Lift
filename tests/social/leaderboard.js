@@ -262,6 +262,8 @@ scenario('capability 13 fallback: 0022_down keeps the old catalog and the 5725 c
   await submit(low, 0, 0, 5, both);
   let r = await low.c.rpc('profile_achievements_set', { p_ids: both, p_workouts: 5 });
   check('capability 14: 5775 for all 29 ids, 75 for first + both phase badges, profile keeps all three', !r.error && row(hi).achievement === 5775 && row(low).achievement === 75 && profileIds(low) === both.slice().sort().join(), J(row(hi)) + J(row(low)) + profileIds(low));
+  const up23 = L.rollbackFrom(23);   // 0023 (capability 15) is undone first; re-applied last
+  try {
   const undone = L.rollbackFrom(22);
   try {
     check('only 0022 rolled back; capability returns to 13 (from ' + undone.versionBefore + ')', undone.length === 1 && undone[0].n === 22 && undone.versionBefore === '14' && sqlVal('select public.community_social_version()') === '13');
@@ -284,6 +286,9 @@ scenario('capability 13 fallback: 0022_down keeps the old catalog and the 5725 c
   r = await low.c.rpc('profile_achievements_set', { p_ids: both, p_workouts: 5 });
   check('updated clients resubmit: 5775 and 75 return, both profile ids published again', !r.error && row(hi).achievement === 5775 && row(low).achievement === 75 && profileIds(low) === both.slice().sort().join(), J(row(hi)) + J(row(low)) + profileIds(low));
   check('5776 is refused again at capability 14', refuses(5776) && row(hi).achievement === 5775, J(row(hi)));
+  } finally {
+    L.reapply(up23);
+  }
 });
 
 scenario('rollback 0017_down and re-apply', async () => {

@@ -596,7 +596,8 @@ without touching your history.
 
 **Compact set rows.** Every set is one row: number · **Weight kg** · **Reps ×** · 🔥 (failure) · ✓. You
 type the weight and reps right in the row (a decimal comma works). If you empty the weight field, it
-goes back to the previous value; **0** means bodyweight.
+goes back to the previous value; **0** means bodyweight. The line explaining the 🔥 button sits above the exercise
+list, and a one-time hint appears on the first 🔥 (tap it only for a set that went to failure).
 
 **Add set / Remove last set.** Under the sets of every exercise, **+ Add set** adds one more set and
 **Remove last set** takes the last one away (it asks first when that set already has data). Your plan
@@ -1293,7 +1294,15 @@ signed-out, offline and unavailable states are explained in the sheet rather tha
 that confirmation (it accepts a Google sign-up only after the tick, for exactly that e-mail, once, within 10
 minutes, and stores only a hash of the e-mail for that). Existing users sign in with Google without ticking.
 Without the tick a new Google user sees "To create an account with Google, first tick I am 16 or older."
+Since v143 the **Google** button is the first option in the sign-in card on Android (white button with the Google
+logo, above the e-mail fields).
 Before the server has the migration the old flow stays (register by e-mail, then Connect Google in Settings).
+
+**Moderator notifications (v143, needs migration 0023 on the server).** Moderators get an in-app badge/dot and a push
+alert for everything waiting for moderation: pending posts and open reports. The push carries only the count, never
+the content. It is **on by default**; a switch on the Moderation page turns off both the push and the badge/dot (the
+Moderation page itself stays available). The count updates within about a minute, your own posts and reports are not
+counted, and the device also needs notifications turned on.
 
 **Reminders v2 (v107, needs migration 0019 on the server).** Water can be sent either at an interval or
 at **set times** you choose (up to 12). **Meals** take up to **six** times (older apps keep showing and

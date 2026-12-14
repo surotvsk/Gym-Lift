@@ -3079,6 +3079,16 @@ const I18N = {
     'community.shareHint': 'Otvor súkromnú fotku progresu a zvoľ „Zdieľať do Community“. Vždy iba jedna fotka – celá galéria sa nikdy nezverejní automaticky.',
     'community.submitted': 'Odoslané na kontrolu.', 'community.saved': 'Uložené.', 'community.deleted': 'Vymazané.',
     'community.errUnavailable': 'Community je teraz nedostupná.', 'community.errNetwork': 'Chyba siete. Skús to znova.',
+    'mod.notifyLabel': 'Upozorni ma na nové položky na moderovanie',
+    'mod.notifyNote': 'Push upozornenie iba s počtom, bez obsahu. Platí pre všetky tvoje zariadenia; toto zariadenie musí mať zapnuté aj upozornenia.',
+    'mod.notifyOn': 'Zapnuté: dostaneš upozornenia aj odznak.',
+    'mod.notifyOff': 'Vypnuté: žiadne upozornenia ani odznak. Stránka Moderovanie stále ukazuje všetko.',
+    'mod.waiting': 'Príspevky {posts} · Nahlásenia {reports}',
+    'mod.deviceOff': 'Upozornenia sú na tomto zariadení vypnuté.',
+    'mod.deviceOffBtn': 'Zapnúť',
+    'mod.channel': 'Moderovanie',
+    'mod.badgeLabel': '{n} na moderovanie',
+    'trening.flameTip': '🔥 Ťukni, iba ak séria skončila zlyhaním.',
     'community.errSignIn': 'Prihlásenie zlyhalo. Skontroluj e-mail a heslo.', 'community.errSignUp': 'Registrácia zlyhala. E-mail sa už môže používať alebo je heslo slabé.',
     'community.errUsername': 'Toto používateľské meno je už obsadené.', 'community.errUpload': 'Nahrávanie zlyhalo. Nič sa nezverejnilo; tvoja fotka je v bezpečí.',
     'community.errImage': 'Tento obrázok sa nepodarilo prečítať.', 'community.errTooLarge': 'Obrázok je príliš veľký na zdieľanie.',
@@ -4477,6 +4487,16 @@ const I18N = {
     'community.shareHint': 'Open a private progress photo and choose “Share to Community”. One photo at a time — your whole gallery is never published automatically.',
     'community.submitted': 'Submitted for review.', 'community.saved': 'Saved.', 'community.deleted': 'Deleted.',
     'community.errUnavailable': 'Community is unavailable right now.', 'community.errNetwork': 'Network error. Please try again.',
+    'mod.notifyLabel': 'Notify me about new items to moderate',
+    'mod.notifyNote': 'Push alert with a count only, no content. Applies to all your devices; this device also needs notifications turned on.',
+    'mod.notifyOn': 'On: you get alerts and a badge.',
+    'mod.notifyOff': 'Off: no alerts and no badge. The Moderation page still shows everything.',
+    'mod.waiting': 'Posts {posts} · Reports {reports}',
+    'mod.deviceOff': 'Notifications are off on this device.',
+    'mod.deviceOffBtn': 'Turn on',
+    'mod.channel': 'Moderation',
+    'mod.badgeLabel': '{n} to moderate',
+    'trening.flameTip': '🔥 Tap only if this set went to failure.',
     'community.errSignIn': 'Could not sign in. Check your email and password.',
     'community.errSignUp': 'Could not sign up. The email may already be in use or the password too weak.',
     'community.errUsername': 'That username is already taken.',
@@ -5873,6 +5893,16 @@ const I18N = {
     'community.shareHint': 'Abre una foto privada de progreso y elige «Compartir en la Comunidad». Una foto cada vez: tu galería nunca se publica automáticamente.',
     'community.submitted': 'Enviado para revisión.', 'community.saved': 'Guardado.', 'community.deleted': 'Eliminado.',
     'community.errUnavailable': 'La Comunidad no está disponible ahora.', 'community.errNetwork': 'Error de red. Inténtalo de nuevo.',
+    'mod.notifyLabel': 'Avísame de nuevos elementos por moderar',
+    'mod.notifyNote': 'Aviso push solo con el número, sin contenido. Vale para todos tus dispositivos; este dispositivo también necesita las notificaciones activadas.',
+    'mod.notifyOn': 'Activado: recibes avisos y una insignia.',
+    'mod.notifyOff': 'Desactivado: sin avisos ni insignia. La página Moderación sigue mostrándolo todo.',
+    'mod.waiting': 'Publicaciones {posts} · Denuncias {reports}',
+    'mod.deviceOff': 'Las notificaciones están desactivadas en este dispositivo.',
+    'mod.deviceOffBtn': 'Activar',
+    'mod.channel': 'Moderación',
+    'mod.badgeLabel': '{n} por moderar',
+    'trening.flameTip': '🔥 Toca solo si esta serie llegó al fallo.',
     'community.errSignIn': 'No se pudo iniciar sesión. Revisa correo y contraseña.', 'community.errSignUp': 'No se pudo registrar. El correo puede estar en uso o la contraseña ser débil.',
     'community.errUsername': 'Ese nombre de usuario ya está en uso.', 'community.errUpload': 'La subida falló. No se publicó nada; tu foto está a salvo.',
     'community.errImage': 'No se pudo leer esa imagen.', 'community.errTooLarge': 'La imagen es demasiado grande para compartirla.',
@@ -7265,6 +7295,16 @@ const I18N = {
     'community.shareHint': 'Abra uma foto privada de progresso e escolha “Compartilhar na Comunidade”. Uma foto por vez — sua galeria nunca é publicada automaticamente.',
     'community.submitted': 'Enviado para revisão.', 'community.saved': 'Salvo.', 'community.deleted': 'Excluído.',
     'community.errUnavailable': 'A Comunidade está indisponível agora.', 'community.errNetwork': 'Erro de rede. Tente novamente.',
+    'mod.notifyLabel': 'Avise-me sobre novos itens para moderar',
+    'mod.notifyNote': 'Alerta push só com a quantidade, sem conteúdo. Vale para todos os seus dispositivos; este dispositivo também precisa estar com as notificações ativadas.',
+    'mod.notifyOn': 'Ativado: você recebe alertas e um selo.',
+    'mod.notifyOff': 'Desativado: sem alertas nem selo. A página Moderação continua mostrando tudo.',
+    'mod.waiting': 'Publicações {posts} · Denúncias {reports}',
+    'mod.deviceOff': 'As notificações estão desativadas neste dispositivo.',
+    'mod.deviceOffBtn': 'Ativar',
+    'mod.channel': 'Moderação',
+    'mod.badgeLabel': '{n} para moderar',
+    'trening.flameTip': '🔥 Toque só se esta série foi até a falha.',
     'community.errSignIn': 'Não foi possível entrar. Confira e-mail e senha.', 'community.errSignUp': 'Não foi possível cadastrar. O e-mail pode estar em uso ou a senha fraca.',
     'community.errUsername': 'Esse nome de usuário já está em uso.', 'community.errUpload': 'Falha no envio. Nada foi publicado; sua foto está segura.',
     'community.errImage': 'Não foi possível ler essa imagem.', 'community.errTooLarge': 'A imagem é grande demais para compartilhar.',
@@ -8657,6 +8697,16 @@ const I18N = {
     'community.shareHint': 'Ouvre une photo de progrès privée et choisis « Partager dans la Communauté ». Une photo à la fois — ta galerie n’est jamais publiée automatiquement.',
     'community.submitted': 'Envoyé pour examen.', 'community.saved': 'Enregistré.', 'community.deleted': 'Supprimé.',
     'community.errUnavailable': 'La Communauté est indisponible pour le moment.', 'community.errNetwork': 'Erreur réseau. Réessaie.',
+    'mod.notifyLabel': 'Me prévenir des nouveaux éléments à modérer',
+    'mod.notifyNote': 'Alerte push avec seulement le nombre, sans contenu. Valable pour tous tes appareils ; cet appareil doit aussi avoir les notifications activées.',
+    'mod.notifyOn': 'Activé : tu reçois des alertes et un badge.',
+    'mod.notifyOff': 'Désactivé : ni alertes ni badge. La page Modération affiche toujours tout.',
+    'mod.waiting': 'Publications {posts} · Signalements {reports}',
+    'mod.deviceOff': 'Les notifications sont désactivées sur cet appareil.',
+    'mod.deviceOffBtn': 'Activer',
+    'mod.channel': 'Modération',
+    'mod.badgeLabel': '{n} à modérer',
+    'trening.flameTip': '🔥 Touche seulement si cette série est allée jusqu’à l’échec.',
     'community.errSignIn': 'Connexion impossible. Vérifie l’e-mail et le mot de passe.', 'community.errSignUp': 'Inscription impossible. L’e-mail est peut-être déjà utilisé ou le mot de passe trop faible.',
     'community.errUsername': 'Ce nom d’utilisateur est déjà pris.', 'community.errUpload': 'Échec de l’envoi. Rien n’a été publié ; ta photo est en sécurité.',
     'community.errImage': 'Impossible de lire cette image.', 'community.errTooLarge': 'L’image est trop volumineuse pour être partagée.',
@@ -10070,6 +10120,16 @@ const I18N = {
     'community.shareHint': 'افتح صورة تقدّم خاصة واختر «مشاركة إلى المجتمع». صورة واحدة في كل مرة — لا يُنشر معرضك كاملًا تلقائيًا.',
     'community.submitted': 'أُرسل للمراجعة.', 'community.saved': 'تم الحفظ.', 'community.deleted': 'تم الحذف.',
     'community.errUnavailable': 'المجتمع غير متاح الآن.', 'community.errNetwork': 'خطأ في الشبكة. حاول مرة أخرى.',
+    'mod.notifyLabel': 'أخبرني عن العناصر الجديدة التي تحتاج إلى إشراف',
+    'mod.notifyNote': 'تنبيه دفع يحتوي على العدد فقط ودون أي محتوى. ينطبق على جميع أجهزتك؛ ويحتاج هذا الجهاز أيضًا إلى تفعيل الإشعارات.',
+    'mod.notifyOn': 'تشغيل: تصلك التنبيهات والشارة.',
+    'mod.notifyOff': 'إيقاف: لا تنبيهات ولا شارة. صفحة الإشراف لا تزال تعرض كل شيء.',
+    'mod.waiting': 'المنشورات {posts} · التقارير {reports}',
+    'mod.deviceOff': 'الإشعارات معطلة على هذا الجهاز.',
+    'mod.deviceOffBtn': 'تشغيل',
+    'mod.channel': 'الإشراف',
+    'mod.badgeLabel': '{n} بانتظار الإشراف',
+    'trening.flameTip': '🔥 اضغط فقط إذا كانت هذه المجموعة وصلت للفشل.',
     'community.errSignIn': 'تعذّر تسجيل الدخول. تحقّق من البريد وكلمة المرور.', 'community.errSignUp': 'تعذّر إنشاء الحساب. قد يكون البريد مستخدمًا أو كلمة المرور ضعيفة.',
     'community.errUsername': 'اسم المستخدم مأخوذ بالفعل.', 'community.errUpload': 'فشل الرفع. لم يُنشر شيء؛ صورتك بأمان.',
     'community.errImage': 'تعذّرت قراءة هذه الصورة.', 'community.errTooLarge': 'الصورة كبيرة جدًا للمشاركة.',
@@ -23946,7 +24006,7 @@ function renderTyMenu() {
   menu.innerHTML = [
     pfMenuItem('data-ty-action="edit"', t('pf.settings')),
     pfMenuItem('data-ty-action="myposts"', t('community.tabMyPosts')),
-  ].concat(mod ? [pfMenuItem('data-ty-action="moderate"', t('community.tabModerate'))] : [])
+  ].concat(mod ? [pfMenuItem('data-ty-action="moderate"', t('community.tabModerate'), false, communityModBadgeHtml())] : [])
     .concat([pfMenuItem('data-ty-action="signout"', t('community.signOut'), true)]).join('');
 }
 function renderTyFilters() {
@@ -26735,6 +26795,97 @@ function renderTrening() {
 
   updateSummary();         // skutočný počet hotových sérií aj stav tlačidla Dokončiť
   refreshUpdateBanner();   // otvorenie/zatvorenie editora plánu mení stav "zaneprázdnený"
+  renderFlameTip(flameTipPick());
+}
+
+/* ---------- Jednorazový tip k 🔥 ----------
+   Pri prvej sérii s tlačidlom 🔥 sa raz ukáže bublina „Ťukni, iba ak séria skončila zlyhaním“. Zapamätanie je len v tomto
+   zariadení (vlastný kľúč mimo stavu, nesynchronizuje sa). Bublina je plávajúca (absolútna), nič nevkladá do rozloženia. */
+const FLAME_TIP_KEY = 'gymquest_flame_tip_seen';
+const FLAME_TIP_MS = 8000;
+let flameTipTimer = null, flameTipBtn = null, flameTipOff = null;
+function flameTipSeen() {
+  try { return !!localStorage.getItem(FLAME_TIP_KEY); } catch (err) { return false; }
+}
+function flameTipMarkSeen() {
+  try { localStorage.setItem(FLAME_TIP_KEY, '1'); } catch (err) { /* bez úložiska sa tip len ukáže pri každom vykreslení */ }
+}
+/* Prvé viditeľné aktívne 🔥 aktuálneho tréningu (uzavreté segmenty a história majú tlačidlo vypnuté). */
+function flameTipPick() {
+  const list = document.getElementById('exercise-list');
+  if (!list) return null;
+  for (const b of list.querySelectorAll('.set-fail')) {
+    if (!b.disabled && b.getClientRects().length) return b;
+  }
+  return null;
+}
+/* Nie pri otvorenom dialógu / liste, v editore plánu, počas návodu ani mimo karty Tréning. */
+function flameTipAllowed() {
+  if (activeTab !== 'trening' || editingPlan !== null || tourSuppressed()) return false;
+  const screen = document.getElementById('screen-trening');
+  if (!screen || screen.hidden || screen.classList.contains('sheet-open')) return false;
+  return !document.querySelector('.modal-backdrop:not([hidden])');
+}
+function flameTipPlace(tip, btn) {
+  tip.style.left = '0px'; tip.style.top = '0px';
+  const r = btn.getBoundingClientRect();
+  const sx = window.scrollX || 0, sy = window.scrollY || 0;
+  const vw = document.documentElement.clientWidth || window.innerWidth;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  const below = r.top - h - 10 < 4;   // hore nie je miesto → pod tlačidlo
+  tip.classList.toggle('below', below);
+  const cx = r.left + r.width / 2;
+  const rtl = getComputedStyle(tip).direction === 'rtl';
+  const left = Math.max(8, Math.min(rtl ? cx - w + 19 : cx - 19, vw - w - 8));   // šípka je 19 px od okraja bubliny
+  tip.style.left = Math.round(left + sx) + 'px';
+  tip.style.top = Math.round((below ? r.bottom + 10 : r.top - h - 10) + sy) + 'px';
+}
+/* Zrušenie bubliny; mark = zapamätať ako videnú (len keď sa naozaj ukázala). */
+function flameTipHide(mark) {
+  const tip = document.getElementById('flame-tip');
+  clearTimeout(flameTipTimer); flameTipTimer = null;
+  if (flameTipOff) { flameTipOff(); flameTipOff = null; }
+  if (flameTipBtn) { flameTipBtn.removeAttribute('aria-describedby'); flameTipBtn = null; }
+  if (!tip) return;
+  tip.remove();
+  if (mark) flameTipMarkSeen();
+}
+function flameTipDismiss() { flameTipHide(true); }
+function renderFlameTip(btn) {
+  if (!btn || flameTipSeen() || !flameTipAllowed()) { flameTipHide(false); return; }
+  let tip = document.getElementById('flame-tip');
+  if (tip && flameTipBtn !== btn) {   // prekreslenie vytvorilo nové tlačidlá: bublina sa presunie, časovač beží ďalej
+    if (flameTipBtn) flameTipBtn.removeAttribute('aria-describedby');
+    flameTipBtn = btn;
+    btn.setAttribute('aria-describedby', 'flame-tip');
+  }
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'flame-tip';
+    tip.className = 'flame-tip';
+    tip.setAttribute('role', 'tooltip');
+    document.body.appendChild(tip);
+    flameTipBtn = btn;
+    btn.setAttribute('aria-describedby', 'flame-tip');
+    flameTipTimer = setTimeout(flameTipDismiss, FLAME_TIP_MS);
+    /* Ovládanie sa zapne až po doznení ťuknutia, ktoré kartu vykreslilo – inak by ho bublina hneď zrušila. */
+    const onClick = () => flameTipDismiss();
+    const onKey = (e) => { if (e.key === 'Escape') flameTipDismiss(); };
+    const onResize = () => { const el = document.getElementById('flame-tip'); if (el && flameTipBtn && flameTipBtn.isConnected) flameTipPlace(el, flameTipBtn); };
+    const armed = setTimeout(() => {
+      document.addEventListener('click', onClick, true);
+      document.addEventListener('keydown', onKey, true);
+      window.addEventListener('resize', onResize);
+    }, 0);
+    flameTipOff = () => {
+      clearTimeout(armed);
+      document.removeEventListener('click', onClick, true);
+      document.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('resize', onResize);
+    };
+  }
+  tip.textContent = t('trening.flameTip');
+  flameTipPlace(tip, btn);
 }
 
 /* Bento: karta Tréning má dva stavy ako návrh – výber plánu (dlaždice plánov, detail plánu so
@@ -32186,7 +32337,16 @@ let communityChatMeta = null;           // riadok z chat_list (druhá osoba, dá
 let communityChatMsgs = [];
 let communityChatSeen = 0;             // „Videné“: posledná správa, ktorú si druhá osoba prečítala (verzia 8+)
 let communityRealtime = null;           // { uid, channel } – živé správy a žiadosti
-let communityBadges = { chats: 0, requests: 0 };
+let communityBadges = { chats: 0, requests: 0, mod: 0 };
+/* Moderátorské upozornenia (0023, verzia 15+): počty čakajúcich vecí a osobná voľba upozornení. */
+let communityModState = { posts: 0, reports: 0, notify: true };
+let communityModTimer = null;           // 60 s obnova počítadla pre moderátora
+let communityModNotifyBusy = false;     // prepínač upozornení čaká na server
+let communityModShown = 0;              // počet, ktorý je práve vykreslený v menu Ty
+let communityModWaiting = null;         // { posts, reports } z posledného vykreslenia Moderovania
+let pushModeratePending = 0;            // čas ťuknutia na moderátorské upozornenie pred načítaním profilu
+function communityV15() { return communityVersion >= 15; }
+function communityIsModerator() { return !!(communityProfile && communityProfile.role === 'moderator' && !communityProfile.suspended); }
 let communitySearchQuery = '';
 let communitySearchTimer = null;
 let communitySearchSeq = 0;
@@ -32562,7 +32722,10 @@ function communityStopRealtime() {
 function communityResetSocial2() {
   communityViewingStop();
   communityStopRealtime();
-  communityBadges = { chats: 0, requests: 0 };
+  communityBadges = { chats: 0, requests: 0, mod: 0 };
+  communityModState = { posts: 0, reports: 0, notify: true };
+  clearInterval(communityModTimer); communityModTimer = null;
+  communityModNotifyBusy = false; communityModWaiting = null; pushModeratePending = 0;
   communityShowBadges();
   communityJoinedFor = null;
   communityBack = [];
@@ -32586,19 +32749,65 @@ async function communityRefreshBadges(sb, uid) {
     const r = await sb.from('friend_requests').select('id', { count: 'exact', head: true }).eq('to_id', me);
     if (!r.error) requests = r.count || 0;
   } catch (e) {}
-  communityBadges = { chats, requests };
+  /* Profil ešte nemusí byť známy (štart): vtedy sa ponechá posledná hodnota, počítadlo moderátora dotiahne communityModLoad. */
+  const mod = communityV15() && communityIsModerator() ? await communityModRefresh(sb) : (communityBadges.mod || 0);
+  communityBadges = { chats, requests, mod };
   communityShowBadges();
+  communityModTimerSync();
+}
+/* Počítadlo moderátora: mod = notify ? čakajúce príspevky + otvorené nahlásenia : 0
+   (jediné miesto, kde sa uplatní voľba „nechcem upozornenia“ v appke – pri vypnutí nie je odznak ani bodka). */
+function communityModApplyCounts() {
+  communityBadges.mod = communityModState.notify ? communityModState.posts + communityModState.reports : 0;
+}
+async function communityModRefresh(sb) {
+  if (!sb || !communityV15() || !communityIsModerator()) {
+    communityModState = { posts: 0, reports: 0, notify: true };
+    return 0;
+  }
+  let r;
+  try { r = await sb.rpc('mod_queue_counts'); } catch (e) { r = { error: e }; }
+  if (!r || r.error || !r.data) {
+    if (r && r.error && communityMissingFn(r.error)) communityVersion = Math.min(communityVersion, 14);
+    return 0;
+  }
+  const d = r.data;
+  communityModState = { posts: Math.max(0, Number(d.posts) || 0), reports: Math.max(0, Number(d.reports) || 0), notify: d.notify !== false };
+  return communityModState.notify ? communityModState.posts + communityModState.reports : 0;
+}
+async function communityModLoad(sb) {
+  communityBadges.mod = await communityModRefresh(sb || communityClient());
+  communityShowBadges();
+  communityModTimerSync();
+}
+/* 60 s obnova len pre moderátora (verzia 15+) a len keď je appka viditeľná a online. */
+function communityModTimerSync() {
+  const want = communityV15() && communityIsModerator();
+  if (want && !communityModTimer) {
+    communityModTimer = setInterval(() => {
+      if (document.hidden || navigator.onLine === false) return;
+      communityModLoad();
+    }, 60000);
+  } else if (!want && communityModTimer) {
+    clearInterval(communityModTimer); communityModTimer = null;
+  }
+}
+function communityModBadgeHtml() {
+  const n = communityBadges.mod || 0;
+  if (!(n > 0)) return '';
+  return ' <span class="cnav-badge cbadge-inline" role="img" aria-label="' + escAttr(t('mod.badgeLabel', { n })) + '">' + (n > 99 ? '99+' : n) + '</span>';
 }
 function communityShowBadges() {
   const total = communityBadges.chats + communityBadges.requests;
   const b = document.getElementById('tab-community-badge');
-  const req = communityBadges.requests;
+  const req = (communityBadges.requests || 0) + (communityBadges.mod || 0);
   if (b) { b.hidden = !req; b.textContent = req > 99 ? '99+' : String(req); }
   const mb = document.getElementById('tab-messages-badge');
   const ch = communityBadges.chats;
   if (mb) { mb.hidden = !ch; mb.textContent = ch > 99 ? '99+' : String(ch); }
   bentoShowChatsBadge();
   renderCommunityHead();
+  if (communityModShown !== (communityBadges.mod || 0)) { communityModShown = communityBadges.mod || 0; renderTyMenu(); }
 }
 /* Pri štarte aplikácie (ak je Community zapnutá a účet prihlásený): odznaky a živé správy. */
 async function communityBackgroundStart() {
@@ -32615,6 +32824,8 @@ async function communityBackgroundStart() {
     communityRefreshBadges(sb, s.user.id);
     /* Bento: meno v pozdrave a avatary priateľov na obrazovke Dnes */
     communityEnsureProfile(sb, s.user).then(() => {
+      if (communityV15() && communityIsModerator()) communityModLoad(sb);   // rola je známa až teraz
+      if (pushModeratePending) { const at = pushModeratePending; pushModeratePending = 0; if (Date.now() - at < 20000) pushOpenModerate(); }
       if (activeTab === 'dnes') renderDnes();
       if (activeTab === 'ty') tyLoad(false);   // Ty: profil sa ukáže, hneď ako je známy
       if (!communityCachedChats()) communityFetchChatList(sb);   // prvé otvorenie Správ je hneď
@@ -33308,14 +33519,39 @@ function pushOpenChat(cid) {
   communitySetMessage('');
   if (activeTab === 'komunita') renderCommunity(); else switchTab('komunita');
 }
+/* Ťuknutie na moderátorské upozornenie: otvorí sa Moderovanie. Nemoderátor nič (ticho). Pri studenom štarte ešte nie je
+   známy profil, preto sa ťuknutie krátko podrží a vybaví sa hneď po načítaní profilu (communityBackgroundStart). */
+function pushOpenModerate() {
+  if (!communityConfigured() || !communityOptIn()) return;
+  if (!communityIsModerator()) { pushModeratePending = communityProfile ? 0 : Date.now(); return; }
+  pushModeratePending = 0;
+  communityMode = 'community'; communityReturnTab = null;
+  communityBack = []; communityView = 'moderate';
+  communitySetMessage('');
+  switchTab('komunita');
+}
 function pushStartListening() {
   if (!pushSupported()) return;
   try {
     navigator.serviceWorker.addEventListener('message', (e) => {
       const d = e && e.data;
-      if (d && d.type === 'OPEN_CHAT') pushOpenChat(d.conv);
+      if (!d) return;
+      if (d.type === 'OPEN_CHAT') pushOpenChat(d.conv);
+      else if (d.type === 'OPEN_MODERATE') pushOpenModerate();
+      else if (d.type === 'MOD_REFRESH') communityRefreshBadges();
     });
   } catch (e) {}
+}
+/* Pri štarte z moderátorského upozornenia: ./?moderate=1 (adresa sa hneď vyčistí). */
+function pushModerateFromUrl() {
+  try {
+    const q = new URLSearchParams(location.search);
+    if (!q.has('moderate')) return false;
+    q.delete('moderate');
+    const rest = q.toString();
+    history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+  } catch (e) { return false; }
+  return true;
 }
 /* Pri štarte z upozornenia: ./?chat=<id> (adresa sa hneď vyčistí). */
 function pushChatFromUrl() {
@@ -33444,6 +33680,7 @@ function closeRemindersSheet() {
   ++remindersSheetSeq;
   restoreSheetFocus(remindersSheetOpener); remindersSheetOpener = null;
   refreshUpdateBanner();
+  communityModNotifyCardRefresh();   // stav upozornení v zariadení sa mohol zmeniť (hint v Moderovaní)
 }
 /* Len ovládanie pripomienok má spoločnú delegáciu; ostatné akcie patria Community. */
 function remindersHandleAction(a) {
@@ -34473,8 +34710,8 @@ function communityProfileBarHtml(name, hasMenu) {
   return communitySubHead('<span class="pf-bar-name">' + esc(name || '') + '</span>',
     hasMenu ? '<button type="button" class="btn-icon pf-more" data-community-action="profile-menu" aria-haspopup="true" aria-controls="community-profile-menu" aria-expanded="false" aria-label="' + escAttr(t('community2.menuAria')) + '">' + communityIcon('more') + '</button>' : '');
 }
-function pfMenuItem(attrs, label, danger) {
-  return '<button type="button" class="pf-menu-item' + (danger ? ' pf-danger' : '') + '" ' + attrs + '>' + esc(label) + '</button>';
+function pfMenuItem(attrs, label, danger, extraHtml) {
+  return '<button type="button" class="pf-menu-item' + (danger ? ' pf-danger' : '') + '" ' + attrs + '>' + esc(label) + (extraHtml || '') + '</button>';
 }
 function communityProfileMenuHtml(items) {
   return items.length ? '<div class="pf-menu" id="community-profile-menu" hidden>' + items.join('') + '</div>' : '';
@@ -34574,7 +34811,7 @@ async function communityOwnProfileHtml(sb, user) {
   const menu = [
     pfMenuItem('data-community-action="edit-profile"', t('pf.settings')),
     pfMenuItem('data-community-action="go-myposts"', t('community.tabMyPosts')),
-  ].concat(mod ? [pfMenuItem('data-community-action="go-moderate"', t('community.tabModerate'))] : [])
+  ].concat(mod ? [pfMenuItem('data-community-action="go-moderate"', t('community.tabModerate'), false, communityModBadgeHtml())] : [])
     .concat([pfMenuItem('data-community-action="signout"', t('community.signOut'), true)]);
   const reqs = communityBadges.requests;
   return communityProfileBarHtml(card.username || p.username, true)
@@ -34754,6 +34991,7 @@ function communityIntroHtml() {
 }
 function communityAuthHtml() {
   return '<div class="card"><h3 class="card-title">' + esc(t('community.signInTitle')) + '</h3>'
+    + googleSignInHtml()
     + '<label class="modal-label" for="community-email">' + esc(t('community.email')) + '</label>'
     + '<input type="email" class="modal-input" id="community-email" autocomplete="email" value="' + escAttr(authLastEmail) + '">'
     + '<label class="modal-label" for="community-password">' + esc(t('community.password')) + '</label>'
@@ -34767,7 +35005,6 @@ function communityAuthHtml() {
     + '<button type="button" class="btn btn-secondary" data-community-action="signup" data-busy-kind="signup"' + (authIsBusy('signup') ? ' disabled' : '') + '>' + esc(t('community.signUp')) + '</button>'
     + '<button type="button" class="btn btn-secondary" data-community-action="forgot">' + esc(t('auth.forgotPassword')) + '</button>'
     + '</div>'
-    + googleSignInHtml()
     + '<div class="plan-actions">' + authMailButton('confirm', 'auth.resendConfirmation', 'data-community-action="resend-confirm"') + '</div>'
     + '<p class="card-note">' + esc(t('auth.confirmNote')) + '</p>'
     + '<p class="card-note">' + esc(t('community.offlineNote')) + '</p>'
@@ -34786,14 +35023,14 @@ function renderCommunityHead() {
   /* hľadanie ostáva vždy viditeľné (ako predtým) */
   if (!ready) { menu.hidden = true; more.setAttribute('aria-expanded', 'false'); return; }
   const reqs = communityBadges.requests;
-  const dot = document.getElementById('cmore-dot'); if (dot) dot.hidden = !reqs;
+  const dot = document.getElementById('cmore-dot'); if (dot) dot.hidden = !(reqs || communityBadges.mod);
   const mod = communityProfile && communityProfile.role === 'moderator';
   const item = (view, label, extra) => '<button type="button" class="pf-menu-item" data-cgo="' + view + '">' + esc(label) + (extra || '') + '</button>';
   menu.innerHTML = item('friends', t('community2.friendsTitle'), reqs ? ' <span class="cnav-badge cbadge-inline">' + (reqs > 99 ? '99+' : reqs) + '</span>' : '')
     + (communityVersion >= 3 ? item('leaderboard', t('lb.nav'), communityLbRank ? ' <span class="cmenu-sub">#' + communityLbRank + '</span>' : '') : '')
     + item('profile', t('community2.navProfile'))
     + item('myposts', t('community.tabMyPosts'))
-    + (mod ? item('moderate', t('community.tabModerate')) : '');
+    + (mod ? item('moderate', t('community.tabModerate'), communityModBadgeHtml()) : '');
 }
 function communityMenuOpen(open) {
   const m = document.getElementById('community-menu'), b = document.getElementById('btn-cmore');
@@ -35280,7 +35517,7 @@ async function communityProfileHtml(sb, user) {
     + '<div class="plan-actions community-actions-primary">'
     + '<button type="button" class="btn btn-primary" data-community-action="save-profile">' + esc(t('common.save')) + '</button>'
     + '<label class="btn btn-secondary" for="community-avatar">' + esc(t('community.changeAvatar')) + '</label>'
-    + (p.role === 'moderator' ? '<button type="button" class="btn btn-secondary" data-community-view="moderate">' + esc(t('community.tabModerate')) + '</button>' : '')
+    + (p.role === 'moderator' ? '<button type="button" class="btn btn-secondary" data-community-view="moderate">' + esc(t('community.tabModerate')) + communityModBadgeHtml() + '</button>' : '')
     + '</div>'
     + '<div class="plan-actions community-danger-row">'
     + '<button type="button" class="btn btn-danger" data-community-action="delete-account">' + esc(t('community.deleteAccount')) + '</button>'
@@ -35589,7 +35826,56 @@ async function communityModerateHtml(sb, user) {
 function communityReasonText(reason) {
   return COMMUNITY_REPORT_REASONS.indexOf(reason) >= 0 ? t('community.reason_' + reason) : String(reason || '');
 }
+/* Karta upozornení v Moderovaní (len verzia 15+): prepínač, poznámka, stav, tip na zapnutie upozornení v zariadení a počty z načítaných zoznamov. */
+function communityModNotifyCardHtml() {
+  if (!communityV15() || !communityIsModerator()) return '';
+  const on = communityModState.notify !== false;
+  const w = communityModWaiting;
+  return '<div class="card" id="community-mod-notify">'
+    + '<label class="community-check" for="community-mod-notify-switch"><input type="checkbox" id="community-mod-notify-switch" data-community-action="mod-notify-toggle"'
+    + (on ? ' checked' : '') + (communityModNotifyBusy || navigator.onLine === false ? ' disabled' : '') + '><span>' + esc(t('mod.notifyLabel')) + '</span></label>'
+    + '<p class="card-note">' + esc(t('mod.notifyNote')) + '</p>'
+    + '<p class="card-note" id="community-mod-notify-status" role="status">' + esc(t(on ? 'mod.notifyOn' : 'mod.notifyOff')) + '</p>'
+    + (pushState() !== 'on' ? '<p class="card-note" id="community-mod-device-off">' + esc(t('mod.deviceOff'))
+      + ' <button type="button" class="btn btn-secondary btn-sm" data-community-action="open-reminders">' + esc(t('mod.deviceOffBtn')) + '</button></p>' : '')
+    + (w ? '<p class="card-note" id="community-mod-waiting">' + esc(t('mod.waiting', { posts: w.posts, reports: w.reports })) + '</p>' : '')
+    + '</div>';
+}
+function communityModNotifyCardRefresh() {
+  const el = document.getElementById('community-mod-notify');
+  if (!el || communityView !== 'moderate') return;
+  const html = communityModNotifyCardHtml();
+  if (!html) { el.remove(); return; }
+  el.outerHTML = html;
+}
+async function communityModNotifySet(value) {
+  if (communityModNotifyBusy) return;
+  const sb = communityClient();
+  if (!sb || navigator.onLine === false || !communityV15() || !communityIsModerator()) {
+    communitySetMessage('community.errUnavailable'); communityShowStatus(); communityModNotifyCardRefresh();
+    return;
+  }
+  communityModNotifyBusy = true;
+  const box = document.getElementById('community-mod-notify-switch');
+  if (box) box.disabled = true;
+  const st = document.getElementById('community-mod-notify-status');
+  if (st) st.textContent = t(value ? 'mod.notifyOn' : 'mod.notifyOff');   // hneď, vrátí sa pri chybe
+  let r;
+  try { r = await sb.rpc('mod_notify_set', { p_on: value }); } catch (e) { r = { error: e }; }
+  communityModNotifyBusy = false;
+  if (!r || r.error) {
+    if (r && r.error && communityMissingFn(r.error)) communityVersion = Math.min(communityVersion, 14);
+    communitySetMessage('community.errUnavailable'); communityShowStatus(); communityModNotifyCardRefresh();
+    return;
+  }
+  communityModState.notify = typeof r.data === 'boolean' ? r.data : value;
+  communityModApplyCounts();
+  communitySetMessage(''); communityShowStatus();
+  communityShowBadges();
+  communityModNotifyCardRefresh();
+}
 async function communityModerateSocialHtml(sb) {
+  if (communityV15() && communityIsModerator()) await communityModLoad(sb);   // čerstvá voľba upozornení a počty
   const pend = await sb.from('posts').select('id,user_id,caption,image_path,thumb_path,created_at,profiles(username)').eq('status', 'pending').order('created_at', { ascending: true }).limit(50);
   const reps = await sb.from('reports').select('id,post_id,reported_user_id,reason,created_at' + (communityV2() ? ',message_excerpt,comment_excerpt,message_id,comment_id' : ''))
     .eq('status', 'open').order('created_at', { ascending: true }).limit(50);
@@ -35641,7 +35927,9 @@ async function communityModerateSocialHtml(sb) {
   }).join('');
   const suspended = (susp.data || []).map((u) => '<div class="community-list-row"><span class="community-name">' + esc(u.username) + '</span>'
     + '<button type="button" class="btn btn-secondary" data-community-action="unsuspend" data-user="' + escAttr(u.id) + '">' + esc(t('community.liftSuspension')) + '</button></div>').join('');
+  communityModWaiting = { posts: pendingRows.length, reports: reportRows.length };
   return communityTabbar()
+    + communityModNotifyCardHtml()
     + communityStatusHtml()
     + '<h3 class="card-title">' + esc(t('community.pendingTitle')) + '</h3>'
     + (pending || '<p class="empty-state">' + esc(t('community.pendingEmpty')) + '</p>')
@@ -35707,9 +35995,15 @@ async function googleAgeProbe() {
 function googleSignInHtml() {
   if (!isNativeApp()) return '';
   if (googleReady()) googleAgeProbe();
-  return '<div class="plan-actions"><button type="button" class="btn btn-primary" data-community-action="google-signin"'
-    + (!googleReady() || googleAuthBusy ? ' disabled' : '') + '>' + esc(t('google.signin')) + '</button></div>'
-    + '<p class="card-note">' + esc(t(googleReady() ? (googleAgeTicketOk() ? 'google.newAccountAge' : 'google.newAccount') : 'google.unavailable')) + '</p>';
+  const gLogo = '<svg class="google-g" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" focusable="false">'
+    + '<path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/>'
+    + '<path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/>'
+    + '<path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/>'
+    + '<path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+  return '<div class="plan-actions"><button type="button" class="btn btn-google" data-community-action="google-signin"'
+    + (!googleReady() || googleAuthBusy ? ' disabled' : '') + '>' + gLogo + esc(t('google.signin')) + '</button></div>'
+    + '<p class="card-note">' + esc(t(googleReady() ? (googleAgeTicketOk() ? 'google.newAccountAge' : 'google.newAccount') : 'google.unavailable')) + '</p>'
+    + '<div class="auth-divider" aria-hidden="true"></div>';
 }
 function renderGoogleAccount() {
   const row = document.getElementById('google-account-row'), b = document.getElementById('btn-google-connect');
@@ -36174,7 +36468,7 @@ async function communityModerate(action, id, extra) {
     /* Schváli sa len text, ktorý moderátor videl: ak ho autor medzitým zmenil, nič sa neschváli. */
     res = await sb.from('posts').update({ status: 'approved', published_at: new Date().toISOString() })
       .eq('id', id).eq('status', 'pending').eq('caption', communityModCaptions[id] || '').select('id');
-    if (!res.error && Array.isArray(res.data) && res.data.length === 0) { communitySetMessage('community.errChanged'); renderCommunity(); return; }
+    if (!res.error && Array.isArray(res.data) && res.data.length === 0) { communitySetMessage('community.errChanged'); communityRefreshBadges(sb); renderCommunity(); return; }
   } else if (action === 'approve' || action === 'reject') {
     const patch = action === 'approve' ? { status: 'approved', published_at: new Date().toISOString() } : { status: 'rejected' };
     res = await sb.from('posts').update(patch).eq('id', id).select('id');
@@ -36194,6 +36488,7 @@ async function communityModerate(action, id, extra) {
   const denied = res && (res.error || (Array.isArray(res.data) && res.data.length === 0));
   communitySetMessage(denied ? 'community.errNotAllowed' : 'community.saved');
   if (action === 'mod-remove' && !denied) communityFeed.items = communityFeed.items.filter((p) => p.id !== id);
+  communityRefreshBadges(sb);   // počítadlo čakajúcich vecí sa po akcii hneď zmenší
   renderCommunity();
 }
 /* Opustenie Community: odstráni príspevky a verejné údaje, ale ZACHOVÁ účet aj
@@ -38474,7 +38769,7 @@ function renderAll() {
 /* ---------- Prepínanie kariet ---------- */
 
 function switchTab(tab) {
-  if (tab !== 'trening') closePracticeSheet();
+  if (tab !== 'trening') { closePracticeSheet(); flameTipDismiss(); }
   if (tab === 'spravy') { openMessagesTab(); return; }   // Bento: karta Správy = Community obrazovka v režime rozhovorov
   activeTab = tab;
   document.body.dataset.tab = tab;
@@ -47354,6 +47649,7 @@ function setupEvents() {
     else if (act === 'edit-profile') communityGo('editprofile');
     else if (act === 'go-myposts') communityGo('myposts');
     else if (act === 'go-moderate') communityGo('moderate');
+    else if (act === 'open-reminders') openRemindersSheet();
     else if (act === 'comments') communityOpenComments(a.dataset.post);
     else if (act === 'comment-send') communitySendComment();
     else if (act === 'comment-delete') communityDeleteComment(a.dataset.comment);
@@ -47394,6 +47690,7 @@ function setupEvents() {
       communityDraftAddFiles(files);
     }
     if (e.target && e.target.id === 'community-age16') communityAge16 = !!e.target.checked;
+    if (e.target && e.target.id === 'community-mod-notify-switch') communityModNotifySet(!!e.target.checked);
     if (e.target && e.target.id === 'community-searchable') communitySetSearchable(!!e.target.checked);
     if (e.target && e.target.id === 'community-leaderboard') communitySetLeaderboard(!!e.target.checked);
     if (e.target && e.target.id === 'community-profile-ach') communitySetProfileAchHidden(!e.target.checked);
@@ -50127,11 +50424,17 @@ function nativeInit() {
   const pn = nativePlugin('PushNotifications');
   if (pn) {
     pn.createChannel({ id: 'messages', name: t('push.title'), importance: 4 }).catch(() => {});
+    pn.createChannel({ id: 'moderation', name: t('mod.channel'), importance: 4 }).catch(() => {});
+    pn.addListener('pushNotificationReceived', (n) => {
+      const d = n && n.data;
+      if (d && d.type === 'moderation') communityRefreshBadges();   // appka je otvorená: počítadlo sa obnoví hneď
+    });
     pn.addListener('registration', nativeOnFcmToken);
     pn.addListener('registrationError', (e) => { nativeFcmWaiters.slice().forEach((w) => w.reject(new Error((e && e.error) || 'fcm_error'))); });
     pn.addListener('pushNotificationActionPerformed', (a) => {
       const d = a && a.notification && a.notification.data;
       if (d && d.type === 'chat' && d.conv) pushOpenChat(d.conv);   // ťuknutie na upozornenie → ten chat
+      else if (d && d.type === 'moderation') pushOpenModerate();    // ťuknutie na upozornenie → Moderovanie
     });
   }
   nativeRefreshPerm();
@@ -50280,6 +50583,7 @@ function appStart() {
   pushStartListening();
   const chatFromNotification = pushChatFromUrl();
   if (chatFromNotification) pushOpenChat(chatFromNotification);
+  if (pushModerateFromUrl()) pushOpenModerate();
   /* Vlastné médiá cvikov (IndexedDB) sa načítajú neblokujúco po prvom vykreslení. */
   initPersonalMedia();
   /* Fotky progresu (IndexedDB) – tiež neblokujúco. */
