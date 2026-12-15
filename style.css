@@ -4229,9 +4229,13 @@ html[data-theme="dark"] .tr-detail #tr-start { background: #D6F35A; color: #1212
 .tiles-more:focus-visible { outline: 2px solid var(--b-lime); outline-offset: 2px; }
 .tiles-more[hidden] { display: none; }
 .bento-grid .tile-secondary { scroll-margin-top: 16px; }
-/* Karta Dnes zložená: Level a Nastavenia dopĺňajú riadky (telefón 4 stĺpce, počítač 8), aby nezostali diery. */
-#bento-grid.tiles-collapsed #bt-level { grid-column: span 4; grid-row: span 1; }
-#bento-grid.tiles-collapsed #bt-settings { grid-column: span 2; }
+/* Karta Dnes s „Viac“ (iba localhost): hlavné dlaždice hore, skryté sa pridajú pod ne (rovnako ako na karte Tréning),
+   Level a Nastavenia dopĺňajú riadky (telefón 4 stĺpce, počítač 8), aby nezostali diery. */
+#bento-grid.more-on .tile-secondary { order: 2; }
+#bento-grid.more-on #bt-level { grid-column: span 4; grid-row: span 1; }
+#bento-grid.more-on #bt-settings { grid-column: span 2; }
+#bento-grid.more-on #bt-photos { grid-column: span 4; }
+@media (min-width: 900px) { #bento-grid.more-on #bt-photos { grid-column: span 2; } }
 #btn-start-cardio { min-height: 44px; margin-block-end: var(--sp-2); }
 /* Úprava plánov: lišta nad plánmi – čo robiť + výrazné Hotovo (poradie sa ukladá hneď). */
 .plan-manage-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--sp-2); padding: 10px 10px 10px 14px; border-radius: 22px; background: var(--b-lime); color: var(--b-pastel-fg); }

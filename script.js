@@ -26682,6 +26682,7 @@ function renderMoreRow(row) {
   if (!btn || !grid) return;
   const on = tilesMoreEnabled(), open = on && moreRowOpen(row);
   btn.hidden = !on;
+  grid.classList.toggle('more-on', on);
   grid.classList.toggle('tiles-collapsed', on && !open);
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   const label = document.getElementById(row.label);
