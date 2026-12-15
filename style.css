@@ -4217,9 +4217,11 @@ html[data-theme="dark"] .bt-badge { background: #D6F35A; color: #121212; }
 .mini .mini-dark, .tr-detail #tr-start { background: #121212; color: #D6F35A; }
 html[data-theme="dark"] .tr-detail #tr-start { background: #D6F35A; color: #121212; }
 .tr-tiles { margin-bottom: 8px; }
-.tr-tiles.tiles-collapsed .tile-secondary { display: none; }
-.tr-tiles .tiles-more { min-height: 84px; }
-.tr-tiles .tiles-more[hidden] { display: none; }
+.tiles-collapsed .tile-secondary { display: none; }
+.bento-grid .tiles-more { min-height: 84px; }
+.bento-grid .tiles-more[hidden] { display: none; }
+/* Karta Dnes zložená: Level zaberie celý riadok, aby vedľa neho nezostala diera. */
+#bento-grid.tiles-collapsed #bt-level { grid-column: 1 / -1; }
 #btn-start-cardio { min-height: 44px; margin-block-end: var(--sp-2); }
 /* Úprava plánov: lišta nad plánmi – čo robiť + výrazné Hotovo (poradie sa ukladá hneď). */
 .plan-manage-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--sp-2); padding: 10px 10px 10px 14px; border-radius: 22px; background: var(--b-lime); color: var(--b-pastel-fg); }

@@ -599,8 +599,9 @@ type the weight and reps right in the row (a decimal comma works). If you empty 
 goes back to the previous value; **0** means bodyweight. The line explaining the 🔥 button sits above the exercise
 list, and a one-time hint appears on the first 🔥 (tap it only for a set that went to failure).
 
-**More row (v144, preview only).** On the Workout screen the less-used tiles (Exercise library, Full Body builder,
-Programs, Train with a friend) can hide behind a **More** tile. For now it appears **only when the app is opened on
+**More row (v144–v145, preview only).** On the Workout screen the less-used tiles (Exercise library, Full Body builder,
+Programs, Train with a friend) can hide behind a **More** tile; the Home tab does the same with Body, Best lift, Food today,
+Rest, Activity and Photos (This week, Streak, Level, Friends and Settings stay). For now it appears **only when the app is opened on
 `http://localhost`** in a browser (not on the live site, not in the Android app); everyone else keeps seeing all tiles.
 
 **Add set / Remove last set.** Under the sets of every exercise, **+ Add set** adds one more set and

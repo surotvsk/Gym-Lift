@@ -7,6 +7,7 @@
    - na 127.0.0.1 (tak bežia všetky ostatné testy) sa nič nemení: tlačidlo „Viac“ je skryté a všetky dlaždice sú viditeľné,
    - na http://localhost vo webe: tlačidlo je viditeľné, dlaždice Knižnica / Full Body / Programy sú skryté, Spravovať plány a Nový plán ostávajú,
      ťuknutie ich rozbalí (štítok „Menej“, aria-expanded), stav prežije obnovenie stránky, druhé ťuknutie ich znova zloží,
+   - to isté na karte Dnes (Telo, Najlepší výkon, Jedlo, Oddych, Aktivita, Fotky za „Viac“; Séria, Týždeň, Level, Priatelia, Nastavenia ostávajú), s vlastným kľúčom,
    - štítok je preložený vo všetkých 6 jazykoch,
    - v natívnej appke (Capacitor beží tiež na hostiteľovi localhost) sa „Viac“ nikdy nezobrazí. */
 const { counter, startServerOnce, openApp, closeAll, BASE } = require('../android/lib-native');
@@ -27,6 +28,21 @@ const STATE = (p) => p.eval(`(() => {
     library: vis('btn-exercise-library'), fullbody: vis('btn-fullbody-tile'), programs: vis('btn-programs-tile'),
     manage: vis('btn-manage-plans'), newPlan: vis('btn-add-plan'), stored: localStorage.getItem('gymquest_tiles_more_open') });
   function J_(o) { return JSON.stringify(o); } })()`).then(JSON.parse);
+const HOME_SECOND = ['bt-body', 'bt-lift', 'bt-food', 'bt-rest', 'btn-choose-mode', 'bt-photos'];
+const HOME_KEEP = ['bt-next', 'bt-week', 'bt-streak', 'bt-level', 'bt-friends', 'bt-settings'];
+const HOME = (p) => p.eval(`(() => {
+  const vis = (id) => { const e = document.getElementById(id); return !!e && !e.hidden && getComputedStyle(e).display !== 'none'; };
+  const more = document.getElementById('btn-home-more');
+  return JSON.stringify({ moreVisible: vis('btn-home-more'), label: (document.getElementById('home-more-label') || {}).textContent || '',
+    expanded: more && more.getAttribute('aria-expanded'), collapsed: document.getElementById('bento-grid').classList.contains('tiles-collapsed'),
+    second: ${JSON.stringify(HOME_SECOND)}.map(vis), keep: ${JSON.stringify(HOME_KEEP)}.map(vis),
+    stored: localStorage.getItem('gymquest_home_more_open'), workoutStored: localStorage.getItem('gymquest_tiles_more_open') });
+})()`).then(JSON.parse);
+const goHome = async (p) => {
+  await p.eval(`(() => { const tab = document.querySelector('[data-tab="dnes"]'); tab && tab.click(); return true; })()`);
+  await waitFor(() => p.eval(`!!document.getElementById('btn-home-more')`), 10000, 'home tab');
+  await wait(300);
+};
 const goWorkout = async (p) => {
   await p.eval(`(() => { const tab = document.querySelector('[data-tab="trening"]'); tab && tab.click(); return true; })()`);
   await waitFor(() => p.eval(`!!document.getElementById('btn-tiles-more')`), 10000, 'workout tab');
@@ -45,6 +61,9 @@ const goWorkout = async (p) => {
     check('127.0.0.1: host is not localhost', s.host === '127.0.0.1', J(s));
     check('127.0.0.1: More button hidden', s.moreVisible === false, J(s));
     check('127.0.0.1: nothing collapsed, all tiles visible', !s.collapsed && s.library && s.fullbody && s.programs && s.manage && s.newPlan, J(s));
+    await goHome(ip.p);
+    let h = await HOME(ip.p);
+    check('127.0.0.1 Home: More hidden, nothing collapsed, all tiles visible', !h.moreVisible && !h.collapsed && h.second.every(Boolean) && h.keep.every(Boolean), J(h));
     check('127.0.0.1: no page errors', ip.errors.length === 0, J(ip.errors));
 
     /* ---------------- localhost, web ---------------- */
@@ -80,6 +99,22 @@ const goWorkout = async (p) => {
       const l = await wp.eval(`J = JSON.stringify; JSON.stringify({ label: document.getElementById('tiles-more-label').textContent, more: t('bento.moreTools'), less: t('bento.lessTools'), key: t('bento.moreTools') === 'bento.moreTools' })`).then(JSON.parse);
       check(lang + ': label translated', l.label === l.more && !l.key && l.more !== l.less, J(l));
     }
+    await wp.eval(`setLang('en'); true`);
+    await goHome(wp);
+    h = await HOME(wp);
+    check('localhost Home: More visible ("More"), six secondary tiles hidden, core tiles visible', h.moreVisible && h.label === 'More' && h.expanded === 'false' && h.collapsed && h.second.every((v) => !v) && h.keep.every(Boolean), J(h));
+    await wp.eval(`document.getElementById('btn-home-more').click(); true`);
+    await wait(200);
+    h = await HOME(wp);
+    check('localhost Home: tap expands, label Less, state stored, Workout key untouched', !h.collapsed && h.label === 'Less' && h.expanded === 'true' && h.second.every(Boolean) && h.stored === '1' && h.workoutStored === '0', J(h));
+    await wp.reload();
+    await goHome(wp);
+    h = await HOME(wp);
+    check('localhost Home: expanded state survives a reload', !h.collapsed && h.second.every(Boolean), J(h));
+    await wp.eval(`document.getElementById('btn-home-more').click(); true`);
+    await wait(200);
+    h = await HOME(wp);
+    check('localhost Home: second tap collapses again', h.collapsed && h.second.every((v) => !v) && h.label === 'More' && h.stored === '0', J(h));
     check('localhost web: no page errors', web.errors.length === 0, J(web.errors));
 
     /* ---------------- localhost, natívna appka ---------------- */
@@ -92,6 +127,9 @@ const goWorkout = async (p) => {
     const isNative = await nat.p.eval(`isNativeApp()`);
     check('native app on localhost: recognised as native', isNative === true, J(isNative));
     check('native app on localhost: More button never shown, all tiles visible', s.host === 'localhost' && !s.moreVisible && !s.collapsed && s.library && s.fullbody && s.programs, J(s));
+    await goHome(nat.p);
+    const nh = await HOME(nat.p);
+    check('native app Home: More never shown, all tiles visible', !nh.moreVisible && !nh.collapsed && nh.second.every(Boolean), J(nh));
     check('native app: no page errors', nat.errors.length === 0, J(nat.errors));
   } catch (e) {
     check('test completes', false, String(e && e.stack || e));
