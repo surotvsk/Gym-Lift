@@ -38,6 +38,8 @@ const HOME = (p) => p.eval(`(() => {
     second: ${JSON.stringify(HOME_SECOND)}.map(vis), keep: ${JSON.stringify(HOME_KEEP)}.map(vis),
     stored: localStorage.getItem('gymquest_home_more_open'), workoutStored: localStorage.getItem('gymquest_tiles_more_open') });
 })()`).then(JSON.parse);
+const POS = (p, sel) => p.eval(`JSON.stringify({ y: Math.round(window.scrollY), top: Math.round(document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect().top) })`).then(JSON.parse);
+const WIDTHS = (p) => p.eval(`JSON.stringify(['bt-body','bt-lift','bt-food','bt-rest','btn-choose-mode','bt-photos','bt-friends'].map((id) => Math.round(document.getElementById(id).getBoundingClientRect().width)))`).then(JSON.parse);
 const goHome = async (p) => {
   await p.eval(`(() => { const tab = document.querySelector('[data-tab="dnes"]'); tab && tab.click(); return true; })()`);
   await waitFor(() => p.eval(`!!document.getElementById('btn-home-more')`), 10000, 'home tab');
@@ -115,6 +117,31 @@ const goWorkout = async (p) => {
     await wait(200);
     h = await HOME(wp);
     check('localhost Home: second tap collapses again', h.collapsed && h.second.every((v) => !v) && h.label === 'More' && h.stored === '0', J(h));
+    /* Rozbalenie nesmie posunúť stránku (hlavička „Hi“ a karta „Next up“ ostávajú na mieste), ani z vrchu, ani zo spodku stránky. */
+    for (const where of ['top', 'bottom']) {
+      await wp.eval(`window.scrollTo(0, ${where === 'top' ? 0 : 100000}); true`);
+      await wait(400);
+      const before = await POS(wp, '#bt-next');
+      await wp.eval(`document.getElementById('btn-home-more').click(); true`);
+      await wait(900);
+      const after = await POS(wp, '#bt-next');
+      check('Home ' + where + ': expanding does not scroll the page or move the Next up card', after.y === before.y && after.top === before.top, J({ before, after }));
+      if (where === 'top') {
+        const w = await WIDTHS(wp);
+        check('Home expanded: the six revealed tiles share one size, equal to the Community tile', w.slice(0, 6).every((x) => Math.abs(x - w[6]) <= 1), J(w));
+      }
+      await wp.eval(`document.getElementById('btn-home-more').click(); true`);
+      await wait(700);
+    }
+    await wp.eval(`document.querySelector('[data-tab="trening"]').click(); window.scrollTo(0, 100000); true`);
+    await wait(500);
+    const wb = await POS(wp, '#btn-start-cardio');
+    await wp.eval(`document.getElementById('btn-tiles-more').click(); true`);
+    await wait(900);
+    const wa = await POS(wp, '#btn-start-cardio');
+    check('Workout: expanding does not scroll the page either', wa.y === wb.y && wa.top === wb.top, J({ wb, wa }));
+    await wp.eval(`document.getElementById('btn-tiles-more').click(); true`);
+    await wait(500);
     check('localhost web: no page errors', web.errors.length === 0, J(web.errors));
 
     /* ---------------- localhost, natívna appka ---------------- */

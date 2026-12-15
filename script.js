@@ -26693,11 +26693,12 @@ function toggleMoreRow(row) {
   const opening = !moreRowOpen(row);
   try { localStorage.setItem(row.key, opening ? '1' : '0'); } catch (e) {}
   renderMoreRow(row);
-  /* „Viac“ je na spodku, nové dlaždice sa objavia nad ním: bez posunu by ťuknutie vyzeralo, že sa nič nestalo. */
-  const grid = document.getElementById(row.grid), btn = document.getElementById(row.btn);
-  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const target = opening ? grid && grid.querySelector('.tile-secondary:not([hidden])') : btn;
-  if (target && target.scrollIntoView) target.scrollIntoView({ block: opening ? 'start' : 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  /* Pozícia posúvania sa nemení (žiadny skok): nové dlaždice sa len jemne zjavia pod hlavnými, „Viac“ sa posunie nižšie.
+     overflow-anchor: none v CSS bráni prehliadaču držať „Viac“ na mieste a posunúť stránku. */
+  if (opening) {
+    const grid = document.getElementById(row.grid);
+    if (grid) { grid.classList.add('more-reveal'); setTimeout(() => grid.classList.remove('more-reveal'), 450); }
+  }
 }
 function toggleTilesMore() { toggleMoreRow(MORE_ROWS[0]); }
 function renderTrening() {
