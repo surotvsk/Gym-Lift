@@ -26689,24 +26689,36 @@ function renderMoreRow(row) {
   if (label) label.textContent = t(open ? 'bento.lessTools' : 'bento.moreTools');
 }
 function renderTilesMore() { MORE_ROWS.forEach(renderMoreRow); }
+const moreClosing = new WeakMap();
+function endMoreClosing(grid) {
+  const st = moreClosing.get(grid);
+  if (!st) return;
+  clearTimeout(st); moreClosing.delete(grid);
+  grid.classList.remove('more-closing'); grid.style.height = ''; grid.style.overflow = '';
+}
 function toggleMoreRow(row) {
   const opening = !moreRowOpen(row);
-  const btnEl = document.getElementById(row.btn);
-  const topBefore = btnEl ? btnEl.getBoundingClientRect().top : 0;
+  const grid = document.getElementById(row.grid);
+  if (grid) endMoreClosing(grid);   // rýchle dvojité ťuknutie: dokonči predošlú animáciu
+  const h0 = grid ? grid.offsetHeight : 0;
   try { localStorage.setItem(row.key, opening ? '1' : '0'); } catch (e) {}
   renderMoreRow(row);
-  /* Zbalenie: dlaždice nad tlačidlom zmiznú, stránka sa skráti a prehliadač by ju vyskočil. Tlačidlo zostane tam, kde bolo
-     (posun o rozdiel, okamžite), takže sa pod prstom nič nehýbe. Pri rozbalení sa nič neposúva. */
-  if (!opening && btnEl) {
-    const delta = btnEl.getBoundingClientRect().top - topBefore;
-    if (Math.abs(delta) >= 1) window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: 'instant' });
-  }
-  /* Pozícia posúvania sa nemení (žiadny skok): nové dlaždice sa len jemne zjavia pod hlavnými, „Viac“ sa posunie nižšie.
+  /* Pozícia posúvania sa pri rozbalení nemení (žiadny skok): nové dlaždice sa len jemne zjavia pod hlavnými, „Viac“ sa posunie nižšie.
      overflow-anchor: none v CSS bráni prehliadaču držať „Viac“ na mieste a posunúť stránku. */
   if (opening) {
-    const grid = document.getElementById(row.grid);
     if (grid) { grid.classList.add('more-reveal'); setTimeout(() => grid.classList.remove('more-reveal'), 450); }
+    return;
   }
+  /* Zbalenie: dlaždice sa zjemna vytratia a mriežka sa plynule skráti (ako rozbaľovacie menu) namiesto okamžitého skoku.
+     Hlavička a hlavné dlaždice ostávajú na mieste, „Viac“ a všetko pod ním sa plynule posunie nahor. Bez animácie pri zníženom pohybe. */
+  if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const h1 = grid.offsetHeight;
+  if (h0 - h1 < 8) return;
+  grid.classList.add('more-closing');           // skryté dlaždice sú na chvíľu znova vidieť a miznú
+  grid.style.height = h0 + 'px'; grid.style.overflow = 'hidden';
+  void grid.offsetHeight;
+  grid.style.height = h1 + 'px';
+  moreClosing.set(grid, setTimeout(() => endMoreClosing(grid), 300));
 }
 function toggleTilesMore() { toggleMoreRow(MORE_ROWS[0]); }
 function renderTrening() {
