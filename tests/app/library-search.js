@@ -41,7 +41,7 @@ fs.writeFileSync(process.env.GQ_COMMUNITY_CONFIG, "window.GYMQUEST_COMMUNITY = {
     const { p, ev, click, visible, set, importJson } = await launch('library', root, port, debug);
     const size = (width, height) => p.c.send('Emulation.setDeviceMetricsOverride', { width, height, mobile: true, deviceScaleFactor: 1 });
     await size(390, 844);
-    await ev(`(switchTab('trening'), setAvailableEquipment(['none']))`);
+    await ev(`(localStorage.setItem('gymquest_tiles_more_open', '1'), switchTab('trening'), renderTrening(), setAvailableEquipment(['none']))`);   // „Viac“ je na localhost zložené; táto skúška potrebuje dlaždicu Knižnica
     await click('#btn-exercise-library');
     assert.equal(await visible(`${picker} [data-chip-group]`), false);
     assert.equal(await visible('#lib-active'), true);

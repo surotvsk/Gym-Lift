@@ -19728,6 +19728,7 @@ const BENTO_REF_I18N = {
     'bento.excusedTitle': 'Ospravedlnený ✓', 'bento.tapUndo': 'Ťukni na zrušenie', 'bento.levelLower': 'level {n}',
     'bento.goalLineOne': 'Cieľ: {n} týždenne', 'bento.goalLineFew': 'Cieľ: {n} týždenne', 'bento.goalLineMany': 'Cieľ: {n} týždenne', 'bento.goalLineOther': 'Cieľ: {n} týždenne',
     'bento.tapPlan': 'dvojité ťuknutie spustí tréning', 'bento.edit': 'Upraviť', 'bento.newPlan': 'Nový plán', 'bento.fullBody': 'Full Body zostava', 'bento.library': 'Knižnica cvikov',
+    'bento.moreTools': 'Viac', 'bento.lessTools': 'Menej',
     'bento.historyTitle': 'Rekordy a história', 'bento.achievements': 'Úspechy', 'bento.communityProfile': 'Community profil',
     'bento.settingsLine': 'Nastavenia · jazyk, jednotky, zvuk, záloha', 'bento.noExercises': 'Zatiaľ žiadne cviky', 'bento.lr': 'Ľ / P', 'bento.sideL': 'Ľ', 'bento.sideR': 'P',
     'bento.setShort': 'S{n}', 'bento.exerciseInfo': 'O cviku {name}', 'bento.statWeek': 'Týždeň', 'bento.statMonth': 'Mesiac', 'bento.statAll': 'Spolu',
@@ -19742,6 +19743,7 @@ const BENTO_REF_I18N = {
     'bento.excusedTitle': 'Excused ✓', 'bento.tapUndo': 'Tap to undo', 'bento.levelLower': 'level {n}',
     'bento.goalLineOne': 'Goal: {n} a week', 'bento.goalLineOther': 'Goal: {n} a week',
     'bento.tapPlan': 'double-tap to start', 'bento.edit': 'Edit', 'bento.newPlan': 'New plan', 'bento.fullBody': 'Full Body builder', 'bento.library': 'Exercise library',
+    'bento.moreTools': 'More', 'bento.lessTools': 'Less',
     'bento.historyTitle': 'Records and history', 'bento.achievements': 'Achievements', 'bento.communityProfile': 'Community profile',
     'bento.settingsLine': 'Settings · language, units, sound, backup', 'bento.noExercises': 'No exercises yet', 'bento.lr': 'L / R', 'bento.sideL': 'L', 'bento.sideR': 'R',
     'bento.setShort': 'S{n}', 'bento.exerciseInfo': 'About {name}', 'bento.statWeek': 'Week', 'bento.statMonth': 'Month', 'bento.statAll': 'All',
@@ -19756,6 +19758,7 @@ const BENTO_REF_I18N = {
     'bento.excusedTitle': 'Justificada ✓', 'bento.tapUndo': 'Toca para deshacer', 'bento.levelLower': 'nivel {n}',
     'bento.goalLineOne': 'Meta: {n} por semana', 'bento.goalLineOther': 'Meta: {n} por semana',
     'bento.tapPlan': 'toca dos veces para empezar', 'bento.edit': 'Editar', 'bento.newPlan': 'Nuevo plan', 'bento.fullBody': 'Creador Full Body', 'bento.library': 'Biblioteca de ejercicios',
+    'bento.moreTools': 'Más', 'bento.lessTools': 'Menos',
     'bento.historyTitle': 'Récords e historial', 'bento.achievements': 'Logros', 'bento.communityProfile': 'Perfil de Comunidad',
     'bento.settingsLine': 'Ajustes · idioma, unidades, sonido, copia', 'bento.noExercises': 'Aún no hay ejercicios', 'bento.lr': 'I / D', 'bento.sideL': 'I', 'bento.sideR': 'D',
     'bento.setShort': 'S{n}', 'bento.exerciseInfo': 'Sobre {name}', 'bento.statWeek': 'Semana', 'bento.statMonth': 'Mes', 'bento.statAll': 'Todo',
@@ -19770,6 +19773,7 @@ const BENTO_REF_I18N = {
     'bento.excusedTitle': 'Justificada ✓', 'bento.tapUndo': 'Toque para desfazer', 'bento.levelLower': 'nível {n}',
     'bento.goalLineOne': 'Meta: {n} por semana', 'bento.goalLineOther': 'Meta: {n} por semana',
     'bento.tapPlan': 'toque duas vezes para começar', 'bento.edit': 'Editar', 'bento.newPlan': 'Novo plano', 'bento.fullBody': 'Montar Full Body', 'bento.library': 'Biblioteca de exercícios',
+    'bento.moreTools': 'Mais', 'bento.lessTools': 'Menos',
     'bento.historyTitle': 'Recordes e histórico', 'bento.achievements': 'Conquistas', 'bento.communityProfile': 'Perfil na Comunidade',
     'bento.settingsLine': 'Ajustes · idioma, unidades, som, backup', 'bento.noExercises': 'Ainda sem exercícios', 'bento.lr': 'E / D', 'bento.sideL': 'E', 'bento.sideR': 'D',
     'bento.setShort': 'S{n}', 'bento.exerciseInfo': 'Sobre {name}', 'bento.statWeek': 'Semana', 'bento.statMonth': 'Mês', 'bento.statAll': 'Tudo',
@@ -19784,6 +19788,7 @@ const BENTO_REF_I18N = {
     'bento.excusedTitle': 'Excusée ✓', 'bento.tapUndo': 'Touche pour annuler', 'bento.levelLower': 'niveau {n}',
     'bento.goalLineOne': 'Objectif : {n} par semaine', 'bento.goalLineOther': 'Objectif : {n} par semaine',
     'bento.tapPlan': 'touche deux fois pour démarrer', 'bento.edit': 'Modifier', 'bento.newPlan': 'Nouveau plan', 'bento.fullBody': 'Créer un Full Body', 'bento.library': 'Bibliothèque d’exercices',
+    'bento.moreTools': 'Plus', 'bento.lessTools': 'Moins',
     'bento.historyTitle': 'Records et historique', 'bento.achievements': 'Succès', 'bento.communityProfile': 'Profil Communauté',
     'bento.settingsLine': 'Réglages · langue, unités, son, sauvegarde', 'bento.noExercises': 'Pas encore d’exercices', 'bento.lr': 'G / D', 'bento.sideL': 'G', 'bento.sideR': 'D',
     'bento.setShort': 'S{n}', 'bento.exerciseInfo': 'À propos de {name}', 'bento.statWeek': 'Semaine', 'bento.statMonth': 'Mois', 'bento.statAll': 'Total',
@@ -19798,6 +19803,7 @@ const BENTO_REF_I18N = {
     'bento.excusedTitle': 'معذور ✓', 'bento.tapUndo': 'اضغط للتراجع', 'bento.levelLower': 'المستوى {n}',
     'bento.goalLineZero': 'الهدف: {n} أسبوعيًا', 'bento.goalLineOne': 'الهدف: {n} أسبوعيًا', 'bento.goalLineTwo': 'الهدف: {n} أسبوعيًا', 'bento.goalLineFew': 'الهدف: {n} أسبوعيًا', 'bento.goalLineMany': 'الهدف: {n} أسبوعيًا', 'bento.goalLineOther': 'الهدف: {n} أسبوعيًا',
     'bento.tapPlan': 'اضغط مرتين للبدء', 'bento.edit': 'تعديل', 'bento.newPlan': 'خطة جديدة', 'bento.fullBody': 'منشئ الجسم الكامل', 'bento.library': 'مكتبة التمارين',
+    'bento.moreTools': 'المزيد', 'bento.lessTools': 'أقل',
     'bento.historyTitle': 'الأرقام القياسية والسجل', 'bento.achievements': 'الإنجازات', 'bento.communityProfile': 'ملف المجتمع',
     'bento.settingsLine': 'الإعدادات · اللغة، الوحدات، الصوت، النسخ الاحتياطي', 'bento.noExercises': 'لا تمارين بعد', 'bento.lr': 'يسار / يمين', 'bento.sideL': 'يسار', 'bento.sideR': 'يمين',
     'bento.setShort': 'م{n}', 'bento.exerciseInfo': 'عن {name}', 'bento.statWeek': 'الأسبوع', 'bento.statMonth': 'الشهر', 'bento.statAll': 'الكل',
@@ -26659,8 +26665,29 @@ function startSelectedWorkout() {
   window.scrollTo(0, 0);
 }
 
+/* „Viac“ riadok na obrazovke Tréning (iba náhľad): menej používané dlaždice (knižnica, Full Body, programy, tréning
+   s priateľom) sa skryjú za „Viac“. Zobrazí sa IBA na http://localhost v prehliadači (nie 127.0.0.1, nie živá stránka,
+   nie Android appka, ktorá tiež beží na hostiteľovi localhost), kým majiteľ vyhodnocuje dizajn. Stav je len na zariadení. */
+const TILES_MORE_KEY = 'gymquest_tiles_more_open';
+function tilesMoreEnabled() { try { return location.hostname === 'localhost' && !isNativeApp(); } catch (e) { return false; } }
+function tilesMoreOpen() { try { return localStorage.getItem(TILES_MORE_KEY) === '1'; } catch (e) { return false; } }
+function renderTilesMore() {
+  const btn = document.getElementById('btn-tiles-more'), grid = document.getElementById('tr-tiles');
+  if (!btn || !grid) return;
+  const on = tilesMoreEnabled(), open = on && tilesMoreOpen();
+  btn.hidden = !on;
+  grid.classList.toggle('tiles-collapsed', on && !open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const label = document.getElementById('tiles-more-label');
+  if (label) label.textContent = t(open ? 'bento.lessTools' : 'bento.moreTools');
+}
+function toggleTilesMore() {
+  try { localStorage.setItem(TILES_MORE_KEY, tilesMoreOpen() ? '0' : '1'); } catch (e) {}
+  renderTilesMore();
+}
 function renderTrening() {
   trainRender();
+  renderTilesMore();
   if (getSession() && getSession().quick) keepSessionPlan();   // rýchly tréning sa nikdy nezobrazí ako iný plán
   if (!getPlan(selectedPlan)) selectedPlan = activePlanIds()[0] || null;
 
@@ -47295,6 +47322,7 @@ function setupEvents() {
   on('btn-edit-cancel', cancelEditPlan);
 
   on('btn-manage-plans', () => setPlanManageMode(!planManageMode));
+  on('btn-tiles-more', toggleTilesMore);
   on('btn-plan-manage-done', () => setPlanManageMode(false));
   on('btn-add-plan', openPlanChoice);
   on('btn-choice-blank', () => { closePlanChoice(); addPlan(); });

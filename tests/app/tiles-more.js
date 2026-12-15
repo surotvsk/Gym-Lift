@@ -1,0 +1,104 @@
+'use strict';
+/* „Viac“ riadok na karte Tréning (iba náhľad na http://localhost).
+
+     GQ_TEST_PORT=8182 GQ_SCREENSHOTS=0 node tests/app/tiles-more.js
+
+   Kontroluje:
+   - na 127.0.0.1 (tak bežia všetky ostatné testy) sa nič nemení: tlačidlo „Viac“ je skryté a všetky dlaždice sú viditeľné,
+   - na http://localhost vo webe: tlačidlo je viditeľné, dlaždice Knižnica / Full Body / Programy sú skryté, Spravovať plány a Nový plán ostávajú,
+     ťuknutie ich rozbalí (štítok „Menej“, aria-expanded), stav prežije obnovenie stránky, druhé ťuknutie ich znova zloží,
+   - štítok je preložený vo všetkých 6 jazykoch,
+   - v natívnej appke (Capacitor beží tiež na hostiteľovi localhost) sa „Viac“ nikdy nezobrazí. */
+const { counter, startServerOnce, openApp, closeAll, BASE } = require('../android/lib-native');
+const { waitFor } = require('../sync/lib');
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const J = JSON.stringify;
+const t = counter();
+const check = t.check;
+const LANGS = ['en', 'sk', 'es', 'pt-BR', 'fr', 'ar'];
+const LOCAL = BASE.replace("127.0.0.1", "localhost");
+const IP = LOCAL.replace("localhost", "127.0.0.1");
+
+const STATE = (p) => p.eval(`(() => {
+  const vis = (id) => { const e = document.getElementById(id); return !!e && !e.hidden && getComputedStyle(e).display !== 'none'; };
+  const more = document.getElementById('btn-tiles-more'), grid = document.getElementById('tr-tiles');
+  return J_({ host: location.hostname, moreVisible: vis('btn-tiles-more'), label: (document.getElementById('tiles-more-label') || {}).textContent || '',
+    expanded: more && more.getAttribute('aria-expanded'), collapsed: grid.classList.contains('tiles-collapsed'),
+    library: vis('btn-exercise-library'), fullbody: vis('btn-fullbody-tile'), programs: vis('btn-programs-tile'),
+    manage: vis('btn-manage-plans'), newPlan: vis('btn-add-plan'), stored: localStorage.getItem('gymquest_tiles_more_open') });
+  function J_(o) { return JSON.stringify(o); } })()`).then(JSON.parse);
+const goWorkout = async (p) => {
+  await p.eval(`(() => { const tab = document.querySelector('[data-tab="trening"]'); tab && tab.click(); return true; })()`);
+  await waitFor(() => p.eval(`!!document.getElementById('btn-tiles-more')`), 10000, 'workout tab');
+  await wait(300);
+};
+
+(async () => {
+  const server = await startServerOnce(require('os').tmpdir());
+  try {
+    /* ---------------- 127.0.0.1: nič sa nemení ---------------- */
+    const ip = await openApp({ name: 'tiles-ip', debugPort: 9951, native: false, lang: 'en' });
+    await ip.p.navigate(IP);
+    await ip.p.eval(`(() => { const ok = document.getElementById("btn-setup-ok"); if (ok && !document.getElementById("modal-setup").hidden) ok.click(); setLang("en"); return true; })()`);
+    await goWorkout(ip.p);
+    let s = await STATE(ip.p);
+    check('127.0.0.1: host is not localhost', s.host === '127.0.0.1', J(s));
+    check('127.0.0.1: More button hidden', s.moreVisible === false, J(s));
+    check('127.0.0.1: nothing collapsed, all tiles visible', !s.collapsed && s.library && s.fullbody && s.programs && s.manage && s.newPlan, J(s));
+    check('127.0.0.1: no page errors', ip.errors.length === 0, J(ip.errors));
+
+    /* ---------------- localhost, web ---------------- */
+    const web = await openApp({ name: 'tiles-web', debugPort: 9952, native: false, lang: 'en' });
+    const wp = web.p;
+    await wp.navigate(LOCAL);
+    await wp.eval(`(() => { const ok = document.getElementById('btn-setup-ok'); if (ok && !document.getElementById('modal-setup').hidden) ok.click(); setLang('en'); return true; })()`);
+    await goWorkout(wp);
+    s = await STATE(wp);
+    check('localhost: host is localhost', s.host === 'localhost', J(s));
+    check('localhost: More button visible with the label "More"', s.moreVisible && s.label === 'More' && s.expanded === 'false', J(s));
+    check('localhost: library / Full Body / Programs tiles hidden', s.collapsed && !s.library && !s.fullbody && !s.programs, J(s));
+    check('localhost: Manage plans and New plan stay visible', s.manage && s.newPlan, J(s));
+
+    await wp.eval(`document.getElementById('btn-tiles-more').click(); true`);
+    await wait(200);
+    s = await STATE(wp);
+    check('localhost: tap expands (label Less, aria-expanded true, tiles visible)', !s.collapsed && s.label === 'Less' && s.expanded === 'true' && s.library && s.fullbody && s.programs && s.stored === '1', J(s));
+
+    await wp.reload();
+    await goWorkout(wp);
+    s = await STATE(wp);
+    check('localhost: expanded state survives a reload', !s.collapsed && s.library && s.label === 'Less', J(s));
+
+    await wp.eval(`document.getElementById('btn-tiles-more').click(); true`);
+    await wait(200);
+    s = await STATE(wp);
+    check('localhost: second tap collapses again', s.collapsed && !s.library && s.label === 'More' && s.stored === '0', J(s));
+
+    for (const lang of LANGS) {
+      await wp.eval(`setLang(${J(lang)}); true`);
+      await wait(200);
+      const l = await wp.eval(`J = JSON.stringify; JSON.stringify({ label: document.getElementById('tiles-more-label').textContent, more: t('bento.moreTools'), less: t('bento.lessTools'), key: t('bento.moreTools') === 'bento.moreTools' })`).then(JSON.parse);
+      check(lang + ': label translated', l.label === l.more && !l.key && l.more !== l.less, J(l));
+    }
+    check('localhost web: no page errors', web.errors.length === 0, J(web.errors));
+
+    /* ---------------- localhost, natívna appka ---------------- */
+    const nat = await openApp({ name: 'tiles-native', debugPort: 9953, native: true, lang: 'en',
+      returns: { 'LocalNotifications.checkPermissions': { display: 'granted' }, 'LocalNotifications.getPending': { notifications: [] }, 'PushNotifications.checkPermissions': { receive: 'granted' } } });
+    await nat.p.navigate(LOCAL);
+    await nat.p.eval(`(() => { const ok = document.getElementById('btn-setup-ok'); if (ok && !document.getElementById('modal-setup').hidden) ok.click(); setLang('en'); return true; })()`);
+    await goWorkout(nat.p);
+    s = await STATE(nat.p);
+    const isNative = await nat.p.eval(`isNativeApp()`);
+    check('native app on localhost: recognised as native', isNative === true, J(isNative));
+    check('native app on localhost: More button never shown, all tiles visible', s.host === 'localhost' && !s.moreVisible && !s.collapsed && s.library && s.fullbody && s.programs, J(s));
+    check('native app: no page errors', nat.errors.length === 0, J(nat.errors));
+  } catch (e) {
+    check('test completes', false, String(e && e.stack || e));
+  } finally {
+    closeAll();
+    server.close();
+    console.log(`\n${t.pass} passed, ${t.fail} failed`);
+    process.exit(t.fail ? 1 : 0);
+  }
+})();

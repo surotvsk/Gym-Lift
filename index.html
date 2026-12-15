@@ -35,7 +35,7 @@
     }, 4000);
   </script>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=143">
+  <link rel="stylesheet" href="style.css?v=144">
 </head>
 <body data-tab="dnes">
 
@@ -186,13 +186,14 @@
           </div>
           <div class="day-share-friends tr-share-picker" id="tr-share-picker" hidden></div>
         </div>
-        <div class="bento-grid tr-tiles">
+        <div class="bento-grid tr-tiles" id="tr-tiles">
           <button type="button" class="bt w2" id="btn-manage-plans" aria-pressed="false"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="bt-line bt-bottom" data-i18n="trening.managePlans">Upraviť plány</span></button>
           <button type="button" class="bt w2" id="btn-add-plan"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="bt-line bt-bottom" data-i18n="bento.newPlan">Nový plán</span></button>
-          <button type="button" class="bt bt-lime w2" id="btn-exercise-library"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4V4.5ZM20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6V4.5Z"/></svg><span class="bt-line bt-bottom" data-i18n="bento.library">Knižnica cvikov</span></button>
-          <button type="button" class="bt w2" id="btn-fullbody-tile"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span class="bt-line bt-bottom" data-i18n="bento.fullBody">Full Body</span></button>
-          <button type="button" class="bt w4" id="btn-programs-tile" aria-haspopup="dialog"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="bt-line bt-bottom" data-i18n="programs.tile">Programy</span></button>
-          <button type="button" class="bt bt-lav w4 train-tile" id="btn-train-tile" data-train-action="open" aria-expanded="false" hidden><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.5 3.6-5 6.5-5s5.3 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.3 2.2 4 5"/></svg><span class="train-tile-text"><b data-i18n="train.open">Trénovať s priateľom</b><span class="bt-line" data-i18n="bento.trainLine">Pozvi priateľa a vidíte si navzájom série naživo</span></span></button>
+          <button type="button" class="bt w4 tiles-more" id="btn-tiles-more" aria-expanded="false" aria-controls="tr-tiles" hidden><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span class="bt-line bt-bottom" id="tiles-more-label"></span></button>
+          <button type="button" class="bt bt-lime w2 tile-secondary" id="btn-exercise-library"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4V4.5ZM20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6V4.5Z"/></svg><span class="bt-line bt-bottom" data-i18n="bento.library">Knižnica cvikov</span></button>
+          <button type="button" class="bt w2 tile-secondary" id="btn-fullbody-tile"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span class="bt-line bt-bottom" data-i18n="bento.fullBody">Full Body</span></button>
+          <button type="button" class="bt w4 tile-secondary" id="btn-programs-tile" aria-haspopup="dialog"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="bt-line bt-bottom" data-i18n="programs.tile">Programy</span></button>
+          <button type="button" class="bt bt-lav w4 train-tile tile-secondary" id="btn-train-tile" data-train-action="open" aria-expanded="false" hidden><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.5 3.6-5 6.5-5s5.3 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.3 2.2 4 5"/></svg><span class="train-tile-text"><b data-i18n="train.open">Trénovať s priateľom</b><span class="bt-line" data-i18n="bento.trainLine">Pozvi priateľa a vidíte si navzájom série naživo</span></span></button>
         </div>
       </div>
 
@@ -1674,8 +1675,8 @@
     <button type="button" class="btn btn-sm" id="btn-csv-undo" data-i18n="csv.undo">Undo import</button>
   </div>
 
-  <script src="community-config.js?v=143"></script>
-  <script src="vendor/supabase-js.js?v=143"></script>
-  <script src="script.js?v=143"></script>
+  <script src="community-config.js?v=144"></script>
+  <script src="vendor/supabase-js.js?v=144"></script>
+  <script src="script.js?v=144"></script>
 </body>
 </html>
