@@ -26694,7 +26694,7 @@ function endMoreClosing(grid) {
   const st = moreClosing.get(grid);
   if (!st) return;
   clearTimeout(st); moreClosing.delete(grid);
-  grid.classList.remove('more-closing'); grid.style.height = ''; grid.style.overflow = ''; grid.style.gridTemplateRows = '';
+  grid.classList.remove('more-closing', 'more-opening'); grid.style.height = ''; grid.style.overflow = ''; grid.style.gridTemplateRows = '';
 }
 function toggleMoreRow(row) {
   const opening = !moreRowOpen(row);
@@ -26703,21 +26703,17 @@ function toggleMoreRow(row) {
   const h0 = grid ? grid.offsetHeight : 0;
   try { localStorage.setItem(row.key, opening ? '1' : '0'); } catch (e) {}
   renderMoreRow(row);
-  /* Pozícia posúvania sa pri rozbalení nemení (žiadny skok): nové dlaždice sa len jemne zjavia pod hlavnými, „Viac“ sa posunie nižšie.
-     overflow-anchor: none v CSS bráni prehliadaču držať „Viac“ na mieste a posunúť stránku. */
-  if (opening) {
-    if (grid) { grid.classList.add('more-reveal'); setTimeout(() => grid.classList.remove('more-reveal'), 450); }
-    return;
-  }
-  /* Zbalenie: dlaždice sa zjemna vytratia a mriežka sa plynule skráti (ako rozbaľovacie menu) namiesto okamžitého skoku.
-     Hlavička a hlavné dlaždice ostávajú na mieste, „Viac“ a všetko pod ním sa plynule posunie nahor. Bez animácie pri zníženom pohybe. */
+  /* Rozbalenie aj zbalenie sú plynulé (ako rozbaľovacie menu), nie skok: hlavička a hlavné dlaždice ostávajú na mieste, výška mriežky
+     sa plynule mení, nové dlaždice sa zjemna zjavia (pri rozbalení) alebo vytratia (pri zbalení); „Viac“ a všetko pod ním sa
+     plynule posúva. overflow-anchor: none v CSS bráni prehliadaču držať „Viac“ na mieste a posunúť stránku. Bez animácie pri zníženom pohybe. */
+  if (opening && grid) { grid.classList.add('more-reveal'); setTimeout(() => grid.classList.remove('more-reveal'), 450); }
   if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const h1 = grid.offsetHeight;
-  if (h0 - h1 < 8) return;
-  /* Riadky sa zafixujú na doterajšie výšky (px), takže zmenšovaná mriežka dlaždice nestláča (lišta XP v dlaždici Level by sa
-     inak scvrkla). Vlastná výška mriežky potom plynule klesá a orezáva spodok; stránka sa skracuje postupne, bez skoku na konci. */
+  if (Math.abs(h1 - h0) < 8) return;
+  /* Riadky sa zafixujú na výšky rozbalenej mriežky (px), takže meniaca sa výška dlaždice nestláča (lišta XP v dlaždici Level by sa
+     inak scvrkla). Vlastná výška mriežky potom plynule rastie / klesá a orezáva spodok; po dobehnutí sa všetko vráti do pôvodného stavu. */
+  grid.classList.add(opening ? 'more-opening' : 'more-closing');   // pri zbalení sú skryté dlaždice na chvíľu znova vidieť a miznú
   const rows = getComputedStyle(grid).gridTemplateRows;
-  grid.classList.add('more-closing');           // skryté dlaždice sú na chvíľu znova vidieť a miznú
   grid.style.gridTemplateRows = rows; grid.style.height = h0 + 'px'; grid.style.overflow = 'hidden';
   void grid.offsetHeight;
   grid.style.height = h1 + 'px';

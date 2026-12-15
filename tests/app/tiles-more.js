@@ -40,6 +40,20 @@ const HOME = (p) => p.eval(`(() => {
 })()`).then(JSON.parse);
 const POS = (p, sel) => p.eval(`JSON.stringify({ y: Math.round(window.scrollY), top: Math.round(document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect().top) })`).then(JSON.parse);
 const WIDTHS = (p) => p.eval(`JSON.stringify(['bt-body','bt-lift','bt-food','bt-rest','btn-choose-mode','bt-photos','bt-friends'].map((id) => Math.round(document.getElementById(id).getBoundingClientRect().width)))`).then(JSON.parse);
+const SAMPLE = (p, btn, grid, anchor) => p.eval(`new Promise((done) => {
+  const b = document.getElementById('${btn}'), g = document.getElementById('${grid}'), a = document.getElementById('${anchor}');
+  const tops = [], atops = [], lv = [], t0 = performance.now(), L = document.getElementById('bt-level'), bar = L && L.querySelector('.bt-bar');
+  const lvSnap = () => { if (L) lv.push(Math.round(L.getBoundingClientRect().height) + '/' + Math.round(bar.getBoundingClientRect().height)); };
+  const snap = () => { tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); lvSnap(); };
+  const tick = () => { snap(); if (performance.now() - t0 < 700) requestAnimationFrame(tick); else done(JSON.stringify({ tops, atops, lv, h: g.style.height, o: g.style.overflow, tr: g.style.gridTemplateRows, c: g.classList.contains('more-closing') || g.classList.contains('more-opening'), collapsed: g.classList.contains('tiles-collapsed') })); };
+  snap(); b.click(); requestAnimationFrame(tick);
+})`).then(JSON.parse);
+const STEPS = (r) => {
+  let maxStep = 0;
+  const total = Math.max(Math.abs(r.tops[r.tops.length - 1] - r.tops[0]), Math.abs(r.atops[r.atops.length - 1] - r.atops[0]));
+  for (const arr of [r.tops, r.atops]) for (let i = 1; i < arr.length; i++) maxStep = Math.max(maxStep, Math.abs(arr[i] - arr[i - 1]));
+  return { maxStep, total };
+};
 const goHome = async (p) => {
   await p.eval(`(() => { const tab = document.querySelector('[data-tab="dnes"]'); tab && tab.click(); return true; })()`);
   await waitFor(() => p.eval(`!!document.getElementById('btn-home-more')`), 10000, 'home tab');
@@ -149,21 +163,23 @@ const goWorkout = async (p) => {
         await wp.eval(`window.scrollTo(0, Math.max(0, window.scrollY - ${lift})); true`);
         await wait(300);
         const Y0 = await wp.eval(`Math.round(window.scrollY)`);
-        const r = await wp.eval(`new Promise((done) => {
-          const b = document.getElementById('${btn}'), g = document.getElementById('${grid}'), a = document.getElementById('${anchor}');
-          const tops = [], atops = [], lv = [], t0 = performance.now(), L = document.getElementById('bt-level'), bar = L && L.querySelector('.bt-bar');
-          const lvSnap = () => { if (L) lv.push(Math.round(L.getBoundingClientRect().height) + '/' + Math.round(bar.getBoundingClientRect().height)); };
-          const tick = () => { tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); lvSnap(); if (performance.now() - t0 < 700) requestAnimationFrame(tick); else done(JSON.stringify({ tops, atops, lv, h: g.style.height, o: g.style.overflow, tr: g.style.gridTemplateRows, c: g.classList.contains('more-closing'), collapsed: g.classList.contains('tiles-collapsed') })); };
-          tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); lvSnap(); b.click(); requestAnimationFrame(tick);
-        })`).then(JSON.parse);
-        let maxStep = 0;
-        const total = Math.max(Math.abs(r.tops[r.tops.length - 1] - r.tops[0]), Math.abs(r.atops[r.atops.length - 1] - r.atops[0]));
-        for (const arr of [r.tops, r.atops]) for (let i = 1; i < arr.length; i++) maxStep = Math.max(maxStep, Math.abs(arr[i] - arr[i - 1]));
+        const r = await SAMPLE(wp, btn, grid, anchor);
+        const { maxStep, total } = STEPS(r);
         if (process.env.GQ_DEBUG) console.log(J(r.tops.map(Math.round)), J(r.atops.map(Math.round)));
         check(tab + ': tapping Less moves the button smoothly, no single big jump (page scrolled ' + Y0 + ' px, ' + (lift ? 'button mid-screen' : 'at the end') + ')',
           Y0 > 0 && total > 100 && maxStep <= 80, J({ maxStep, total, frames: r.tops.length }));
         if (tab === 'dnes') check('Home: while Less animates, the Level tile and its XP bar keep their size (nothing is squeezed)', r.lv.length > 20 && new Set(r.lv).size === 1, J([...new Set(r.lv)]));
         check(tab + ': after Less the grid has no leftover inline height / rows / closing class', r.collapsed && !r.h && !r.o && !r.tr && !r.c, J({ h: r.h, o: r.o, tr: r.tr, c: r.c, collapsed: r.collapsed }));
+        if (!lift) {
+          /* Rozbalenie („More“) z vrchu stránky: rovnako plynulé, žiadny skok, Level a lišta XP sa nestláčajú, po dobehnutí čisté. */
+          await wp.eval(`window.scrollTo(0, 0); true`);
+          await wait(300);
+          const e = await SAMPLE(wp, btn, grid, anchor);
+          const es = STEPS(e);
+          check(tab + ': tapping More moves the button smoothly, no single big jump', es.total > 100 && es.maxStep <= 80, J({ ...es, frames: e.tops.length }));
+          if (tab === 'dnes') check('Home: while More animates, the Level tile and its XP bar keep their size', e.lv.length > 20 && new Set(e.lv).size === 1, J([...new Set(e.lv)]));
+          check(tab + ': after More the grid has no leftover inline height / rows / opening class', !e.collapsed && !e.h && !e.o && !e.tr && !e.c, J({ h: e.h, o: e.o, tr: e.tr, c: e.c, collapsed: e.collapsed }));
+        }
       }
     }
     /* Rýchle dvojité ťuknutie (Less a hneď More) nesmie nechať mriežku zaseknutú so skrytým preplnením. */

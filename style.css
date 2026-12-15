@@ -4239,7 +4239,7 @@ html[data-theme="dark"] .tr-detail #tr-start { background: #D6F35A; color: #1212
 /* Rozbalenie nesmie posunúť stránku: prehliadač by inak držal „Viac“ na mieste a vysunul hlavičku nahor. */
 #screen-dnes, #screen-trening { overflow-anchor: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .more-closing { transition: height .26s ease; }
+  .more-closing, .more-opening { transition: height .26s ease; }
   .more-closing .tile-secondary { animation: more-out .2s ease-in both; }
   @keyframes more-out { to { opacity: 0; } }
   .more-reveal .tile-secondary { animation: more-in .28s ease-out both; }
