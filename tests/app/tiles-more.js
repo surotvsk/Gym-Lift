@@ -151,16 +151,19 @@ const goWorkout = async (p) => {
         const Y0 = await wp.eval(`Math.round(window.scrollY)`);
         const r = await wp.eval(`new Promise((done) => {
           const b = document.getElementById('${btn}'), g = document.getElementById('${grid}'), a = document.getElementById('${anchor}');
-          const tops = [], atops = [], t0 = performance.now();
-          const tick = () => { tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); if (performance.now() - t0 < 700) requestAnimationFrame(tick); else done(JSON.stringify({ tops, atops, h: g.style.height, o: g.style.overflow, c: g.classList.contains('more-closing'), collapsed: g.classList.contains('tiles-collapsed') })); };
-          tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); b.click(); requestAnimationFrame(tick);
+          const tops = [], atops = [], lv = [], t0 = performance.now(), L = document.getElementById('bt-level'), bar = L && L.querySelector('.bt-bar');
+          const lvSnap = () => { if (L) lv.push(Math.round(L.getBoundingClientRect().height) + '/' + Math.round(bar.getBoundingClientRect().height)); };
+          const tick = () => { tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); lvSnap(); if (performance.now() - t0 < 700) requestAnimationFrame(tick); else done(JSON.stringify({ tops, atops, lv, h: g.style.height, o: g.style.overflow, tr: g.style.gridTemplateRows, c: g.classList.contains('more-closing'), collapsed: g.classList.contains('tiles-collapsed') })); };
+          tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); lvSnap(); b.click(); requestAnimationFrame(tick);
         })`).then(JSON.parse);
         let maxStep = 0;
         const total = Math.max(Math.abs(r.tops[r.tops.length - 1] - r.tops[0]), Math.abs(r.atops[r.atops.length - 1] - r.atops[0]));
         for (const arr of [r.tops, r.atops]) for (let i = 1; i < arr.length; i++) maxStep = Math.max(maxStep, Math.abs(arr[i] - arr[i - 1]));
+        if (process.env.GQ_DEBUG) console.log(J(r.tops.map(Math.round)), J(r.atops.map(Math.round)));
         check(tab + ': tapping Less moves the button smoothly, no single big jump (page scrolled ' + Y0 + ' px, ' + (lift ? 'button mid-screen' : 'at the end') + ')',
           Y0 > 0 && total > 100 && maxStep <= 80, J({ maxStep, total, frames: r.tops.length }));
-        check(tab + ': after Less the grid has no leftover inline height / closing class', r.collapsed && !r.h && !r.o && !r.c, J({ h: r.h, o: r.o, c: r.c, collapsed: r.collapsed }));
+        if (tab === 'dnes') check('Home: while Less animates, the Level tile and its XP bar keep their size (nothing is squeezed)', r.lv.length > 20 && new Set(r.lv).size === 1, J([...new Set(r.lv)]));
+        check(tab + ': after Less the grid has no leftover inline height / rows / closing class', r.collapsed && !r.h && !r.o && !r.tr && !r.c, J({ h: r.h, o: r.o, tr: r.tr, c: r.c, collapsed: r.collapsed }));
       }
     }
     /* Rýchle dvojité ťuknutie (Less a hneď More) nesmie nechať mriežku zaseknutú so skrytým preplnením. */
@@ -170,8 +173,8 @@ const goWorkout = async (p) => {
     await wait(700);
     await wp.eval(`(() => { const b = document.getElementById('btn-home-more'); b.click(); setTimeout(() => b.click(), 60); return true; })()`);
     await wait(700);
-    const dbl = await wp.eval(`(() => { const g = document.getElementById('bento-grid'); return JSON.stringify({ h: g.style.height, o: g.style.overflow, c: g.classList.contains('more-closing'), collapsed: g.classList.contains('tiles-collapsed'), exp: document.getElementById('btn-home-more').getAttribute('aria-expanded') }); })()`).then(JSON.parse);
-    check('Home: quick Less then More ends expanded with no stuck inline styles', !dbl.collapsed && dbl.exp === 'true' && !dbl.h && !dbl.o && !dbl.c, J(dbl));
+    const dbl = await wp.eval(`(() => { const g = document.getElementById('bento-grid'); return JSON.stringify({ h: g.style.height, o: g.style.overflow, tr: g.style.gridTemplateRows, c: g.classList.contains('more-closing'), collapsed: g.classList.contains('tiles-collapsed'), exp: document.getElementById('btn-home-more').getAttribute('aria-expanded') }); })()`).then(JSON.parse);
+    check('Home: quick Less then More ends expanded with no stuck inline styles', !dbl.collapsed && dbl.exp === 'true' && !dbl.h && !dbl.o && !dbl.tr && !dbl.c, J(dbl));
     await wp.c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await wp.eval(`document.querySelector('[data-tab="trening"]').click(); window.scrollTo(0, 100000); true`);
     await wait(500);

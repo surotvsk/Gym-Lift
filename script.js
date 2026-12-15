@@ -26694,7 +26694,7 @@ function endMoreClosing(grid) {
   const st = moreClosing.get(grid);
   if (!st) return;
   clearTimeout(st); moreClosing.delete(grid);
-  grid.classList.remove('more-closing'); grid.style.height = ''; grid.style.overflow = '';
+  grid.classList.remove('more-closing'); grid.style.height = ''; grid.style.overflow = ''; grid.style.gridTemplateRows = '';
 }
 function toggleMoreRow(row) {
   const opening = !moreRowOpen(row);
@@ -26714,8 +26714,11 @@ function toggleMoreRow(row) {
   if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const h1 = grid.offsetHeight;
   if (h0 - h1 < 8) return;
+  /* Riadky sa zafixujú na doterajšie výšky (px), takže zmenšovaná mriežka dlaždice nestláča (lišta XP v dlaždici Level by sa
+     inak scvrkla). Vlastná výška mriežky potom plynule klesá a orezáva spodok; stránka sa skracuje postupne, bez skoku na konci. */
+  const rows = getComputedStyle(grid).gridTemplateRows;
   grid.classList.add('more-closing');           // skryté dlaždice sú na chvíľu znova vidieť a miznú
-  grid.style.height = h0 + 'px'; grid.style.overflow = 'hidden';
+  grid.style.gridTemplateRows = rows; grid.style.height = h0 + 'px'; grid.style.overflow = 'hidden';
   void grid.offsetHeight;
   grid.style.height = h1 + 'px';
   moreClosing.set(grid, setTimeout(() => endMoreClosing(grid), 300));
