@@ -133,6 +133,28 @@ const goWorkout = async (p) => {
       await wp.eval(`document.getElementById('btn-home-more').click(); true`);
       await wait(700);
     }
+    /* Zbalenie („Less“) z rozbalenej, posunutej stránky: tlačidlo ostane pod prstom (nič neskočí), vo výške 560 px, kde sa dá posúvať v oboch stavoch. */
+    await wp.c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 560, deviceScaleFactor: 1, mobile: true });
+    await wait(300);
+    for (const [tab, btn] of [['dnes', 'btn-home-more'], ['trening', 'btn-tiles-more']]) {
+      for (const lift of [0, 120]) {
+        await wp.eval(`document.querySelector('[data-tab="${tab}"]').click(); true`);
+        await wait(400);
+        await wp.eval(`(() => { const b = document.getElementById('${btn}'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); return true; })()`);
+        await wait(700);
+        await wp.eval(`window.scrollTo(0, 100000); true`);
+        await wait(300);
+        await wp.eval(`window.scrollTo(0, Math.max(0, window.scrollY - ${lift})); true`);
+        await wait(300);
+        const T0 = await wp.eval(`Math.round(document.getElementById('${btn}').getBoundingClientRect().top)`);
+        const Y0 = await wp.eval(`Math.round(window.scrollY)`);
+        await wp.eval(`document.getElementById('${btn}').click(); true`);
+        await wait(800);
+        const T1 = await wp.eval(`Math.round(document.getElementById('${btn}').getBoundingClientRect().top)`);
+        check(tab + ': tapping Less keeps the button where it was (page scrolled ' + Y0 + ' px, ' + (lift ? 'button mid-screen' : 'at the end') + ')', Y0 > 0 && Math.abs(T1 - T0) <= 2, J({ T0, T1, Y0 }));
+      }
+    }
+    await wp.c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await wp.eval(`document.querySelector('[data-tab="trening"]').click(); window.scrollTo(0, 100000); true`);
     await wait(500);
     const wb = await POS(wp, '#btn-start-cardio');
