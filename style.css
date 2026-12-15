@@ -4217,7 +4217,7 @@ html[data-theme="dark"] .bt-badge { background: #D6F35A; color: #121212; }
 .mini .mini-dark, .tr-detail #tr-start { background: #121212; color: #D6F35A; }
 html[data-theme="dark"] .tr-detail #tr-start { background: #D6F35A; color: #121212; }
 .tr-tiles { margin-bottom: 8px; }
-.tiles-collapsed .tile-secondary { display: none; }
+.tiles-collapsed:not(.more-closing) .tile-secondary { display: none; }
 /* „Viac“ je tenký riadok na spodku mriežky (nie ďalšia veľká dlaždica): ikona + štítok, prerušovaný okraj. */
 .tiles-more {
   display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; width: 100%;
@@ -4239,6 +4239,9 @@ html[data-theme="dark"] .tr-detail #tr-start { background: #D6F35A; color: #1212
 /* Rozbalenie nesmie posunúť stránku: prehliadač by inak držal „Viac“ na mieste a vysunul hlavičku nahor. */
 #screen-dnes, #screen-trening { overflow-anchor: none; }
 @media (prefers-reduced-motion: no-preference) {
+  .more-closing { transition: height .26s ease; }
+  .more-closing .tile-secondary { animation: more-out .2s ease-in both; }
+  @keyframes more-out { to { opacity: 0; } }
   .more-reveal .tile-secondary { animation: more-in .28s ease-out both; }
   @keyframes more-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 }

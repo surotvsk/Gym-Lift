@@ -91,7 +91,7 @@ const goWorkout = async (p) => {
     check('localhost: expanded state survives a reload', !s.collapsed && s.library && s.label === 'Less', J(s));
 
     await wp.eval(`document.getElementById('btn-tiles-more').click(); true`);
-    await wait(200);
+    await wait(450);
     s = await STATE(wp);
     check('localhost: second tap collapses again', s.collapsed && !s.library && s.label === 'More' && s.stored === '0', J(s));
 
@@ -114,7 +114,7 @@ const goWorkout = async (p) => {
     h = await HOME(wp);
     check('localhost Home: expanded state survives a reload', !h.collapsed && h.second.every(Boolean), J(h));
     await wp.eval(`document.getElementById('btn-home-more').click(); true`);
-    await wait(200);
+    await wait(450);
     h = await HOME(wp);
     check('localhost Home: second tap collapses again', h.collapsed && h.second.every((v) => !v) && h.label === 'More' && h.stored === '0', J(h));
     /* Rozbalenie nesmie posunúť stránku (hlavička „Hi“ a karta „Next up“ ostávajú na mieste), ani z vrchu, ani zo spodku stránky. */
@@ -133,10 +133,12 @@ const goWorkout = async (p) => {
       await wp.eval(`document.getElementById('btn-home-more').click(); true`);
       await wait(700);
     }
-    /* Zbalenie („Less“) z rozbalenej, posunutej stránky: tlačidlo ostane pod prstom (nič neskočí), vo výške 560 px, kde sa dá posúvať v oboch stavoch. */
+    /* Zbalenie („Less“): plynulé skrátenie, nie jeden skok. Vo výške 560 px, kde sa dá posúvať v oboch stavoch, sa po snímkach meria poloha
+       tlačidla: žiadny snímok sa nesmie posunúť o viac než 80 px (okamžité zbalenie ho posunie naraz o celú výšku dlaždíc),
+       hlavička ostáva na mieste a po dobehnutí nezostane v mriežke žiadny vložený štýl. */
     await wp.c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 560, deviceScaleFactor: 1, mobile: true });
     await wait(300);
-    for (const [tab, btn] of [['dnes', 'btn-home-more'], ['trening', 'btn-tiles-more']]) {
+    for (const [tab, btn, grid, anchor] of [['dnes', 'btn-home-more', 'bento-grid', 'bt-next'], ['trening', 'btn-tiles-more', 'tr-tiles', 'btn-start-cardio']]) {
       for (const lift of [0, 120]) {
         await wp.eval(`document.querySelector('[data-tab="${tab}"]').click(); true`);
         await wait(400);
@@ -146,14 +148,30 @@ const goWorkout = async (p) => {
         await wait(300);
         await wp.eval(`window.scrollTo(0, Math.max(0, window.scrollY - ${lift})); true`);
         await wait(300);
-        const T0 = await wp.eval(`Math.round(document.getElementById('${btn}').getBoundingClientRect().top)`);
         const Y0 = await wp.eval(`Math.round(window.scrollY)`);
-        await wp.eval(`document.getElementById('${btn}').click(); true`);
-        await wait(800);
-        const T1 = await wp.eval(`Math.round(document.getElementById('${btn}').getBoundingClientRect().top)`);
-        check(tab + ': tapping Less keeps the button where it was (page scrolled ' + Y0 + ' px, ' + (lift ? 'button mid-screen' : 'at the end') + ')', Y0 > 0 && Math.abs(T1 - T0) <= 2, J({ T0, T1, Y0 }));
+        const r = await wp.eval(`new Promise((done) => {
+          const b = document.getElementById('${btn}'), g = document.getElementById('${grid}'), a = document.getElementById('${anchor}');
+          const tops = [], atops = [], t0 = performance.now();
+          const tick = () => { tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); if (performance.now() - t0 < 700) requestAnimationFrame(tick); else done(JSON.stringify({ tops, atops, h: g.style.height, o: g.style.overflow, c: g.classList.contains('more-closing'), collapsed: g.classList.contains('tiles-collapsed') })); };
+          tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); b.click(); requestAnimationFrame(tick);
+        })`).then(JSON.parse);
+        let maxStep = 0;
+        const total = Math.max(Math.abs(r.tops[r.tops.length - 1] - r.tops[0]), Math.abs(r.atops[r.atops.length - 1] - r.atops[0]));
+        for (const arr of [r.tops, r.atops]) for (let i = 1; i < arr.length; i++) maxStep = Math.max(maxStep, Math.abs(arr[i] - arr[i - 1]));
+        check(tab + ': tapping Less moves the button smoothly, no single big jump (page scrolled ' + Y0 + ' px, ' + (lift ? 'button mid-screen' : 'at the end') + ')',
+          Y0 > 0 && total > 100 && maxStep <= 80, J({ maxStep, total, frames: r.tops.length }));
+        check(tab + ': after Less the grid has no leftover inline height / closing class', r.collapsed && !r.h && !r.o && !r.c, J({ h: r.h, o: r.o, c: r.c, collapsed: r.collapsed }));
       }
     }
+    /* Rýchle dvojité ťuknutie (Less a hneď More) nesmie nechať mriežku zaseknutú so skrytým preplnením. */
+    await wp.eval(`document.querySelector('[data-tab="dnes"]').click(); true`);
+    await wait(400);
+    await wp.eval(`(() => { const b = document.getElementById('btn-home-more'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); return true; })()`);
+    await wait(700);
+    await wp.eval(`(() => { const b = document.getElementById('btn-home-more'); b.click(); setTimeout(() => b.click(), 60); return true; })()`);
+    await wait(700);
+    const dbl = await wp.eval(`(() => { const g = document.getElementById('bento-grid'); return JSON.stringify({ h: g.style.height, o: g.style.overflow, c: g.classList.contains('more-closing'), collapsed: g.classList.contains('tiles-collapsed'), exp: document.getElementById('btn-home-more').getAttribute('aria-expanded') }); })()`).then(JSON.parse);
+    check('Home: quick Less then More ends expanded with no stuck inline styles', !dbl.collapsed && dbl.exp === 'true' && !dbl.h && !dbl.o && !dbl.c, J(dbl));
     await wp.c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await wp.eval(`document.querySelector('[data-tab="trening"]').click(); window.scrollTo(0, 100000); true`);
     await wait(500);
