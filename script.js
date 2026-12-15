@@ -26689,8 +26689,14 @@ function renderMoreRow(row) {
 }
 function renderTilesMore() { MORE_ROWS.forEach(renderMoreRow); }
 function toggleMoreRow(row) {
-  try { localStorage.setItem(row.key, moreRowOpen(row) ? '0' : '1'); } catch (e) {}
+  const opening = !moreRowOpen(row);
+  try { localStorage.setItem(row.key, opening ? '1' : '0'); } catch (e) {}
   renderMoreRow(row);
+  /* „Viac“ je na spodku, nové dlaždice sa objavia nad ním: bez posunu by ťuknutie vyzeralo, že sa nič nestalo. */
+  const grid = document.getElementById(row.grid), btn = document.getElementById(row.btn);
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const target = opening ? grid && grid.querySelector('.tile-secondary:not([hidden])') : btn;
+  if (target && target.scrollIntoView) target.scrollIntoView({ block: opening ? 'start' : 'nearest', behavior: calm ? 'auto' : 'smooth' });
 }
 function toggleTilesMore() { toggleMoreRow(MORE_ROWS[0]); }
 function renderTrening() {
