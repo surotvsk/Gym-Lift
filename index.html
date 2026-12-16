@@ -35,7 +35,7 @@
     }, 4000);
   </script>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=153">
+  <link rel="stylesheet" href="style.css?v=154">
 </head>
 <body data-tab="dnes">
 
@@ -111,12 +111,13 @@
           <span class="bt-v" id="bt-streak-v"></span>
           <span class="sr-only"><span id="streak-value"></span> <span id="streak-sub"></span></span>
         </button>
-        <button type="button" class="bt bt-lav w2 h2" data-go="motivation" id="bt-level">
+        <button type="button" class="bt bt-lav w2" data-go="motivation" id="bt-level">
           <span class="bt-l" id="bt-level-l"></span>
           <span class="bt-v" id="bt-level-v"></span>
           <span class="bt-bar"><i id="bt-level-bar"></i></span>
           <span class="bt-line" id="bt-level-line"></span>
         </button>
+        <button type="button" class="bt bt-sky w2" id="btn-choose-mode"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="m8 21 3-6 3 2v5M6 11l3-3h4l2 4 3 1M11 15l-1.5-3"/></svg><span class="bt-line bt-bottom" data-i18n="bento.activity">Aktivita</span></button>
         <button type="button" class="bt bt-sky w2 tile-secondary" data-go="body" id="bt-body">
           <span class="bt-l" data-i18n="bento.body">Telo</span>
           <span class="bt-v bt-v24" id="bt-body-v"></span>
@@ -131,14 +132,13 @@
           <span class="bt-v bt-v24" id="bt-food-v"></span>
         </button>
         <button type="button" class="bt bt-sand tile-secondary" data-go="rest" id="bt-rest"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span class="bt-line bt-bottom" id="bt-rest-line" data-i18n="bento.rest">Oddych</span></button>
-        <button type="button" class="bt tile-secondary" id="btn-choose-mode"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="m8 21 3-6 3 2v5M6 11l3-3h4l2 4 3 1M11 15l-1.5-3"/></svg><span class="bt-line bt-bottom" data-i18n="bento.activity">Aktivita</span></button>
+        <button type="button" class="bt tile-secondary" data-go="photos" id="bt-photos"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.2L9 5h6l1.8 2.5H20a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span class="bt-line bt-bottom" data-i18n="bento.photos">Fotky</span></button>
         <button type="button" class="bt bt-lav w2" data-go="chats" id="bt-friends">
           <span class="bt-l" id="bt-friends-l" data-i18n="bento.friends">Priatelia</span>
           <span class="bt-badge" id="bt-chats-badge" hidden></span>
           <span class="bt-avs" id="bt-friends-avs"></span>
         </button>
-        <button type="button" class="bt tile-secondary" data-go="photos" id="bt-photos"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.2L9 5h6l1.8 2.5H20a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span class="bt-line bt-bottom" data-i18n="bento.photos">Fotky</span></button>
-        <button type="button" class="bt bt-dark" data-go="settings" id="bt-settings"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3"/></svg><span class="bt-line bt-bottom" data-i18n="bento.settings">Nastavenia</span></button>
+        <button type="button" class="bt bt-dark w2" data-go="settings" id="bt-settings"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3"/></svg><span class="bt-line bt-bottom" data-i18n="bento.settings">Nastavenia</span></button>
       </div>
       <button type="button" class="tiles-more" id="btn-home-more" aria-expanded="false" aria-controls="bento-grid" hidden><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span class="bt-line bt-bottom" id="home-more-label"></span></button>
     </section>
@@ -1676,8 +1676,8 @@
     <button type="button" class="btn btn-sm" id="btn-csv-undo" data-i18n="csv.undo">Undo import</button>
   </div>
 
-  <script src="community-config.js?v=153"></script>
-  <script src="vendor/supabase-js.js?v=153"></script>
-  <script src="script.js?v=153"></script>
+  <script src="community-config.js?v=154"></script>
+  <script src="vendor/supabase-js.js?v=154"></script>
+  <script src="script.js?v=154"></script>
 </body>
 </html>

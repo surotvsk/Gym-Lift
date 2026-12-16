@@ -601,8 +601,9 @@ list, and a one-time hint appears on the first 🔥 (tap it only for a set that 
 
 **More row (v144–v145, preview only).** On the Workout screen the less-used tiles (Exercise library, Full Body builder,
 Programs, Train with a friend) can hide behind a **More** tile; the Home tab does the same with Body, Best lift, Food today,
-Rest, Activity and Photos (This week, Streak, Level, Friends and Settings stay). For now it appears **only when the app is opened on
-`http://localhost`** in a browser (not on the live site, not in the Android app); everyone else keeps seeing all tiles.
+Rest and Photos (Next workout, This week, Streak, Level, Activity, Friends and Settings stay). For now it appears **only when the
+app is opened on `http://localhost`** in a browser (not on the live site, not in the Android app); everyone else keeps seeing all tiles.
+On Home, for everyone, **Level** is a compact half-width tile and **Activity** sits right next to it in the same row.
 
 **Add set / Remove last set.** Under the sets of every exercise, **+ Add set** adds one more set and
 **Remove last set** takes the last one away (it asks first when that set already has data). Your plan
@@ -1345,10 +1346,17 @@ On iPhone, the page no longer zooms in when you tap into a plan's exercise field
 quickly; pinching with two fingers to zoom still works.
 
 **Train together with a friend.** On **Workout**, tap **👥 Train with a friend** and pick one of your
-friends; you can also send your current plan so you both do the same workout. Your friend gets a chat
-message (and a notification if they turned them on) and an invitation on **Today** and **Workout**:
-**Join** (optionally with your plan, saved as a copy in their plans) or **Not now**. The invitation is
-valid for 30 minutes. While you train together, each of you sees a small live card of the other —
+friends; you can also send a plan (pick which one, default the current plan) so you both do the same workout.
+Your friend gets a chat message (and a notification if they turned them on) and an invitation on **Today**
+and **Workout** that shows the plan with a preview and three choices: **Join with their plan** (a copy is
+saved in their plans, named *Plan (2)* … if the name is taken, with your custom exercises added to their
+exercise list; their own plans are never changed), **Join with my own plan**, or **Not now**. The plan of the
+session is remembered on each phone while the session runs, so **Today → Start**, *Next up* and the watch
+all use it, also after closing the app or without a connection (for up to 6 hours); picking another plan
+yourself or ending the session releases it. If a workout was already running when the invitation was
+accepted, the copy is saved and **Use … plan** appears on the session card once it is finished. The
+live card also shows which plan your friend is doing and tells you when it differs from yours. The
+invitation is valid for 30 minutes. While you train together, each of you sees a small live card of the other —
 current exercise, sets done out of planned, the last set (reps × kg) and *finished ✓* — and you can send
 quick cheers 💪 🔥 👏 🙌. Only that summary is shared, only with that friend and only during the
 session; each phone still saves its own workout offline exactly as before. Either of you can **End** the

@@ -94,6 +94,43 @@ const SHORT = { sk: ['Push', 'Pull'], en: ['Push', 'Pull'], es: ['Empuje', 'Tir�
     }
     check('short and long labels accepted in all 6 languages (and not crossed)', allOk, badL);
 
+    console.log('== uniquePlanName (copies of shared plans)');
+    const un = (names, base) => p.eval(`(() => { const keep = state.plans; state.plans = {};
+      ${J(names)}.forEach((n, i) => { state.plans['u' + i] = { id: 'u' + i, builtin: false, customName: n, exercises: [] }; });
+      const out = uniquePlanName(${J(base)}); state.plans = keep; return out; })()`);
+    check('free name is returned unchanged', (await un([], 'Push')) === 'Push');
+    check('taken name gets "(2)"', (await un(['Push'], 'Push')) === 'Push (2)');
+    check('numbering continues: Push, Push (2) → Push (3)', (await un(['Push', 'Push (2)'], 'Push')) === 'Push (3)');
+    check('original "Push (2)" taken → stem "Push" numbered from 2 → "Push (3)"', (await un(['Push (2)'], 'Push (2)')) === 'Push (3)');
+    check('comparison ignores letter case', (await un(['push'], 'Push')) === 'Push (2)');
+    const long60 = 'L'.repeat(60);
+    const longOut = await un([long60], long60);
+    check('a 60-character name stays at most 60 characters', longOut.length <= 60 && longOut.endsWith(' (2)'), longOut.length + ' ' + longOut.slice(-8));
+    const many = Array.from({ length: 119 }, (_, i) => i === 0 ? 'Leg day' : 'Leg day (' + (i + 1) + ')');
+    check('no cap on the number (119 copies → "(120)")', (await un(many, 'Leg day')) === 'Leg day (120)', await un(many, 'Leg day'));
+    check('a translated built-in name counts as taken', await p.eval(`(() => { const nm = planDisplayName(state.plans.push); return uniquePlanName(nm) === nm + ' (2)'; })()`));
+    console.log('== shared plan: muscle code, copy, custom exercises');
+    const share = await p.eval(`(() => { const keepP = state.plans, keepC = state.customActivities;
+      state.plans = Object.assign({}, keepP, { sh1: { id: 'sh1', builtin: false, customName: 'Shared', exercises: [
+        { name: 'Cable flyes', sets: 3, reps: 12, weight: 20, muscles: { primary: 'chest', secondary: [] } },
+        { name: 'Bench press', sets: 3, reps: 8, weight: 40, id: 'bench-press', builtin: true } ] } });
+      const a = shareFromPlan(state.plans.sh1);
+      delete state.plans.sh1;   // the friend does not have the host's plan
+      const name = shareSaveAsPlan(a, { kind: 'test', ref: 'x' });
+      const copy = state.plans[shareSavedPlanId];
+      const res = { m: a.exercises.map((e) => e.m || null), name, copyName: copy && copy.customName, rows: copy && copy.exercises.length,
+        registered: savedCustomActivities().map((x) => x.name), muscle: copy && copy.exercises[0].muscles && copy.exercises[0].muscles.primary };
+      delete state.plans[shareSavedPlanId]; state.planOrder = state.planOrder.filter((x) => state.plans[x]); state.customActivities = keepC; saveState();
+      return JSON.stringify(res); })()`).then(JSON.parse);
+    check('only the custom exercise carries a muscle code', J(share.m) === J(['chest', null]), share.m);
+    check('the copy keeps both rows (the name is free: the host plan is not in the friend list)', share.copyName === 'Shared' && share.rows === 2, share);
+    check('the custom exercise is registered and keeps the shared muscle', share.registered.indexOf('Cable flyes') >= 0 && share.muscle === 'chest', share);
+    check('a plan of 40 long Arabic exercises is still invited (optional muscle keys dropped, never rows)', await p.eval(`(() => { const keep = state.plans;
+      const rows = Array.from({ length: 40 }, (_, i) => ({ name: 'تمرين ' + 'ع'.repeat(70) + i, sets: 3, reps: 10, weight: 20, muscles: { primary: 'chest', secondary: [] } }));
+      state.plans = { big: { id: 'big', builtin: false, customName: 'ب'.repeat(60), exercises: rows } };
+      const a = shareFromPlan(state.plans.big); state.plans = keep;
+      return a.exercises.length === 40 && new TextEncoder().encode(JSON.stringify(a)).length <= 12000; })()`));
+
     console.log('== fit inside tiles (360 / 393 px and 130 % scale; en, fr, ar; light, dark)');
     const bad = [];
     for (const mode of ['light', 'dark']) {

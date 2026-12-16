@@ -7,7 +7,8 @@
    - na 127.0.0.1 (tak bežia všetky ostatné testy) sa nič nemení: tlačidlo „Viac“ je skryté a všetky dlaždice sú viditeľné,
    - na http://localhost vo webe: tlačidlo je viditeľné, dlaždice Knižnica / Full Body / Programy sú skryté, Spravovať plány a Nový plán ostávajú,
      ťuknutie ich rozbalí (štítok „Menej“, aria-expanded), stav prežije obnovenie stránky, druhé ťuknutie ich znova zloží,
-   - to isté na karte Dnes (Telo, Najlepší výkon, Jedlo, Oddych, Aktivita, Fotky za „Viac“; Séria, Týždeň, Level, Priatelia, Nastavenia ostávajú), s vlastným kľúčom,
+   - to isté na karte Dnes (Telo, Najlepší výkon, Jedlo, Oddych, Fotky za „Viac“; Ďalší tréning, Séria, Týždeň, Level, Aktivita, Priatelia, Nastavenia ostávajú), s vlastným kľúčom,
+   - mriežka Dnes nemá diery ani prekryv (zbalená aj rozbalená, 390 a 1280 px; aj na 127.0.0.1, teda ako ju vidí každý) a Level s Aktivitou sú v jednom riadku rovnako vysoké,
    - štítok je preložený vo všetkých 6 jazykoch,
    - v natívnej appke (Capacitor beží tiež na hostiteľovi localhost) sa „Viac“ nikdy nezobrazí. */
 const { counter, startServerOnce, openApp, closeAll, BASE } = require('../android/lib-native');
@@ -28,8 +29,8 @@ const STATE = (p) => p.eval(`(() => {
     library: vis('btn-exercise-library'), fullbody: vis('btn-fullbody-tile'), programs: vis('btn-programs-tile'),
     manage: vis('btn-manage-plans'), newPlan: vis('btn-add-plan'), stored: localStorage.getItem('gymquest_tiles_more_open') });
   function J_(o) { return JSON.stringify(o); } })()`).then(JSON.parse);
-const HOME_SECOND = ['bt-body', 'bt-lift', 'bt-food', 'bt-rest', 'btn-choose-mode', 'bt-photos'];
-const HOME_KEEP = ['bt-next', 'bt-week', 'bt-streak', 'bt-level', 'bt-friends', 'bt-settings'];
+const HOME_SECOND = ['bt-body', 'bt-lift', 'bt-food', 'bt-rest', 'bt-photos'];
+const HOME_KEEP = ['bt-next', 'bt-week', 'bt-streak', 'bt-level', 'btn-choose-mode', 'bt-friends', 'bt-settings'];
 const HOME = (p) => p.eval(`(() => {
   const vis = (id) => { const e = document.getElementById(id); return !!e && !e.hidden && getComputedStyle(e).display !== 'none'; };
   const more = document.getElementById('btn-home-more');
@@ -39,7 +40,30 @@ const HOME = (p) => p.eval(`(() => {
     stored: localStorage.getItem('gymquest_home_more_open'), workoutStored: localStorage.getItem('gymquest_tiles_more_open') });
 })()`).then(JSON.parse);
 const POS = (p, sel) => p.eval(`JSON.stringify({ y: Math.round(window.scrollY), top: Math.round(document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect().top) })`).then(JSON.parse);
-const WIDTHS = (p) => p.eval(`JSON.stringify(['bt-body','bt-lift','bt-food','bt-rest','btn-choose-mode','bt-photos','bt-friends'].map((id) => Math.round(document.getElementById(id).getBoundingClientRect().width)))`).then(JSON.parse);
+const WIDTHS = (p) => p.eval(`JSON.stringify(['bt-body','bt-lift','bt-food','bt-rest','bt-friends'].map((id) => Math.round(document.getElementById(id).getBoundingClientRect().width)))`).then(JSON.parse);
+/* Obsadenie mriežky Dnes: každá viditeľná dlaždica sa premietne na stopy stĺpcov a riadkov (z vypočítaného grid-template), potom sa hľadajú
+   prázdne bunky a prekryvy. Level a Aktivita musia byť v jednom riadku a rovnako vysoké. */
+const GRID = (p) => p.eval(`(() => {
+  const g = document.getElementById('bento-grid'), cs = getComputedStyle(g), gr = g.getBoundingClientRect();
+  const cols = cs.gridTemplateColumns.split(' ').map(parseFloat), rows = cs.gridTemplateRows.split(' ').map(parseFloat), gap = parseFloat(cs.columnGap) || 0;
+  const colX = [], rowY = []; let x = gr.left, y = gr.top;
+  for (const c of cols) { colX.push(x); x += c + gap; } for (const r of rows) { rowY.push(y); y += r + (parseFloat(cs.rowGap) || 0); }
+  const near = (arr, v) => { let bi = 0; arr.forEach((a, i) => { if (Math.abs(a - v) < Math.abs(arr[bi] - v)) bi = i; }); return bi; };
+  const occ = rows.map(() => cols.map(() => 0)), bad = [];
+  for (const e of g.children) {
+    if (getComputedStyle(e).display === 'none') continue;
+    const r = e.getBoundingClientRect(), c0 = near(colX, r.left), r0 = near(rowY, r.top);
+    const c1 = near(colX.map((v, i) => v + cols[i]), r.right), r1 = near(rowY.map((v, i) => v + rows[i]), r.bottom);
+    if (Math.abs(colX[c0] - r.left) > 1.5 || Math.abs(colX[c1] + cols[c1] - r.right) > 1.5) bad.push(e.id + ':x');
+    for (let i = r0; i <= r1; i++) for (let j = c0; j <= c1; j++) occ[i][j]++;
+  }
+  const empty = [], overlap = [];
+  occ.forEach((row, i) => row.forEach((n, j) => { if (n === 0) empty.push(i + ',' + j); if (n > 1) overlap.push(i + ',' + j); }));
+  const L = document.getElementById('bt-level').getBoundingClientRect(), A = document.getElementById('btn-choose-mode').getBoundingClientRect();
+  return JSON.stringify({ cols: cols.length, rows: rows.length, empty, overlap, bad, sameRow: Math.abs(L.top - A.top) < 1.5, sameHeight: Math.abs(L.height - A.height) < 1.5, lh: Math.round(L.height),
+    over: g.scrollWidth > g.clientWidth + 1, tileOver: [...g.children].filter((e) => getComputedStyle(e).display !== 'none' && e.scrollWidth > e.clientWidth + 1).map((e) => e.id) });
+})()`).then(JSON.parse);
+const GRID_OK = (r, cols) => r.cols === cols && !r.empty.length && !r.overlap.length && !r.bad.length && r.sameRow && r.sameHeight && !r.over && !r.tileOver.length;
 const SAMPLE = (p, btn, grid, anchor) => p.eval(`new Promise((done) => {
   const b = document.getElementById('${btn}'), g = document.getElementById('${grid}'), a = document.getElementById('${anchor}');
   const tops = [], atops = [], lv = [], t0 = performance.now(), L = document.getElementById('bt-level'), bar = L && L.querySelector('.bt-bar');
@@ -80,6 +104,13 @@ const goWorkout = async (p) => {
     await goHome(ip.p);
     let h = await HOME(ip.p);
     check('127.0.0.1 Home: More hidden, nothing collapsed, all tiles visible', !h.moreVisible && !h.collapsed && h.second.every(Boolean) && h.keep.every(Boolean), J(h));
+    /* Ako to vidí každý (bez „Viac“): Level a Aktivita v jednom riadku, žiadne diery. */
+    for (const [w, cols] of [[390, 4], [1280, 8]]) {
+      await ip.p.c.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 600 });
+      await wait(400);
+      const g = await GRID(ip.p);
+      check('127.0.0.1 Home at ' + w + ' px: ' + cols + ' columns, no gaps or overlaps, Level + Activity share a row with equal height', GRID_OK(g, cols), J(g));
+    }
     check('127.0.0.1: no page errors', ip.errors.length === 0, J(ip.errors));
 
     /* ---------------- localhost, web ---------------- */
@@ -118,7 +149,7 @@ const goWorkout = async (p) => {
     await wp.eval(`setLang('en'); true`);
     await goHome(wp);
     h = await HOME(wp);
-    check('localhost Home: More visible ("More"), six secondary tiles hidden, core tiles visible', h.moreVisible && h.label === 'More' && h.expanded === 'false' && h.collapsed && h.second.every((v) => !v) && h.keep.every(Boolean), J(h));
+    check('localhost Home: More visible ("More"), five secondary tiles hidden, core tiles (incl. Activity) visible', h.moreVisible && h.label === 'More' && h.expanded === 'false' && h.collapsed && h.second.every((v) => !v) && h.keep.every(Boolean), J(h));
     await wp.eval(`document.getElementById('btn-home-more').click(); true`);
     await wait(200);
     h = await HOME(wp);
@@ -142,7 +173,7 @@ const goWorkout = async (p) => {
       check('Home ' + where + ': expanding does not scroll the page or move the Next up card', after.y === before.y && after.top === before.top, J({ before, after }));
       if (where === 'top') {
         const w = await WIDTHS(wp);
-        check('Home expanded: the six revealed tiles share one size, equal to the Community tile', w.slice(0, 6).every((x) => Math.abs(x - w[6]) <= 1), J(w));
+        check('Home expanded: the four revealed tiles share one size, equal to the Community tile', w.slice(0, 4).every((x) => Math.abs(x - w[4]) <= 1), J(w));
       }
       await wp.eval(`document.getElementById('btn-home-more').click(); true`);
       await wait(700);
@@ -191,6 +222,18 @@ const goWorkout = async (p) => {
     await wait(700);
     const dbl = await wp.eval(`(() => { const g = document.getElementById('bento-grid'); return JSON.stringify({ h: g.style.height, o: g.style.overflow, tr: g.style.gridTemplateRows, c: g.classList.contains('more-closing'), collapsed: g.classList.contains('tiles-collapsed'), exp: document.getElementById('btn-home-more').getAttribute('aria-expanded') }); })()`).then(JSON.parse);
     check('Home: quick Less then More ends expanded with no stuck inline styles', !dbl.collapsed && dbl.exp === 'true' && !dbl.h && !dbl.o && !dbl.tr && !dbl.c, J(dbl));
+    /* Rozbalené aj zbalené „Viac“: bez dier a prekryvov, Level + Aktivita v jednom riadku (telefón 390 px = 4 stĺpce, počítač 1280 px = 8). */
+    for (const [w, cols] of [[390, 4], [1280, 8]]) {
+      await wp.c.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 600 });
+      await wp.eval(`document.querySelector('[data-tab="dnes"]').click(); true`);
+      await wait(500);
+      for (const want of [true, false, true]) {
+        await wp.eval(`(() => { const b = document.getElementById('btn-home-more'); if ((b.getAttribute('aria-expanded') === 'true') !== ${want}) b.click(); return true; })()`);
+        await wait(800);
+        const g = await GRID(wp);
+        check('localhost Home at ' + w + ' px, More ' + (want ? 'expanded' : 'collapsed') + ': ' + cols + ' columns, no gaps or overlaps, Level + Activity share a row', GRID_OK(g, cols), J(g));
+      }
+    }
     await wp.c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await wp.eval(`document.querySelector('[data-tab="trening"]').click(); window.scrollTo(0, 100000); true`);
     await wait(500);

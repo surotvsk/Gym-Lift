@@ -150,8 +150,9 @@ async function typeMsg(p, text) {
     await pB.c.send('Emulation.setDeviceMetricsOverride', phone);
     await pB.eval(`(switchTab('trening'), true)`);
     await waitFor(() => box(pB).then((x) => x.includes('Join')), 10000, 'invite on Workout');
-    check('…and on Workout, with "Use ada\'s plan" (checked), Join and Not now', (await box(pB)).includes('Push day') && (await box(pB)).includes('Not now') && await pB.eval(`document.getElementById('train-use-plan').checked`));
-    await click(pB, '[data-train-action="join"]');
+    check('…and on Workout, with the plan and "Join with their plan", "Join with my own plan" and Not now', (await box(pB)).includes('Push day') && (await box(pB)).includes('Not now')
+      && (await box(pB)).includes('Join with their plan') && (await box(pB)).includes('Join with my own plan') && !(await pB.eval(`!!document.getElementById('train-use-plan')`)));
+    await click(pB, '[data-train-action="join-theirs"]');
     await waitFor(() => box(pB).then((x) => x.includes('Training with')), 15000, 'active B');
     check('the session is active', sessRow() === 'active|Push day', sessRow());
     check('ben got a copy of ada\'s plan, selected', await pB.eval(`(() => { const p = getPlan(selectedPlan); return !!p && p.customName === 'Push day' && p.exercises.length === 2; })()`));

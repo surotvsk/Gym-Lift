@@ -4122,6 +4122,16 @@ html[data-theme="dark"] .bt-dark .bt-line, html[data-theme="dark"] :is(.bt-lime,
 .bt-bar { display: block; height: 8px; border-radius: 4px; background: var(--b-bar); overflow: hidden; margin: 10px 0 0; }
 .bt-bar i { display: block; height: 100%; background: currentColor; border-radius: 4px; }
 .bt-lav .bt-bar + .bt-line { margin-top: 6px; }
+/* Level je polovičná dlaždica (jedna výška riadka) vedľa Aktivity: kompaktnejšie odsadenie, písmo a lišta; dlhý text sa láme, nepretečie. */
+#bt-level { padding: 10px 12px; }
+#bt-level .bt-l { overflow-wrap: anywhere; }
+#bt-level .bt-v { font-size: 22px; letter-spacing: -1px; margin-top: 2px; }
+#bt-level .bt-bar { height: 6px; margin-top: 6px; }
+#bt-level .bt-bar + .bt-line { font-size: 11px; margin-top: 4px; line-height: 1.3; overflow-wrap: anywhere; }
+/* Aktivita: ikona vľavo, štítok vedľa nej (riadok sa natiahne na výšku Levelu). */
+#btn-choose-mode { flex-direction: row; align-items: center; gap: 10px; text-align: start; }
+#btn-choose-mode .bt-bottom { margin-top: 0; min-width: 0; overflow-wrap: anywhere; }
+#btn-choose-mode .kico { flex: 0 0 auto; }
 /* priatelia */
 .bt-avs { display: flex; margin-top: auto; }
 .k-av { --s: 32px; width: var(--s); height: var(--s); flex: 0 0 auto; border-radius: 50%; display: inline-grid; place-items: center; background: var(--av, #888); color: #fff; font: 700 calc(var(--s) * .42) 'Space Grotesk', system-ui, sans-serif; overflow: hidden; }
@@ -4229,13 +4239,12 @@ html[data-theme="dark"] .tr-detail #tr-start { background: #D6F35A; color: #1212
 .tiles-more:focus-visible { outline: 2px solid var(--b-lime); outline-offset: 2px; }
 .tiles-more[hidden] { display: none; }
 .bento-grid .tile-secondary { scroll-margin-top: 16px; }
-/* Karta Dnes s „Viac“ (iba localhost): hlavné dlaždice hore, skryté sa pridajú pod ne (rovnako ako na karte Tréning),
-   Level a Nastavenia dopĺňajú riadky (telefón 4 stĺpce, počítač 8), aby nezostali diery.
-   Skryté dlaždice majú rovnakú veľkosť (po dvoch v riadku) ako Community / Manage plans, aby rozšírenie pôsobilo ako pokračovanie mriežky. */
+/* Karta Dnes s „Viac“ (iba localhost): hlavné dlaždice hore, skryté sa pridajú pod ne (rovnako ako na karte Tréning).
+   Hlavné (Ďalší tréning, Týždeň, Séria, Level + Aktivita, Priatelia + Nastavenia) vyplnia celé riadky; skryté (Telo, Najlepší výkon, Jedlo, Oddych)
+   majú rovnakú veľkosť (po dvoch v riadku) ako Community / Manage plans a Fotky dopĺňajú posledný riadok na celú šírku (telefón 4 stĺpce, počítač 8), aby nezostali diery. */
 #bento-grid.more-on .tile-secondary { order: 2; grid-column: span 2; }
-#bento-grid.more-on #bt-level { grid-column: span 4; grid-row: span 1; }
-#bento-grid.more-on #bt-settings { grid-column: span 2; }
-@media (min-width: 900px) { #bento-grid.more-on :is(#btn-choose-mode, #bt-photos) { grid-column: span 4; } }
+#bento-grid.more-on #bt-photos { grid-column: span 4; }
+@media (min-width: 900px) { #bento-grid.more-on #bt-photos { grid-column: span 8; } }
 /* Rozbalenie nesmie posunúť stránku: prehliadač by inak držal „Viac“ na mieste a vysunul hlavičku nahor. */
 #screen-dnes, #screen-trening { overflow-anchor: none; }
 @media (prefers-reduced-motion: no-preference) {
