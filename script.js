@@ -19351,7 +19351,13 @@ const TRAIN_I18N = {
     'train.noFriends': 'V Community zatiaľ nemáš priateľov.', 'train.sharePlan': 'Poslať aj môj plán ({plan}), aby sme cvičili to isté',
     'train.waiting': 'Čakáš, kým sa {name} pridá…', 'train.expiresIn': 'Pozvánka platí ešte {n} min.',
     'train.cancelInvite': 'Zrušiť pozvánku', 'train.invited': '{name} ťa volá trénovať spolu',
-    'train.usePlan': 'Použiť plán „{plan}“ od {name}', 'train.notNow': 'Teraz nie',
+    'train.joinTheirs': 'Pridať sa s jeho plánom', 'train.joinOwn': 'Pridať sa s mojím plánom',
+    'train.invitePlan': 'Plán od {name}: „{plan}“', 'train.previewPlan': 'Zobraziť plán',
+    'train.copyHint': 'Plán sa uloží ako kópia medzi tvoje plány, tvoje plány sa nikdy nemenia.',
+    'train.planSavedBusy': 'Plán „{name}“ je uložený, ale tu práve beží tréning. Dokonči ho alebo zahoď a potom plán vyber.',
+    'train.useTheirs': 'Použiť plán od {name}', 'train.partnerPlan': 'Plán: {plan}',
+    'train.planDiffers': '{name} cvičí iný plán.', 'train.pickPlan': 'Plán na odoslanie',
+    'train.planTruncated': 'Pošle sa len prvých {n} cvikov.', 'train.notNow': 'Teraz nie',
     'train.join': 'Pridať sa', 'train.with': 'Trénuješ s {name}',
     'train.end': 'Ukončiť', 'train.openWorkout': 'Otvoriť tréning',
     'train.partnerNotStarted': '{name} ešte nezačal(a).', 'train.partnerFinished': 'dokončil(a) tréning ✓',
@@ -19373,7 +19379,13 @@ const TRAIN_I18N = {
     'train.noFriends': 'You have no friends in Community yet.', 'train.sharePlan': 'Also send my plan ({plan}) so we do the same workout',
     'train.waiting': 'Waiting for {name} to join…', 'train.expiresIn': 'The invitation is valid for {n} more min.',
     'train.cancelInvite': 'Cancel invitation', 'train.invited': '{name} wants to train with you',
-    'train.usePlan': 'Use {name}’s plan “{plan}”', 'train.notNow': 'Not now',
+    'train.joinTheirs': 'Join with their plan', 'train.joinOwn': 'Join with my own plan',
+    'train.invitePlan': '{name}’s plan: “{plan}”', 'train.previewPlan': 'Show the plan',
+    'train.copyHint': 'A copy is saved in your plans; your own plans are never changed.',
+    'train.planSavedBusy': 'The plan “{name}” is saved, but a workout is running here. Finish or discard it, then pick the plan.',
+    'train.useTheirs': 'Use {name}’s plan', 'train.partnerPlan': 'Plan: {plan}',
+    'train.planDiffers': '{name} is doing a different plan.', 'train.pickPlan': 'Plan to send',
+    'train.planTruncated': 'Only the first {n} exercises will be sent.', 'train.notNow': 'Not now',
     'train.join': 'Join', 'train.with': 'Training with {name}',
     'train.end': 'End', 'train.openWorkout': 'Open workout',
     'train.partnerNotStarted': '{name} has not started yet.', 'train.partnerFinished': 'finished the workout ✓',
@@ -19395,7 +19407,13 @@ const TRAIN_I18N = {
     'train.noFriends': 'Todavía no tienes amigos en la Comunidad.', 'train.sharePlan': 'Enviar también mi plan ({plan}) para hacer el mismo entrenamiento',
     'train.waiting': 'Esperando a que {name} se una…', 'train.expiresIn': 'La invitación es válida {n} min más.',
     'train.cancelInvite': 'Cancelar invitación', 'train.invited': '{name} quiere entrenar contigo',
-    'train.usePlan': 'Usar el plan “{plan}” de {name}', 'train.notNow': 'Ahora no',
+    'train.joinTheirs': 'Unirme con su plan', 'train.joinOwn': 'Unirme con mi plan',
+    'train.invitePlan': 'Plan de {name}: “{plan}”', 'train.previewPlan': 'Ver el plan',
+    'train.copyHint': 'Se guarda una copia en tus planes; tus planes nunca se modifican.',
+    'train.planSavedBusy': 'El plan “{name}” está guardado, pero aquí hay un entrenamiento en curso. Termínalo o descártalo y luego elige el plan.',
+    'train.useTheirs': 'Usar el plan de {name}', 'train.partnerPlan': 'Plan: {plan}',
+    'train.planDiffers': '{name} está haciendo otro plan.', 'train.pickPlan': 'Plan a enviar',
+    'train.planTruncated': 'Solo se enviarán los primeros {n} ejercicios.', 'train.notNow': 'Ahora no',
     'train.join': 'Unirme', 'train.with': 'Entrenando con {name}',
     'train.end': 'Terminar', 'train.openWorkout': 'Abrir entrenamiento',
     'train.partnerNotStarted': '{name} todavía no ha empezado.', 'train.partnerFinished': 'terminó el entrenamiento ✓',
@@ -19417,7 +19435,13 @@ const TRAIN_I18N = {
     'train.noFriends': 'Você ainda não tem amigos na Comunidade.', 'train.sharePlan': 'Enviar também meu plano ({plan}) para fazermos o mesmo treino',
     'train.waiting': 'Esperando {name} entrar…', 'train.expiresIn': 'O convite vale por mais {n} min.',
     'train.cancelInvite': 'Cancelar convite', 'train.invited': '{name} quer treinar com você',
-    'train.usePlan': 'Usar o plano “{plan}” de {name}', 'train.notNow': 'Agora não',
+    'train.joinTheirs': 'Entrar com o plano dele(a)', 'train.joinOwn': 'Entrar com meu plano',
+    'train.invitePlan': 'Plano de {name}: “{plan}”', 'train.previewPlan': 'Ver o plano',
+    'train.copyHint': 'Uma cópia é salva nos seus planos; seus planos nunca são alterados.',
+    'train.planSavedBusy': 'O plano “{name}” foi salvo, mas há um treino em andamento aqui. Termine ou descarte e depois escolha o plano.',
+    'train.useTheirs': 'Usar o plano de {name}', 'train.partnerPlan': 'Plano: {plan}',
+    'train.planDiffers': '{name} está fazendo outro plano.', 'train.pickPlan': 'Plano a enviar',
+    'train.planTruncated': 'Só os primeiros {n} exercícios serão enviados.', 'train.notNow': 'Agora não',
     'train.join': 'Entrar', 'train.with': 'Treinando com {name}',
     'train.end': 'Encerrar', 'train.openWorkout': 'Abrir treino',
     'train.partnerNotStarted': '{name} ainda não começou.', 'train.partnerFinished': 'concluiu o treino ✓',
@@ -19439,7 +19463,13 @@ const TRAIN_I18N = {
     'train.noFriends': 'Tu n’as pas encore d’amis dans la Communauté.', 'train.sharePlan': 'Envoyer aussi mon programme ({plan}) pour faire la même séance',
     'train.waiting': 'En attente de {name}…', 'train.expiresIn': 'L’invitation est encore valable {n} min.',
     'train.cancelInvite': 'Annuler l’invitation', 'train.invited': '{name} veut s’entraîner avec toi',
-    'train.usePlan': 'Utiliser le programme « {plan} » de {name}', 'train.notNow': 'Pas maintenant',
+    'train.joinTheirs': 'Rejoindre avec son programme', 'train.joinOwn': 'Rejoindre avec mon programme',
+    'train.invitePlan': 'Programme de {name} : « {plan} »', 'train.previewPlan': 'Voir le programme',
+    'train.copyHint': 'Une copie est enregistrée dans tes programmes ; tes programmes ne sont jamais modifiés.',
+    'train.planSavedBusy': 'Le programme « {name} » est enregistré, mais une séance est en cours ici. Termine-la ou abandonne-la, puis choisis le programme.',
+    'train.useTheirs': 'Utiliser le programme de {name}', 'train.partnerPlan': 'Programme : {plan}',
+    'train.planDiffers': '{name} fait un autre programme.', 'train.pickPlan': 'Programme à envoyer',
+    'train.planTruncated': 'Seuls les {n} premiers exercices seront envoyés.', 'train.notNow': 'Pas maintenant',
     'train.join': 'Rejoindre', 'train.with': 'Séance avec {name}',
     'train.end': 'Terminer', 'train.openWorkout': 'Ouvrir la séance',
     'train.partnerNotStarted': '{name} n’a pas encore commencé.', 'train.partnerFinished': 'a terminé la séance ✓',
@@ -19461,7 +19491,13 @@ const TRAIN_I18N = {
     'train.noFriends': 'ليس لديك أصدقاء في المجتمع بعد.', 'train.sharePlan': 'أرسل خطتي أيضًا ({plan}) لنؤدي التمرين نفسه',
     'train.waiting': 'في انتظار انضمام {name}…', 'train.expiresIn': 'الدعوة صالحة لمدة {n} دقيقة أخرى.',
     'train.cancelInvite': 'إلغاء الدعوة', 'train.invited': '{name} يريد التمرّن معك',
-    'train.usePlan': 'استخدام خطة «{plan}» من {name}', 'train.notNow': 'ليس الآن',
+    'train.joinTheirs': 'الانضمام بخطته', 'train.joinOwn': 'الانضمام بخطتي',
+    'train.invitePlan': 'خطة {name}: «{plan}»', 'train.previewPlan': 'عرض الخطة',
+    'train.copyHint': 'تُحفظ نسخة في خططك، ولا تتغير خططك أبدًا.',
+    'train.planSavedBusy': 'تم حفظ الخطة «{name}»، لكن هناك تمرين قيد التشغيل هنا. أنهِه أو تخلَّ عنه ثم اختر الخطة.',
+    'train.useTheirs': 'استخدام خطة {name}', 'train.partnerPlan': 'الخطة: {plan}',
+    'train.planDiffers': '{name} يؤدي خطة مختلفة.', 'train.pickPlan': 'الخطة المراد إرسالها',
+    'train.planTruncated': 'سيتم إرسال أول {n} تمارين فقط.', 'train.notNow': 'ليس الآن',
     'train.join': 'انضمام', 'train.with': 'تتمرّن مع {name}',
     'train.end': 'إنهاء', 'train.openWorkout': 'فتح التمرين',
     'train.partnerNotStarted': 'لم يبدأ {name} بعد.', 'train.partnerFinished': 'أنهى التمرين ✓',
@@ -22957,8 +22993,10 @@ function levelInfo() {
   return { level: lv.level, levelXP: lv.into, xp, total: lv.cost };
 }
 
-/* Odporúčaný tréning: nasleduje poradie, ktoré si používateľ nastavil (3, 4 alebo viac plánov) */
-function recommendedPlan() {
+/* Odporúčaný tréning: počas živého spoločného tréningu plán tejto relácie, inak rotácia. */
+function recommendedPlan() { return (typeof trainPinnedPlanId === 'function' && trainPinnedPlanId()) || rotationPlan(); }
+/* Rotácia: nasleduje poradie, ktoré si používateľ nastavil (3, 4 alebo viac plánov) */
+function rotationPlan() {
   const ids = activePlanIds();
   if (!ids.length) return null;
   if (!state.history.length) return ids[0];
@@ -26768,6 +26806,7 @@ function renderTrening() {
       if (getSession() && (getSession().quick || getSession().programPlan)) return;   // snímka tréningu sa nepreviaže na iný plán
       // výber iného plánu vždy zatvorí editor, aby meno v poli nepatrilo inému plánu
       if (editingPlan !== null && editingPlan !== id && closeEditor()) saveState();
+      { const pinned = trainPinnedPlanId(); if (pinned && pinned !== id && !getSession()) trainClearPin(); }   // vedomá voľba iného plánu zruší pripnutie
       selectedPlan = id;
       // rozbehnutá session sa previaže na novo zvolený plán (značky sérií zostávajú zachované)
       const s = getSession();
@@ -32758,7 +32797,7 @@ async function communityAfterSignIn(sb, user) {
 }
 function communityStartRealtime(sb, uid) {
   if (communityRealtime && communityRealtime.uid === uid) return;
-  communityStopRealtime();
+  communityStopRealtime(true);   // opätovné spustenie (štart appky / prihlásenie) nesmie zabudnúť plán spoločného tréningu
   try {
     const ch = sb.channel('gq-inbox-' + uid)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (p) => communityOnMessage(p && p.new))
@@ -32773,12 +32812,12 @@ function communityStartRealtime(sb, uid) {
   } catch (e) { communityRealtime = null; }
   trainStart(sb, uid);   // spoločný tréning (len pri verzii 7+)
 }
-function communityStopRealtime() {
+function communityStopRealtime(keepTrainPin) {
   if (communityRealtime) {
     try { const sb = communitySb(); if (sb) sb.removeChannel(communityRealtime.channel); } catch (e) {}
   }
   communityRealtime = null;
-  trainStop();
+  trainStop(!!keepTrainPin);
 }
 /* Po odhlásení, opustení Community či vypnutí: žiadne živé spojenie ani odznaky. */
 function communityResetSocial2() {
@@ -33987,6 +34026,9 @@ function communityMessageMenu(id, mine) {
    spoločný tréning 6 hodín. Zobrazí sa až pri community_social_version() >= 7 a prihlásenom účte. */
 const TRAIN_CHEERS = ['💪', '🔥', '👏', '🙌'];
 const TRAIN_FIN_KEY = 'gymquest_train_fin';   // id spoločného tréningu, v ktorom som už skončil (zariadenie)
+const TRAIN_PLAN_KEY = 'gymquest_train_plan'; // { uid, sid, planId, at }: plán tohto spoločného tréningu (len zariadenie, nesynchronizuje sa)
+const TRAIN_PIN_TRUST_MS = 6 * 3600 * 1000;   // bez odpovede servera sa uložený plán verí najviac 6 h (dĺžka spoločného tréningu)
+const TRAIN_PIN_GRACE_MS = 20000;             // čerstvo pripnutý plán nezruší oneskorená odpoveď servera spred pozvánky
 let trainState = null;         // výsledok train_current() alebo null
 let trainUid = null;           // účet, pre ktorý beží živé spojenie
 let trainChannel = null;
@@ -33997,22 +34039,79 @@ let trainLastPublished = '';
 let trainPickerOpen = false;
 let trainFriends = null;       // null = načítava sa, [] = žiadni priatelia
 let trainSharePlan = true;
-let trainUsePlan = true;
+let trainPickPlanId = null;    // plán, ktorý hostiteľ vybral v ponuke pozvánky (null = aktuálny plán)
+let trainPreviewOpen = false;  // rozbalený náhľad plánu priateľa na pozvánke
 let trainBusy = false;
 let trainNote = '';            // krátka správa pod panelom (text)
 let trainToast = null;         // { text, until }
 let trainSeenCheers = new Set();
+let trainPinRaw = null;        // posledný načítaný text kľúča TRAIN_PLAN_KEY (parsuje sa len pri zmene)
+let trainPinCache = null;
+let trainPinApplied = '';      // id relácie, pre ktorú sa už plán obnovil do selectedPlan
+let trainRefreshOk = false;    // posledný train_current() uspel (false = offline / ešte nebežal)
+let trainFinData = null;       // posledný "hotovo" prehľad na opakované odoslanie (len v pamäti)
+let trainFinSid = '';
+let trainEventsBound = false;
 
 function trainAvailable() { return communityConfigured() && communityOptIn() && communityVersion >= 7 && !!trainUid; }
 function trainActive() { return !!(trainAvailable() && trainState && trainState.status === 'active'); }
 function trainPartnerName() { return (trainState && trainState.partner && trainState.partner.username) || t('community.unknownUser'); }
 function trainFinishedHere(id) { try { return localStorage.getItem(TRAIN_FIN_KEY) === String(id); } catch (e) { return false; } }
 
+/* Plán spoločného tréningu: zariadenie si pamätá, ktorý plán patrí k relácii (hostiteľ: plán pozvánky, hosť: kópia
+   plánu priateľa). recommendedPlan() ho nasleduje, takže Štart / „Ďalší tréning“ / hodinky ukazujú ten istý plán aj po
+   obnovení stránky či offline. Mimo živej relácie sa nič nemení (rotationPlan()). */
+function trainMyId() { return trainUid || (typeof wsSlot !== 'undefined' && wsSlot && wsSlot.owner) || null; }
+function trainPinRead() {
+  let raw = null;
+  try { raw = localStorage.getItem(TRAIN_PLAN_KEY); } catch (e) {}
+  if (raw !== trainPinRaw) {
+    trainPinRaw = raw; trainPinCache = null;
+    if (raw) {
+      try {
+        const p = JSON.parse(raw);
+        if (p && typeof p.uid === 'string' && typeof p.sid === 'string' && typeof p.planId === 'string') trainPinCache = { uid: p.uid, sid: p.sid, planId: p.planId, at: Number(p.at) || 0 };
+      } catch (e) {}
+    }
+  }
+  return trainPinCache;
+}
+function trainPinPlan(sid, planId) {
+  const uid = trainMyId();
+  if (!uid || !sid || !planId) return;
+  try { localStorage.setItem(TRAIN_PLAN_KEY, JSON.stringify({ uid, sid: String(sid), planId: String(planId), at: Date.now() })); } catch (e) { return; }
+  wearPublishSoon();   // hodinky: odporúčaný plán nasleduje pripnutý
+}
+function trainClearPin() {
+  let had = false;
+  try { had = localStorage.getItem(TRAIN_PLAN_KEY) !== null; localStorage.removeItem(TRAIN_PLAN_KEY); } catch (e) {}
+  trainPinRaw = null; trainPinCache = null;
+  if (had) wearPublishSoon();
+}
+/* Pripnutý plán platí len pri živej relácii tohto účtu: po odpovedi servera musí sedieť relácia a stav, bez odpovede
+   (offline, čerstvý štart) sa uložený plán verí najviac 6 h. Inak null → platí obyčajná rotácia. */
+function trainPinnedPlanId() {
+  const pin = trainPinRead();
+  if (!pin || !getPlan(pin.planId) || pin.planId === 'quick') return null;
+  if (pin.uid !== trainMyId() || trainFinishedHere(pin.sid)) return null;
+  if (trainUid && trainRefreshOk) {
+    const st = trainState;
+    return st && st.id === pin.sid && (st.status === 'active' || (st.status === 'invited' && st.role === 'host')) ? pin.planId : null;
+  }
+  return Date.now() - pin.at < TRAIN_PIN_TRUST_MS ? pin.planId : null;
+}
+
 function trainStart(sb, uid) {
   if (!sb || !uid || communityVersion < 7) return;
   if (trainUid === uid && trainChannel) return;
-  trainStop();
+  trainStop(true);   // pripnutý plán prežije štart appky; cudzí účet ho zruší kontrola uid v trainRefresh
   trainUid = uid;
+  /* Po odomknutí / pri návrate online sa stav obnoví hneď (časovač v pozadí sa spomaľuje). */
+  if (!trainEventsBound) {
+    trainEventsBound = true;
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && trainUid) trainRefreshSoon(); });
+    window.addEventListener('online', () => { if (trainUid) trainRefreshSoon(); });
+  }
   try {
     const refresh = () => trainRefreshSoon();
     trainChannel = sb.channel('gq-train-' + uid)
@@ -34024,13 +34123,15 @@ function trainStart(sb, uid) {
   trainSchedulePoll();
   trainRefresh();
 }
-function trainStop() {
+function trainStop(keepPin) {
   if (trainChannel) { try { const sb = communitySb(); if (sb) sb.removeChannel(trainChannel); } catch (e) {} }
   trainChannel = null;
   clearTimeout(trainPollTimer); clearTimeout(trainRefreshTimer); clearTimeout(trainPublishTimer);
   trainPollTimer = trainRefreshTimer = trainPublishTimer = null;
   trainUid = null; trainState = null; trainPickerOpen = false; trainFriends = null; trainNote = ''; trainToast = null;
   trainLastPublished = '';
+  trainRefreshOk = false; trainFinData = null; trainFinSid = ''; trainPinApplied = ''; trainPreviewOpen = false;
+  if (!keepPin) trainClearPin();   // odhlásenie / zmena účtu / koniec Community: plán relácie sa zabudne
   trainRender();
 }
 /* Záloha k živým udalostiam: každých 20 s počas pozvánky / tréningu, inak raz za minútu. */
@@ -34053,7 +34154,9 @@ async function trainRefresh() {
   try { r = await sb.rpc('train_current'); } catch (e) { r = { error: e }; }
   /* Server bez 0014 (napr. po jej vrátení): funkcia už nie je → nič ďalšie sa nepýta, panel zmizne. */
   if (r.error && communityMissingFn(r.error)) { communityVersion = Math.min(communityVersion, 6); trainStop(); return; }
-  if (r.error) return;   // offline: zostane posledný známy stav, tréning na telefóne beží ďalej
+  if (r.error) { trainRefreshOk = false; return; }   // offline: zostane posledný známy stav, tréning na telefóne beží ďalej
+  const pinnedBefore = trainPinnedPlanId();   // to, čo videl používateľ pred touto odpoveďou
+  trainRefreshOk = true;
   const prev = trainState;
   const next = r.data || null;
   trainState = next;
@@ -34061,8 +34164,24 @@ async function trainRefresh() {
     if (prev.status === 'active') trainNote = t('train.ended', { name: (prev.partner && prev.partner.username) || '' });
     else if (prev.role === 'host') trainNote = t('train.noAnswer', { name: (prev.partner && prev.partner.username) || '' });
     trainLastPublished = '';
+    trainPreviewOpen = false;
   } else if (prev && next && prev.status === 'invited' && next.status === 'active') {
     trainNote = prev.role === 'host' ? t('train.joined', { name: trainPartnerName() }) : '';
+  }
+  if (!next || trainFinSid !== next.id) { trainFinData = null; trainFinSid = ''; }
+  /* Pripnutý plán patrí len k živej relácii: iná / skončená relácia ho zruší (čerstvé pripnutie má 20 s odklad). */
+  const pin = trainPinRead();
+  if (pin && (pin.uid !== trainUid || (Date.now() - pin.at > TRAIN_PIN_GRACE_MS
+      && (!next || next.id !== pin.sid || (next.status !== 'active' && !(next.status === 'invited' && next.role === 'host')))))) trainClearPin();
+  /* Obnova po reloade: výber plánu sa nikam neukladá, takže ho raz za reláciu vrátime na pripnutý plán. */
+  const pinned = next ? trainPinnedPlanId() : null;
+  let reselected = false;
+  if (pinned && trainPinApplied !== next.id) {
+    trainPinApplied = next.id;
+    if (!getSession() && selectedPlan !== pinned) { selectedPlan = pinned; reselected = true; }
+  }
+  if ((reselected || pinned !== pinnedBefore) && editingPlan === null) {
+    if (activeTab === 'trening') renderTrening(); else if (activeTab === 'dnes') renderDnes();
   }
   if (next) {
     for (const c of next.cheers || []) {
@@ -34071,11 +34190,15 @@ async function trainRefresh() {
       trainToast = { text: t('train.cheerFrom', { name: trainPartnerName(), emoji: c.emoji }), until: Date.now() + 6000 };
       setTimeout(() => { if (trainToast && Date.now() >= trainToast.until) { trainToast = null; trainRender(); } }, 6100);
     }
-    /* Obaja skončili → spoločný tréning sa ukončí sám (urobí to hostiteľ, aby sa to nerobilo dvakrát). */
-    if (next.status === 'active' && next.role === 'host' && next.mine && next.mine.fin && next.theirs && next.theirs.data && next.theirs.data.fin) {
-      try { await sb.rpc('train_end', { p_session: next.id }); } catch (e) {}
-      trainRefreshSoon();
+    /* Obaja skončili → spoločný tréning sa ukončí sám (urobí to ktorákoľvek strana, train_end je idempotentné,
+       takže nezáleží, či je druhá appka zatvorená). */
+    if (next.status === 'active' && next.mine && next.mine.fin && next.theirs && next.theirs.data && next.theirs.data.fin) {
+      let ended;
+      try { ended = await sb.rpc('train_end', { p_session: next.id }); } catch (e) { ended = { error: e }; }
+      if (!ended.error) trainRefreshSoon();
     }
+    /* Môj „hotovo“ sa nedostal k priateľovi (offline pri dokončení) → pošle sa znova. */
+    if (next.status === 'active' && trainFinishedHere(next.id) && !(next.mine && next.mine.fin) && trainFinData && trainFinSid === next.id) trainPublishNow(trainFinData);
     if (next.status === 'active' && !trainFinishedHere(next.id)) trainSchedulePublish();
   }
   trainSchedulePoll();
@@ -34109,7 +34232,8 @@ function trainProgressData() {
   return out;
 }
 function trainSchedulePublish() {
-  if (!trainActive() || trainFinishedHere(trainState.id)) return;
+  /* Prehľad sa posiela až keď tu beží tréning (inak by priateľ videl „0 z N“ a nikdy „ešte nezačal“). */
+  if (!trainActive() || trainFinishedHere(trainState.id) || !getSession()) return;
   clearTimeout(trainPublishTimer);
   trainPublishTimer = setTimeout(() => trainPublishNow(trainProgressData()), 800);
 }
@@ -34125,11 +34249,19 @@ async function trainPublishNow(data) {
 function J_(v) { try { return JSON.stringify(v); } catch (e) { return ''; } }
 /* Po dokončení tréningu: priateľ uvidí "hotovo" a záznam v histórii dostane meno priateľa. */
 function trainOnWorkoutFinished(entry, data) {
-  if (!trainActive() || !entry) return;
+  if (!entry) return;
+  if (!trainActive()) {
+    /* Stav ešte nie je načítaný (offline štart): dokončený pripnutý plán pripnutie ukončí. */
+    const pin = trainState ? null : trainPinRead();
+    if (pin && pin.planId === entry.planId) trainClearPin();
+    return;
+  }
   entry.trainedWith = String(trainPartnerName()).slice(0, 40);
   try { localStorage.setItem(TRAIN_FIN_KEY, String(trainState.id)); } catch (e) {}
+  trainClearPin();
   clearTimeout(trainPublishTimer);
-  trainPublishNow(Object.assign({}, data || {}, { fin: true }));
+  trainFinData = Object.assign({}, data || {}, { fin: true }); trainFinSid = trainState.id;
+  trainPublishNow(trainFinData);
   trainNote = t('train.youFinished', { name: trainPartnerName() });
 }
 
@@ -34147,10 +34279,19 @@ async function trainOpenPicker() {
   }
   trainRender();
 }
+/* Plán, ktorý hostiteľ pošle: jeho výber v ponuke, inak aktuálny plán (nikdy prázdny, ak existuje iný s cvikmi). */
+function trainPickedPlan() {
+  const has = (p) => !!(p && Array.isArray(p.exercises) && p.exercises.length);
+  const picked = trainPickPlanId && activePlanIds().indexOf(trainPickPlanId) >= 0 ? getPlan(trainPickPlanId) : null;
+  if (has(picked)) return picked;
+  const cur = currentPlan();
+  if (has(cur)) return cur;
+  return activePlanIds().map(getPlan).find(has) || cur;
+}
 async function trainInvite(friendId, name) {
   const sb = communityClient();
   if (!sb || trainBusy || !friendId) return;
-  const plan = currentPlan();
+  const plan = trainPickedPlan();
   const shared = trainSharePlan && plan ? shareFromPlan(plan) : null;
   trainBusy = true; trainRender();
   let r;
@@ -34164,6 +34305,12 @@ async function trainInvite(friendId, name) {
   }
   trainPickerOpen = false;
   trainNote = '';
+  /* Plán pozvánky patrí k tejto relácii: Štart / „Ďalší tréning“ ho nasledujú, kým relácia trvá. */
+  if (shared && plan && !plan.quick && getPlan(plan.id) && r.data) {
+    trainPinPlan(r.data, plan.id);
+    trainPinApplied = String(r.data);
+    if (!getSession() && selectedPlan !== plan.id) selectedPlan = plan.id;
+  }
   /* Pozvánka príde aj ako správa v chate (s upozornením, ak ho má priateľ zapnuté). */
   try {
     const conv = await sb.rpc('open_chat', { p_friend: friendId });
@@ -34176,29 +34323,69 @@ async function trainInvite(friendId, name) {
   } catch (e) {}
   trainRefresh();
 }
-async function trainRespond(accept) {
+/* Kópia plánu priateľa z tejto relácie: vždy nová (číslovaná), ale pre tú istú reláciu len raz. */
+function trainTheirsCopy(st) {
+  if (!st || !st.plan) return null;
+  const have = Object.values(state.plans).find((p) => p && p.source && p.source.kind === 'train' && p.source.ref === String(st.id));
+  if (have) return { id: have.id, name: planDisplayName(have) };
+  const name = shareSaveAsPlan(st.plan, { kind: 'train', ref: st.id });
+  return name && shareSavedPlanId ? { id: shareSavedPlanId, name } : null;
+}
+/* Kópia sa vyberie a pripne – ale nikdy uprostred rozbehnutého tréningu (vtedy zostane len uložená). */
+function trainSelectCopy(st, copy) {
+  if (getSession()) return t('train.planSavedBusy', { name: copy.name });
+  selectedPlan = copy.id;
+  trainPinPlan(st.id, copy.id);
+  trainPinApplied = String(st.id);
+  saveState();
+  return t('train.planSaved', { name: copy.name });
+}
+/* mode: 'theirs' = pridať sa s plánom priateľa (uloží sa jeho kópia), 'own' / nič = s vlastným plánom. */
+async function trainRespond(accept, mode) {
   const sb = communityClient();
   if (!sb || trainBusy || !trainState) return;
   const st = trainState;
+  const theirs = !!accept && mode === 'theirs' && !!st.plan;
   trainBusy = true; trainRender();
   let r;
   try { r = await sb.rpc('train_respond', { p_session: st.id, p_accept: !!accept }); } catch (e) { r = { error: e }; }
   trainBusy = false;
   if (r.error) {
-    trainNote = /train_expired/.test(String(r.error.message || '')) ? t('train.errExpired') : /train_busy_me/.test(String(r.error.message || '')) ? t('train.errBusyMe') : communityErrText(r.error);
-    trainRefresh();
-    return;
+    const m = String(r.error.message || '');
+    if (!(accept && /train_expired/.test(m))) {
+      trainNote = /train_expired/.test(m) ? t('train.errExpired') : /train_busy_me/.test(m) ? t('train.errBusyMe') : communityErrText(r.error);
+      trainRefresh();
+      return;
+    }
+    /* Zastaraná karta: relácia mohla byť medzitým prijatá aj na tomto zariadení → vtedy pokračuje (kópia je idempotentná). */
+    await trainRefresh();
+    if (!(trainState && trainState.id === st.id && trainState.status === 'active')) { trainNote = t('train.errExpired'); trainRender(); return; }
   }
   trainNote = '';
-  /* Plán priateľa: uloží sa ako kópia a vyberie – ale nikdy uprostred rozbehnutého tréningu. */
-  if (accept && trainUsePlan && st.plan && !getSession()) {
-    const name = shareSaveAsPlan(st.plan, { kind: 'train', ref: st.id });
-    const id = name && Object.keys(state.plans).find((k) => state.plans[k].customName === name);
-    if (id) { selectedPlan = id; saveState(); trainNote = t('train.planSaved', { name }); }
+  let after = '';
+  if (theirs) {
+    const copy = trainTheirsCopy(st);
+    if (copy) after = trainSelectCopy(st, copy);
   }
   if (accept && activeTab !== 'trening') switchTab('trening');
   await trainRefresh();
-  if (accept) renderTrening();
+  if (after) trainNote = after;   // až po obnovení – obnovenie pri prijatí poznámku hosťa maže
+  if (accept) renderTrening(); else trainRender();
+}
+/* Záloha na aktívnej karte: plán priateľa sa dá vziať aj neskôr (aplikácia sa zavrela medzi odpoveďou a kópiou,
+   pri odpovedi bežal iný tréning, alebo som sa pridal s vlastným plánom a rozmyslel som sa). */
+function trainCanUseTheirs() {
+  const st = trainState;
+  return !!(st && st.status === 'active' && st.role === 'guest' && st.plan && Array.isArray(st.plan.exercises) && st.plan.exercises.length
+    && !getSession() && !trainPinnedPlanId() && !trainFinishedHere(st.id));
+}
+function trainUseTheirs() {
+  const st = trainState;
+  if (!trainCanUseTheirs()) return;
+  const copy = trainTheirsCopy(st);
+  trainNote = copy ? trainSelectCopy(st, copy) : t('community.errNetwork');
+  trainRender();
+  if (activeTab === 'trening') renderTrening(); else if (activeTab === 'dnes') renderDnes();
 }
 function trainAskEnd() {
   if (!trainState) return;
@@ -34224,6 +34411,12 @@ function trainPartnerHtml() {
   const th = trainState.theirs && trainState.theirs.data;
   const name = esc(trainPartnerName());
   if (!th) return '<p class="train-partner-wait">' + esc(t('train.partnerNotStarted', { name: trainPartnerName() })) + '</p>';
+  const mine = currentPlan();
+  const thPlan = th.plan ? String(th.plan) : '';
+  /* „Iný plán“ len keď sa odlišuje základ názvu (kópia „Push (2)“ je ten istý plán) a môj plán nie je kópia z tejto relácie. */
+  const stem = (x) => String(x).replace(/\s*\(\d+\)\s*$/, '').trim().toLowerCase();
+  const fromThisSession = !!(mine && mine.source && mine.source.kind === 'train' && mine.source.ref === String(trainState.id));
+  const differs = !!(thPlan && mine && !fromThisSession && stem(thPlan) !== stem(planDisplayName(mine)));
   const exName = th.exId && BUILTIN_EXERCISE_IDS.has(th.exId) ? t('exercise.' + th.exId) : String(th.ex || '');
   const pct = th.total > 0 ? Math.min(100, Math.round(th.done / th.total * 100)) : 0;
   return '<div class="train-partner">'
@@ -34231,7 +34424,10 @@ function trainPartnerHtml() {
       : (exName ? ' · ' + esc(exName) : '')) + '</p>'
     + '<div class="progress train-progress" role="img" aria-label="' + escAttr(t('train.setsOf', { done: th.done, total: th.total })) + '"><div class="progress-fill" style="width:' + pct + '%"></div></div>'
     + '<p class="train-partner-meta">' + esc(t('train.setsOf', { done: th.done, total: th.total }))
-    + (th.last ? ' · ' + esc(t('train.lastSet', { reps: th.last.r, kg: th.last.w })) : '') + '</p></div>';
+    + (th.last ? ' · ' + esc(t('train.lastSet', { reps: th.last.r, kg: th.last.w })) : '') + '</p>'
+    + (thPlan ? '<p class="train-partner-meta train-partner-plan">' + esc(t('train.partnerPlan', { plan: thPlan })) + '</p>' : '')
+    + (differs ? '<p class="card-note train-differs" role="status">' + esc(t('train.planDiffers', { name: trainPartnerName() })) + '</p>' : '')
+    + '</div>';
 }
 function trainBoxHtml(compact) {
   const st = trainState;
@@ -34239,12 +34435,17 @@ function trainBoxHtml(compact) {
   const toast = trainToast && Date.now() < trainToast.until ? '<p class="train-toast" role="status">' + esc(trainToast.text) + '</p>' : '';
   if (!st) {
     if (compact) return '';
-    const plan = currentPlan();
+    const plan = trainPickedPlan();
     let picker = '';
     if (trainPickerOpen) {
+      const options = activePlanIds().map(getPlan).filter((p) => p && Array.isArray(p.exercises) && p.exercises.length);
+      const truncated = !!(plan && plan.exercises && plan.exercises.length > SHARE_MAX_EXERCISES);
       picker = '<div class="train-picker">'
+        + (options.length > 1 ? '<label class="modal-label" for="train-plan-pick">' + esc(t('train.pickPlan')) + '</label><select id="train-plan-pick" class="train-plan-pick">'
+          + options.map((p) => '<option value="' + escAttr(p.id) + '"' + (plan && p.id === plan.id ? ' selected' : '') + '>' + esc(planDisplayName(p)) + '</option>').join('') + '</select>' : '')
         + (plan && plan.exercises && plan.exercises.length ? '<label class="community-check train-share-plan"><input type="checkbox" id="train-share-plan"' + (trainSharePlan ? ' checked' : '') + '> '
           + esc(t('train.sharePlan', { plan: planDisplayName(plan) })) + '</label>' : '')
+        + (truncated && trainSharePlan ? '<p class="card-note train-truncated">' + esc(t('train.planTruncated', { n: SHARE_MAX_EXERCISES })) + '</p>' : '')
         + (trainFriends === null ? '<p class="card-note">' + esc(t('community.loading')) + '</p>'
           : trainFriends.length ? '<p class="modal-label">' + esc(t('train.pickFriend')) + '</p><div class="train-friends">'
             + trainFriends.map((f) => '<button type="button" class="btn btn-secondary btn-sm train-friend" data-train-action="invite" data-user="' + escAttr(f.user_id) + '" data-name="' + escAttr(f.username || '') + '"' + (trainBusy ? ' disabled' : '') + '>'
@@ -34267,10 +34468,19 @@ function trainBoxHtml(compact) {
       + (compact ? '' : '<button type="button" class="btn btn-secondary btn-sm" data-train-action="end">' + esc(t('train.cancelInvite')) + '</button>') + note + '</div>';
   }
   if (st.status === 'invited') {
-    return '<div class="card train-card train-invite"><p class="train-title">👥 ' + esc(t('train.invited', { name })) + '</p>'
-      + (st.plan ? '<label class="community-check"><input type="checkbox" id="train-use-plan"' + (trainUsePlan ? ' checked' : '') + '> ' + esc(t('train.usePlan', { name, plan: st.plan.name })) + '</label>' : '')
-      + '<div class="train-actions"><button type="button" class="btn btn-secondary" data-train-action="decline"' + (trainBusy ? ' disabled' : '') + '>' + esc(t('train.notNow')) + '</button>'
-      + '<button type="button" class="btn btn-primary" data-train-action="join"' + (trainBusy ? ' disabled' : '') + '>' + esc(t('train.join')) + '</button></div>' + note + '</div>';
+    const hasPlan = !!(st.plan && Array.isArray(st.plan.exercises) && st.plan.exercises.length);
+    const dis = trainBusy ? ' disabled' : '';
+    const btn = (act, cls, key) => '<button type="button" class="btn ' + cls + '" data-train-action="' + act + '"' + dis + '>' + esc(t(key)) + '</button>';
+    const planPart = hasPlan
+      ? '<p class="card-note train-invite-plan"><b>' + esc(t('train.invitePlan', { name, plan: String(st.plan.name || '') })) + '</b> · ' + esc(tPlural('share.exercises', st.plan.exercises.length)) + '</p>'
+        + '<button type="button" class="btn btn-secondary btn-sm train-preview-btn" data-train-action="preview" aria-expanded="' + (trainPreviewOpen ? 'true' : 'false') + '">' + esc(t('train.previewPlan')) + '</button>'
+        + (trainPreviewOpen ? shareCardHtml(st.plan, 'train', st.id, true) : '')
+        + '<p class="card-note train-copy-hint">' + esc(t('train.copyHint')) + '</p>'
+      : '';
+    return '<div class="card train-card train-invite"><p class="train-title">👥 ' + esc(t('train.invited', { name })) + '</p>' + planPart
+      + '<div class="train-actions">' + btn('decline', 'btn-secondary', 'train.notNow')
+      + (hasPlan ? btn('join-own', 'btn-secondary', 'train.joinOwn') + btn('join-theirs', 'btn-primary', 'train.joinTheirs') : btn('join-own', 'btn-primary', 'train.join'))
+      + '</div>' + note + '</div>';
   }
   if (compact) {
     return '<div class="card train-card train-active-compact"><p class="train-title">👥 ' + esc(t('train.with', { name })) + '</p>'
@@ -34279,6 +34489,7 @@ function trainBoxHtml(compact) {
   return '<div class="card train-card train-active"><div class="train-head"><p class="train-title">👥 ' + esc(t('train.with', { name })) + '</p>'
     + '<button type="button" class="btn btn-secondary btn-sm" data-train-action="end">' + esc(t('train.end')) + '</button></div>'
     + trainPartnerHtml() + toast
+    + (trainCanUseTheirs() ? '<button type="button" class="btn btn-primary btn-sm train-use-theirs" data-train-action="use-theirs">' + esc(t('train.useTheirs', { name })) + '</button>' : '')
     + '<div class="train-cheers" role="group" aria-label="' + escAttr(t('train.cheerAria', { name })) + '">'
     + TRAIN_CHEERS.map((e) => '<button type="button" class="train-cheer" data-train-action="cheer" data-emoji="' + e + '" aria-label="' + escAttr(t('train.cheerWith', { emoji: e, name })) + '">' + e + '</button>').join('') + '</div>'
     + '<p class="card-note train-privacy">' + esc(t('train.privacy', { name })) + '</p>' + note + '</div>';
@@ -34298,15 +34509,18 @@ function trainOnClick(e) {
   const act = a.dataset.trainAction;
   if (act === 'open') trainOpenPicker();
   else if (act === 'invite') trainInvite(a.dataset.user, a.dataset.name);
-  else if (act === 'join') trainRespond(true);
+  else if (act === 'join-theirs') trainRespond(true, 'theirs');
+  else if (act === 'join-own') trainRespond(true, 'own');
   else if (act === 'decline') trainRespond(false);
+  else if (act === 'preview') { trainPreviewOpen = !trainPreviewOpen; trainRender(); }
+  else if (act === 'use-theirs') trainUseTheirs();
   else if (act === 'end') trainAskEnd();
   else if (act === 'cheer') trainSendCheer(a.dataset.emoji, a);
   else if (act === 'go') switchTab('trening');
 }
 function trainOnChange(e) {
-  if (e.target && e.target.id === 'train-share-plan') trainSharePlan = !!e.target.checked;
-  if (e.target && e.target.id === 'train-use-plan') trainUsePlan = !!e.target.checked;
+  if (e.target && e.target.id === 'train-share-plan') { trainSharePlan = !!e.target.checked; trainRender(); }
+  if (e.target && e.target.id === 'train-plan-pick') { trainPickPlanId = e.target.value || null; trainRender(); }
 }
 
 /* ---------- Zdieľaný plán / tréning, odpovede a reakcie (migrácia 0011) ----------
@@ -34331,21 +34545,28 @@ const shareClampInt = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number
 const shareClampKg = (v) => Math.max(0, Math.min(999, Math.round((Number(v) || 0) * 2) / 2));
 
 /* Plán -> zdieľaná položka. Zabudovaný cvik nesie id, aby ho príjemca videl vo svojom jazyku. */
+const SHARE_PAYLOAD_SOFT_BYTES = 11500;   // server (share_attachment_valid) odmietne > 12000 B; nepovinné kľúče sa radšej vynechajú
 function shareFromPlan(plan) {
   if (!plan || !Array.isArray(plan.exercises) || !plan.exercises.length) return null;
-  return {
+  const rows = plan.exercises.slice(0, SHARE_MAX_EXERCISES);
+  const build = (withMuscle) => ({
     kind: 'plan',
     name: String(planDisplayName(plan)).slice(0, 80) || 'Plan',
-    exercises: plan.exercises.slice(0, SHARE_MAX_EXERCISES).map((ex) => {
+    exercises: rows.map((ex) => {
       const id = builtinExerciseId(ex);
       const out = { n: String(recordedExerciseName(ex) || exerciseDisplayName(ex) || '?').slice(0, 80),
         s: shareClampInt(ex.sets, 1, 99), r: shareClampInt(ex.reps, 0, 999), w: shareClampKg(ex.weight) };
       if (id) out.id = id;
       if (ex.unilateral === true) out.u = true;
       if (isAssisted(ex)) out.a = true;
+      /* Vlastný cvik nesie hlavný sval, aby ho priateľ mal vo svojich cvikoch správne zaradený (nepovinné). */
+      if (withMuscle && !id) { const m = assignedExerciseMuscles(ex); if (m && m.primary) out.m = String(m.primary).slice(0, 24); }
       return out;
     }),
-  };
+  });
+  const full = build(true);
+  /* Server meria text jsonb (za každým „:“ a „,“ medzera) – na riadok sa pripočíta rezerva ~20 B. */
+  return new TextEncoder().encode(JSON.stringify(full)).length + 20 * rows.length <= SHARE_PAYLOAD_SOFT_BYTES ? full : build(false);
 }
 /* Dokončený tréning z histórie -> zdieľaná položka (aj váhy jednotlivých sérií). */
 function shareFromWorkout(w) {
@@ -34439,8 +34660,24 @@ function shareCardHtml(a, src, ref, noSave) {
       + esc(t('share.saveAsPlan')) + '</button>') + '</div>';
 }
 /* Uloženie zdieľaného plánu / tréningu ako nového vlastného plánu (pôvodný sa nikdy nemení). */
+/* Voľný názov kópie: pôvodný, ak je voľný (bez ohľadu na veľkosť písmen); inak „základ (n)“, n ≥ 2 bez limitu,
+   pričom sa existujúci koncový „ (N)“ najprv odstráni. Výsledok má najviac 60 znakov. */
+function uniquePlanName(base) {
+  const taken = new Set(Object.values(state.plans).map((p) => String(planDisplayName(p)).trim().toLowerCase()));
+  const orig = String(base || t('plan.newName')).trim().slice(0, 60) || t('plan.newName');
+  if (!taken.has(orig.toLowerCase())) return orig;
+  const stem = orig.replace(/\s*\(\d+\)\s*$/, '').trim() || orig;
+  for (let n = 2; ; n++) {
+    const suffix = ' (' + n + ')';
+    const cand = stem.slice(0, 60 - suffix.length).trim() + suffix;
+    if (!taken.has(cand.toLowerCase())) return cand;
+  }
+}
+let shareSavedPlanId = null;   // id plánu, ktorý vytvorilo posledné volanie shareSaveAsPlan
 function shareSaveAsPlan(a, source) {
+  shareSavedPlanId = null;
   if (!a || !Array.isArray(a.exercises) || !a.exercises.length) return false;
+  const customRows = [];   // [riadok, hlavný sval alebo null] – zaregistrujú sa vo „Moje cviky“ po vložení plánu
   const exercises = a.exercises.slice(0, SHARE_MAX_EXERCISES).map((e) => {
     const id = e.id && BUILTIN_EXERCISE_IDS.has(e.id) ? e.id : null;
     const ex = { name: id ? recordedExerciseName({ id }) : String(e.n || '?').slice(0, 80), sets: shareClampInt(e.s, 1, 99),
@@ -34448,18 +34685,26 @@ function shareSaveAsPlan(a, source) {
     if (id) { ex.id = id; ex.builtin = true; }
     if (e.u === true) { ex.unilateral = true; ex.startSide = 'left'; }
     if (e.a === true) ex.assisted = true;
+    if (!id) {
+      const mus = typeof e.m === 'string' ? cleanExerciseMuscles({ primary: e.m, secondary: [] }) : null;
+      /* Cvik s rovnakým názvom, ktorý už mám (v registri alebo v mojich plánoch), si necháva svoj sval. */
+      const known = savedCustomActivities().some((x) => customActivityFold(x.name) === customActivityFold(ex.name)) || !!customExerciseNameMatch(ex.name).row;
+      if (mus && !known) ex.muscles = mus;
+      customRows.push([ex, mus ? mus.primary : null]);
+    }
     return ex;
   });
-  const names = new Set(Object.values(state.plans).map((p) => planDisplayName(p)));
-  let name = String(a.name || t('plan.newName')).slice(0, 60);
-  for (let i = 2; names.has(name) && i < 100; i++) name = String(a.name || t('plan.newName')).slice(0, 55) + ' (' + i + ')';
+  const name = uniquePlanName(a.name);
   const id = 'p-' + uid();
   state.plans[id] = { id, builtin: false, customName: name, exercises };
+  /* Vlastné cviky do „Moje cviky“; existujúci cvik s rovnakým názvom sa použije tak, ako je (svaly sa nikdy neprepíšu). */
+  customRows.forEach(([row, m]) => { try { registerCustomActivity(row.name, 'strength', m || 'other'); } catch (e) {} });
   /* Pôvod kópie (príspevok / správa / spoločný tréning, len id a čas) – aby sa dalo vždy dohľadať, odkiaľ plán prišiel. */
   if (source && source.kind) state.plans[id].source = { kind: String(source.kind), ref: String(source.ref || ''), at: new Date().toISOString() };
   if (!Array.isArray(state.planOrder)) state.planOrder = [];
   state.planOrder.push(id);
   saveState();
+  shareSavedPlanId = id;
   renderTrening();
   return name;
 }
