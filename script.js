@@ -37103,7 +37103,7 @@ function renderStatsGrid() {
   }
   const recs = personalRecords().slice(0, 3);
   const ach = Object.keys(state.achievements || {}).length;
-  const recent = hist.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, 4);
+  const recent = hist.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, 1);
   const tile = (cls, go, inner, label) => '<button type="button" class="bt ' + cls + '" data-go="' + go + '"' + (label ? ' aria-label="' + escAttr(label) + '"' : '') + '>' + inner + '</button>';
   const L = (k) => '<span class="bt-l">' + esc(t(k)) + '</span>';
   grid.innerHTML = tile('bt-lime w2', 'history', L('bento.statWeek') + bentoStatValue(inWeek.length, sum(inWeek)))

@@ -429,7 +429,7 @@ sheets are in its `shots/` folder. The chosen options, **Workout A** (compact pl
 - **Rest timer** — a sheet (presets, custom time, managing timers) opened from **Rest**; a running timer
   is a lime pill above the menu on every tab.
 - **Stats** — Week (lime), Month and All tiles with workouts and sets, *Sets per week* for the last
-  8 weeks, Records (dark), Achievements (peach), Calendar, History, your four latest workouts, Body,
+  8 weeks, Records (dark), Achievements (peach), Calendar, History, your latest workout, Body,
   Photos, Food and Activities. Each opens its sheet (records and history, body, food, photos,
   achievements, the calendar, or that day).
 - **Calendar** — opens from the *This week* tile on Today or the Calendar tile on Stats as a full sheet;

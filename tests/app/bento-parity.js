@@ -159,7 +159,7 @@ const REACH_JS = (sel) => `(() => {
   const p = await b.launch();
   try {
     await p.navigate(BASE);
-    await p.eval(`(() => { const ok = document.getElementById('btn-setup-ok'); if (ok && !document.getElementById('modal-setup').hidden) ok.click(); setLang('en'); seedSampleData(); renderAll(); return true; })()`);
+    await p.eval(`(() => { localStorage.setItem('gymquest_tiles_more_open', '1'); localStorage.setItem('gymquest_home_more_open', '1'); const ok = document.getElementById('btn-setup-ok'); if (ok && !document.getElementById('modal-setup').hidden) ok.click(); setLang('en'); seedSampleData(); renderAll(); return true; })()`);
     const reset = `(() => { for (const m of document.querySelectorAll('.modal-backdrop')) m.hidden = true; if (typeof stopTimer === 'function') stopTimer(); pokrokView = 'stats'; trainShowPlans = false; communityMode = 'community'; communityReturnTab = null;
       if (getSession()) { clearSession(); saveState(); } if (editingPlan !== null) { closeEditor(); } document.getElementById('modal-library').hidden = true; renderAll(); return true; })()`;
     for (const [w, mobile] of [[320, true], [390, true], [820, true], [1280, false]]) {
