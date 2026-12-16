@@ -111,6 +111,9 @@ const goWorkout = async (p) => {
       const g = await GRID(ip.p);
       check('127.0.0.1 Home at ' + w + ' px: ' + cols + ' columns, no gaps or overlaps, Level + Activity share a row with equal height', GRID_OK(g, cols), J(g));
     }
+    await goWorkout(ip.p);
+    const tr = await ip.p.eval(`(() => { const b = document.getElementById('btn-train-tile'); const was = b.hidden; b.hidden = false; const r = { secondary: b.classList.contains('tile-secondary'), shown: getComputedStyle(b).display !== 'none', prev: b.previousElementSibling && b.previousElementSibling.id }; b.hidden = was; return r; })()`);
+    check('Train with a friend tile is never folded away by More (collapsed grid), right after New plan', tr && !tr.secondary && tr.shown && tr.prev === 'btn-add-plan', J(tr));
     check('127.0.0.1: no page errors', ip.errors.length === 0, J(ip.errors));
 
     /* ---------------- localhost, web ---------------- */

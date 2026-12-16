@@ -26705,7 +26705,7 @@ function startSelectedWorkout() {
 }
 
 /* „Viac“ riadok na obrazovkách Tréning a Dnes: menej používané dlaždice sa skryjú za „Viac“
-   (Tréning: knižnica, Full Body, programy, tréning s priateľom; Dnes: telo, najlepší výkon, jedlo, oddych, aktivita, fotky).
+   (Tréning: knižnica, Full Body, programy; Dnes: telo, najlepší výkon, jedlo, oddych, aktivita, fotky).
    Platí pre všetkých (web aj Android appka). Stav je len na zariadení, zvlášť pre každú obrazovku. */
 const MORE_ROWS = [
   { grid: 'tr-tiles', btn: 'btn-tiles-more', label: 'tiles-more-label', key: 'gymquest_tiles_more_open' },

@@ -600,7 +600,7 @@ goes back to the previous value; **0** means bodyweight. The line explaining the
 list, and a one-time hint appears on the first 🔥 (tap it only for a set that went to failure).
 
 **More row (v157).** On the Workout screen the less-used tiles (Exercise library, Full Body builder,
-Programs, Train with a friend) hide behind a **More** tile; the Home tab does the same with Body, Best lift, Food today,
+Programs) hide behind a **More** tile (**Train with a friend** stays visible); the Home tab does the same with Body, Best lift, Food today,
 Rest and Photos (Next workout, This week, Streak, Level, Activity, Friends and Settings stay). It is on for everyone, on the web
 and in the Android app. Tap **More** to show the rest, **Less** to fold them away; the choice is remembered per screen on this device.
 On Home, for everyone, **Level** is a compact half-width tile and **Activity** sits right next to it in the same row.
