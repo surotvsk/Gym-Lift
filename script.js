@@ -26726,10 +26726,23 @@ function renderMoreRow(row) {
 }
 function renderTilesMore() { MORE_ROWS.forEach(renderMoreRow); }
 const moreClosing = new WeakMap();
+/* cubic-bezier(.25, .1, .25, 1) = CSS „ease“, aby výška mriežky aj posun stránky bežali na jednej časovej osi. */
+const MORE_EASE = (() => {
+  const cx = 0.75, bx = 3 * (0.25 - 0.25) - cx, ax = 1 - cx - bx, cy = 0.3, by = 3 * (1 - 0.1) - cy, ay = 1 - cy - by;
+  const sx = (t) => ((ax * t + bx) * t + cx) * t, sy = (t) => ((ay * t + by) * t + cy) * t, dx = (t) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x) => {
+    let t = x;
+    for (let i = 0; i < 8; i++) { const e = sx(t) - x; if (Math.abs(e) < 1e-5) break; const d = dx(t); if (Math.abs(d) < 1e-6) break; t -= e / d; }
+    return sy(Math.min(1, Math.max(0, t)));
+  };
+})();
 function endMoreClosing(grid) {
   const st = moreClosing.get(grid);
   if (!st) return;
-  clearTimeout(st); moreClosing.delete(grid);
+  clearTimeout(st.timer); cancelAnimationFrame(st.raf); moreClosing.delete(grid);
+  /* Stránka sa najprv doposúva na cieľ a až potom sa uvoľní jej držaná výška, takže sa nikdy neoreže posun (iOS by inak „odskočil“). */
+  if (st.y1 !== undefined && window.scrollY > st.y1) window.scrollTo(0, st.y1);
+  document.documentElement.style.minHeight = '';
   grid.classList.remove('more-closing', 'more-opening'); grid.style.height = ''; grid.style.overflow = ''; grid.style.gridTemplateRows = '';
 }
 function toggleMoreRow(row) {
@@ -26737,6 +26750,7 @@ function toggleMoreRow(row) {
   const grid = document.getElementById(row.grid);
   if (grid) endMoreClosing(grid);   // rýchle dvojité ťuknutie: dokonči predošlú animáciu
   const h0 = grid ? grid.offsetHeight : 0;
+  const root = document.documentElement, doc0 = root.scrollHeight, y0 = window.scrollY;
   try { localStorage.setItem(row.key, opening ? '1' : '0'); } catch (e) {}
   renderMoreRow(row);
   /* Rozbalenie aj zbalenie sú plynulé (ako rozbaľovacie menu), nie skok: hlavička a hlavné dlaždice ostávajú na mieste, výška mriežky
@@ -26752,8 +26766,28 @@ function toggleMoreRow(row) {
   const rows = getComputedStyle(grid).gridTemplateRows;
   grid.style.gridTemplateRows = rows; grid.style.height = h0 + 'px'; grid.style.overflow = 'hidden';
   void grid.offsetHeight;
-  grid.style.height = h1 + 'px';
-  moreClosing.set(grid, setTimeout(() => endMoreClosing(grid), 300));
+  if (opening) {
+    grid.style.height = h1 + 'px';
+    moreClosing.set(grid, { timer: setTimeout(() => endMoreClosing(grid), 300) });
+    return;
+  }
+  /* Zbalenie: stránka sa skracuje. Namiesto toho, aby ju prehliadač každý snímok sám orezával (na iPhone to robí „odskakovanie“ a
+     pružinu pri dne), držíme výšku dokumentu, kým sa posun doťahuje na cieľ rovnakou animáciou ako výška mriežky. */
+  const max1 = Math.max(0, doc0 - (h0 - h1) - root.clientHeight);
+  const y1 = Math.min(y0, max1), dist = y0 - y1;
+  const st = { y1: dist > 0.5 ? y1 : undefined, raf: 0, timer: setTimeout(() => endMoreClosing(grid), 450) };
+  moreClosing.set(grid, st);
+  if (dist > 0.5) root.style.minHeight = doc0 + 'px';
+  const t0 = performance.now(), dur = 260;
+  const step = (now) => {
+    if (moreClosing.get(grid) !== st) return;
+    const k = Math.min(1, (now - t0) / dur), e = MORE_EASE(k);
+    /* Celé pixely: výška mriežky a posun sa menia o rovnaký celý počet, takže „Viac“ sa nechveje o ±1 px. */
+    grid.style.height = (h0 - Math.round((h0 - h1) * e)) + 'px';
+    if (dist > 0.5) window.scrollTo(0, y0 - Math.round(dist * e));
+    if (k < 1) st.raf = requestAnimationFrame(step); else endMoreClosing(grid);
+  };
+  st.raf = requestAnimationFrame(step);
 }
 function toggleTilesMore() { toggleMoreRow(MORE_ROWS[0]); }
 function renderTrening() {

@@ -68,8 +68,9 @@ const SAMPLE = (p, btn, grid, anchor) => p.eval(`new Promise((done) => {
   const b = document.getElementById('${btn}'), g = document.getElementById('${grid}'), a = document.getElementById('${anchor}');
   const tops = [], atops = [], lv = [], t0 = performance.now(), L = document.getElementById('bt-level'), bar = L && L.querySelector('.bt-bar');
   const lvSnap = () => { if (L) lv.push(Math.round(L.getBoundingClientRect().height) + '/' + Math.round(bar.getBoundingClientRect().height)); };
-  const snap = () => { tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); lvSnap(); };
-  const tick = () => { snap(); if (performance.now() - t0 < 700) requestAnimationFrame(tick); else done(JSON.stringify({ tops, atops, lv, h: g.style.height, o: g.style.overflow, tr: g.style.gridTemplateRows, c: g.classList.contains('more-closing') || g.classList.contains('more-opening'), collapsed: g.classList.contains('tiles-collapsed') })); };
+  const sh = [], sy = [];
+  const snap = () => { tops.push(b.getBoundingClientRect().top); atops.push(a.getBoundingClientRect().top); sh.push(document.documentElement.scrollHeight); sy.push(window.scrollY); lvSnap(); };
+  const tick = () => { snap(); if (performance.now() - t0 < 700) requestAnimationFrame(tick); else done(JSON.stringify({ tops, atops, lv, sh, sy, mh: document.documentElement.style.minHeight, h: g.style.height, o: g.style.overflow, tr: g.style.gridTemplateRows, c: g.classList.contains('more-closing') || g.classList.contains('more-opening'), collapsed: g.classList.contains('tiles-collapsed') })); };
   snap(); b.click(); requestAnimationFrame(tick);
 })`).then(JSON.parse);
 const STEPS = (r) => {
@@ -202,6 +203,12 @@ const goWorkout = async (p) => {
         if (process.env.GQ_DEBUG) console.log(J(r.tops.map(Math.round)), J(r.atops.map(Math.round)));
         check(tab + ': tapping Less moves the button smoothly, no single big jump (page scrolled ' + Y0 + ' px, ' + (lift ? 'button mid-screen' : 'at the end') + ')',
           Y0 > 0 && total > 100 && maxStep <= 80, J({ maxStep, total, frames: r.tops.length }));
+        /* iPhone: dokument sa počas zbalenia nesmie skracovať pod posun (inak ho WebKit orezáva a „pruží“); posun riadime sami a monotónne. */
+        if (lift === 0) {
+          const sh0 = r.sh[0], mono = r.sy.every((v, i) => i === 0 || v <= r.sy[i - 1] + 0.5);
+          const held = r.sh.slice(0, Math.max(1, r.sh.length - 8)).filter((v, i) => i < r.sh.length && r.sy[i] > r.sy[r.sy.length - 1] + 2).every((v) => v >= sh0 - 2);
+          check(tab + ': while Less animates at the end of the page the document keeps its height and the scroll moves down smoothly (no browser clamping)', mono && held && !r.mh, J({ sh0, min: Math.min(...r.sh), mono, held, mh: r.mh }));
+        }
         if (tab === 'dnes') check('Home: while Less animates, the Level tile and its XP bar keep their size (nothing is squeezed)', r.lv.length > 20 && new Set(r.lv).size === 1, J([...new Set(r.lv)]));
         check(tab + ': after Less the grid has no leftover inline height / rows / closing class', r.collapsed && !r.h && !r.o && !r.tr && !r.c, J({ h: r.h, o: r.o, tr: r.tr, c: r.c, collapsed: r.collapsed }));
         if (!lift) {
