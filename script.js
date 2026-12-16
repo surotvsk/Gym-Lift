@@ -27122,11 +27122,26 @@ function renderTrainDetail(plan) {
   }).join('') || '<p class="bt-line">' + esc(t('bento.noExercises')) + '</p>';
 }
 
+/* „Aktuálny“ cvik = ten, na ktorom naposledy zapísali sériu (aj mimo poradia). Platí len v rámci jedného
+   tréningu (startedAt) a kým cvik nie je celý hotový; potom sa Current vráti na prvý nehotový. */
+let bentoTouched = null;
+function bentoTouch(blk) {
+  const s = getSession();
+  bentoTouched = s && blk && blk.dataset.row !== undefined ? { sid: s.startedAt, row: String(blk.dataset.row) } : null;
+}
+function bentoTouchedRow() {
+  const s = getSession();
+  if (!s || !bentoTouched || bentoTouched.sid !== s.startedAt) { bentoTouched = null; return null; }
+  return bentoTouched.row;
+}
+
 /* Keep cards open and pair each visual state with a readable label. */
 function bentoMarkExercises(preferred) {
   const list = document.getElementById('exercise-list');
   if (!list) return;
   const running = !!getSession();
+  const touchedRow = running ? bentoTouchedRow() : null;
+  let touched = null;
   let first = null;
   for (const block of list.querySelectorAll('.exercise')) {
     const closed = block.classList.contains('exercise-closed');
@@ -27135,8 +27150,9 @@ function bentoMarkExercises(preferred) {
     if (!closed && block.dataset.cardioDone !== 'true') for (const set of sets) if (!set.classList.contains('done')) { done = false; break; }
     block.classList.toggle('ex-done', done);
     if (running && !done && !first) first = block;
+    if (running && !done && !touched && touchedRow !== null && !closed && block.dataset.row === touchedRow) touched = block;
   }
-  const next = preferred && list.contains(preferred) && !preferred.classList.contains('ex-done') ? preferred : first;
+  const next = preferred && list.contains(preferred) && !preferred.classList.contains('ex-done') ? preferred : touched || first;
   for (const block of list.querySelectorAll('.exercise')) {
     const current = block === next;
     block.classList.toggle('ex-current', current);
@@ -27360,6 +27376,7 @@ function buildSetItem(ex, index, plannedFailure, side, readOnly) {
       const hadSession = !!getSession();
       const blk = item.closest('.exercise');
       toggleSetMark('done', ex, index, !setMark('done', ex, index, side), side);
+      bentoTouch(blk);
       syncDone();
       setSessionNote(null, 0);
       updateSummary();
@@ -34212,17 +34229,21 @@ function trainProgressData() {
   const sess = getSession();
   const out = { plan: String(planDisplayName(plan)).slice(0, 80), done: Math.min(999, sess ? totalSetsDone() : 0), total: Math.min(999, planExerciseCount(plan)) };
   let cur = null, last = null;
-  for (const info of exerciseSlots(plan)) {
+  const touchedRow = sess ? bentoTouchedRow() : null;
+  let curTouched = null;
+  exerciseSlots(plan).forEach((info, si) => {
     for (const seg of exerciseSegments(info)) {
       if (!seg.active && !seg.readOnly) continue;
       const ex = seg.ex;
+      if (!curTouched && touchedRow !== null && String(si) === touchedRow && seg.active && countDoneSets(ex) < sessionSlotCount(ex)) curTouched = ex;
       if (!cur && seg.active && countDoneSets(ex) < sessionSlotCount(ex)) cur = ex;
       if (!sess) continue;
       for (const row of setValueRows(ex)) {
         if (setMark('done', ex, row.index, row.side)) last = { r: effectiveSetReps(ex, row.index, row.side), w: effectiveSetWeight(ex, row.index, row.side) };
       }
     }
-  }
+  });
+  if (curTouched) cur = curTouched;
   if (!cur) { const slots = exerciseSlots(plan); const lastSlot = slots[slots.length - 1]; cur = lastSlot ? exerciseSegments(lastSlot).slice(-1)[0].ex : null; }
   if (cur) {
     out.ex = String(exerciseDisplayName(cur)).slice(0, 80);

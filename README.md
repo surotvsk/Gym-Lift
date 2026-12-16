@@ -82,7 +82,7 @@ testers for 14 days. Join in two minutes: https://surotvsk.github.io/Gym-Lift/te
   choices. **Off** hides the rating chip. **RPE** rates effort from 6–10 (8 means roughly two good-form
   reps left); **RIR** records reps in reserve (0 means none left, 2 means two). Off by default;
   unilateral exercises are rated per side.
-- **Workout controls** — **Current** shows what is next and **Completed** leaves finished exercises open.
+- **Workout controls** — **Current** follows the exercise you are logging, even if you skip ahead, until its sets are done (then it returns to the first unfinished one); **Completed** leaves finished exercises open. A training partner sees the same current exercise.
   **Change exercise** is on the exercise card, and **Add drop set** is under each working set. The **⋯** sheet
   still holds **Plates**, **Exercise settings** and **Progress**. Light practice sets are in **Manage** at the
   top of the workout. The plan editor's **More options** holds controls such as linking supersets and assigning muscles.
