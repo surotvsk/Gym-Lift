@@ -1,16 +1,16 @@
 'use strict';
-/* „Viac“ riadok na karte Tréning (iba náhľad na http://localhost).
+/* „Viac“ riadok na kartách Tréning a Dnes (v157: pre všetkých).
 
      GQ_TEST_PORT=8182 GQ_SCREENSHOTS=0 node tests/app/tiles-more.js
 
    Kontroluje:
-   - na 127.0.0.1 (tak bežia všetky ostatné testy) sa nič nemení: tlačidlo „Viac“ je skryté a všetky dlaždice sú viditeľné,
+   - na 127.0.0.1 aj localhost sa správa rovnako (tlačidlo „Viac“ je viditeľné, zriedkavé dlaždice zbalené),
    - na http://localhost vo webe: tlačidlo je viditeľné, dlaždice Knižnica / Full Body / Programy sú skryté, Spravovať plány a Nový plán ostávajú,
      ťuknutie ich rozbalí (štítok „Menej“, aria-expanded), stav prežije obnovenie stránky, druhé ťuknutie ich znova zloží,
    - to isté na karte Dnes (Telo, Najlepší výkon, Jedlo, Oddych, Fotky za „Viac“; Ďalší tréning, Séria, Týždeň, Level, Aktivita, Priatelia, Nastavenia ostávajú), s vlastným kľúčom,
    - mriežka Dnes nemá diery ani prekryv (zbalená aj rozbalená, 390 a 1280 px; aj na 127.0.0.1, teda ako ju vidí každý) a Level s Aktivitou sú v jednom riadku rovnako vysoké,
    - štítok je preložený vo všetkých 6 jazykoch,
-   - v natívnej appke (Capacitor beží tiež na hostiteľovi localhost) sa „Viac“ nikdy nezobrazí. */
+   - v natívnej appke (Capacitor) sa „Viac“ zobrazuje tiež. */
 const { counter, startServerOnce, openApp, closeAll, BASE } = require('../android/lib-native');
 const { waitFor } = require('../sync/lib');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -99,11 +99,11 @@ const goWorkout = async (p) => {
     await goWorkout(ip.p);
     let s = await STATE(ip.p);
     check('127.0.0.1: host is not localhost', s.host === '127.0.0.1', J(s));
-    check('127.0.0.1: More button hidden', s.moreVisible === false, J(s));
-    check('127.0.0.1: nothing collapsed, all tiles visible', !s.collapsed && s.library && s.fullbody && s.programs && s.manage && s.newPlan, J(s));
+    check('127.0.0.1: More button visible', s.moreVisible === true, J(s));
+    check('127.0.0.1: library / Full Body / Programs collapsed, Manage plans and New plan stay', s.collapsed && !s.library && !s.fullbody && !s.programs && s.manage && s.newPlan, J(s));
     await goHome(ip.p);
     let h = await HOME(ip.p);
-    check('127.0.0.1 Home: More hidden, nothing collapsed, all tiles visible', !h.moreVisible && !h.collapsed && h.second.every(Boolean) && h.keep.every(Boolean), J(h));
+    check('127.0.0.1 Home: More visible, second-tier tiles collapsed, main tiles stay', h.moreVisible && h.collapsed && h.second.every((v) => !v) && h.keep.every(Boolean), J(h));
     /* Ako to vidí každý (bez „Viac“): Level a Aktivita v jednom riadku, žiadne diery. */
     for (const [w, cols] of [[390, 4], [1280, 8]]) {
       await ip.p.c.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 600 });
@@ -255,10 +255,10 @@ const goWorkout = async (p) => {
     s = await STATE(nat.p);
     const isNative = await nat.p.eval(`isNativeApp()`);
     check('native app on localhost: recognised as native', isNative === true, J(isNative));
-    check('native app on localhost: More button never shown, all tiles visible', s.host === 'localhost' && !s.moreVisible && !s.collapsed && s.library && s.fullbody && s.programs, J(s));
+    check('native app: More button visible, library / Full Body / Programs collapsed', s.host === 'localhost' && s.moreVisible && s.collapsed && !s.library && !s.fullbody && !s.programs, J(s));
     await goHome(nat.p);
     const nh = await HOME(nat.p);
-    check('native app Home: More never shown, all tiles visible', !nh.moreVisible && !nh.collapsed && nh.second.every(Boolean), J(nh));
+    check('native app Home: More visible, second-tier tiles collapsed', nh.moreVisible && nh.collapsed && nh.second.every((v) => !v), J(nh));
     check('native app: no page errors', nat.errors.length === 0, J(nat.errors));
   } catch (e) {
     check('test completes', false, String(e && e.stack || e));

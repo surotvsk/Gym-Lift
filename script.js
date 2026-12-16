@@ -26704,24 +26704,22 @@ function startSelectedWorkout() {
   window.scrollTo(0, 0);
 }
 
-/* „Viac“ riadok na obrazovkách Tréning a Dnes (iba náhľad): menej používané dlaždice sa skryjú za „Viac“
+/* „Viac“ riadok na obrazovkách Tréning a Dnes: menej používané dlaždice sa skryjú za „Viac“
    (Tréning: knižnica, Full Body, programy, tréning s priateľom; Dnes: telo, najlepší výkon, jedlo, oddych, aktivita, fotky).
-   Zobrazí sa IBA na http://localhost v prehliadači (nie 127.0.0.1, nie živá stránka, nie Android appka, ktorá tiež beží
-   na hostiteľovi localhost), kým majiteľ vyhodnocuje dizajn. Stav je len na zariadení, zvlášť pre každú obrazovku. */
+   Platí pre všetkých (web aj Android appka). Stav je len na zariadení, zvlášť pre každú obrazovku. */
 const MORE_ROWS = [
   { grid: 'tr-tiles', btn: 'btn-tiles-more', label: 'tiles-more-label', key: 'gymquest_tiles_more_open' },
   { grid: 'bento-grid', btn: 'btn-home-more', label: 'home-more-label', key: 'gymquest_home_more_open' }
 ];
 const TILES_MORE_KEY = MORE_ROWS[0].key;
-function tilesMoreEnabled() { try { return location.hostname === 'localhost' && !isNativeApp(); } catch (e) { return false; } }
 function moreRowOpen(row) { try { return localStorage.getItem(row.key) === '1'; } catch (e) { return false; } }
 function renderMoreRow(row) {
   const btn = document.getElementById(row.btn), grid = document.getElementById(row.grid);
   if (!btn || !grid) return;
-  const on = tilesMoreEnabled(), open = on && moreRowOpen(row);
-  btn.hidden = !on;
-  grid.classList.toggle('more-on', on);
-  grid.classList.toggle('tiles-collapsed', on && !open);
+  const open = moreRowOpen(row);
+  btn.hidden = false;
+  grid.classList.add('more-on');
+  grid.classList.toggle('tiles-collapsed', !open);
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   const label = document.getElementById(row.label);
   if (label) label.textContent = t(open ? 'bento.lessTools' : 'bento.moreTools');
