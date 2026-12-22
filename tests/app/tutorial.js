@@ -505,7 +505,7 @@ function check(name, ok, info) {
 
     console.log('== Nastavenia → Pomoc');
     await ev(`(() => { const o = document.createElement('button'); o.id = 'btn-opener2'; o.textContent = 'opener'; document.getElementById('screen-dnes').prepend(o); return true; })()`);
-    const openSet = () => ev(`(document.getElementById('btn-opener2').focus(), openSettings(), true)`);
+    const openSet = () => ev(`(document.getElementById('btn-opener2').focus(), openSettings(), settingsPagesShow('help'), true)`);
     await openSet(); await wait(100);
     check('Help group exists with a 44 px button', await ev(`(() => { const b = document.getElementById('btn-tour-help'); const r = b.getBoundingClientRect(); return !b.disabled && b.textContent === 'Show the tour' && document.getElementById('set-help-t').textContent === 'Help' && r.height >= 44; })()`));
     await click('btn-tour-help'); await wait(300);

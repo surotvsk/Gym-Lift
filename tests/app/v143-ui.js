@@ -5,7 +5,7 @@
 
    Kontroluje:
    - Karta Tréning: odsek .failure-hint je v DOM pred #exercise-list (priamo pred ním, nie za tlačidlami pod zoznamom), jeho vypočítaná
-     veľkosť písma je 13 px (svetlá aj tmavá téma, všetkých 6 jazykov) a počas tréningu je viditeľný tesne nad zoznamom cvikov.
+     veľkosť písma je 12 px (svetlá aj tmavá téma, všetkých 6 jazykov) a počas tréningu je viditeľný tesne nad zoznamom cvikov.
    - Karta prihlásenia v natívnej appke: prvý ovládací prvok je tlačidlo .btn-google s svg.google-g a textContent === t('google.signin')
      (vo všetkých 6 jazykoch), .auth-divider je za ním a pred #community-email.
    - Web (bez Capacitoru): žiadne tlačidlo Google, žiadne logo G, žiadny .auth-divider; prvý ovládací prvok karty je pole e-mailu. */
@@ -91,16 +91,16 @@ const PLAN = `(() => {
       await wp.eval(`(setThemePref(${J(theme)}), switchTab('trening'), renderTrening(), true)`);
       const r = await wp.eval(hint(theme));
       check(theme + ': exactly one .failure-hint, before #exercise-list in the DOM (directly, not after the Add buttons)', r.count === 1 && r.before && r.directlyBefore && r.notAfterButtons, r);
-      check(theme + ': its computed font-size is 13px', r.size === '13px', r);
+      check(theme + ': its computed font-size is 12px (one-line caption)', r.size === '12px', r);
     }
     await wp.eval(`(setThemePref('light'), startSelectedWorkout(), true)`);
     await wait(250);
     let r = await wp.eval(hint('light'));
-    check('during a workout the hint is visible and sits above the exercise list', r.visible && r.above && r.size === '13px', r);
+    check('during a workout the hint is visible and sits above the exercise list', r.visible && r.above && r.size === '12px', r);
     for (const lang of LANGS) {
       await wp.eval(`(setLang(${J(lang)}), true)`);
       r = await wp.eval(hint('light'));
-      check(lang + ': hint text is translated (no raw key), 13px, still before the list', r.text === r.want && r.text && r.text !== 'trening.failureHint' && r.size === '13px' && r.before && r.directlyBefore, r);
+      check(lang + ': hint text is translated (no raw key), 12px, still before the list', r.text === r.want && r.text && r.text !== 'trening.failureHint' && r.size === '12px' && r.before && r.directlyBefore, r);
     }
     await wp.eval(`(setLang('en'), true)`);
     check('web: no console errors / exceptions', web.errors.length === 0, web.errors.slice(0, 5));

@@ -78,8 +78,8 @@ testers for 14 days. Join in two minutes: https://surotvsk.github.io/Gym-Lift/te
   **Manage**. Explanations are under **About practice sets** inside the sheet.
   Until the Community database has the matching update, Community leaderboards and profile achievements keep
   showing the previous values (nothing is lost; they catch up automatically).
-- **Effort rating (RPE / RIR)** — optional per-set ratings, with explanations beside all three Settings
-  choices. **Off** hides the rating chip. **RPE** rates effort from 6–10 (8 means roughly two good-form
+- **Effort rating (RPE / RIR)** — optional per-set ratings, with a one-line explanation of the choice you picked in Settings
+  (the rating sheet keeps the full RPE / RIR text). **Off** hides the rating chip. **RPE** rates effort from 6–10 (8 means roughly two good-form
   reps left); **RIR** records reps in reserve (0 means none left, 2 means two). Off by default;
   unilateral exercises are rated per side.
 - **Workout controls** — **Current** follows the exercise you are logging, even if you skip ahead, until its sets are done (then it returns to the first unfinished one); **Completed** leaves finished exercises open. A training partner sees the same current exercise.
@@ -252,7 +252,7 @@ after a workout; workouts saved to Health Connect). The website does not change 
 
 **Wear OS companion (Wear OS 3+).** The native `android/wear` app uses GymLift's dark/lime colours.
 Pair it with Android first, install matching phone/watch builds, then approve the selected watch in
-**Settings → Watch**. The phone remains the authoritative workout store; the watch never receives
+**Settings → General → Watch**. The phone remains the authoritative workout store; the watch never receives
 account credentials or signs in separately. Offline workouts and Messages each require separate consent.
 Changing sharing permissions requires unlinking and linking again.
 
@@ -294,7 +294,7 @@ completed workouts; the recommended plan rotation is not an invented date schedu
 journal are re-read on every use and never overwritten automatically. The small link and timer state files are different: a damaged
 one starts empty and is replaced on the next save, which unlinks the watch (the phone then removes the link, and the inbox with it),
 so workouts that were still waiting on the phone are lost. To clear an unreadable phone-side inbox, turn the watch off and on again
-in *Settings → Watch*; this also removes workouts still waiting on the watch, so check that they are saved on the phone first
+in *Settings → General → Watch*; this also removes workouts still waiting on the watch, so check that they are saved on the phone first
 (a damaged inbox can't confirm that). On the watch, *Unlink* also appears when its journal is unreadable and rewrites it. Work the
 phone rejected can be discarded on the watch after a confirmation; temporary rejections (full or unreadable phone inbox) are
 retried instead.
@@ -484,7 +484,7 @@ sheets are in its `shots/` folder. The chosen options, **Workout A** (compact pl
   shown (another person's pending or friends-only posts never).
 - **You** (v80) is your own profile, the moment you tap it — like opening your profile on Instagram, in Bento
   shapes and colours. At the top: *You* with **New post**, **⋯** and the **Settings** gear. A compact header card
-  holds your profile photo (or its letter), your name and @username, your bio (or a motivational line), your real
+  holds your profile photo (or its letter), your name and @username, your bio (the line is hidden when you have none), your real
   counts (posts · followers · following · friends; without Community: workouts · week streak · achievements) and
   small pills for **Level · XP** (achievements), **Goal** (Settings at the goal) and **Progress photos** (private),
   plus **Edit profile** (name, bio, avatar, privacy and account) and **Friends**. Notifications and reminders
@@ -508,14 +508,18 @@ The font is Space Grotesk (SIL Open Font License, `fonts/OFL.txt`), stored in th
 offline; Arabic keeps an Arabic system font. Keyboard focus is always visible, the theme choice works
 with the arrow keys, and with *reduce motion* switched on in the system the sheets do not animate.
 
-**⚙️ Settings** (v81) is grouped into Bento cards: **General** (language, appearance, weekly goal),
-**Rest timer** (the sound switch; its length and *Test sound* appear only when the sound is on),
-**Backup & sync** (account sync, *Sync now*, automatic backup, *Save backup now*, and *Sign out* when you are
-signed in — with unsynced changes a sheet offers *Sync and sign out*, *Sign out and keep changes on this device*
-(uploaded at your next sign-in) or *Cancel*; signing out from Community or You asks the same), **Community**, and a
-collapsed **More options** with the rarely used tools: export, import, load from account, recovery copies,
-delete cloud backup, demo data and reset. Then updates, about and **Close**. Nothing was removed except the
-separate *Save goal* button — the goal is saved as soon as you tap it (and Close saves it once more).
+**⚙️ Settings** opens as a short list, not a long scroll: **Reminders** on top, then six rows — **General** (language,
+appearance, weekly goal, plus Health Connect and the watch in the Android app), **Workout** (rest timer sound with its
+length and *Test sound*, *Start rest automatically*, *Effort rating*, *Show suggestions*), **Backup & sync** (account sync,
+*Sync now*, automatic backup, *Save backup now*, and *Sign out* when you are signed in — with unsynced changes a sheet
+offers *Sync and sign out*, *Sign out and keep changes on this device* (uploaded at your next sign-in) or *Cancel*;
+signing out from Community or You asks the same), **Community**, **Help** (tour, report a bug, feedback) and **More
+options** (export, import, CSV, load from account, recovery copies, delete cloud backup, demo data, reset, app updates and
+About). Tap a row to see only that page; the header then shows **Back** and the page name, and Back, **Esc** and the Android
+Back button all return to the list. Settings always open at the list, and links that point at a setting open its page (the
+**Goal** pill on You opens General at the weekly goal). When a new version of the app is ready, the **Update** button is shown
+right in the list, so it is never hidden inside a page. Helper texts are one short line each. Nothing was removed except
+the separate *Save goal* button — the goal is saved as soon as you tap it (and Close saves it once more).
 
 **⚙️ Settings → Appearance** chooses **Light**, **Dark** (near-black background, deep-toned tiles, lime
 accents) or **System** (follows the device's light/dark setting, also when it changes while the app is
@@ -596,8 +600,11 @@ without touching your history.
 
 **Compact set rows.** Every set is one row: number · **Weight kg** · **Reps ×** · 🔥 (failure) · ✓. You
 type the weight and reps right in the row (a decimal comma works). If you empty the weight field, it
-goes back to the previous value; **0** means bodyweight. The line explaining the 🔥 button sits above the exercise
-list, and a one-time hint appears on the first 🔥 (tap it only for a set that went to failure).
+goes back to the previous value; **0** means bodyweight. The 🔥 button is a flame icon: an outlined ring when off,
+a dashed ring when the plan expects failure on that set, and filled when you marked it. One short line above the
+exercise list says to mark a set only if you reached failure (there is no pop-up hint). On the active exercise card
+*Change exercise* is a plain underlined text button, the state is a dot with text, the inputs are filled fields and a
+finished set has a bar at its start.
 
 **More row (v157).** On the Workout screen the less-used tiles (Exercise library, Full Body builder,
 Programs) hide behind a **More** tile (**Train with a friend** stays visible); the Home tab does the same with Body, Best lift, Food today,
@@ -1240,7 +1247,9 @@ reason, and a moderator queue. A post is text, 1–4 photos, or both; **every ne
 moderator** before others see it, and its text can no longer be edited after review. Accounts are for
 people aged **16 or older** (confirmed once; no birth date is stored). Community is **off by default**
 and stays off until the owner configures a Supabase project (`community-config.js`) *and* the user
-explicitly enables it — the app makes **no network requests** before that. Only the text and photos
+explicitly enables it — the app makes **no network requests** before that. The opt-in card (also shown on the
+Messages tab, with the title *Messages*) is one sentence plus a **Rules and privacy** line that expands to the full
+rules and privacy text, a full-width **Enable** button and a plain **Cancel**. Only the text and photos
 you put in a post are uploaded — photos from your device or your private gallery, re-saved in the app
 without location or camera data — never your workouts, plans, measurements, calendar, backup or the
 rest of your gallery. Blocking someone hides your profiles and posts from each other and removes the
@@ -1877,8 +1886,8 @@ The app looks for a new version every time it opens, and again whenever it comes
 (at most once a minute). An app installed on a phone's Home Screen usually just resumes instead of
 reloading, so it needs this check.
 
-You can also check by hand: **⚙️ Settings → App updates** shows the installed version and has a
-**Check for updates** button. If a new version is ready, **Update now** installs it right there. During a
+You can also check by hand: **⚙️ Settings → More options → App updates** shows the installed version and has a
+**Check for updates** button. If a new version is ready, **Update now** is shown right in the Settings list and installs it right there. During a
 workout it waits until you finish. If you're offline or the check fails, the message says so.
 
 ### Deploying an update

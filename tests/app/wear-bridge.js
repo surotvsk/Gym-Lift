@@ -237,7 +237,7 @@ const NATIVE = `(() => {
     check('completion publishes a done rest snapshot outside the tick loop', await ev(`(() => { const r = wearTest.snapshots.slice(-1)[0].rest; return r && r.done && timerInterval === null && document.getElementById('timer-bar').classList.contains('done'); })()`));
 
     for (const lang of ['sk', 'en', 'es', 'pt-BR', 'fr', 'ar']) {
-      await ev(`(setLang(${J(lang)}), openSettings(), true)`); await flush();
+      await ev(`(setLang(${J(lang)}), openSettings(), settingsPagesShow('general'), true)`); await flush();
       check(lang + ': translated watch setting and fresh snapshot language', await ev(`(() => { const b = document.getElementById('wear-setting'), labels = [...b.querySelectorAll('[data-i18n]')]; return !b.hidden && labels.every(e => e.textContent.trim() && !e.textContent.startsWith('wear.')) && wearTest.snapshots.slice(-1)[0].language === ${J(lang)} && b.scrollWidth <= b.clientWidth + 1; })()`));
     }
     for (const theme of ['light', 'dark']) {

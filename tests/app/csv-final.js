@@ -91,7 +91,7 @@ function check(name, ok, info) {
 
     console.log('== C1: Odstrániť všetky z listu CSV + I4 Esc zavrie len dialóg');
     await ev(closeAll); await ev(seed);
-    await p.eval(`(openSettings(), document.getElementById('settings-more').open = true, true)`); await wait(300);
+    await p.eval(`(openSettings(), settingsPagesShow('more'), document.getElementById('settings-more').open = true, true)`); await wait(300);
     check('klik na CSV v Nastaveniach', await click('#btn-csv') === 'ok' && await ev(`!document.getElementById('modal-csv').hidden`));
     check('klik na Odstrániť všetky', await click('#csv-srcs button') === 'ok' && await ev(`!document.getElementById('modal-generic').hidden`));
     check('OK dialógu je navrchu nad listom CSV', await hit('#btn-generic-ok') === 'ok', await hit('#btn-generic-ok'));
@@ -105,7 +105,7 @@ function check(name, ok, info) {
     console.log('== C2: toast Vrátiť import je nad listami (reálny tok Nastavenia -> CSV -> výber -> Potvrdiť)');
     await ev(closeAll); await ev(seed);
     await ev(`(state.importedHistory = [], saveState(), renderAll(), true)`);
-    await p.eval(`(openSettings(), document.getElementById('settings-more').open = true, true)`); await wait(300);
+    await p.eval(`(openSettings(), settingsPagesShow('more'), document.getElementById('settings-more').open = true, true)`); await wait(300);
     check('klik na CSV', await click('#btn-csv') === 'ok');
     await pickFile(path.join(FIX, 'hevy.csv'));
     check('náhľad sa zobrazil', await ev(`!document.getElementById('modal-csv-import').hidden && !document.getElementById('btn-csv-confirm').disabled`));
@@ -117,7 +117,7 @@ function check(name, ok, info) {
     check('elementFromPoint stredu Vrátiť import je tlačidlo', await hit('#btn-csv-undo') === 'ok', await hit('#btn-csv-undo'));
     await shot('import-toast-' + await ev(`document.documentElement.getAttribute('data-theme') || 'light'`));
     /* aj keď sa nad toast otvorí list (Nastavenia), tlačidlo zostane dosiahnuteľné */
-    await p.eval(`(openSettings(), true)`); await wait(200);
+    await p.eval(`(openSettings(), settingsPagesShow('more'), true)`); await wait(200);
     check('toast je nad otvorenými Nastaveniami', await hit('#btn-csv-undo') === 'ok', await hit('#btn-csv-undo'));
     check('z-index toastu > 20 a < 40', await ev(`(() => { const z = +getComputedStyle(document.getElementById('csv-toast')).zIndex; return z > 20 && z < 40; })()`));
     check('klik na Vrátiť import vráti importy', await click('#btn-csv-undo') === 'ok' && await ev(`state.importedHistory.length`) === 0);
@@ -126,7 +126,7 @@ function check(name, ok, info) {
     console.log('== I1: zlyhanie uloženia (kvóta) -> návrat späť, chyba, žiadny úspešný toast');
     await ev(`(state.importedHistory = [], saveState(), renderAll(), true)`);
     await ev(`(() => { window.__origSet = Storage.prototype.setItem; const lim = JSON.stringify(state).length + 100; Storage.prototype.setItem = function (k, v) { if (k === STORAGE_KEY && String(v).length > lim) throw new DOMException('quota', 'QuotaExceededError'); return window.__origSet.apply(this, arguments); }; return true; })()`);
-    await p.eval(`(openSettings(), document.getElementById('settings-more').open = true, true)`); await wait(300);
+    await p.eval(`(openSettings(), settingsPagesShow('more'), document.getElementById('settings-more').open = true, true)`); await wait(300);
     await click('#btn-csv'); await pickFile(path.join(FIX, 'hevy.csv'));
     await click('#btn-csv-confirm');
     check('I1: importy vrátené (0)', await ev(`state.importedHistory.length`) === 0, await ev(`state.importedHistory.length`));
@@ -139,7 +139,7 @@ function check(name, ok, info) {
     await ev(closeAll);
     /* Späť pri zlyhaní uloženia */
     await ev(`(state.importedHistory = [], saveState(), renderAll(), true)`);
-    await p.eval(`(openSettings(), true)`); await click('#btn-csv'); await pickFile(path.join(FIX, 'hevy.csv')); await click('#btn-csv-confirm');
+    await p.eval(`(openSettings(), settingsPagesShow('more'), true)`); await click('#btn-csv'); await pickFile(path.join(FIX, 'hevy.csv')); await click('#btn-csv-confirm');
     check('I1: import prešiel (2)', await ev(`state.importedHistory.length`) === 2);
     await ev(`(Storage.prototype.setItem = function (k, v) { if (k === STORAGE_KEY) throw new DOMException('quota', 'QuotaExceededError'); return window.__origSet.apply(this, arguments); }, true)`);
     await click('#btn-csv-undo');
@@ -152,7 +152,7 @@ function check(name, ok, info) {
     console.log('== I1: pevný strop ~4,5 MB vypne Potvrdiť s vysvetlením');
     check('konštanta stropu', await ev(`typeof CSV_HARD_CEILING_BYTES === 'number' && CSV_HARD_CEILING_BYTES === 4500000`));
     await ev(`(state.__pad = 'x'.repeat(4600000), true)`);
-    await p.eval(`(openSettings(), true)`); await click('#btn-csv'); await pickFile(path.join(FIX, 'hevy.csv'));
+    await p.eval(`(openSettings(), settingsPagesShow('more'), true)`); await click('#btn-csv'); await pickFile(path.join(FIX, 'hevy.csv'));
     check('Potvrdiť je vypnuté nad stropom', await ev(`document.getElementById('btn-csv-confirm').disabled`));
     check('vysvetlenie je viditeľné', await ev(`!document.getElementById('csv-storage').hidden && /too large|storage/i.test(document.getElementById('csv-storage').textContent)`), await ev(`document.getElementById('csv-storage').textContent`));
     await ev(`(delete state.__pad, true)`);
@@ -175,7 +175,7 @@ function check(name, ok, info) {
     console.log('    start_time hodnoty: ' + J(Array.from(new Set(starts))));
     check('I2: štyri rôzne časy štartu (ten istý deň a názov)', new Set(starts).size === 4, Array.from(new Set(starts)));
     await ev(`(state.history = [], state.importedHistory = [], saveState(), renderAll(), true)`);
-    await p.eval(`(openSettings(), true)`); await click('#btn-csv'); await pickFile(csvPath);
+    await p.eval(`(openSettings(), settingsPagesShow('more'), true)`); await click('#btn-csv'); await pickFile(csvPath);
     check('I2: re-import na čistom stave = 4 nové', await ev(`document.getElementById('csv-counts').textContent`) === '4 new · 0 already imported', await ev(`document.getElementById('csv-counts').textContent`));
     await ev(closeAll);
     /* na tom istom zariadení: obnov históriu */
@@ -186,7 +186,7 @@ function check(name, ok, info) {
         { id: 'a3', week: weekKey(addDays(new Date(), -3)), date: day, planId: 'pull', planName: 'Pull', note: '', durationSeconds: 0, exercises: [ent(40)] },
         { id: 'a4', week: weekKey(addDays(new Date(), -3)), date: day, planId: 'pull', planName: 'Pull', note: '', durationSeconds: 0, exercises: [ent(40)] }];
       saveState(); return true; })()`);
-    await p.eval(`(openSettings(), true)`); await click('#btn-csv'); await pickFile(csvPath);
+    await p.eval(`(openSettings(), settingsPagesShow('more'), true)`); await click('#btn-csv'); await pickFile(csvPath);
     check('I2: na tom istom zariadení 4 už v histórii', await ev(`document.getElementById('csv-in-history').textContent`) === '4 already in your history' && /^0 new/.test(await ev(`document.getElementById('csv-counts').textContent`)), await ev(`document.getElementById('csv-in-history').textContent + ' | ' + document.getElementById('csv-counts').textContent`));
     await ev(closeAll);
 
@@ -194,7 +194,7 @@ function check(name, ok, info) {
     check('I3: demo + importy = zmysluplné', await ev(`(() => { const s = JSON.parse(JSON.stringify(defaultState())); s.demo = true; s.importedHistory = [{ id: 'x', date: '2024-01-01', planName: 'x', source: 'csv', importKey: 'csv|x', exercises: [] }]; return stateMeaningful(s); })()`));
     check('I3: demo bez importov nie je zmysluplné', await ev(`(() => { const s = JSON.parse(JSON.stringify(defaultState())); s.demo = true; return stateMeaningful(s); })()`) === false);
     await ev(`(state.history = [], state.demo = false, state.importedHistory = [{ id: 'x', date: '2024-01-01', planName: 'x', source: 'csv', importKey: 'csv|x', exercises: [{ name: 'Bench Press', exId: 'bench-press', sets: 1, reps: 5, weight: 50, setsDone: 1 }] }], saveState(), true)`);
-    await p.eval(`(openSettings(), document.getElementById('settings-more').open = true, true)`); await wait(300);
+    await p.eval(`(openSettings(), settingsPagesShow('more'), document.getElementById('settings-more').open = true, true)`); await wait(300);
     await click('#btn-load-demo');
     check('I3: Načítať ukážkové dáta pri importoch ukáže "nie je možné", nenačíta demo', await ev(`!document.getElementById('modal-generic').hidden && document.getElementById('generic-title').textContent === I18N.en['settings.demoNone'] && state.demo !== true && state.history.length === 0`), await ev(`document.getElementById('generic-title').textContent`));
     await click('#btn-generic-ok'); await ev(closeAll);

@@ -166,7 +166,7 @@ const HEADER = 'title,start_time,end_time,description,exercise_title,superset_id
     check('label "CSV (Strong / Hevy)"', sb.label === 'CSV (Strong / Hevy)', sb.label);
 
     console.log('== Sheet standard');
-    await ev(`(() => { document.getElementById('modal-settings').hidden = false; document.getElementById('settings-more').open = true; document.getElementById('btn-csv').focus(); return true; })()`);
+    await ev(`(() => { document.getElementById('modal-settings').hidden = false; settingsPagesShow('more'); document.getElementById('settings-more').open = true; document.getElementById('btn-csv').focus(); return true; })()`);
     await p.eval(`(document.getElementById('btn-csv').click(), true)`); await wait(200);
     check('opens', await ev(`!${sheet}.hidden`));
     check('labelled dialog', await ev(`(() => { const d = ${sheet}.querySelector('.modal'); return d.getAttribute('role') === 'dialog' && d.getAttribute('aria-modal') === 'true' && !!document.getElementById(d.getAttribute('aria-labelledby')); })()`));
@@ -247,11 +247,11 @@ const HEADER = 'title,start_time,end_time,description,exercise_title,superset_id
       await p.eval(`(setLang('${lang}'), document.documentElement.setAttribute('data-theme', '${th}'), true)`);
       for (const imp of [true, false]) {
         await ev(`(window.__imp = window.__imp || state.importedHistory.slice(), state.importedHistory = ${imp} ? window.__imp : [], true)`);
-        await p.eval(`(document.getElementById('modal-settings').hidden = false, document.getElementById('settings-more').open = true, document.getElementById('btn-csv').click(), true)`); await wait(300);
+        await p.eval(`(document.getElementById('modal-settings').hidden = false, settingsPagesShow('more'), document.getElementById('settings-more').open = true, document.getElementById('btn-csv').click(), true)`); await wait(300);
         await shot('csv-sheet-' + (imp ? 'with' : 'no') + '-imports-' + sfx);
         await ev(`(document.getElementById('btn-csv-close').click(), true)`);
       }
-      await p.eval(`(document.getElementById('settings-more').open = true, document.getElementById('btn-csv').scrollIntoView({ block: 'center' }), true)`); await wait(300);
+      await p.eval(`(settingsPagesShow('more'), document.getElementById('settings-more').open = true, document.getElementById('btn-csv').scrollIntoView({ block: 'center' }), true)`); await wait(300);
       await shot('settings-data-' + sfx);
     }
     check('no console errors', logs.length === 0, logs.slice(0, 3));

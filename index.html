@@ -18,20 +18,6 @@
       if (m) m.setAttribute('content', dark ? '#0E0E0F' : '#E9E8E4');
     })();
   </script>
-  <script>
-    /* Varianty rozhrania (len localhost, vývojový prepínač): atribúty data-ui-* z localStorage ešte pred vykreslením.
-       Rovnaká podmienka ako uiVariantsGate() v script.js; na webe a v Android appke (https) sa nič nenastaví. */
-    (function () {
-      if (location.protocol !== 'http:' || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
-      try {
-        var v = JSON.parse(localStorage.getItem('gymquest_ui_variants') || 'null');
-        if (!v || typeof v !== 'object') return;
-        ['settings', 'flame', 'optin', 'card', 'copy'].forEach(function (k) {
-          if (/^[a-d]$/.test(v[k])) document.documentElement.setAttribute('data-ui-' + k, v[k]);
-        });
-      } catch (e) {}
-    })();
-  </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -254,7 +240,7 @@
           </div>
           <button type="button" id="btn-practice-manage" aria-haspopup="dialog" aria-controls="modal-practice" aria-expanded="false" data-i18n="phase.manage">Spravovať</button>
         </section>
-        <p class="failure-hint" data-i18n="trening.failureHint">🔥 Zlyhanie — označ iba sériu, ktorú si reálne odcvičil do zlyhania.</p>
+        <p class="failure-hint" data-i18n="trening.failureHint">Označ sériu iba vtedy, keď skončila zlyhaním.</p>
         <div class="exercise-list" id="exercise-list"></div>
         <button type="button" class="btn btn-secondary btn-block" id="btn-session-add-exercise" data-i18n="quick.addExercise">+ Pridať cvik</button>
         <button type="button" class="btn btn-secondary btn-block" id="btn-add-cardio" data-i18n="cardio.add">+ Add cardio</button>
@@ -561,7 +547,7 @@
           <div class="ty-stats" id="ty-stats"></div>
         </div>
         <div class="ty-id"><b id="ty-name"></b><span class="ty-handle" id="ty-handle"></span></div>
-        <p class="ty-bio motivation-text" id="motivation-text"></p>
+        <p class="ty-bio motivation-text" id="motivation-text" hidden></p>
         <div class="ty-pills">
           <button type="button" class="ty-pill ty-pill-lav" id="ty-level" data-go="motivation"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg><span id="ty-level-line"></span></button>
           <button type="button" class="ty-pill ty-pill-lime" id="ty-goal" data-go="goal"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span id="ty-goal-line"></span></button>
@@ -841,7 +827,7 @@
       <p class="modal-xp" id="result-xp"></p>
       <p class="modal-duration" id="result-duration" hidden></p>
       <p class="modal-duration result-health" id="result-health" hidden></p>
-      <p class="modal-msg" id="result-msg"></p>
+      <p class="modal-msg" id="result-msg" hidden></p>
       <p class="modal-achievements" id="result-levelup" hidden></p>
       <p class="modal-achievements" id="result-achievements" hidden></p>
       <p class="modal-note" id="result-note" hidden></p>
@@ -870,14 +856,27 @@
   <div class="modal-backdrop" id="modal-settings" hidden>
     <div class="modal settings-sheet">
       <h3 data-i18n="settings.title">Nastavenia</h3>
-
-      <div class="setting-block">
-        <button type="button" class="btn btn-secondary btn-block" id="btn-settings-reminders" data-i18n="rem.title">Pripomienky</button>
-        <p class="card-sub" data-i18n="rem.settingsHint">Upozornenia, voda, jedlo, tréning a vlastné pripomienky.</p>
+      <!-- Nastavenia = zoznam strán (#settings-index); ťuknutím sa ukáže jedna stránka (prvky s data-sp). Pozri settingsPagesShow(). -->
+      <div class="sp-head" id="settings-pagehead">
+        <button type="button" class="k-x sp-back" id="settings-back" data-i18n-aria="community2.back" aria-label="Späť"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span class="sp-title" id="settings-page-title"></span>
       </div>
 
+      <div class="setting-block" data-sp="index">
+        <button type="button" class="btn btn-secondary btn-block" id="btn-settings-reminders" data-i18n="rem.title">Pripomienky</button>
+        <p class="card-sub" data-i18n="rem.settingsHint">Voda, jedlo, tréningy, vlastné.</p>
+      </div>
+      <nav class="sp-index" id="settings-index" data-sp="index">
+        <button type="button" class="sp-row" data-sp-go="general"><span data-i18n="set.general">Všeobecné</span></button>
+        <button type="button" class="sp-row" data-sp-go="workout"><span data-i18n="tab.trening">Tréning</span></button>
+        <button type="button" class="sp-row" data-sp-go="backup"><span data-i18n="set.backup">Záloha a synchronizácia</span></button>
+        <button type="button" class="sp-row" data-sp-go="community"><span data-i18n="community.title">Community</span></button>
+        <button type="button" class="sp-row" data-sp-go="help"><span data-i18n="tour.help">Pomoc</span></button>
+        <button type="button" class="sp-row" data-sp-go="more"><span data-i18n="set.more">Ďalšie možnosti</span></button>
+      </nav>
+
       <!-- v80: nastavenia v skupinách; zriedkavé dátové nástroje sú v „Ďalšie možnosti“ (nič neodstránené) -->
-      <section class="set-group" aria-labelledby="set-general-t">
+      <section class="set-group" data-sp="general" aria-labelledby="set-general-t">
         <h4 class="set-label" id="set-general-t" data-i18n="set.general">Všeobecné</h4>
         <div class="setting-block">
           <span class="card-title" data-i18n="settings.language">Jazyk</span>
@@ -887,7 +886,7 @@
         <!-- Vzhľad: Bento svetlý / tmavý / podľa telefónu (voľba tohto zariadenia) -->
         <div class="setting-block" id="theme-setting">
           <span class="card-title" data-i18n="theme.title">Vzhľad</span>
-          <span class="card-sub" data-i18n="theme.hint">Svetlý alebo tmavý režim. Platí na tomto zariadení, tvoje dáta sa nemenia.</span>
+          <span class="card-sub" data-i18n="theme.hint">Iba na tomto zariadení.</span>
           <div class="goal-chips theme-chips" id="theme-chips" role="radiogroup" data-i18n-aria="theme.title">
             <button type="button" class="goal-chip theme-chip" role="radio" data-theme-choice="light" data-i18n="theme.light">Svetlý</button>
             <button type="button" class="goal-chip theme-chip" role="radio" data-theme-choice="dark" data-i18n="theme.dark">Tmavý</button>
@@ -899,14 +898,14 @@
             <span class="card-title" data-i18n="settings.goalLabel">Týždenný cieľ tréningov</span>
             <span class="card-value" id="settings-goal-value">3</span>
           </div>
-          <p class="card-sub" data-i18n="settings.goalHint">Vyber si 1 až 7 tréningov týždenne.</p>
+          <p class="card-sub" data-i18n="settings.goalHint">Počet tréningov za týždeň, 1-7.</p>
           <div class="goal-chips" id="settings-goal-chips"></div>
           <p class="card-note goal-error" id="settings-goal-error" hidden></p>
         </div>
       </section>
 
       <!-- Len natívna appka s GymWear: súhlas viazaný na konkrétne spárované hodinky. -->
-      <section class="set-group" id="wear-setting" aria-labelledby="wear-title" hidden>
+      <section class="set-group" id="wear-setting" data-sp="general" aria-labelledby="wear-title" hidden>
         <h4 class="set-label" id="wear-title" data-i18n="wear.title">Hodinky</h4>
         <p class="card-sub" data-i18n="wear.hint"></p>
         <p class="card-note" id="wear-status" role="status"></p>
@@ -933,12 +932,12 @@
         </div>
       </section>
 
-      <section class="set-group" aria-labelledby="set-timer-t">
+      <section class="set-group" data-sp="workout" aria-labelledby="set-timer-t">
         <h4 class="set-label" id="set-timer-t" data-i18n="set.timer">Časovač oddychu</h4>
         <div class="setting-row">
           <div class="setting-main">
             <span class="card-title" data-i18n="settings.restSound">Zvuk po skončení pauzy</span>
-            <span class="card-sub" data-i18n="settings.restSoundHint">Prehrať krátky gong, keď časovač oddychu dosiahne nulu.</span>
+            <span class="card-sub" data-i18n="settings.restSoundHint">Gong, keď skončí časovač oddychu.</span>
           </div>
           <div class="setting-control">
             <span class="setting-state" id="rest-sound-state">Vypnuté</span>
@@ -963,11 +962,11 @@
         </div>
       </section>
 
-      <section class="set-group" aria-labelledby="set-autorest-t">
+      <section class="set-group" data-sp="workout" aria-labelledby="set-autorest-t">
         <h4 class="set-label" id="set-autorest-t" data-i18n="settings.autoRest">Začať pauzu automaticky</h4>
         <div class="setting-row">
           <div class="setting-main">
-            <span class="card-sub" data-i18n="settings.autoRestHint">Po označení série sa sám spustí odpočet oddychu. V supersérii až po poslednom cviku.</span>
+            <span class="card-sub" data-i18n="settings.autoRestHint">Po označení série sa spustí časovač oddychu.</span>
           </div>
           <div class="setting-control">
             <span class="setting-state" id="auto-rest-state">Vypnuté</span>
@@ -979,26 +978,26 @@
         </div>
       </section>
 
-      <section class="set-group" aria-labelledby="set-effort-t">
+      <section class="set-group" data-sp="workout" aria-labelledby="set-effort-t">
         <h4 class="set-label" id="set-effort-t" data-i18n="settings.effort">Námaha série</h4>
         <div class="setting-block">
-          <span class="card-sub" data-i18n="settings.effortHint">Zaznamenaj, ako ťažká bola každá séria. Pri hotových sériách sa objaví malé tlačidlo.</span>
+          <span class="card-sub" data-i18n="settings.effortHint">Ohodnoť, aká ťažká bola každá séria.</span>
           <div class="effort-chips" id="effort-chips" role="group" data-i18n-aria="settings.effort">
             <button type="button" class="len-chip" data-effort="off" aria-pressed="true" aria-describedby="effort-help-off" data-i18n="settings.off">Vypnuté</button>
             <button type="button" class="len-chip" data-effort="rpe" aria-pressed="false" aria-describedby="effort-help-rpe">RPE</button>
             <button type="button" class="len-chip" data-effort="rir" aria-pressed="false" aria-describedby="effort-help-rir">RIR</button>
           </div>
-          <span class="card-sub" id="effort-help-off" data-i18n="effort.noteOff">Vypnuté: námahu nemusíš hodnotiť. Už uložené hodnotenia zostanú zachované.</span>
-          <span class="card-sub" id="effort-help-rpe" data-i18n="effort.noteRpe">RPE (vnímaná námaha): ako ťažká bola séria, od 6 (ľahká) po 10 (už nezvládneš ďalšie opakovanie správnou technikou). RPE 8 znamená približne 2 opakovania v rezerve.</span>
-          <span class="card-sub" id="effort-help-rir" data-i18n="effort.noteRir">RIR (opakovania v rezerve): koľko ďalších opakovaní by si zvládol správnou technikou. 2 = ešte dve; 0 = žiadne; 4+ = aspoň štyri.</span>
+          <span class="card-sub" id="effort-help-off" data-i18n="effort.noteOff">Vypnuté: bez hodnotenia.</span>
+          <span class="card-sub" id="effort-help-rpe" data-i18n="effort.helpRpe">RPE: 6 = ľahká, 10 = nezostalo žiadne opakovanie.</span>
+          <span class="card-sub" id="effort-help-rir" data-i18n="effort.helpRir">RIR: opakovania v rezerve. 0 = žiadne.</span>
         </div>
       </section>
 
-      <section class="set-group" aria-labelledby="set-sugg-t">
+      <section class="set-group" data-sp="workout" aria-labelledby="set-sugg-t">
         <h4 class="set-label" id="set-sugg-t" data-i18n="settings.showSuggestions">Zobrazovať návrhy</h4>
         <div class="setting-row">
           <div class="setting-main">
-            <span class="card-sub" data-i18n="settings.showSuggestionsHint">Pri cviku sa objaví malý čip s návrhom váhy.</span>
+            <span class="card-sub" data-i18n="settings.showSuggestionsHint">Pri každom cviku ukáže navrhovanú váhu.</span>
           </div>
           <div class="setting-control">
             <span class="setting-state" id="show-suggestions-state">Zapnuté</span>
@@ -1011,7 +1010,7 @@
       </section>
 
       <!-- Health Connect: len v Android appke (tep z hodiniek pri tréningu, tréningy do Health Connect) -->
-      <section class="set-group" id="health-setting" aria-labelledby="set-health-t" hidden>
+      <section class="set-group" id="health-setting" data-sp="general" aria-labelledby="set-health-t" hidden>
         <h4 class="set-label" id="set-health-t" data-i18n="health.title">Health Connect</h4>
         <div class="setting-block">
           <span class="card-sub" data-i18n="health.note">Pri dokončenom tréningu ukáže tep z hodiniek a uloží tréning do Health Connect. Tep zostáva súkromný a nikdy sa nezdieľa v Community.</span>
@@ -1020,7 +1019,7 @@
         </div>
       </section>
 
-      <section class="set-group" aria-labelledby="set-backup-t">
+      <section class="set-group" data-sp="backup" aria-labelledby="set-backup-t">
         <h4 class="set-label" id="set-backup-t" data-i18n="set.backup">Záloha a synchronizácia</h4>
         <!-- Účet a synchronizácia: lokálne uloženie je vždy oddelené od synchronizácie -->
         <div class="setting-row">
@@ -1048,7 +1047,7 @@
         <div class="setting-row" id="auto-backup-row">
           <div class="setting-main">
             <span class="card-title" data-i18n="settings.autoBackup">Automatické zálohovanie</span>
-            <span class="card-sub" data-i18n="settings.autoBackupHint">Je vždy zapnuté, keď toto zariadenie nesynchronizuje údaje s účtom.</span>
+            <span class="card-sub" data-i18n="settings.autoBackupHint">Vždy zapnuté bez synchronizácie s účtom.</span>
           </div>
           <div class="setting-control">
             <span class="setting-state" id="auto-backup-state" role="status">Zapnuté</span>
@@ -1067,15 +1066,15 @@
         </div>
       </section>
 
-      <section class="set-group" aria-labelledby="set-comm-t">
+      <section class="set-group" data-sp="community" aria-labelledby="set-comm-t">
         <h4 class="set-label" id="set-comm-t" data-i18n="community.title">Community</h4>
         <div class="setting-block">
-                    <span class="card-sub" data-i18n="community.settingsHint">Voliteľná online komunita. Predvolene vypnutá a nič neposiela, kým ju nezapneš.</span>
+          <span class="card-sub" data-i18n="community.settingsHint">Voliteľné. Predvolene vypnuté.</span>
           <button type="button" class="btn btn-secondary btn-block" id="btn-community-settings" data-i18n="community.open">Community</button>
         </div>
       </section>
 
-      <section class="set-group" aria-labelledby="set-help-t">
+      <section class="set-group" data-sp="help" aria-labelledby="set-help-t">
         <h4 class="set-label" id="set-help-t" data-i18n="tour.help">Help</h4>
         <div class="setting-block">
           <button type="button" class="btn btn-secondary btn-block" id="btn-tour-help" data-i18n="tour.help.show">Show the tour</button>
@@ -1091,7 +1090,7 @@
         </div>
       </section>
 
-      <details class="set-group set-more" id="settings-more">
+      <details class="set-group set-more" id="settings-more" data-sp="more">
         <summary class="set-more-sum"><span class="set-label" data-i18n="set.more">Ďalšie možnosti</span><span class="card-sub" data-i18n="set.moreHint">Export, import, obnova, ukážkové dáta, reset</span></summary>
         <div class="modal-actions">
           <button class="btn btn-secondary" id="btn-export" data-i18n="settings.export">Exportovať dáta</button>
@@ -1117,14 +1116,14 @@
       </details>
 
       <!-- Aktualizácie aplikácie: ručná kontrola a inštalácia (ten istý postup ako lišta "Aktualizovať") -->
-      <div class="setting-block" id="app-update-block" hidden>
+      <div class="setting-block" id="app-update-block" data-sp="more" hidden>
         <span class="card-title" data-i18n="update.settingsTitle">Aktualizácie aplikácie</span>
         <span class="card-sub" id="app-version-line" hidden></span>
         <p class="card-note" id="app-update-status" role="status" hidden></p>
         <button type="button" class="btn btn-secondary btn-block" id="btn-check-update" data-i18n="update.check">Skontrolovať aktualizácie</button>
         <button type="button" class="btn btn-primary btn-block" id="btn-settings-update" data-i18n="update.now" hidden>Aktualizovať</button>
       </div>
-      <div class="setting-block about-app">
+      <div class="setting-block about-app" data-sp="more">
         <span class="card-title" data-i18n="about.title">O aplikácii</span>
         <span class="card-sub" data-i18n="about.credits">Aplikáciu vytvorili Martin Šuriak a Vera Magdy Fakhry.</span>
       </div>

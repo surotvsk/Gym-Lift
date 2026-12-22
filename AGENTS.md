@@ -129,7 +129,12 @@ the app shows an "update available" notice and never reloads during an active wo
   directly and Back returns via `communityReturnTab`) and `ty` (`renderTy()`). Train with a friend = `#btn-train-tile` in Workout. `kalendar` is a
   full sheet opened with `openCalendarPage()`. Workout has two states (`bentoTrainMode()`): plan picker, or the session
   tile + exercise tiles (set squares = `.set-btn.sq`, per-set `.set-pill` with `.set-reps`/`.set-weight`/`.set-fail`).
-  Rest timer = `#modal-rest`. Presentation-only: no v77 element id was removed (`tests/app/bento-parity.js`), and
+  Rest timer = `#modal-rest`. Settings (`#modal-settings`) open as an index (`#settings-index` + Reminders) with six pages
+  (`general`, `workout`, `backup`, `community`, `help`, `more`): every control sits in a top-level element with `data-sp="<page>"`
+  (space-separated for several), CSS shows only the current page (`.modal[data-set-page]`), `settingsPagesShow(page)` switches
+  (Back / Esc / Android Back return to the index, `openSettings()` always starts there). A new setting needs a `data-sp`; code that
+  sends the user to a setting must call `settingsPagesShow()` for its page (see `bentoGo('goal')`). A pending app update is also
+  shown on the index (`renderAppUpdateSetting()` sets `data-sp="index more"`). Presentation-only: no v77 element id was removed (`tests/app/bento-parity.js`), and
   `tests/sync/bento-upgrade.js` (local stack) proves update and rollback without any data change.
 
 ## Working conventions in this repo

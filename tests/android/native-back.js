@@ -61,6 +61,15 @@ const check = t.check;
     await back();
     check('then settings close', !(await visible('modal-settings')));
 
+    await p.eval(`(openSettings(), settingsPagesShow('backup'), true)`);
+    await back();
+    check('settings page: Back returns to the settings list, they stay open', await visible('modal-settings') && await p.eval(`!document.querySelector('#modal-settings .modal').dataset.setPage`));
+    await back();
+    check('settings list: Back closes settings', !(await visible('modal-settings')));
+    await p.eval(`(openSettings(), settingsPagesShow('help'), document.getElementById('modal-settings').hidden = true, openSettings(), true)`);
+    check('settings reopened after leaving from a page start at the list', await p.eval(`!document.querySelector('#modal-settings .modal').dataset.setPage`));
+    await p.eval(`(document.getElementById('modal-settings').hidden = true, true)`);
+
     await p.eval(`(switchTab('pokrok'), setPokrokView('body'), true)`);
     await back();
     check('Progress sub-view → stats', await p.eval(`activeTab === 'pokrok' && pokrokView === 'stats'`));

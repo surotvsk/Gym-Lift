@@ -204,7 +204,7 @@ const CONTRAST_JS = `(() => {
         if (flow(a) && flow(a) === flow(c)) continue;
         const ox = Math.min(A.right, B.right) - Math.max(A.left, B.left), gy = Math.max(B.top - A.bottom, A.top - B.bottom);
         if (ox > 2 && gy < -2) out.overlap.push(((a.id || a.className) || (a.tagName + ':' + a.textContent.trim().slice(0, 24))) + ' x ' + ((c.id || c.className) || (c.tagName + ':' + c.textContent.trim().slice(0, 24))));
-        if (ox > 8 && gy >= -1 && gy < 4 && a.matches('button,.btn') && c.matches('button,.btn')) out.touch.push((a.id || a.className) + ' | ' + (c.id || c.className));
+        if (ox > 8 && gy >= -1 && gy < 4 && a.matches('button,.btn') && c.matches('button,.btn') && !a.matches('.sp-row')) out.touch.push((a.id || a.className) + ' | ' + (c.id || c.className));
       }
       const gs = [...root.querySelectorAll('.set-group')].filter(vis);
       for (let i = 0; i + 1 < gs.length; i++) out.gaps.push(Math.round(gs[i + 1].getBoundingClientRect().top - gs[i].getBoundingClientRect().bottom));
@@ -233,14 +233,18 @@ const CONTRAST_JS = `(() => {
           const ov = await p.eval(`(switchTab('pokrok'), [...document.querySelectorAll('#stats-grid .bt *')].filter((e) => e.offsetParent && !e.closest('svg') && !e.matches('.st-rec span') && e.getBoundingClientRect().width && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.className || e.tagName).slice(0, 3))`);
           if (ov.length) lay.push(['stats-overflow', tag, ov]);
           /* Nastavenia vrátane „Ďalšie možnosti“ a riadku odhlásenia */
-          const st = await p.eval(`(openSettings(), document.getElementById('signout-row').hidden = false, document.getElementById('settings-more').open = true, document.querySelectorAll('.modal, .modal-backdrop').forEach((e) => { e.scrollTop = 0; }), ${LAYOUT_JS})`);
-          if (st.gaps.some((g) => g < 12)) lay.push(['set-gap', tag, st.gaps]);
-          if (st.overlap.length) lay.push(['set-overlap', tag, st.overlap.slice(0, 2)]);
-          if (st.touch.length) lay.push(['set-touch', tag, st.touch.slice(0, 2)]);
-          if (st.bigGap) lay.push(['set-biggap', tag, st.bigGap.slice(0, 3)]);
-          if (st.goalOff > 4) lay.push(['goal-align', tag, st.goalOff]);
-          if (st.chipRows.some((n) => n === 1) && st.chipRows.length > 1) lay.push(['goal-orphan', tag, st.chipRows]);
-          if (st.small.length) lay.push(['set-small', tag, st.small.slice(0, 3)]);
+          /* Nastavenia sú zoznam + 6 stránok: rozloženie sa kontroluje na každej */
+          for (const page of ['', 'general', 'workout', 'backup', 'community', 'help', 'more']) {
+            const ptag = tag + '/' + (page || 'index');
+            const st = await p.eval(`(document.getElementById('modal-settings').hidden = true, openSettings(), settingsPagesShow(${J(page)}), document.getElementById('signout-row').hidden = false, document.getElementById('settings-more').open = true, document.querySelectorAll('.modal, .modal-backdrop').forEach((e) => { e.scrollTop = 0; }), ${LAYOUT_JS})`);
+            if (st.gaps.some((g) => g < 12)) lay.push(['set-gap', ptag, st.gaps]);
+            if (st.overlap.length) lay.push(['set-overlap', ptag, st.overlap.slice(0, 2)]);
+            if (st.touch.length) lay.push(['set-touch', ptag, st.touch.slice(0, 2)]);
+            if (st.bigGap) lay.push(['set-biggap', ptag, st.bigGap.slice(0, 3)]);
+            if (st.goalOff > 4) lay.push(['goal-align', ptag, st.goalOff]);
+            if (st.chipRows.some((n) => n === 1) && st.chipRows.length > 1) lay.push(['goal-orphan', ptag, st.chipRows]);
+            if (st.small.length) lay.push(['set-small', ptag, st.small.slice(0, 3)]);
+          }
           await p.eval(`(document.getElementById('modal-settings').hidden = true, document.getElementById('settings-more').open = false, document.getElementById('signout-row').hidden = true, switchTab('dnes'), true)`);
         }
       }

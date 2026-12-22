@@ -100,11 +100,12 @@ const ENTRY = [
   ['Menu: Community', `switchTab('dnes')`, '.tab-bar .tab[data-tab="komunita"]'],
   ['Menu: You', `switchTab('dnes')`, '.tab-bar .tab[data-tab="ty"]'],
 ];
-const SETTINGS = ['#btn-change-lang', '#theme-chips [data-theme-choice="light"]', '#theme-chips [data-theme-choice="dark"]', '#theme-chips [data-theme-choice="auto"]',
-  '#btn-community-settings', '#settings-goal-chips .goal-chip', '#btn-rest-sound', '#btn-test-sound', '#btn-backup-now',
-  '#btn-export', '#btn-import', '#btn-load-demo', '#btn-reset-data', '#btn-check-update', '#btn-settings-close',
-  /* v80: zriedkavé nástroje sú v zbalenom „Ďalšie možnosti“, test zvuku len pri zapnutom zvuku */
-  '#settings-more > summary'];
+/* Nastavenia sú zoznam + stránky: [ovládač, stránka, na ktorej je] ('' = zoznam) */
+const SETTINGS = [['#btn-change-lang', 'general'], ['#theme-chips [data-theme-choice="light"]', 'general'], ['#theme-chips [data-theme-choice="dark"]', 'general'],
+  ['#theme-chips [data-theme-choice="auto"]', 'general'], ['#btn-community-settings', 'community'], ['#settings-goal-chips .goal-chip', 'general'],
+  ['#btn-rest-sound', 'workout'], ['#btn-test-sound', 'workout'], ['#btn-backup-now', 'backup'],
+  ['#btn-export', 'more'], ['#btn-import', 'more'], ['#btn-load-demo', 'more'], ['#btn-reset-data', 'more'], ['#btn-check-update', 'more'],
+  ['#btn-settings-reminders', ''], ['#settings-index [data-sp-go="help"]', ''], ['#btn-tour-help', 'help'], ['#btn-settings-close', '']];
 
 const REACH_JS = (sel) => `(() => {
   const el = document.querySelector(${J(sel)});
@@ -176,7 +177,8 @@ const REACH_JS = (sel) => `(() => {
         }
         await p.eval(reset);
         await p.eval(`(openSettings(), window.__snd = state.settings.restSound, state.settings.restSound = true, renderRestSoundSetting(), document.getElementById('settings-more').open = true, true)`); await wait(80);
-        for (const sel of SETTINGS) {
+        for (const [sel, page] of SETTINGS) {
+          await p.eval(`(settingsPagesShow(${J(page)}), true)`); await wait(40);
           const r = await p.eval(REACH_JS(sel));
           if (!r.ok) bad.push('Settings ' + sel + ': ' + r.why);
         }
@@ -218,9 +220,9 @@ const REACH_JS = (sel) => `(() => {
       ['exercise detail opens full-screen from the top', `(switchTab('trening'), ensureSession(getPlan(selectedPlan)), saveState(), renderTrening())`, '#exercise-list .exercise-info', `(() => { const r = document.querySelector('#modal-exercise .modal').getBoundingClientRect(); const b = document.getElementById('exercise-body'); return r.top === 0 && Math.round(r.height) === innerHeight && getComputedStyle(b).overflowY === 'auto'; })()`],
       ['calendar month title is centred between the arrows', `openCalendarPage()`, '#btn-cal-today', `(() => { const t = document.getElementById('calendar-title').getBoundingClientRect(), a = document.getElementById('btn-cal-prev').getBoundingClientRect(), b = document.getElementById('btn-cal-next').getBoundingClientRect(), g = document.getElementById('calendar-grid').getBoundingClientRect();
         const mid = (t.left + t.right) / 2, gmid = (g.left + g.right) / 2; return Math.abs(mid - gmid) < 2 && Math.abs(a.width - b.width) < 1 && Math.abs((a.top + a.bottom) / 2 - (t.top + t.bottom) / 2) < 3; })()`],
-      ['language picker opens from settings', `openSettings()`, '#btn-change-lang', `!document.getElementById('modal-lang').hidden`],
-      ['dark mode from settings', `openSettings()`, '#theme-chips [data-theme-choice="dark"]', `document.documentElement.dataset.theme === 'dark' && localStorage.getItem('gymquest_theme') === 'dark'`],
-      ['system mode from settings', `openSettings()`, '#theme-chips [data-theme-choice="auto"]', `localStorage.getItem('gymquest_theme') === null`],
+      ['language picker opens from settings', `(openSettings(), settingsPagesShow('general'))`, '#btn-change-lang', `!document.getElementById('modal-lang').hidden`],
+      ['dark mode from settings', `(openSettings(), settingsPagesShow('general'))`, '#theme-chips [data-theme-choice="dark"]', `document.documentElement.dataset.theme === 'dark' && localStorage.getItem('gymquest_theme') === 'dark'`],
+      ['system mode from settings', `(openSettings(), settingsPagesShow('general'))`, '#theme-chips [data-theme-choice="auto"]', `localStorage.getItem('gymquest_theme') === null`],
     ];
     for (const [name, go, sel, cond] of acts) {
       await p.eval(reset);
@@ -231,7 +233,7 @@ const REACH_JS = (sel) => `(() => {
 
     console.log('== keyboard');
     await p.eval(reset);
-    await p.eval(`(openSettings(), document.querySelector('#theme-chips [aria-checked="true"]').focus(), true)`);
+    await p.eval(`(openSettings(), settingsPagesShow('general'), document.querySelector('#theme-chips [aria-checked="true"]').focus(), true)`);
     const before = await p.eval(`themePref()`);
     await p.c.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
     await p.c.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });

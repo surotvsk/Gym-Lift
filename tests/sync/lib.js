@@ -223,12 +223,12 @@ class Page {
 }
 
 class Browser {
-  constructor(name, port, profilesDir, extraArgs) { this.name = name; this.port = port; this.dir = path.join(profilesDir, name); this.proc = null; this.page = null; this.extraArgs = extraArgs || []; }
+  constructor(name, port, profilesDir) { this.name = name; this.port = port; this.dir = path.join(profilesDir, name); this.proc = null; this.page = null; }
   async launch() {
     fs.mkdirSync(this.dir, { recursive: true });
     const args = ['--headless=new', '--user-data-dir=' + this.dir, '--remote-debugging-port=' + this.port, '--no-first-run',
       '--no-default-browser-check', '--disable-features=Translate,MediaRouter', '--password-store=basic', '--disable-background-timer-throttling',
-      '--disable-renderer-backgrounding'].concat(this.extraArgs, ['about:blank']);
+      '--disable-renderer-backgrounding', 'about:blank'];
     this.proc = spawn(CHROME, args, { stdio: 'ignore', detached: !WIN });   // own process group on POSIX (killHard)
     this.exited = new Promise((r) => this.proc.once('exit', r));
     const list = await waitFor(async () => {

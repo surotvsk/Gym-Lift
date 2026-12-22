@@ -159,9 +159,9 @@ function check(name, ok, info) {
     await ev(`(startEditPlan(${J(other)}), true)`); await wait(200);
     const sumTxt = async () => ev(`document.getElementById('summary-bar').textContent`);
     const cntEx = async () => ev(`document.querySelectorAll('#exercise-list .exercise').length`);
-    check('while editing B the session screen still lists A and "1 of total(A)"', (await cntEx()) === plA.names && (await sumTxt()).includes('1 of ' + plA.n + ' '), [await cntEx(), plA, await sumTxt()]);
+    check('while editing B the session screen still lists A and "1/total(A)"', (await cntEx()) === plA.names && (await sumTxt()).includes('1/' + plA.n), [await cntEx(), plA, await sumTxt()]);
     await ev(`(closeEditor(), renderTrening(), true)`); await wait(200);
-    check('after closing the editor: A exercises, "1 of total(A)", selectedPlan A', (await cntEx()) === plA.names && (await sumTxt()).includes('1 of ' + plA.n + ' ') && (await ev(`selectedPlan`)) === 'push', [await cntEx(), plA, await sumTxt()]);
+    check('after closing the editor: A exercises, "1/total(A)", selectedPlan A', (await cntEx()) === plA.names && (await sumTxt()).includes('1/' + plA.n) && (await ev(`selectedPlan`)) === 'push', [await cntEx(), plA, await sumTxt()]);
     await ev(`(finishWorkout(), confirmFinish(), true)`); await wait(400);
     check('Finish writes planId A with its 1 set', (await ev(`(() => { const w = state.history[state.history.length - 1]; return w.planId === 'push' && w.exercises[0].setsDone === 1; })()`)) === true);
     await ev(`(document.getElementById('modal-result').hidden = true, delete state.plans['qb'], state.planOrder = state.planOrder.filter((x) => x !== 'qb'), saveState(), true)`);

@@ -2629,7 +2629,7 @@ const I18N = {
     'langPicker.select': '{name} — vybrať jazyk',
     'langPicker.selected': '{name} — aktuálne vybraný',
     'settings.autoBackup': 'Automatické zálohovanie',
-    'settings.autoBackupHint': 'Je vždy zapnuté, keď toto zariadenie nesynchronizuje údaje s účtom: po 5 nových tréningoch (najviac raz za týždeň) Gym-Lift uloží JSON zálohu. Na iPhone ju potvrdíš jedným ťuknutím. So synchronizáciou účtu sú tvoje údaje v bezpečí na účte, preto sa súbory nevytvárajú.', 'backup.coveredBySync': 'Netreba – údaje sa synchronizujú s účtom',
+    'settings.autoBackupHint': 'Vždy zapnuté bez synchronizácie s účtom.', 'backup.coveredBySync': 'Netreba – údaje sa synchronizujú s účtom',
     'settings.autoBackupLast': 'Naposledy ponúknutá externá záloha: {when}',
     'settings.importOlder': 'Táto záloha má menej tréningov než tvoje aktuálne dáta ({old} → {new}).',
     'backup.never': 'nikdy',
@@ -2684,8 +2684,7 @@ const I18N = {
     'trening.undo': 'Vrátiť tento tréning späť',
     'trening.undoConfirmTitle': 'Vrátiť tréning späť?',
     'trening.undoConfirm': 'Vráti sa tento tréning a odoberie sa {xp} XP.',
-    'trening.setsDone': 'Dokončené série: <b>{done} z {total}</b> · {msg}',
-    'trening.setsHint': 'Označ série ako hotové.',
+    'trening.setsDone': 'Série: <b>{done}/{total}</b>',
     'trening.firstTime': 'Prvýkrát',
     'trening.compareUp': '▲ {w} kg · +{r} op oproti minulému',
     'trening.compareDown': '▼ {w} kg · {r} op oproti minulému',
@@ -2760,7 +2759,7 @@ const I18N = {
     'failure.sets': 'Série do zlyhania: {sets}',
     'failure.markSet': 'Označiť sériu ako zlyhanie',
     'failure.removeMarker': 'Odstrániť označenie zlyhania',
-    'trening.failureHint': '🔥 Zlyhanie — označ iba sériu, ktorú si reálne odcvičil do zlyhania.',
+    'trening.failureHint': 'Označ sériu iba vtedy, keď skončila zlyhaním.',
     'trening.failureHintEdit': 'Voliteľné: vyber série, ktoré plánuješ ísť do zlyhania. Skutočný výsledok môžeš zmeniť počas tréningu.',
     'trening.durationLabel': 'Trvanie tréningu',
     'trening.sessionRestored': 'Aktuálny tréning bol obnovený',
@@ -2798,11 +2797,11 @@ const I18N = {
     'setup.continue': 'Pokračovať',
     'settings.title': 'Nastavenia',
     'settings.goalLabel': 'Týždenný cieľ tréningov',
-    'settings.goalHint': 'Vyber si 1 až 7 tréningov týždenne.',
+    'settings.goalHint': 'Počet tréningov za týždeň, 1-7.',
     'settings.goalInvalid': 'Zadaj celé číslo od {min} do {max}.',
     'settings.save': 'Uložiť cieľ',
     'settings.restSound': 'Zvuk po skončení pauzy',
-    'settings.restSoundHint': 'Prehrať krátky gong, keď časovač oddychu dosiahne nulu.',
+    'settings.restSoundHint': 'Gong, keď skončí časovač oddychu.',
     'settings.testSound': 'Otestovať zvuk',
     'settings.testSoundDisabledHint': 'Ak chceš zvuk otestovať, zapni zvuk po skončení pauzy.',
     'settings.testSoundFailed': 'Zvuk sa nepodarilo prehrať. Skontroluj nastavenia zvuku zariadenia.',
@@ -2992,7 +2991,7 @@ const I18N = {
     'photos.errSize': 'Obrázok je príliš veľký. Fotky do 25 MB.',
     'photos.errStorage': 'Na tomto zariadení nie je dosť miesta na uloženie fotky.',
     'photos.openAria': 'Otvoriť fotku z {date}', 'photos.prev': 'Predchádzajúca', 'photos.next': 'Ďalšia',
-    'community.title': 'Community', 'community.open': 'Community', 'community.loading': 'Načítava sa…', 'community.settingsHint': 'Voliteľná online komunita. Predvolene vypnutá a nič neposiela, kým ju nezapneš.',
+    'community.title': 'Community', 'community.open': 'Community', 'community.loading': 'Načítava sa…', 'community.settingsHint': 'Voliteľné. Predvolene vypnuté.',
     'community.setupTitle': 'Community zatiaľ nie je nastavená',
     'community.setupBody': 'Toto zostavenie má Community vypnutú. Nič sa nenahráva a nevykonávajú sa žiadne sieťové požiadavky.',
     'community.setupSteps': 'Vlastník aplikácie musí nastaviť Supabase (pozri návod) a vyplniť community-config.js.',
@@ -3001,6 +3000,7 @@ const I18N = {
     'msg.needCommunity': 'Správy sú súčasťou Community, ktorá je online a verejná. Zapni ju a môžeš písať.',
     'community.rules': 'Zdieľaj iba vlastné fotky a správaj sa k ostatným s rešpektom. Žiadna nahota, obťažovanie, nenávisť ani znevažovanie vzhľadu. Moderátori môžu obsah odstrániť a účty pozastaviť.',
     'community.privacy': 'Nahrá sa iba zvolená fotka (bez metadát). Používateľské meno je verejné; e-mail sa nikdy nezobrazuje. Príspevky aj účet môžeš kedykoľvek vymazať.',
+    'community.optinMore': 'Pravidlá a súkromie',
     'community.enable': 'Zapnúť Community', 'community.disable': 'Vypnúť Community',
     'community.inviteTitle': 'Pridaj sa ku Gym-Lift Community', 'community.inviteText': 'Zdieľaj svoj pokrok, sleduj priateľov, píš si s nimi a zabojuj o miesto v Top 20. Tvoje tréningy ostávajú súkromné – zverejní sa iba to, čo sa rozhodneš zdieľať.',
     'community.inviteJoin': 'Pridať sa', 'community.inviteLater': 'Teraz nie',
@@ -3011,7 +3011,7 @@ const I18N = {
     'push.homeScreen': 'Na iPhone a iPade fungujú upozornenia iba vtedy, keď je Gym-Lift pridaný na plochu (Zdieľať → Pridať na plochu) a otvorený odtiaľ. Potrebný je iOS 16.4 alebo novší.', 'push.unsupported': 'Tento prehliadač upozornenia nepodporuje.',
     'push.hint': 'Nech ti príde upozornenie, keď ti priateľ napíše.', 'push.turnOn': 'Zapnúť',
     'rem.title': 'Pripomienky', 'rem.needPush': 'Zapni vyššie upozornenia na tomto zariadení a môžeš si nastaviť pripomienky na vodu, jedlo a tréning.',
-    'rem.settingsHint': 'Upozornenia, voda, jedlo, tréning a vlastné pripomienky.',
+    'rem.settingsHint': 'Voda, jedlo, tréningy, vlastné.',
     'rem.accountRequired': 'Pripomienky patria účtu. Prihlás sa cez Community; ak je vypnutá, najprv ju zapni.',
     'rem.unavailable': 'Pripomienky alebo upozornenia nie sú v tomto zostavení dostupné.',
     'rem.offline': 'Si offline. Na načítanie a uloženie pripomienok účtu potrebuješ pripojenie.',
@@ -3089,7 +3089,6 @@ const I18N = {
     'mod.deviceOffBtn': 'Zapnúť',
     'mod.channel': 'Moderovanie',
     'mod.badgeLabel': '{n} na moderovanie',
-    'trening.flameTip': '🔥 Ťukni, iba ak séria skončila zlyhaním.',
     'community.errSignIn': 'Prihlásenie zlyhalo. Skontroluj e-mail a heslo.', 'community.errSignUp': 'Registrácia zlyhala. E-mail sa už môže používať alebo je heslo slabé.',
     'community.errUsername': 'Toto používateľské meno je už obsadené.', 'community.errUpload': 'Nahrávanie zlyhalo. Nič sa nezverejnilo; tvoja fotka je v bezpečí.',
     'community.errImage': 'Tento obrázok sa nepodarilo prečítať.', 'community.errTooLarge': 'Obrázok je príliš veľký na zdieľanie.',
@@ -4034,7 +4033,7 @@ const I18N = {
     'langPicker.select': '{name} — choose this language',
     'langPicker.selected': '{name} — currently selected',
     'settings.autoBackup': 'Automatic backup',
-    'settings.autoBackupHint': 'Always on while this device is not syncing to an account: after 5 new workouts (at most once a week) Gym-Lift saves a JSON backup file. On iPhone you confirm it with one tap. With account sync your data is already safe in your account, so no files are created.', 'backup.coveredBySync': 'Not needed – your data syncs to your account',
+    'settings.autoBackupHint': 'Always on without account sync.', 'backup.coveredBySync': 'Not needed – your data syncs to your account',
     'settings.autoBackupLast': 'Last external backup offered: {when}',
     'settings.importOlder': 'This backup has fewer workouts than your current data ({old} → {new}).',
     'backup.never': 'never',
@@ -4089,8 +4088,7 @@ const I18N = {
     'trening.undo': 'Undo this workout',
     'trening.undoConfirmTitle': 'Undo workout?',
     'trening.undoConfirm': 'This workout and its {xp} XP will be removed.',
-    'trening.setsDone': 'Sets done: <b>{done} of {total}</b> · {msg}',
-    'trening.setsHint': 'Mark sets as done.',
+    'trening.setsDone': 'Sets: <b>{done}/{total}</b>',
     'trening.firstTime': 'First time',
     'trening.compareUp': '▲ {w} kg · +{r} reps vs last time',
     'trening.compareDown': '▼ {w} kg · {r} reps vs last time',
@@ -4165,7 +4163,7 @@ const I18N = {
     'failure.sets': 'Failure sets: {sets}',
     'failure.markSet': 'Mark set as failure',
     'failure.removeMarker': 'Remove failure marker',
-    'trening.failureHint': '🔥 Failure — mark a set only if you actually reached failure.',
+    'trening.failureHint': 'Mark a set only if you reached failure.',
     'trening.failureHintEdit': 'Optional: choose the sets you plan to take to failure. You can change the actual result during the workout.',
     'trening.durationLabel': 'Workout duration',
     'trening.sessionRestored': 'Active workout restored',
@@ -4203,11 +4201,11 @@ const I18N = {
     'setup.continue': 'Continue',
     'settings.title': 'Settings',
     'settings.goalLabel': 'Weekly workout goal',
-    'settings.goalHint': 'Pick between 1 and 7 workouts per week.',
+    'settings.goalHint': 'Workouts per week, 1-7.',
     'settings.goalInvalid': 'Enter a whole number from {min} to {max}.',
     'settings.save': 'Save goal',
     'settings.restSound': 'Rest timer sound',
-    'settings.restSoundHint': 'Play a short gong when the rest timer reaches zero.',
+    'settings.restSoundHint': 'Gong when the rest timer ends.',
     'settings.testSound': 'Test sound',
     'settings.testSoundDisabledHint': 'Enable Rest timer sound to test it.',
     'settings.testSoundFailed': 'Sound could not be played. Check your device sound settings.',
@@ -4397,7 +4395,7 @@ const I18N = {
     'photos.errSize': 'That image is too large. Photos up to 25 MB.',
     'photos.errStorage': 'Not enough storage on this device to save the photo.',
     'photos.openAria': 'Open photo from {date}', 'photos.prev': 'Previous', 'photos.next': 'Next',
-    'community.title': 'Community', 'community.open': 'Community', 'community.loading': 'Loading…', 'community.settingsHint': 'An optional online community. Off by default and sends nothing until you enable it.',
+    'community.title': 'Community', 'community.open': 'Community', 'community.loading': 'Loading…', 'community.settingsHint': 'Optional. Off by default.',
     'community.setupTitle': 'Community is not set up yet',
     'community.setupBody': 'This build ships with Community disabled. Nothing is uploaded and no network requests are made.',
     'community.setupSteps': 'The app owner must configure Supabase (see the setup guide) and fill in community-config.js.',
@@ -4406,6 +4404,7 @@ const I18N = {
     'msg.needCommunity': 'Messages are part of Community, which is online and public. Turn it on to chat.',
     'community.rules': 'Share only your own photos and treat others with respect. No nudity, harassment, hate or body-shaming. Moderators may remove content and suspend accounts.',
     'community.privacy': 'Only your chosen photo is uploaded (metadata removed). Your username is public; your email is never shown. You can delete posts and your account at any time.',
+    'community.optinMore': 'Rules and privacy',
     'community.enable': 'Enable Community', 'community.disable': 'Turn off Community',
     'community.inviteTitle': 'Join the Gym-Lift Community', 'community.inviteText': 'Share your progress, follow friends, chat with them and compete for a spot in the Top 20. Your workouts stay private – only what you choose to share is posted.',
     'community.inviteJoin': 'Join', 'community.inviteLater': 'Not now',
@@ -4416,7 +4415,7 @@ const I18N = {
     'push.homeScreen': 'On iPhone and iPad, notifications work only when Gym-Lift is added to the Home Screen (Share → Add to Home Screen) and opened from there. iOS 16.4 or newer is required.', 'push.unsupported': 'This browser does not support notifications.',
     'push.hint': 'Get a notification when a friend writes to you.', 'push.turnOn': 'Turn on',
     'rem.title': 'Reminders', 'rem.needPush': 'Turn on notifications on this device above to set reminders for water, meals and workouts.',
-    'rem.settingsHint': 'Notifications, water, meals, workouts and custom reminders.',
+    'rem.settingsHint': 'Water, meals, workouts, custom.',
     'rem.accountRequired': 'Reminders belong to your account. Sign in through Community; enable it first if it is off.',
     'rem.unavailable': 'Reminders or notifications are not available in this build.',
     'rem.offline': 'You are offline. Connect to load and save your account reminders.',
@@ -4498,7 +4497,6 @@ const I18N = {
     'mod.deviceOffBtn': 'Turn on',
     'mod.channel': 'Moderation',
     'mod.badgeLabel': '{n} to moderate',
-    'trening.flameTip': '🔥 Tap only if this set went to failure.',
     'community.errSignIn': 'Could not sign in. Check your email and password.',
     'community.errSignUp': 'Could not sign up. The email may already be in use or the password too weak.',
     'community.errUsername': 'That username is already taken.',
@@ -5445,7 +5443,7 @@ const I18N = {
     'langPicker.select': '{name} — elegir este idioma',
     'langPicker.selected': '{name} — seleccionado actualmente',
     'settings.autoBackup': 'Copia de seguridad automática',
-    'settings.autoBackupHint': 'Siempre activada mientras este dispositivo no se sincroniza con una cuenta: tras 5 entrenamientos nuevos (como máximo una vez por semana) Gym-Lift guarda una copia JSON. En iPhone la confirmas con un toque. Con la sincronización de cuenta tus datos ya están seguros en tu cuenta, así que no se crean archivos.', 'backup.coveredBySync': 'No hace falta: tus datos se sincronizan con tu cuenta',
+    'settings.autoBackupHint': 'Siempre activada sin sincronizar la cuenta.', 'backup.coveredBySync': 'No hace falta: tus datos se sincronizan con tu cuenta',
     'settings.autoBackupLast': 'Última copia externa ofrecida: {when}',
     'settings.importOlder': 'Esta copia tiene menos entrenamientos que tus datos actuales ({old} → {new}).',
     'backup.never': 'nunca',
@@ -5500,8 +5498,7 @@ const I18N = {
     'trening.undo': 'Deshacer este entrenamiento',
     'trening.undoConfirmTitle': '¿Deshacer entrenamiento?',
     'trening.undoConfirm': 'Se eliminará este entrenamiento y sus {xp} XP.',
-    'trening.setsDone': 'Series hechas: <b>{done} de {total}</b> · {msg}',
-    'trening.setsHint': 'Marca las series como hechas.',
+    'trening.setsDone': 'Series: <b>{done}/{total}</b>',
     'trening.firstTime': 'Primera vez',
     'trening.compareUp': '▲ {w} kg · +{r} reps vs la última vez',
     'trening.compareDown': '▼ {w} kg · {r} reps vs la última vez',
@@ -5576,7 +5573,7 @@ const I18N = {
     'failure.sets': 'Series al fallo: {sets}',
     'failure.markSet': 'Marcar serie como fallo',
     'failure.removeMarker': 'Quitar marca de fallo',
-    'trening.failureHint': '🔥 Fallo — marca una serie solo si realmente llegaste al fallo.',
+    'trening.failureHint': 'Marca una serie solo si llegaste al fallo.',
     'trening.failureHintEdit': 'Opcional: elige las series que planeas llevar al fallo. Puedes cambiar el resultado real durante el entrenamiento.',
     'trening.durationLabel': 'Duración del entrenamiento',
     'trening.sessionRestored': 'Entrenamiento activo restaurado',
@@ -5614,11 +5611,11 @@ const I18N = {
     'setup.continue': 'Continuar',
     'settings.title': 'Ajustes',
     'settings.goalLabel': 'Objetivo semanal de entrenamientos',
-    'settings.goalHint': 'Elige entre 1 y 7 entrenamientos por semana.',
+    'settings.goalHint': 'Entrenamientos por semana, de 1 a 7.',
     'settings.goalInvalid': 'Introduce un número entero de {min} a {max}.',
     'settings.save': 'Guardar objetivo',
     'settings.restSound': 'Sonido del temporizador de descanso',
-    'settings.restSoundHint': 'Reproduce un gong corto cuando el temporizador de descanso llegue a cero.',
+    'settings.restSoundHint': 'Gong cuando termina el temporizador de descanso.',
     'settings.testSound': 'Probar sonido',
     'settings.testSoundDisabledHint': 'Activa el sonido del temporizador de descanso para probarlo.',
     'settings.testSoundFailed': 'No se pudo reproducir el sonido. Revisa los ajustes de sonido del dispositivo.',
@@ -5808,7 +5805,7 @@ const I18N = {
     'photos.errSize': 'La imagen es demasiado grande. Fotos hasta 25 MB.',
     'photos.errStorage': 'No hay suficiente espacio en este dispositivo para guardar la foto.',
     'photos.openAria': 'Abrir la foto del {date}', 'photos.prev': 'Anterior', 'photos.next': 'Siguiente',
-    'community.title': 'Comunidad', 'community.open': 'Comunidad', 'community.loading': 'Cargando…', 'community.settingsHint': 'Una comunidad en línea opcional. Desactivada por defecto y no envía nada hasta que la actives.',
+    'community.title': 'Comunidad', 'community.open': 'Comunidad', 'community.loading': 'Cargando…', 'community.settingsHint': 'Opcional. Desactivada por defecto.',
     'community.setupTitle': 'La Comunidad aún no está configurada',
     'community.setupBody': 'Esta versión incluye la Comunidad desactivada. No se sube nada y no se hace ninguna petición de red.',
     'community.setupSteps': 'El propietario de la app debe configurar Supabase (ver la guía) y rellenar community-config.js.',
@@ -5817,6 +5814,7 @@ const I18N = {
     'msg.needCommunity': 'Los mensajes forman parte de la Comunidad, que es online y pública. Actívala para chatear.',
     'community.rules': 'Comparte solo tus propias fotos y trata a los demás con respeto. Nada de desnudos, acoso, odio ni comentarios sobre el cuerpo. Los moderadores pueden retirar contenido y suspender cuentas.',
     'community.privacy': 'Solo se sube la foto elegida (sin metadatos). Tu nombre de usuario es público; tu correo nunca se muestra. Puedes borrar publicaciones y tu cuenta cuando quieras.',
+    'community.optinMore': 'Reglas y privacidad',
     'community.enable': 'Activar Comunidad', 'community.disable': 'Desactivar Comunidad',
     'community.inviteTitle': 'Únete a la Comunidad de Gym-Lift', 'community.inviteText': 'Comparte tu progreso, sigue a tus amigos, chatea con ellos y compite por un puesto en el Top 20. Tus entrenamientos siguen siendo privados: solo se publica lo que decidas compartir.',
     'community.inviteJoin': 'Unirme', 'community.inviteLater': 'Ahora no',
@@ -5827,7 +5825,7 @@ const I18N = {
     'push.homeScreen': 'En iPhone y iPad, las notificaciones solo funcionan si Gym-Lift está añadido a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y se abre desde allí. Se necesita iOS 16.4 o posterior.', 'push.unsupported': 'Este navegador no admite notificaciones.',
     'push.hint': 'Recibe una notificación cuando un amigo te escriba.', 'push.turnOn': 'Activar',
     'rem.title': 'Recordatorios', 'rem.needPush': 'Activa arriba las notificaciones en este dispositivo para crear recordatorios de agua, comidas y entrenamientos.',
-    'rem.settingsHint': 'Notificaciones, agua, comidas, entrenamientos y recordatorios personalizados.',
+    'rem.settingsHint': 'Agua, comidas, entrenamientos, personalizados.',
     'rem.accountRequired': 'Los recordatorios pertenecen a tu cuenta. Inicia sesión desde Comunidad; actívala primero si está desactivada.',
     'rem.unavailable': 'Los recordatorios o las notificaciones no están disponibles en esta versión.',
     'rem.offline': 'Estás sin conexión. Conéctate para cargar y guardar los recordatorios de tu cuenta.',
@@ -5905,7 +5903,6 @@ const I18N = {
     'mod.deviceOffBtn': 'Activar',
     'mod.channel': 'Moderación',
     'mod.badgeLabel': '{n} por moderar',
-    'trening.flameTip': '🔥 Toca solo si esta serie llegó al fallo.',
     'community.errSignIn': 'No se pudo iniciar sesión. Revisa correo y contraseña.', 'community.errSignUp': 'No se pudo registrar. El correo puede estar en uso o la contraseña ser débil.',
     'community.errUsername': 'Ese nombre de usuario ya está en uso.', 'community.errUpload': 'La subida falló. No se publicó nada; tu foto está a salvo.',
     'community.errImage': 'No se pudo leer esa imagen.', 'community.errTooLarge': 'La imagen es demasiado grande para compartirla.',
@@ -6848,7 +6845,7 @@ const I18N = {
     'langPicker.select': '{name} — escolher este idioma',
     'langPicker.selected': '{name} — selecionado no momento',
     'settings.autoBackup': 'Backup automático',
-    'settings.autoBackupHint': 'Sempre ativado enquanto este dispositivo não sincroniza com uma conta: após 5 treinos novos (no máximo uma vez por semana) o Gym-Lift salva um backup JSON. No iPhone você confirma com um toque. Com a sincronização da conta seus dados já estão seguros na conta, então nenhum arquivo é criado.', 'backup.coveredBySync': 'Não é necessário – seus dados sincronizam com a conta',
+    'settings.autoBackupHint': 'Sempre ativado sem sincronização de conta.', 'backup.coveredBySync': 'Não é necessário – seus dados sincronizam com a conta',
     'settings.autoBackupLast': 'Último backup externo oferecido: {when}',
     'settings.importOlder': 'Este backup tem menos treinos do que os seus dados atuais ({old} → {new}).',
     'backup.never': 'nunca',
@@ -6903,8 +6900,7 @@ const I18N = {
     'trening.undo': 'Desfazer este treino',
     'trening.undoConfirmTitle': 'Desfazer treino?',
     'trening.undoConfirm': 'Este treino e seus {xp} XP serão removidos.',
-    'trening.setsDone': 'Séries feitas: <b>{done} de {total}</b> · {msg}',
-    'trening.setsHint': 'Marque as séries como feitas.',
+    'trening.setsDone': 'Séries: <b>{done}/{total}</b>',
     'trening.firstTime': 'Primeira vez',
     'trening.compareUp': '▲ {w} kg · +{r} reps vs. última vez',
     'trening.compareDown': '▼ {w} kg · {r} reps vs. última vez',
@@ -6979,7 +6975,7 @@ const I18N = {
     'failure.sets': 'Séries até a falha: {sets}',
     'failure.markSet': 'Marcar série como falha',
     'failure.removeMarker': 'Remover marcação de falha',
-    'trening.failureHint': '🔥 Falha — marque uma série apenas se você realmente chegou à falha.',
+    'trening.failureHint': 'Marque uma série apenas se você chegou à falha.',
     'trening.failureHintEdit': 'Opcional: escolha as séries que você planeja levar até a falha. Você pode mudar o resultado real durante o treino.',
     'trening.durationLabel': 'Duração do treino',
     'trening.sessionRestored': 'Treino ativo restaurado',
@@ -7017,11 +7013,11 @@ const I18N = {
     'setup.continue': 'Continuar',
     'settings.title': 'Configurações',
     'settings.goalLabel': 'Meta semanal de treinos',
-    'settings.goalHint': 'Escolha entre 1 e 7 treinos por semana.',
+    'settings.goalHint': 'Treinos por semana, de 1 a 7.',
     'settings.goalInvalid': 'Digite um número inteiro de {min} a {max}.',
     'settings.save': 'Salvar meta',
     'settings.restSound': 'Som do cronômetro de descanso',
-    'settings.restSoundHint': 'Tocar um gongo curto quando o cronômetro de descanso chegar a zero.',
+    'settings.restSoundHint': 'Gongo quando o cronômetro de descanso termina.',
     'settings.testSound': 'Testar som',
     'settings.testSoundDisabledHint': 'Ative o som do cronômetro de descanso para testá-lo.',
     'settings.testSoundFailed': 'Não foi possível tocar o som. Verifique as configurações de som do dispositivo.',
@@ -7211,7 +7207,7 @@ const I18N = {
     'photos.errSize': 'A imagem é grande demais. Fotos até 25 MB.',
     'photos.errStorage': 'Não há espaço suficiente neste dispositivo para salvar a foto.',
     'photos.openAria': 'Abrir a foto de {date}', 'photos.prev': 'Anterior', 'photos.next': 'Próxima',
-    'community.title': 'Comunidade', 'community.open': 'Comunidade', 'community.loading': 'Carregando…', 'community.settingsHint': 'Uma comunidade online opcional. Desativada por padrão e não envia nada até você ativá-la.',
+    'community.title': 'Comunidade', 'community.open': 'Comunidade', 'community.loading': 'Carregando…', 'community.settingsHint': 'Opcional. Desativado por padrão.',
     'community.setupTitle': 'A Comunidade ainda não está configurada',
     'community.setupBody': 'Esta versão vem com a Comunidade desativada. Nada é enviado e nenhuma requisição de rede é feita.',
     'community.setupSteps': 'O dono do app precisa configurar o Supabase (veja o guia) e preencher o community-config.js.',
@@ -7220,6 +7216,7 @@ const I18N = {
     'msg.needCommunity': 'As mensagens fazem parte da Comunidade, que é online e pública. Ative-a para conversar.',
     'community.rules': 'Compartilhe apenas suas próprias fotos e trate os outros com respeito. Sem nudez, assédio, ódio ou comentários sobre o corpo. Moderadores podem remover conteúdo e suspender contas.',
     'community.privacy': 'Só a foto escolhida é enviada (sem metadados). Seu nome de usuário é público; seu e-mail nunca é exibido. Você pode excluir posts e sua conta quando quiser.',
+    'community.optinMore': 'Regras e privacidade',
     'community.enable': 'Ativar Comunidade', 'community.disable': 'Desativar Comunidade',
     'community.inviteTitle': 'Participe da Comunidade Gym-Lift', 'community.inviteText': 'Compartilhe seu progresso, siga amigos, converse com eles e dispute um lugar no Top 20. Seus treinos continuam privados: só é publicado o que você decidir compartilhar.',
     'community.inviteJoin': 'Participar', 'community.inviteLater': 'Agora não',
@@ -7230,7 +7227,7 @@ const I18N = {
     'push.homeScreen': 'No iPhone e no iPad, as notificações só funcionam quando o Gym-Lift está na Tela de Início (Compartilhar → Adicionar à Tela de Início) e é aberto por lá. É preciso iOS 16.4 ou mais recente.', 'push.unsupported': 'Este navegador não é compatível com notificações.',
     'push.hint': 'Receba uma notificação quando um amigo escrever para você.', 'push.turnOn': 'Ativar',
     'rem.title': 'Lembretes', 'rem.needPush': 'Ative acima as notificações neste dispositivo para criar lembretes de água, refeições e treinos.',
-    'rem.settingsHint': 'Notificações, água, refeições, treinos e lembretes personalizados.',
+    'rem.settingsHint': 'Água, refeições, treinos e personalizados.',
     'rem.accountRequired': 'Os lembretes pertencem à sua conta. Entre pela Comunidade; ative-a primeiro se estiver desativada.',
     'rem.unavailable': 'Os lembretes ou as notificações não estão disponíveis nesta versão.',
     'rem.offline': 'Você está offline. Conecte-se para carregar e salvar os lembretes da sua conta.',
@@ -7308,7 +7305,6 @@ const I18N = {
     'mod.deviceOffBtn': 'Ativar',
     'mod.channel': 'Moderação',
     'mod.badgeLabel': '{n} para moderar',
-    'trening.flameTip': '🔥 Toque só se esta série foi até a falha.',
     'community.errSignIn': 'Não foi possível entrar. Confira e-mail e senha.', 'community.errSignUp': 'Não foi possível cadastrar. O e-mail pode estar em uso ou a senha fraca.',
     'community.errUsername': 'Esse nome de usuário já está em uso.', 'community.errUpload': 'Falha no envio. Nada foi publicado; sua foto está segura.',
     'community.errImage': 'Não foi possível ler essa imagem.', 'community.errTooLarge': 'A imagem é grande demais para compartilhar.',
@@ -8251,7 +8247,7 @@ const I18N = {
     'langPicker.select': '{name} — choisir cette langue',
     'langPicker.selected': '{name} — actuellement sélectionnée',
     'settings.autoBackup': 'Sauvegarde automatique',
-    'settings.autoBackupHint': 'Toujours active tant que cet appareil ne se synchronise pas avec un compte : après 5 nouvelles séances (au plus une fois par semaine), Gym-Lift enregistre une sauvegarde JSON. Sur iPhone, tu la confirmes d’un toucher. Avec la synchronisation du compte, tes données sont déjà en sécurité sur ton compte, donc aucun fichier n’est créé.', 'backup.coveredBySync': 'Inutile – tes données se synchronisent avec ton compte',
+    'settings.autoBackupHint': 'Toujours activé sans synchronisation de compte.', 'backup.coveredBySync': 'Inutile – tes données se synchronisent avec ton compte',
     'settings.autoBackupLast': 'Dernière sauvegarde externe proposée : {when}',
     'settings.importOlder': 'Cette sauvegarde contient moins d’entraînements que tes données actuelles ({old} → {new}).',
     'backup.never': 'jamais',
@@ -8306,8 +8302,7 @@ const I18N = {
     'trening.undo': 'Annuler cet entraînement',
     'trening.undoConfirmTitle': 'Annuler l’entraînement ?',
     'trening.undoConfirm': 'Cet entraînement et ses {xp} XP seront supprimés.',
-    'trening.setsDone': 'Séries faites : <b>{done} sur {total}</b> · {msg}',
-    'trening.setsHint': 'Coche les séries faites.',
+    'trening.setsDone': 'Séries : <b>{done}/{total}</b>',
     'trening.firstTime': 'Première fois',
     'trening.compareUp': '▲ {w} kg · +{r} reps vs la dernière fois',
     'trening.compareDown': '▼ {w} kg · {r} reps vs la dernière fois',
@@ -8382,7 +8377,7 @@ const I18N = {
     'failure.sets': 'Séries jusqu’à l’échec : {sets}',
     'failure.markSet': 'Marquer la série comme échec',
     'failure.removeMarker': 'Retirer la marque d’échec',
-    'trening.failureHint': '🔥 Échec — marque une série seulement si tu as vraiment atteint l’échec.',
+    'trening.failureHint': 'Marque une série seulement si tu as atteint l’échec.',
     'trening.failureHintEdit': 'Facultatif : choisis les séries que tu prévois de pousser jusqu’à l’échec. Tu peux changer le résultat réel pendant l’entraînement.',
     'trening.durationLabel': 'Durée de l’entraînement',
     'trening.sessionRestored': 'Entraînement actif restauré',
@@ -8420,11 +8415,11 @@ const I18N = {
     'setup.continue': 'Continuer',
     'settings.title': 'Réglages',
     'settings.goalLabel': 'Objectif hebdomadaire d’entraînements',
-    'settings.goalHint': 'Choisis entre 1 et 7 entraînements par semaine.',
+    'settings.goalHint': '1 à 7 entraînements par semaine.',
     'settings.goalInvalid': 'Saisis un nombre entier de {min} à {max}.',
     'settings.save': 'Enregistrer l’objectif',
     'settings.restSound': 'Son du minuteur de repos',
-    'settings.restSoundHint': 'Jouer un court gong quand le minuteur de repos atteint zéro.',
+    'settings.restSoundHint': 'Gong à la fin du minuteur de repos.',
     'settings.testSound': 'Tester le son',
     'settings.testSoundDisabledHint': 'Active le son du minuteur de repos pour le tester.',
     'settings.testSoundFailed': 'Le son n’a pas pu être joué. Vérifie les réglages sonores de l’appareil.',
@@ -8614,7 +8609,7 @@ const I18N = {
     'photos.errSize': 'Cette image est trop volumineuse. Photos jusqu’à 25 Mo.',
     'photos.errStorage': 'Pas assez d’espace sur cet appareil pour enregistrer la photo.',
     'photos.openAria': 'Ouvrir la photo du {date}', 'photos.prev': 'Précédente', 'photos.next': 'Suivante',
-    'community.title': 'Communauté', 'community.open': 'Communauté', 'community.loading': 'Chargement…', 'community.settingsHint': 'Une communauté en ligne facultative. Désactivée par défaut et n’envoie rien tant que tu ne l’actives pas.',
+    'community.title': 'Communauté', 'community.open': 'Communauté', 'community.loading': 'Chargement…', 'community.settingsHint': 'Facultatif. Désactivé par défaut.',
     'community.setupTitle': 'La Communauté n’est pas encore configurée',
     'community.setupBody': 'Cette version est livrée avec la Communauté désactivée. Rien n’est envoyé et aucune requête réseau n’est faite.',
     'community.setupSteps': 'Le propriétaire de l’application doit configurer Supabase (voir le guide) et remplir community-config.js.',
@@ -8623,6 +8618,7 @@ const I18N = {
     'msg.needCommunity': 'Les messages font partie de la Communauté, qui est en ligne et publique. Active-la pour discuter.',
     'community.rules': 'Ne partage que tes propres photos et respecte les autres. Pas de nudité, harcèlement, haine ni jugement sur le corps. Les modérateurs peuvent retirer du contenu et suspendre des comptes.',
     'community.privacy': 'Seule la photo choisie est envoyée (sans métadonnées). Ton nom d’utilisateur est public ; ton e-mail n’est jamais affiché. Tu peux supprimer tes publications et ton compte à tout moment.',
+    'community.optinMore': 'Règles et confidentialité',
     'community.enable': 'Activer la Communauté', 'community.disable': 'Désactiver la Communauté',
     'community.inviteTitle': 'Rejoins la Communauté Gym-Lift', 'community.inviteText': 'Partage tes progrès, suis tes amis, discute avec eux et vise une place dans le Top 20. Tes entraînements restent privés : seul ce que tu choisis de partager est publié.',
     'community.inviteJoin': 'Rejoindre', 'community.inviteLater': 'Pas maintenant',
@@ -8633,7 +8629,7 @@ const I18N = {
     'push.homeScreen': 'Sur iPhone et iPad, les notifications ne fonctionnent que si Gym-Lift est ajouté à l’écran d’accueil (Partager → Sur l’écran d’accueil) et ouvert depuis celui-ci. iOS 16.4 ou plus récent est requis.', 'push.unsupported': 'Ce navigateur ne prend pas en charge les notifications.',
     'push.hint': 'Reçois une notification quand un ami t’écrit.', 'push.turnOn': 'Activer',
     'rem.title': 'Rappels', 'rem.needPush': 'Active ci-dessus les notifications sur cet appareil pour créer des rappels d’eau, de repas et d’entraînement.',
-    'rem.settingsHint': 'Notifications, eau, repas, entraînements et rappels personnalisés.',
+    'rem.settingsHint': 'Eau, repas, entraînements, personnalisés.',
     'rem.accountRequired': 'Les rappels sont liés à ton compte. Connecte-toi via Communauté ; active-la d’abord si elle est désactivée.',
     'rem.unavailable': 'Les rappels ou les notifications ne sont pas disponibles dans cette version.',
     'rem.offline': 'Tu es hors ligne. Connecte-toi pour charger et enregistrer les rappels de ton compte.',
@@ -8711,7 +8707,6 @@ const I18N = {
     'mod.deviceOffBtn': 'Activer',
     'mod.channel': 'Modération',
     'mod.badgeLabel': '{n} à modérer',
-    'trening.flameTip': '🔥 Touche seulement si cette série est allée jusqu’à l’échec.',
     'community.errSignIn': 'Connexion impossible. Vérifie l’e-mail et le mot de passe.', 'community.errSignUp': 'Inscription impossible. L’e-mail est peut-être déjà utilisé ou le mot de passe trop faible.',
     'community.errUsername': 'Ce nom d’utilisateur est déjà pris.', 'community.errUpload': 'Échec de l’envoi. Rien n’a été publié ; ta photo est en sécurité.',
     'community.errImage': 'Impossible de lire cette image.', 'community.errTooLarge': 'L’image est trop volumineuse pour être partagée.',
@@ -9663,7 +9658,7 @@ const I18N = {
     'langPicker.select': '{name} — اختيار هذه اللغة',
     'langPicker.selected': '{name} — محدَّدة حاليًا',
     'settings.autoBackup': 'النسخ الاحتياطي التلقائي',
-    'settings.autoBackupHint': 'مُفعّل دائمًا ما دام هذا الجهاز لا يُزامن مع حساب: بعد 5 تمارين جديدة (مرة واحدة في الأسبوع كحد أقصى) يحفظ Gym-Lift نسخة احتياطية بصيغة JSON. على iPhone تؤكّدها بنقرة واحدة. مع مزامنة الحساب تكون بياناتك آمنة في حسابك، لذلك لا تُنشأ ملفات.', 'backup.coveredBySync': 'غير مطلوب – بياناتك تُزامَن مع حسابك',
+    'settings.autoBackupHint': 'مُفعّل دائمًا دون مزامنة الحساب.', 'backup.coveredBySync': 'غير مطلوب – بياناتك تُزامَن مع حسابك',
     'settings.autoBackupLast': 'آخر نسخة احتياطية خارجية معروضة: {when}',
     'settings.importOlder': 'تحتوي هذه النسخة على تمارين أقل من بياناتك الحالية ({old} → {new}).',
     'backup.never': 'أبدًا',
@@ -9728,8 +9723,7 @@ const I18N = {
     'trening.undo': 'تراجع عن هذا التمرين',
     'trening.undoConfirmTitle': 'التراجع عن التمرين؟',
     'trening.undoConfirm': 'سيُحذف هذا التمرين و{xp} XP.',
-    'trening.setsDone': 'السلاسل المنجزة: <b>{done} من {total}</b> · {msg}',
-    'trening.setsHint': 'حدّد السلاسل المنجزة.',
+    'trening.setsDone': 'المجموعات: <b>{done}/{total}</b>',
     'trening.firstTime': 'المرة الأولى',
     'trening.compareUp': '▲ {w} كغ · +{r} تكرار مقارنة بالمرة السابقة',
     'trening.compareDown': '▼ {w} كغ · {r} تكرار مقارنة بالمرة السابقة',
@@ -9804,7 +9798,7 @@ const I18N = {
     'failure.sets': 'سلاسل الفشل: {sets}',
     'failure.markSet': 'تحديد السلسلة كفشل',
     'failure.removeMarker': 'إزالة علامة الفشل',
-    'trening.failureHint': '🔥 الفشل — حدّد السلسلة فقط إذا وصلت فعلًا إلى الفشل.',
+    'trening.failureHint': 'حدّد المجموعة فقط إذا وصلت إلى الفشل.',
     'trening.failureHintEdit': 'اختياري: اختر السلاسل التي تخطّط للوصول فيها إلى الفشل. يمكنك تغيير النتيجة الفعلية أثناء التمرين.',
     'trening.durationLabel': 'مدة التمرين',
     'trening.sessionRestored': 'تم استعادة التمرين النشط',
@@ -9842,11 +9836,11 @@ const I18N = {
     'setup.continue': 'متابعة',
     'settings.title': 'الإعدادات',
     'settings.goalLabel': 'الهدف الأسبوعي للتمارين',
-    'settings.goalHint': 'اختر بين 1 و7 تمارين في الأسبوع.',
+    'settings.goalHint': 'من 1 إلى 7 تمارين أسبوعيًا.',
     'settings.goalInvalid': 'أدخل رقمًا صحيحًا من {min} إلى {max}.',
     'settings.save': 'حفظ الهدف',
     'settings.restSound': 'صوت مؤقت الراحة',
-    'settings.restSoundHint': 'تشغيل جرس قصير عند وصول مؤقت الراحة إلى الصفر.',
+    'settings.restSoundHint': 'جرس عند انتهاء مؤقت الراحة.',
     'settings.testSound': 'تجربة الصوت',
     'settings.testSoundDisabledHint': 'فعّل صوت مؤقت الراحة لتجربته.',
     'settings.testSoundFailed': 'تعذّر تشغيل الصوت. تحقّق من إعدادات صوت الجهاز.',
@@ -10036,7 +10030,7 @@ const I18N = {
     'photos.errSize': 'الصورة كبيرة جدًا. الصور حتى 25 ميغابايت.',
     'photos.errStorage': 'لا توجد مساحة كافية على هذا الجهاز لحفظ الصورة.',
     'photos.openAria': 'افتح صورة {date}', 'photos.prev': 'السابقة', 'photos.next': 'التالية',
-    'community.title': 'المجتمع', 'community.open': 'المجتمع', 'community.loading': 'جارٍ التحميل…', 'community.settingsHint': 'مجتمع إلكتروني اختياري. مُعطّل افتراضيًا ولا يرسل شيئًا حتى تُفعّله.',
+    'community.title': 'المجتمع', 'community.open': 'المجتمع', 'community.loading': 'جارٍ التحميل…', 'community.settingsHint': 'اختياري. مُعطّل افتراضيًا.',
     'community.setupTitle': 'لم يتم إعداد المجتمع بعد',
     'community.setupBody': 'تأتي هذه النسخة والمجتمع معطّل. لا يتم رفع أي شيء ولا تُرسل أي طلبات شبكة.',
     'community.setupSteps': 'على مالك التطبيق إعداد Supabase (انظر الدليل) وتعبئة ملف community-config.js.',
@@ -10045,6 +10039,7 @@ const I18N = {
     'msg.needCommunity': 'الرسائل جزء من المجتمع، وهو متصل وعام. فعّله لتتمكن من المراسلة.',
     'community.rules': 'شارك صورك فقط وعامل الآخرين باحترام. لا عُري ولا تحرّش ولا كراهية ولا أحكام على الأجسام. يمكن للمشرفين حذف المحتوى وإيقاف الحسابات.',
     'community.privacy': 'تُرفع الصورة المختارة فقط (بدون بيانات وصفية). اسم المستخدم علني؛ ولا يظهر بريدك أبدًا. يمكنك حذف المنشورات وحسابك في أي وقت.',
+    'community.optinMore': 'القواعد والخصوصية',
     'community.enable': 'تفعيل المجتمع', 'community.disable': 'إيقاف المجتمع',
     'community.inviteTitle': 'انضم إلى مجتمع Gym-Lift', 'community.inviteText': 'شارك تقدّمك، وتابع أصدقاءك، وتحدّث معهم، ونافس على مكان ضمن أفضل 20. تبقى تمارينك خاصة، ولا يُنشر إلا ما تختار مشاركته.',
     'community.inviteJoin': 'انضمام', 'community.inviteLater': 'ليس الآن',
@@ -10055,7 +10050,7 @@ const I18N = {
     'push.homeScreen': 'على iPhone وiPad، تعمل الإشعارات فقط عند إضافة Gym-Lift إلى الشاشة الرئيسية (مشاركة ← إضافة إلى الشاشة الرئيسية) وفتحه من هناك. يلزم iOS 16.4 أو أحدث.', 'push.unsupported': 'هذا المتصفح لا يدعم الإشعارات.',
     'push.hint': 'احصل على إشعار عندما يراسلك صديق.', 'push.turnOn': 'تفعيل',
     'rem.title': 'التذكيرات', 'rem.needPush': 'فعّل الإشعارات على هذا الجهاز في الأعلى لضبط تذكيرات شرب الماء والوجبات والتمرين.',
-    'rem.settingsHint': 'الإشعارات والماء والوجبات والتمارين والتذكيرات المخصصة.',
+    'rem.settingsHint': 'الماء والوجبات والتمارين وتذكيرات مخصصة.',
     'rem.accountRequired': 'التذكيرات مرتبطة بحسابك. سجّل الدخول عبر المجتمع، وفعّله أولًا إن كان معطّلًا.',
     'rem.unavailable': 'التذكيرات أو الإشعارات غير متاحة في هذه النسخة.',
     'rem.offline': 'أنت غير متصل. اتصل بالإنترنت لتحميل تذكيرات حسابك وحفظها.',
@@ -10135,7 +10130,6 @@ const I18N = {
     'mod.deviceOffBtn': 'تشغيل',
     'mod.channel': 'الإشراف',
     'mod.badgeLabel': '{n} بانتظار الإشراف',
-    'trening.flameTip': '🔥 اضغط فقط إذا كانت هذه المجموعة وصلت للفشل.',
     'community.errSignIn': 'تعذّر تسجيل الدخول. تحقّق من البريد وكلمة المرور.', 'community.errSignUp': 'تعذّر إنشاء الحساب. قد يكون البريد مستخدمًا أو كلمة المرور ضعيفة.',
     'community.errUsername': 'اسم المستخدم مأخوذ بالفعل.', 'community.errUpload': 'فشل الرفع. لم يُنشر شيء؛ صورتك بأمان.',
     'community.errImage': 'تعذّرت قراءة هذه الصورة.', 'community.errTooLarge': 'الصورة كبيرة جدًا للمشاركة.',
@@ -17543,7 +17537,7 @@ for (const lang of Object.keys(SYNC_I18N)) Object.assign(I18N[lang] || (I18N[lan
    všetkých 6 jazykov, pri štarte sa vlejú do I18N ako SYNC_I18N. */
 const BASICS_I18N = {
   sk: {
-    'settings.autoRest': 'Začať pauzu automaticky', 'settings.autoRestHint': 'Po označení série sa sám spustí odpočet oddychu. V supersérii až po poslednom cviku.',
+    'settings.autoRest': 'Začať pauzu automaticky', 'settings.autoRestHint': 'Po označení série sa spustí časovač oddychu.',
     'plates.button': 'Kotúče', 'plates.buttonTitle': 'Kalkulačka kotúčov: čo naložiť na každú stranu činky',
     'plates.title': 'Kalkulačka kotúčov', 'plates.close': 'Zavrieť',
     'plates.target': 'Cieľová váha', 'plates.targetAria': 'Cieľová váha v kg',
@@ -17558,12 +17552,14 @@ const BASICS_I18N = {
     'warmup.remove': 'Odstrániť rozcvičku {n}', 'warmup.editorNote': 'Mení sa iba táto rozcvička. Plán sa nemení.',
     'warmup.repsEditor': 'Opakovania rozcvičky {n}', 'warmup.weightEditor': 'Váha rozcvičky {n} v kg',
     'warmup.history': 'Rozcvička: {list}', 'warmup.planToggle': 'Rozcvičkový rad automaticky na začiatku tréningu',
-    'settings.effort': 'Námaha série', 'settings.effortHint': 'Zaznamenaj, ako ťažká bola každá séria. Pri hotových sériách sa objaví malé tlačidlo.',
+    'settings.effort': 'Námaha série', 'settings.effortHint': 'Ohodnoť, aká ťažká bola každá séria.',
     'effort.title': 'Námaha série', 'effort.close': 'Zavrieť',
     'effort.clear': 'Vymazať', 'effort.chipAria': 'Séria {n}: námaha {value}. Ťuknutím zmeníš.',
-    'effort.noteOff': 'Vypnuté: námahu nemusíš hodnotiť. Už uložené hodnotenia zostanú zachované.',
+    'effort.noteOff': 'Vypnuté: bez hodnotenia.',
     'effort.chipAriaEmpty': 'Séria {n}: námaha nezadaná. Ťuknutím ju zadáš.', 'effort.noteRpe': 'RPE (vnímaná námaha): ako ťažká bola séria, od 6 (ľahká) po 10 (už nezvládneš ďalšie opakovanie správnou technikou). RPE 8 znamená približne 2 opakovania v rezerve.',
+    'effort.helpRpe': 'RPE: 6 = ľahká, 10 = nezostalo žiadne opakovanie.',
     'effort.noteRir': 'RIR (opakovania v rezerve): koľko ďalších opakovaní by si zvládol správnou technikou. 2 = ešte dve; 0 = žiadne; 4+ = aspoň štyri.', 'effort.history': 'Námaha: {list}',
+    'effort.helpRir': 'RIR: opakovania v rezerve. 0 = žiadne.',
     'superset.label': 'Supersérie {l}', 'superset.circuit': 'Okruh {l}',
     'superset.link': 'Spojiť s ďalším', 'superset.unlink': 'Zrušiť spojenie',
     'exactions.more': 'Ďalšie akcie pre {name}', 'exactions.close': 'Zavrieť', 'exactions.progress': 'Pokrok', 'exactions.moreOptions': 'Ďalšie možnosti',
@@ -17581,7 +17577,7 @@ const BASICS_I18N = {
     'programSession.waveWhy': 'Týždeň {n}/{total}: {target} pri {pct} tréningového maxima {tm} kg. Váhy sérií: {kg} kg.',
     'programSession.deloadWhy': 'Odľahčený týždeň {n}/{total}: {target} pri {kg} kg, 60 % pôvodnej váhy zaokrúhlených na dostupné závažie.',
     'programSession.linearWhy': 'Týždeň {n}/{total}: program predpisuje {target}.', 'programSession.use': 'Použiť predpis',
-    'settings.showSuggestions': "Zobrazovať návrhy", 'settings.showSuggestionsHint': "Pri cviku sa objaví malý čip s návrhom váhy podľa minulého tréningu. Nič sa nezmení, kým ho nepoužiješ.",
+    'settings.showSuggestions': "Zobrazovať návrhy", 'settings.showSuggestionsHint': 'Pri každom cviku ukáže navrhovanú váhu.',
     /* Koučing: programy (názvy, dni) */
     "prog.beginner-full-body.name": "Celé telo pre začiatočníkov",
     "prog.beginner-full-body.desc": "3 tréningy týždenne, 8 týždňov, striedanie A a B. Základné cviky na 3×8–10, váhu zvyšuješ postupne.",
@@ -17661,7 +17657,7 @@ const BASICS_I18N = {
     "prog.short.strength-wave": "Vlna",
   },
   en: {
-    'settings.autoRest': 'Start rest automatically', 'settings.autoRestHint': 'The rest timer starts by itself when you mark a set done. In a superset, after the last exercise.',
+    'settings.autoRest': 'Start rest automatically', 'settings.autoRestHint': 'Starts the rest timer when you mark a set done.',
     'plates.button': 'Plates', 'plates.buttonTitle': 'Plate calculator: what to load on each side of the bar',
     'plates.title': 'Plate calculator', 'plates.close': 'Close',
     'plates.target': 'Target weight', 'plates.targetAria': 'Target weight in kg',
@@ -17676,12 +17672,14 @@ const BASICS_I18N = {
     'warmup.remove': 'Remove warm-up {n}', 'warmup.editorNote': 'Only this warm-up changes. Your plan stays the same.',
     'warmup.repsEditor': 'Reps of warm-up {n}', 'warmup.weightEditor': 'Weight of warm-up {n} in kg',
     'warmup.history': 'Warm-up: {list}', 'warmup.planToggle': 'Add the warm-up ramp automatically when the workout starts',
-    'settings.effort': 'Effort rating', 'settings.effortHint': 'Rate how hard each set felt. A small button appears on completed sets.',
+    'settings.effort': 'Effort rating', 'settings.effortHint': 'Rate how hard each set felt.',
     'effort.title': 'Set effort', 'effort.close': 'Close',
     'effort.clear': 'Clear', 'effort.chipAria': 'Set {n}: effort {value}. Tap to change.',
-    'effort.noteOff': 'Off: no need to rate your effort. Previously saved ratings are kept.',
+    'effort.noteOff': 'Off: no rating.',
     'effort.chipAriaEmpty': 'Set {n}: effort not rated. Tap to rate.', 'effort.noteRpe': 'RPE (perceived exertion): how hard the set felt, from 6 (easy) to 10 (no clean reps left). RPE 8 means about 2 reps left.',
+    'effort.helpRpe': 'RPE: 6 = easy, 10 = no reps left.',
     'effort.noteRir': 'RIR (reps in reserve): how many more reps you could do with good form. 2 = two more; 0 = none; 4+ = at least four.', 'effort.history': 'Effort: {list}',
+    'effort.helpRir': 'RIR: reps left in reserve. 0 = none.',
     'superset.label': 'Superset {l}', 'superset.circuit': 'Circuit {l}',
     'superset.link': 'Link with next', 'superset.unlink': 'Unlink',
     'exactions.more': 'More actions for {name}', 'exactions.close': 'Close', 'exactions.progress': 'Progress', 'exactions.moreOptions': 'More options',
@@ -17699,7 +17697,7 @@ const BASICS_I18N = {
     'programSession.waveWhy': 'Week {n}/{total}: {target} at {pct} of your {tm} kg training max. Set weights: {kg} kg.',
     'programSession.deloadWhy': 'Deload week {n}/{total}: {target} at {kg} kg, 60% of the starting weight rounded to available weights.',
     'programSession.linearWhy': 'Week {n}/{total}: the program prescribes {target}.', 'programSession.use': 'Use prescription',
-    'settings.showSuggestions': "Show suggestions", 'settings.showSuggestionsHint': "A small chip on each exercise suggests a weight based on your last workout. Nothing changes until you tap Use.",
+    'settings.showSuggestions': "Show suggestions", 'settings.showSuggestionsHint': 'Shows a suggested weight on each exercise.',
     /* Koučing: programy (názvy, dni) */
     "prog.beginner-full-body.name": "Beginner full body",
     "prog.beginner-full-body.desc": "3 workouts a week for 8 weeks, alternating A and B. Basic lifts at 3×8–10, adding weight gradually.",
@@ -17777,7 +17775,7 @@ const BASICS_I18N = {
     "prog.short.strength-wave": "Wave",
   },
   es: {
-    'settings.autoRest': 'Iniciar el descanso automáticamente', 'settings.autoRestHint': 'El temporizador de descanso empieza solo al marcar una serie. En una superserie, tras el último ejercicio.',
+    'settings.autoRest': 'Iniciar el descanso automáticamente', 'settings.autoRestHint': 'Inicia el temporizador de descanso al marcar una serie como hecha.',
     'plates.button': 'Discos', 'plates.buttonTitle': 'Calculadora de discos: qué poner a cada lado de la barra',
     'plates.title': 'Calculadora de discos', 'plates.close': 'Cerrar',
     'plates.target': 'Peso objetivo', 'plates.targetAria': 'Peso objetivo en kg',
@@ -17792,12 +17790,14 @@ const BASICS_I18N = {
     'warmup.remove': 'Quitar el calentamiento {n}', 'warmup.editorNote': 'Solo cambia este calentamiento. Tu plan no cambia.',
     'warmup.repsEditor': 'Repeticiones del calentamiento {n}', 'warmup.weightEditor': 'Peso del calentamiento {n} en kg',
     'warmup.history': 'Calentamiento: {list}', 'warmup.planToggle': 'Añadir la rampa de calentamiento automáticamente al empezar el entrenamiento',
-    'settings.effort': 'Esfuerzo de la serie', 'settings.effortHint': 'Anota lo difícil que fue cada serie. Aparece un botón pequeño en las series hechas.',
+    'settings.effort': 'Esfuerzo de la serie', 'settings.effortHint': 'Valora lo difícil que fue cada serie.',
     'effort.title': 'Esfuerzo de la serie', 'effort.close': 'Cerrar',
     'effort.clear': 'Borrar', 'effort.chipAria': 'Serie {n}: esfuerzo {value}. Toca para cambiarlo.',
-    'effort.noteOff': 'Desactivado: no necesitas valorar el esfuerzo. Se conservan las valoraciones guardadas.',
+    'effort.noteOff': 'Desactivado: sin valoración.',
     'effort.chipAriaEmpty': 'Serie {n}: esfuerzo sin anotar. Toca para anotarlo.', 'effort.noteRpe': 'RPE (esfuerzo percibido): dificultad de la serie, de 6 (fácil) a 10 (no puedes hacer otra repetición con buena técnica). RPE 8 equivale a unas 2 repeticiones en reserva.',
+    'effort.helpRpe': 'RPE: 6 = fácil, 10 = no queda ninguna repetición.',
     'effort.noteRir': 'RIR (repeticiones en reserva): cuántas repeticiones más podrías hacer con buena técnica. 2 = dos más; 0 = ninguna; 4+ = al menos cuatro.', 'effort.history': 'Esfuerzo: {list}',
+    'effort.helpRir': 'RIR: repeticiones en reserva. 0 = ninguna.',
     'superset.label': 'Superserie {l}', 'superset.circuit': 'Circuito {l}',
     'superset.link': 'Unir con el siguiente', 'superset.unlink': 'Separar',
     'exactions.more': 'Más acciones para {name}', 'exactions.close': 'Cerrar', 'exactions.progress': 'Progreso', 'exactions.moreOptions': 'Más opciones',
@@ -17815,7 +17815,7 @@ const BASICS_I18N = {
     'programSession.waveWhy': 'Semana {n}/{total}: {target} al {pct} de tu máximo de entrenamiento de {tm} kg. Pesos por serie: {kg} kg.',
     'programSession.deloadWhy': 'Semana de descarga {n}/{total}: {target} con {kg} kg, el 60% del peso inicial redondeado a los pesos disponibles.',
     'programSession.linearWhy': 'Semana {n}/{total}: el programa indica {target}.', 'programSession.use': 'Usar prescripción',
-    'settings.showSuggestions': "Mostrar sugerencias", 'settings.showSuggestionsHint': "Un pequeño chip en cada ejercicio sugiere un peso según tu último entrenamiento. Nada cambia hasta que pulsas Usar.",
+    'settings.showSuggestions': "Mostrar sugerencias", 'settings.showSuggestionsHint': 'Muestra un peso sugerido en cada ejercicio.',
     /* Koučing: programy (názvy, dni) */
     "prog.beginner-full-body.name": "Cuerpo completo para principiantes",
     "prog.beginner-full-body.desc": "3 entrenamientos por semana durante 8 semanas, alternando A y B. Ejercicios básicos de 3×8–10, subiendo el peso poco a poco.",
@@ -17893,7 +17893,7 @@ const BASICS_I18N = {
     "prog.short.strength-wave": "Ola",
   },
   'pt-BR': {
-    'settings.autoRest': 'Iniciar o descanso automaticamente', 'settings.autoRestHint': 'O cronômetro de descanso começa sozinho ao marcar uma série. Em um superset, após o último exercício.',
+    'settings.autoRest': 'Iniciar o descanso automaticamente', 'settings.autoRestHint': 'Inicia o cronômetro de descanso ao marcar uma série como feita.',
     'plates.button': 'Anilhas', 'plates.buttonTitle': 'Calculadora de anilhas: o que colocar em cada lado da barra',
     'plates.title': 'Calculadora de anilhas', 'plates.close': 'Fechar',
     'plates.target': 'Peso alvo', 'plates.targetAria': 'Peso alvo em kg',
@@ -17908,12 +17908,14 @@ const BASICS_I18N = {
     'warmup.remove': 'Remover o aquecimento {n}', 'warmup.editorNote': 'Só este aquecimento muda. Seu plano não muda.',
     'warmup.repsEditor': 'Repetições do aquecimento {n}', 'warmup.weightEditor': 'Carga do aquecimento {n} em kg',
     'warmup.history': 'Aquecimento: {list}', 'warmup.planToggle': 'Adicionar a rampa de aquecimento automaticamente ao iniciar o treino',
-    'settings.effort': 'Esforço da série', 'settings.effortHint': 'Registre a dificuldade de cada série. Um botão pequeno aparece nas séries concluídas.',
+    'settings.effort': 'Esforço da série', 'settings.effortHint': 'Avalie o quão difícil foi cada série.',
     'effort.title': 'Esforço da série', 'effort.close': 'Fechar',
     'effort.clear': 'Limpar', 'effort.chipAria': 'Série {n}: esforço {value}. Toque para alterar.',
-    'effort.noteOff': 'Desativado: não é preciso avaliar o esforço. As avaliações já salvas são mantidas.',
+    'effort.noteOff': 'Desativado: sem avaliação.',
     'effort.chipAriaEmpty': 'Série {n}: esforço sem nota. Toque para registrar.', 'effort.noteRpe': 'RPE (esforço percebido): dificuldade da série, de 6 (fácil) a 10 (nenhuma repetição a mais com boa técnica). RPE 8 significa cerca de 2 repetições em reserva.',
+    'effort.helpRpe': 'RPE: 6 = fácil, 10 = nenhuma repetição sobrando.',
     'effort.noteRir': 'RIR (repetições em reserva): quantas repetições a mais você conseguiria fazer com boa técnica. 2 = mais duas; 0 = nenhuma; 4+ = pelo menos quatro.', 'effort.history': 'Esforço: {list}',
+    'effort.helpRir': 'RIR: repetições em reserva. 0 = nenhuma.',
     'superset.label': 'Superset {l}', 'superset.circuit': 'Circuito {l}',
     'superset.link': 'Ligar ao próximo', 'superset.unlink': 'Desligar',
     'exactions.more': 'Mais ações para {name}', 'exactions.close': 'Fechar', 'exactions.progress': 'Progresso', 'exactions.moreOptions': 'Mais opções',
@@ -17931,7 +17933,7 @@ const BASICS_I18N = {
     'programSession.waveWhy': 'Semana {n}/{total}: {target} a {pct} do seu máximo de treino de {tm} kg. Cargas por série: {kg} kg.',
     'programSession.deloadWhy': 'Semana de descarga {n}/{total}: {target} com {kg} kg, 60% da carga inicial arredondada para as cargas disponíveis.',
     'programSession.linearWhy': 'Semana {n}/{total}: o programa indica {target}.', 'programSession.use': 'Usar prescrição',
-    'settings.showSuggestions': "Mostrar sugestões", 'settings.showSuggestionsHint': "Um pequeno chip em cada exercício sugere uma carga com base no último treino. Nada muda até você tocar em Usar.",
+    'settings.showSuggestions': "Mostrar sugestões", 'settings.showSuggestionsHint': 'Mostra uma carga sugerida em cada exercício.',
     /* Koučing: programy (názvy, dni) */
     "prog.beginner-full-body.name": "Corpo inteiro para iniciantes",
     "prog.beginner-full-body.desc": "3 treinos por semana durante 8 semanas, alternando A e B. Exercícios básicos de 3×8–10, aumentando a carga aos poucos.",
@@ -18009,7 +18011,7 @@ const BASICS_I18N = {
     "prog.short.strength-wave": "Onda",
   },
   fr: {
-    'settings.autoRest': 'Démarrer le repos automatiquement', 'settings.autoRestHint': 'Le minuteur de repos démarre seul quand tu valides une série. Dans une superset, après le dernier exercice.',
+    'settings.autoRest': 'Démarrer le repos automatiquement', 'settings.autoRestHint': 'Lance le minuteur de repos quand tu valides une série.',
     'plates.button': 'Disques', 'plates.buttonTitle': 'Calculateur de disques : quoi charger de chaque côté de la barre',
     'plates.title': 'Calculateur de disques', 'plates.close': 'Fermer',
     'plates.target': 'Charge visée', 'plates.targetAria': 'Charge visée en kg',
@@ -18024,12 +18026,14 @@ const BASICS_I18N = {
     'warmup.remove': 'Retirer l’échauffement {n}', 'warmup.editorNote': 'Seul cet échauffement change. Ton plan ne change pas.',
     'warmup.repsEditor': 'Répétitions de l’échauffement {n}', 'warmup.weightEditor': 'Charge de l’échauffement {n} en kg',
     'warmup.history': 'Échauffement : {list}', 'warmup.planToggle': 'Ajouter automatiquement la montée d’échauffement au début de la séance',
-    'settings.effort': 'Effort de la série', 'settings.effortHint': 'Note la difficulté de chaque série. Une petite pastille apparaît sur les séries terminées.',
+    'settings.effort': 'Effort de la série', 'settings.effortHint': 'Note la difficulté de chaque série.',
     'effort.title': 'Effort de la série', 'effort.close': 'Fermer',
     'effort.clear': 'Effacer', 'effort.chipAria': 'Série {n} : effort {value}. Touche pour modifier.',
-    'effort.noteOff': 'Désactivé : pas besoin de noter l’effort. Les notes déjà enregistrées sont conservées.',
+    'effort.noteOff': 'Désactivé : pas de note.',
     'effort.chipAriaEmpty': 'Série {n} : effort non noté. Touche pour le noter.', 'effort.noteRpe': 'RPE (effort perçu) : difficulté de la série, de 6 (facile) à 10 (aucune répétition de plus avec une bonne technique). RPE 8 correspond à environ 2 répétitions en réserve.',
+    'effort.helpRpe': 'RPE : 6 = facile, 10 = plus aucune répétition.',
     'effort.noteRir': 'RIR (répétitions en réserve) : combien de répétitions de plus tu pourrais faire avec une bonne technique. 2 = encore deux ; 0 = aucune ; 4+ = au moins quatre.', 'effort.history': 'Effort : {list}',
+    'effort.helpRir': 'RIR : répétitions en réserve. 0 = aucune.',
     'superset.label': 'Superset {l}', 'superset.circuit': 'Circuit {l}',
     'superset.link': 'Lier au suivant', 'superset.unlink': 'Délier',
     'exactions.more': 'Plus d’actions pour {name}', 'exactions.close': 'Fermer', 'exactions.progress': 'Progression', 'exactions.moreOptions': 'Plus d’options',
@@ -18047,7 +18051,7 @@ const BASICS_I18N = {
     'programSession.waveWhy': 'Semaine {n}/{total} : {target} à {pct} de ton maximum d’entraînement de {tm} kg. Charges par série : {kg} kg.',
     'programSession.deloadWhy': 'Semaine allégée {n}/{total} : {target} à {kg} kg, 60% de la charge initiale arrondis aux charges disponibles.',
     'programSession.linearWhy': 'Semaine {n}/{total} : le programme prévoit {target}.', 'programSession.use': 'Appliquer la prescription',
-    'settings.showSuggestions': "Afficher les suggestions", 'settings.showSuggestionsHint': "Une petite pastille sur chaque exercice propose une charge d'après ta dernière séance. Rien ne change tant que tu ne touches pas Utiliser.",
+    'settings.showSuggestions': "Afficher les suggestions", 'settings.showSuggestionsHint': 'Montre une charge suggérée pour chaque exercice.',
     /* Koučing: programy (názvy, dni) */
     "prog.beginner-full-body.name": "Corps entier pour débutants",
     "prog.beginner-full-body.desc": "3 séances par semaine pendant 8 semaines, en alternant A et B. Exercices de base en 3×8–10, avec une charge qui augmente progressivement.",
@@ -18125,7 +18129,7 @@ const BASICS_I18N = {
     "prog.short.strength-wave": "Vague",
   },
   ar: {
-    'settings.autoRest': 'بدء الراحة تلقائيًا', 'settings.autoRestHint': 'يبدأ مؤقت الراحة تلقائيًا عند تحديد مجموعة كمكتملة. في السوبرست، بعد آخر تمرين.',
+    'settings.autoRest': 'بدء الراحة تلقائيًا', 'settings.autoRestHint': 'يبدأ مؤقت الراحة عند تحديد المجموعة كمكتملة.',
     'plates.button': 'الأقراص', 'plates.buttonTitle': 'حاسبة الأقراص: ما الذي يوضع على كل جانب من البار',
     'plates.title': 'حاسبة الأقراص', 'plates.close': 'إغلاق',
     'plates.target': 'الوزن المستهدف', 'plates.targetAria': 'الوزن المستهدف بالكيلوغرام',
@@ -18140,12 +18144,14 @@ const BASICS_I18N = {
     'warmup.remove': 'حذف الإحماء {n}', 'warmup.editorNote': 'يتغير هذا الإحماء فقط. خطتك لا تتغير.',
     'warmup.repsEditor': 'تكرارات الإحماء {n}', 'warmup.weightEditor': 'وزن الإحماء {n} بالكيلوغرام',
     'warmup.history': 'إحماء: {list}', 'warmup.planToggle': 'إضافة تدرّج الإحماء تلقائيًا عند بدء التمرين',
-    'settings.effort': 'تقييم الجهد', 'settings.effortHint': 'سجّل مدى صعوبة كل مجموعة. يظهر زر صغير على المجموعات المكتملة.',
+    'settings.effort': 'تقييم الجهد', 'settings.effortHint': 'قيّم مدى صعوبة كل مجموعة.',
     'effort.title': 'جهد المجموعة', 'effort.close': 'إغلاق',
     'effort.clear': 'مسح', 'effort.chipAria': 'المجموعة {n}: الجهد {value}. المس للتغيير.',
-    'effort.noteOff': 'إيقاف: لا حاجة إلى تقييم الجهد. تبقى التقييمات المحفوظة سابقًا.',
+    'effort.noteOff': 'إيقاف: بلا تقييم.',
     'effort.chipAriaEmpty': 'المجموعة {n}: لم يُسجَّل الجهد. المس للتسجيل.', 'effort.noteRpe': 'RPE (الجهد المحسوس): مدى صعوبة المجموعة، من 6 (سهلة) إلى 10 (لا تستطيع تكرارًا إضافيًا بتقنية سليمة). RPE 8 يعني نحو تكرارين في الاحتياط.',
+    'effort.helpRpe': 'RPE: 6 = سهلة، 10 = لا تكرارات متبقية.',
     'effort.noteRir': 'RIR (التكرارات المتبقية): كم تكرارًا إضافيًا يمكنك أداؤه بتقنية سليمة. 2 = تكراران إضافيان؛ 0 = لا شيء؛ 4+ = أربعة على الأقل.', 'effort.history': 'الجهد: {list}',
+    'effort.helpRir': 'RIR: التكرارات المتبقية. 0 = لا شيء.',
     'superset.label': 'سوبرست {l}', 'superset.circuit': 'دائرة {l}',
     'superset.link': 'ربط بالتالي', 'superset.unlink': 'فك الربط',
     'exactions.more': 'المزيد من الإجراءات لـ {name}', 'exactions.close': 'إغلاق', 'exactions.progress': 'التقدّم', 'exactions.moreOptions': 'خيارات إضافية',
@@ -18163,7 +18169,7 @@ const BASICS_I18N = {
     'programSession.waveWhy': 'الأسبوع {n}/{total}: {target} عند {pct} من أقصى وزن تدريبي لك البالغ {tm} كغ. أوزان المجموعات: {kg} كغ.',
     'programSession.deloadWhy': 'أسبوع التخفيف {n}/{total}: {target} بوزن {kg} كغ، أي 60% من الوزن الأولي مع التقريب إلى الأوزان المتاحة.',
     'programSession.linearWhy': 'الأسبوع {n}/{total}: يحدد البرنامج {target}.', 'programSession.use': 'استخدم وصفة البرنامج',
-    'settings.showSuggestions': "إظهار الاقتراحات", 'settings.showSuggestionsHint': "تظهر شارة صغيرة عند كل تمرين تقترح وزنًا بناءً على تمرينك الأخير. لا يتغير شيء حتى تضغط على استخدم.",
+    'settings.showSuggestions': "إظهار الاقتراحات", 'settings.showSuggestionsHint': 'يعرض وزنًا مقترحًا لكل تمرين.',
     /* Koučing: programy (názvy, dni) */
     "prog.beginner-full-body.name": "الجسم كاملًا للمبتدئين",
     "prog.beginner-full-body.desc": "3 تمارين أسبوعيًا لمدة 8 أسابيع بالتناوب بين أ و ب. تمارين أساسية 3×8–10 مع زيادة الوزن تدريجيًا.",
@@ -19644,12 +19650,12 @@ for (const lang of Object.keys(ACH2_I18N)) Object.assign(I18N[lang] || (I18N[lan
 
 /* Vzhľad (Bento svetlý / tmavý). */
 const THEME_I18N = {
-  sk: { 'theme.title': 'Vzhľad', 'theme.hint': 'Svetlý, tmavý alebo podľa nastavenia zariadenia. Platí na tomto zariadení, tvoje dáta sa nemenia.', 'theme.light': 'Svetlý', 'theme.dark': 'Tmavý', 'theme.auto': 'Podľa systému' },
-  en: { 'theme.title': 'Appearance', 'theme.hint': 'Light, dark, or follow your device setting. Applies to this device; your data stays the same.', 'theme.light': 'Light', 'theme.dark': 'Dark', 'theme.auto': 'System' },
-  es: { 'theme.title': 'Apariencia', 'theme.hint': 'Modo claro u oscuro. Se aplica en este dispositivo; tus datos no cambian.', 'theme.light': 'Claro', 'theme.dark': 'Oscuro', 'theme.auto': 'Sistema' },
-  'pt-BR': { 'theme.title': 'Aparência', 'theme.hint': 'Modo claro ou escuro. Vale para este dispositivo; seus dados não mudam.', 'theme.light': 'Claro', 'theme.dark': 'Escuro', 'theme.auto': 'Sistema' },
-  fr: { 'theme.title': 'Apparence', 'theme.hint': 'Mode clair ou sombre. S’applique à cet appareil ; tes données ne changent pas.', 'theme.light': 'Clair', 'theme.dark': 'Sombre', 'theme.auto': 'Système' },
-  ar: { 'theme.title': 'المظهر', 'theme.hint': 'الوضع الفاتح أو الداكن. يُطبَّق على هذا الجهاز؛ لا تتغير بياناتك.', 'theme.light': 'فاتح', 'theme.dark': 'داكن', 'theme.auto': 'النظام' },
+  sk: { 'theme.title': 'Vzhľad', 'theme.hint': 'Iba na tomto zariadení.', 'theme.light': 'Svetlý', 'theme.dark': 'Tmavý', 'theme.auto': 'Podľa systému' },
+  en: { 'theme.title': 'Appearance', 'theme.hint': 'This device only.', 'theme.light': 'Light', 'theme.dark': 'Dark', 'theme.auto': 'System' },
+  es: { 'theme.title': 'Apariencia', 'theme.hint': 'Solo en este dispositivo.', 'theme.light': 'Claro', 'theme.dark': 'Oscuro', 'theme.auto': 'Sistema' },
+  'pt-BR': { 'theme.title': 'Aparência', 'theme.hint': 'Apenas neste dispositivo.', 'theme.light': 'Claro', 'theme.dark': 'Escuro', 'theme.auto': 'Sistema' },
+  fr: { 'theme.title': 'Apparence', 'theme.hint': 'Cet appareil uniquement.', 'theme.light': 'Clair', 'theme.dark': 'Sombre', 'theme.auto': 'Système' },
+  ar: { 'theme.title': 'المظهر', 'theme.hint': 'هذا الجهاز فقط.', 'theme.light': 'فاتح', 'theme.dark': 'داكن', 'theme.auto': 'النظام' },
 };
 for (const lang of Object.keys(THEME_I18N)) Object.assign(I18N[lang] || (I18N[lang] = {}), THEME_I18N[lang]);
 
@@ -23501,198 +23507,6 @@ function reconcileAchievements() {
   state.achievements = merged;
 }
 
-/* ---------- Motivácia ---------- */
-
-function dayOfYear(date) {
-  const start = new Date(date.getFullYear(), 0, 0);
-  return Math.floor((date - start) / 86400000);
-}
-
-/* ---------- Povzbudzujúce texty ----------
-   Krátke vety sa neprekladajú cez slovníkové kľúče, ale ako celé vety pre každý
-   jazyk. Vybraný jazyk má vždy vlastné pole; neznámy kód spadne na angličtinu. */
-const MOTIVATION = {
-  sk: [
-    'Každý tréning ťa posúva bližšie k cieľu.',
-    'Dnešný deň je skvelý deň na tréning.',
-    'Telo si pamätá tvoju drinu – neprestaň.',
-    'Silu nezískaš odpočinkom, ale pohybom.',
-    'Buď lepší, ako si bol včera.',
-    'Drepuješ dnes? Tvoje budúce ja ti poďakuje.',
-    'Malé kroky, veľké výsledky.',
-    'Súdržnosť poráža motiváciu. Príď znova.',
-    'Tréning je investícia do seba.',
-    'Začni, aj keď sa ti nechce. Potom to pôjde samo.',
-    'Disciplína je tvoja superveľmoc.',
-    'Jeden tréning môže zmeniť celý deň.',
-    'Najťažší krok je ten prvý – sprav ho teraz.',
-    'Tvoja jediná konkurencia si ty sám.',
-    'Buduj svoje telo ako chrám.',
-  ],
-  en: [
-    'Every workout moves you closer to your goal.',
-    'Today is a great day to train.',
-    'Your body remembers the hard work — keep going.',
-    'Strength comes from movement, not rest.',
-    'Be better than you were yesterday.',
-    'Squatting today? Your future self will thank you.',
-    'Small steps, big results.',
-    'Consistency beats motivation. Show up again.',
-    'Training is an investment in yourself.',
-    'Start even when you do not feel like it.',
-    'Discipline is your superpower.',
-    'One workout can change your whole day.',
-    'The hardest step is the first one — take it now.',
-    'Your only competition is yourself.',
-    'Build your body like a temple.',
-  ],
-  es: [
-    'Cada entrenamiento te acerca a tu objetivo.',
-    'Hoy es un gran día para entrenar.',
-    'Tu cuerpo recuerda el esfuerzo: no pares.',
-    'La fuerza viene del movimiento, no del descanso.',
-    'Sé mejor de lo que eras ayer.',
-    '¿Sentadillas hoy? Tu yo del futuro te lo agradecerá.',
-    'Pequeños pasos, grandes resultados.',
-    'La constancia vence a la motivación. Vuelve otra vez.',
-    'Entrenar es invertir en ti.',
-    'Empieza aunque no te apetezca.',
-    'La disciplina es tu superpoder.',
-    'Un entrenamiento puede cambiar todo tu día.',
-    'El paso más difícil es el primero: dalo ahora.',
-    'Tu única competencia eres tú.',
-    'Construye tu cuerpo como un templo.',
-  ],
-  'pt-BR': [
-    'Cada treino te aproxima do seu objetivo.',
-    'Hoje é um ótimo dia para treinar.',
-    'Seu corpo lembra do esforço: não pare.',
-    'A força vem do movimento, não do descanso.',
-    'Seja melhor do que você foi ontem.',
-    'Vai fazer agachamento hoje? Seu eu do futuro agradece.',
-    'Passos pequenos, resultados grandes.',
-    'Constância vence motivação. Apareça de novo.',
-    'Treinar é investir em você.',
-    'Comece mesmo sem vontade.',
-    'A disciplina é o seu superpoder.',
-    'Um treino pode mudar o seu dia inteiro.',
-    'O passo mais difícil é o primeiro: dê ele agora.',
-    'Sua única concorrência é você mesmo.',
-    'Construa seu corpo como um templo.',
-  ],
-  fr: [
-    'Chaque entraînement te rapproche de ton objectif.',
-    'Aujourd’hui est un bon jour pour s’entraîner.',
-    'Ton corps se souvient des efforts : ne t’arrête pas.',
-    'La force vient du mouvement, pas du repos.',
-    'Sois meilleur qu’hier.',
-    'Des squats aujourd’hui ? Ton toi futur te remerciera.',
-    'Petits pas, grands résultats.',
-    'La régularité bat la motivation. Reviens.',
-    'S’entraîner, c’est investir en soi.',
-    'Commence même sans envie.',
-    'La discipline est ton superpouvoir.',
-    'Un entraînement peut changer toute ta journée.',
-    'Le pas le plus dur est le premier : fais-le maintenant.',
-    'Ta seule concurrence, c’est toi.',
-    'Construis ton corps comme un temple.',
-  ],
-  ar: [
-    'كل تمرين يقرّبك من هدفك.',
-    'اليوم يوم رائع للتمرين.',
-    'جسمك يتذكر التعب — لا تتوقف.',
-    'القوة تأتي من الحركة لا من الراحة.',
-    'كن أفضل مما كنت بالأمس.',
-    'سكوات اليوم؟ نفسك في المستقبل ستشكرك.',
-    'خطوات صغيرة، نتائج كبيرة.',
-    'الاستمرارية تتغلب على الحماس. عُد مرة أخرى.',
-    'التمرين استثمار في نفسك.',
-    'ابدأ حتى لو لم ترغب.',
-    'الانضباط هو قوتك الخارقة.',
-    'تمرين واحد قد يغيّر يومك بالكامل.',
-    'أصعب خطوة هي الأولى — خذها الآن.',
-    'منافسك الوحيد هو أنت.',
-    'ابنِ جسمك كالمعبد.',
-  ],
-};
-
-const MOTIVATION_LONG = {
-  sk: [
-    '🔥 Si vo veľkej forme! Takto sa to robí!',
-    '🔥 Nezastaviteľný! Pokračuj v tom!',
-    '🔥 Séria, na ktorú môžeš byť hrdý!',
-  ],
-  en: [
-    '🔥 You are on fire! Keep it up!',
-    '🔥 Unstoppable! Keep going!',
-    '🔥 A streak to be proud of!',
-  ],
-  es: [
-    '🔥 ¡Estás en racha! ¡Sigue así!',
-    '🔥 ¡Imparable! ¡No pares!',
-    '🔥 ¡Una racha de la que estar orgulloso!',
-  ],
-  'pt-BR': [
-    '🔥 Você está em chamas! Continue assim!',
-    '🔥 Imparável! Não pare!',
-    '🔥 Uma sequência para se orgulhar!',
-  ],
-  fr: [
-    '🔥 Tu es en feu ! Continue comme ça !',
-    '🔥 Imparable ! Ne lâche rien !',
-    '🔥 Une série dont tu peux être fier !',
-  ],
-  ar: [
-    '🔥 أنت في أفضل حال! واصل!',
-    '🔥 لا يمكن إيقافك! استمر!',
-    '🔥 سلسلة تستحق الفخر!',
-  ],
-};
-
-const ENCOURAGEMENT = {
-  sk: ['Skvelá práca! Zaslúžiš si oddych.', 'Výborne! Každý tréning sa počíta.', 'Paráda, zvládol si to!', 'Takto sa buduje forma!'],
-  en: ['Great job! You earned the rest.', 'Well done! Every workout counts.', 'Nice, you nailed it!', 'That is how you build fitness!'],
-  es: ['¡Buen trabajo! Te ganaste el descanso.', '¡Bien hecho! Cada entrenamiento cuenta.', '¡Genial, lo lograste!', '¡Así se construye la forma!'],
-  'pt-BR': ['Ótimo trabalho! Você merece o descanso.', 'Muito bem! Cada treino conta.', 'Boa, você conseguiu!', 'É assim que se constrói a forma!'],
-  fr: ['Beau travail ! Tu as mérité la pause.', 'Bravo ! Chaque entraînement compte.', 'Joli, tu l’as fait !', 'C’est comme ça qu’on progresse !'],
-  ar: ['عمل رائع! استحققت الراحة.', 'أحسنت! كل تمرين يُحتسب.', 'جميل، لقد أنجزته!', 'هكذا تُبنى اللياقة!'],
-};
-
-const SET_MESSAGES = {
-  sk: ['Séria hotová, pokračuj!', 'Ešte jedna séria, dáš to!', 'Skoro tam! Tlač ďalej!', 'Pekne! Telo pracuje, ty len tlačíš.', 'Sila rastie s každou sériou.', 'Nepoľavuj, ešte chvíľu!', 'Výborne, drž tempo!'],
-  en: ['Set done, keep going!', 'One more set, you got this!', 'Almost there! Push on!', 'Nice! Your body is working.', 'Strength grows with every set.', 'Do not let up, a little more!', 'Great, keep the pace!'],
-  es: ['Serie hecha, ¡sigue!', 'Una serie más, ¡puedes!', '¡Casi! ¡Empuja!', '¡Bien! Tu cuerpo está trabajando.', 'La fuerza crece con cada serie.', '¡No aflojes, un poco más!', '¡Genial, mantén el ritmo!'],
-  'pt-BR': ['Série concluída, continue!', 'Mais uma série, você consegue!', 'Quase lá! Empurre!', 'Boa! Seu corpo está trabalhando.', 'A força cresce a cada série.', 'Não desacelere, mais um pouco!', 'Ótimo, mantenha o ritmo!'],
-  fr: ['Série terminée, continue !', 'Encore une série, tu peux le faire !', 'Presque ! Pousse encore !', 'Bien ! Ton corps travaille.', 'La force grandit à chaque série.', 'Ne lâche pas, encore un peu !', 'Super, garde le rythme !'],
-  ar: ['انتهت السلسلة، واصل!', 'سلسلة أخرى، تستطيع!', 'اقتربت! واصل الدفع!', 'جيد! جسمك يعمل.', 'القوة تنمو مع كل سلسلة.', 'لا تتراجع، بقليل آخر!', 'رائع، حافظ على الإيقاع!'],
-};
-
-function pick(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-/* Pole pre aktuálny jazyk; neznámy kód vždy spadne na angličtinu. */
-function langList(map) {
-  return map[activeLang()] || map.en;
-}
-
-function motivationText() {
-  if (uiVariant('copy') === 'b') return '';   // UI variant (len localhost): bez povzbudzovania
-  const streak = computeStreak();
-  const arr = streak >= 4 ? langList(MOTIVATION_LONG) : langList(MOTIVATION);
-  return arr[dayOfYear(new Date()) % arr.length];
-}
-
-function randomEncouragement() {
-  if (uiVariant('copy') === 'b') return '';   // UI variant (len localhost): bez povzbudzovania
-  return pick(langList(ENCOURAGEMENT));
-}
-
-function randomSetMessage() {
-  if (uiVariant('copy') === 'b') return '';   // UI variant (len localhost): bez povzbudzovania
-  return pick(langList(SET_MESSAGES));
-}
-
 /* ---------- Vykreslenie: DNES ---------- */
 
 function renderDnes() {
@@ -23725,8 +23539,6 @@ function renderDnes() {
     : (currentMet
       ? t('dnes.streakGoing')
       : tPlural('dnes.streakContinue', goal).replace('{g}', String(goal)));
-
-  document.getElementById('motivation-text').textContent = motivationText();
 
   renderBento({ goal, weekCount, streak });
 }
@@ -23808,9 +23620,6 @@ const BENTO_ICONS = {
   edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>', chat: '<path d="M4 5.5h16v11H9l-5 4v-15Z"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.5 3.6-5 6.5-5s5.3 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.3 2.2 4 5"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
-  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5Z"/>',
-  shield: '<path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.2 7 9 4.1-1.8 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
-  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
 };
 function bentoIcon(n) { return '<svg class="kico" viewBox="0 0 24 24" aria-hidden="true">' + (BENTO_ICONS[n] || '') + '</svg>'; }
 
@@ -23971,7 +23780,7 @@ function bentoGo(where) {
   if (where === 'settings') { openSettings(); return; }
   if (where === 'goal') {
     openSettings();
-    settingsPagesShow('general');   // varianta c: cieľ je na stránke Všeobecné
+    settingsPagesShow('general');   // cieľ je na stránke Všeobecné
     const g = document.getElementById('settings-goal-chips');
     if (g && g.scrollIntoView) g.scrollIntoView({ block: 'center' });
     return;
@@ -24028,8 +23837,8 @@ function renderTy() {
   else av.textContent = name.slice(0, 1).toUpperCase();
   bentoSetText('ty-name', name);
   bentoSetText('ty-handle', ready && p.username ? '@' + p.username : '');
-  bentoSetText('motivation-text', ready && p.bio ? String(p.bio) : motivationText());
-  el('motivation-text').classList.toggle('ty-bio-real', !!(ready && p.bio));
+  bentoSetText('motivation-text', ready && p.bio ? String(p.bio) : '');
+  el('motivation-text').hidden = !(ready && p.bio);   // bez vlastného popisu sa riadok nezobrazí (žiadne povzbudzujúce texty)
   /* počty: Community (príspevky, sledovatelia, sledovaní, priatelia) alebo z tohto zariadenia */
   const card = ready && tyFeed && tyFeed.uid === p.id ? tyFeed.card : null;
   const stat = (n, label, attrs) => '<' + (attrs ? 'button type="button" ' + attrs : 'span') + ' class="cstat">'
@@ -26941,109 +26750,6 @@ function renderTrening() {
 
   updateSummary();         // skutočný počet hotových sérií aj stav tlačidla Dokončiť
   refreshUpdateBanner();   // otvorenie/zatvorenie editora plánu mení stav "zaneprázdnený"
-  renderFlameTip(flameTipPick());
-}
-
-/* ---------- Jednorazový tip k 🔥 ----------
-   Pri prvej sérii s tlačidlom 🔥 sa raz ukáže bublina „Ťukni, iba ak séria skončila zlyhaním“. Zapamätanie je len v tomto
-   zariadení (vlastný kľúč mimo stavu, nesynchronizuje sa). Bublina je plávajúca (absolútna), nič nevkladá do rozloženia. */
-const FLAME_TIP_KEY = 'gymquest_flame_tip_seen';
-const FLAME_TIP_MS = 8000;
-let flameTipTimer = null, flameTipBtn = null, flameTipOff = null;
-function flameTipSeen() {
-  try { return !!localStorage.getItem(FLAME_TIP_KEY); } catch (err) { return false; }
-}
-function flameTipMarkSeen() {
-  try { localStorage.setItem(FLAME_TIP_KEY, '1'); } catch (err) { /* bez úložiska sa tip len ukáže pri každom vykreslení */ }
-}
-/* Prvé viditeľné aktívne 🔥 aktuálneho tréningu (uzavreté segmenty a história majú tlačidlo vypnuté). */
-function flameTipPick() {
-  const list = document.getElementById('exercise-list');
-  if (!list) return null;
-  for (const b of list.querySelectorAll('.set-fail')) {
-    if (!b.disabled && b.getClientRects().length) return b;
-  }
-  return null;
-}
-/* Nie pri otvorenom dialógu / liste, v editore plánu, počas návodu ani mimo karty Tréning. */
-function flameTipAllowed() {
-  if (uiVariant('flame') === 'b' || uiVariant('flame') === 'c') return false;   // varianty b/c vysvetľujú 🔥 inak (popis / stĺpec), bez bubliny
-  if (activeTab !== 'trening' || editingPlan !== null || tourSuppressed()) return false;
-  const screen = document.getElementById('screen-trening');
-  if (!screen || screen.hidden || screen.classList.contains('sheet-open')) return false;
-  return !document.querySelector('.modal-backdrop:not([hidden])');
-}
-function flameTipPlace(tip, btn) {
-  tip.style.left = '0px'; tip.style.top = '0px';
-  const r = btn.getBoundingClientRect();
-  const sx = window.scrollX || 0, sy = window.scrollY || 0;
-  const vw = document.documentElement.clientWidth || window.innerWidth;
-  const w = tip.offsetWidth, h = tip.offsetHeight;
-  /* Bublina je prednostne POD tlačidlom (hore by zakrývala „Zmeniť cvik“ a odznak „Aktuálne“); nad ním len keď dole nie je miesto. */
-  const stickyB = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-bottom')) || 0;
-  const fitsBelow = r.bottom + h + 10 <= window.innerHeight - stickyB - 8;
-  const fitsAbove = r.top - h - 10 >= 4;
-  const below = fitsBelow || !fitsAbove;
-  tip.classList.toggle('below', below);
-  const cx = r.left + r.width / 2;
-  const rtl = getComputedStyle(tip).direction === 'rtl';
-  const left = Math.max(8, Math.min(rtl ? cx - w + 19 : cx - 19, vw - w - 8));   // šípka je 19 px od okraja bubliny
-  tip.style.left = Math.round(left + sx) + 'px';
-  tip.style.top = Math.round((below ? r.bottom + 10 : r.top - h - 10) + sy) + 'px';
-}
-/* Zrušenie bubliny; mark = zapamätať ako videnú (len keď sa naozaj ukázala). */
-function flameTipHide(mark) {
-  const tip = document.getElementById('flame-tip');
-  clearTimeout(flameTipTimer); flameTipTimer = null;
-  if (flameTipOff) { flameTipOff(); flameTipOff = null; }
-  if (flameTipBtn) { flameTipBtn.removeAttribute('aria-describedby'); flameTipBtn = null; }
-  if (!tip) return;
-  tip.remove();
-  if (mark) flameTipMarkSeen();
-}
-function flameTipDismiss() { flameTipHide(true); }
-/* Varianty b/d (len localhost): krátky popis s ikonou namiesto dlhej vety (bez úvodného emoji; ikonu kreslí CSS). */
-function flameHintVariant() {
-  const el = document.querySelector('.failure-hint[data-i18n="trening.failureHint"]');
-  const v = uiVariant('flame');
-  if (el && (v === 'b' || v === 'd')) el.textContent = t('ui.flame.hint');
-}
-function renderFlameTip(btn) {
-  flameHintVariant();
-  if (!btn || flameTipSeen() || !flameTipAllowed()) { flameTipHide(false); return; }
-  let tip = document.getElementById('flame-tip');
-  if (tip && flameTipBtn !== btn) {   // prekreslenie vytvorilo nové tlačidlá: bublina sa presunie, časovač beží ďalej
-    if (flameTipBtn) flameTipBtn.removeAttribute('aria-describedby');
-    flameTipBtn = btn;
-    btn.setAttribute('aria-describedby', 'flame-tip');
-  }
-  if (!tip) {
-    tip = document.createElement('div');
-    tip.id = 'flame-tip';
-    tip.className = 'flame-tip';
-    tip.setAttribute('role', 'tooltip');
-    document.body.appendChild(tip);
-    flameTipBtn = btn;
-    btn.setAttribute('aria-describedby', 'flame-tip');
-    flameTipTimer = setTimeout(flameTipDismiss, FLAME_TIP_MS);
-    /* Ovládanie sa zapne až po doznení ťuknutia, ktoré kartu vykreslilo – inak by ho bublina hneď zrušila. */
-    const onClick = () => flameTipDismiss();
-    const onKey = (e) => { if (e.key === 'Escape') flameTipDismiss(); };
-    const onResize = () => { const el = document.getElementById('flame-tip'); if (el && flameTipBtn && flameTipBtn.isConnected) flameTipPlace(el, flameTipBtn); };
-    const armed = setTimeout(() => {
-      document.addEventListener('click', onClick, true);
-      document.addEventListener('keydown', onKey, true);
-      window.addEventListener('resize', onResize);
-    }, 0);
-    flameTipOff = () => {
-      clearTimeout(armed);
-      document.removeEventListener('click', onClick, true);
-      document.removeEventListener('keydown', onKey, true);
-      window.removeEventListener('resize', onResize);
-    };
-  }
-  tip.textContent = t('trening.flameTip');
-  flameTipPlace(tip, btn);
 }
 
 /* Bento: karta Tréning má dva stavy ako návrh – výber plánu (dlaždice plánov, detail plánu so
@@ -27318,8 +27024,7 @@ function buildExerciseBlock(seg, info, plan) {
   heads.className = 'set-heads';
   /* Úzky telefón (≤ 340 px): CSS ukáže krátky popis (.cap-s); plné slovo ostáva v aria-label polí. */
   const cap = (full, short) => '<span class="set-cap"><span class="cap-f">' + esc(t(full)) + '</span><span class="cap-s">' + esc(t(short)) + '</span></span>';
-  heads.innerHTML = '<span></span>' + cap(isAssisted(ex) ? 'session.assistance' : 'session.weight', isAssisted(ex) ? 'session.assistanceShort' : 'session.weightShort') + cap('session.reps', 'session.repsShort')
-    + (uiVariant('flame') === 'c' ? cap('ui.flame.col', 'ui.flame.col') : '');   // variant c: stĺpec „Zlyh.“ namiesto vety
+  heads.innerHTML = '<span></span>' + cap(isAssisted(ex) ? 'session.assistance' : 'session.weight', isAssisted(ex) ? 'session.assistanceShort' : 'session.weightShort') + cap('session.reps', 'session.repsShort');
   sets.appendChild(heads);
   const drops = sessionDrops(ex);
   const bySet = new Map();
@@ -28645,11 +28350,10 @@ function renderEffortSetting() {
     c.classList.toggle('active', on);
     c.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  /* Varianty nastavení b/c/d: vysvetlenie len pre vybraný režim; variant a ukazuje všetky tri. */
-  const compact = uiVariant('settings') !== 'a';
+  /* Vysvetlenie len pre vybraný režim. */
   for (const m of ['off', 'rpe', 'rir']) {
     const help = document.getElementById('effort-help-' + m);
-    if (help) help.hidden = compact && m !== mode;
+    if (help) help.hidden = m !== mode;
   }
 }
 function initEffort() {
@@ -28860,11 +28564,10 @@ function updateSummary() {
   const plan = currentPlan();
   const done = totalSetsDone();
   const total = plan ? planExerciseCount(plan) : 0;
-  const msg = done === 0 ? t('trening.setsHint') : randomSetMessage();
   const cardioNow = sessionCardio();
   const cardioLine = cardioNow.length ? cardioSubtotalText(cardioNow) : '';
   document.getElementById('summary-bar').innerHTML = total === 0 && cardioLine ? esc(cardioLine)
-    : uiT('trening.setsDone', { done, total, msg }) + (cardioLine ? ' · ' + esc(cardioLine) : '');
+    : t('trening.setsDone', { done, total }) + (cardioLine ? ' · ' + esc(cardioLine) : '');
   setFinishDisabled(!getSession()?.cardioTimer && !hasWorkoutWork());
   const xpEl = document.getElementById('tr-finish-xp');
   if (xpEl) xpEl.textContent = ' · +' + xpForNewWorkout(done, todayISO(), phaseSnapshotForHistory(getSession())) + ' ' + t('units.xp');
@@ -35371,40 +35074,18 @@ function communitySetupHtml() {
     + '<p class="card-note">' + esc(t('community.offlineNote')) + '</p>'
     + '<div class="plan-actions"><button type="button" class="btn btn-secondary" data-community-action="close">' + esc(t('common.close')) + '</button></div></div>';
 }
-/* Zapnutie Community / Správ. V režime Správy je nadpis „Správy“ a prvý riadok vysvetľuje, že Správy bežia cez Community.
-   Varianty (len localhost): optin b = tri jednoriadkové body s ikonami, optin c = jedna veta + rozbaľovacie pravidlá a súkromie. */
+/* Zapnutie Community / Správ: jedna veta, pravidlá a súkromie sa rozbalia (znenie ostáva celé). V režime Správy je nadpis
+   „Správy“ a prvý riadok vysvetľuje, že Správy bežia cez Community. Tlačidlá ostávajú `enable` / `close`. */
 function communityIntroHtml() {
   const msgs = communityMode === 'messages';
-  const title = esc(t(msgs ? 'bento.messages' : 'community.title'));
-  const lead = t(msgs ? 'msg.needCommunity' : 'community.onlineNote');
-  const variant = uiVariant('optin');
-  if (variant === 'b') {
-    const row = (icon, key) => '<li class="optin-row">' + bentoIcon(icon) + '<span>' + esc(t(key)) + '</span></li>';
-    return '<div class="card optin-card optin-b"><span class="optin-badge">' + bentoIcon('users') + '</span>'
-      + '<h3 class="card-title">' + title + '</h3>'
-      + (msgs ? '<p class="optin-lead">' + esc(lead) + '</p>' : '')
-      + '<ul class="optin-rows">' + row('globe', 'v.community.onlineNote') + row('shield', 'v.community.rules') + row('lock', 'v.community.privacy') + '</ul>'
-      + '<button type="button" class="btn btn-primary optin-go" data-community-action="enable">' + esc(t('community.enable')) + '</button>'
-      + '<button type="button" class="optin-cancel" data-community-action="close">' + esc(t('common.cancel')) + '</button></div>';
-  }
-  if (variant === 'c') {
-    return '<div class="card optin-card optin-c"><span class="optin-badge">' + bentoIcon('users') + '</span>'
-      + '<h3 class="card-title">' + title + '</h3>'
-      + '<p class="optin-lead">' + esc(lead) + '</p>'
-      + '<details class="optin-more"><summary>' + esc(t('ui.optin.more')) + '</summary>'
-      + '<p class="card-note">' + esc(t('community.rules')) + '</p>'
-      + '<p class="card-note">' + esc(t('community.privacy')) + '</p></details>'
-      + '<button type="button" class="btn btn-primary optin-go" data-community-action="enable">' + esc(t('community.enable')) + '</button>'
-      + '<button type="button" class="optin-cancel" data-community-action="close">' + esc(t('common.cancel')) + '</button></div>';
-  }
-  return '<div class="card"><h3 class="card-title">' + title + '</h3>'
-    + '<p class="card-note">' + esc(lead) + '</p>'
+  return '<div class="card optin-card"><span class="optin-badge">' + bentoIcon('users') + '</span>'
+    + '<h3 class="card-title">' + esc(t(msgs ? 'bento.messages' : 'community.title')) + '</h3>'
+    + '<p class="optin-lead">' + esc(t(msgs ? 'msg.needCommunity' : 'community.onlineNote')) + '</p>'
+    + '<details class="optin-more"><summary>' + esc(t('community.optinMore')) + '</summary>'
     + '<p class="card-note">' + esc(t('community.rules')) + '</p>'
-    + '<p class="card-note">' + esc(t('community.privacy')) + '</p>'
-    + '<div class="plan-actions">'
-    + '<button type="button" class="btn btn-primary" data-community-action="enable">' + esc(t('community.enable')) + '</button>'
-    + '<button type="button" class="btn btn-secondary" data-community-action="close">' + esc(t('common.cancel')) + '</button>'
-    + '</div></div>';
+    + '<p class="card-note">' + esc(t('community.privacy')) + '</p></details>'
+    + '<button type="button" class="btn btn-primary optin-go" data-community-action="enable">' + esc(t('community.enable')) + '</button>'
+    + '<button type="button" class="optin-cancel" data-community-action="close">' + esc(t('common.cancel')) + '</button></div>';
 }
 function communityAuthHtml() {
   return '<div class="card"><h3 class="card-title">' + esc(t('community.signInTitle')) + '</h3>'
@@ -39193,7 +38874,7 @@ function renderAll() {
 /* ---------- Prepínanie kariet ---------- */
 
 function switchTab(tab) {
-  if (tab !== 'trening') { closePracticeSheet(); flameTipDismiss(); }
+  if (tab !== 'trening') closePracticeSheet();
   if (tab === 'spravy') { openMessagesTab(); return; }   // Bento: karta Správy = Community obrazovka v režime rozhovorov
   activeTab = tab;
   document.body.dataset.tab = tab;
@@ -39693,8 +39374,6 @@ function confirmFinish() {
 function showResultModal() {
   const info = levelInfo();
   document.getElementById('result-xp').innerHTML = `<bdi>+${lastXP} ${esc(t('units.xp'))}</bdi>`;   // bdi: v arabčine sa "+50 XP" nepreskladá
-  document.getElementById('result-msg').textContent = randomEncouragement();
-
   const achEl = document.getElementById('result-achievements');
   if (lastUnlocked.length) {
     const names = lastUnlocked.map(id => {
@@ -40097,98 +39776,42 @@ function openSettings() {
   if (removeBtn) {
     removeBtn.hidden = !state.demo;
   }
-  if (document.getElementById('modal-settings').hidden) settingsPagesReset();   // varianta c: vždy začne zoznamom
+  if (document.getElementById('modal-settings').hidden) settingsPagesShow('');   // Nastavenia sa otvoria vždy zoznamom
   document.getElementById('modal-settings').hidden = false;
   refreshUpdateBanner();   // otvorené Nastavenia skryjú lištu – aktualizácia je v nich
 }
 
-/* ---------- Nastavenia: varianta c = zoznam + stránky (len localhost, UI varianty) ----------
-   Všetky ovládacie prvky ostávajú v DOM, iba sa skrývajú (data-sp-on), takže id a obsluha sa nemenia. */
-const SETTINGS_PAGES = [
-  { id: 'general', key: 'set.general', nodes: ['set-general-t', 'health-setting', 'wear-setting'] },
-  { id: 'workout', key: 'tab.trening', nodes: ['set-timer-t', 'set-autorest-t', 'set-effort-t', 'set-sugg-t'] },
-  { id: 'backup', key: 'set.backup', nodes: ['set-backup-t'] },
-  { id: 'community', key: 'community.title', nodes: ['set-comm-t'] },
-  { id: 'help', key: 'tour.help', nodes: ['set-help-t'] },
-  { id: 'more', key: 'set.more', nodes: ['settings-more', 'app-update-block', '.about-app'] },
-];
+/* ---------- Nastavenia: zoznam + stránky ----------
+   Nastavenia sa otvoria zoznamom (#settings-index); ťuknutie na riadok ukáže len jednu stránku (všeobecné, tréning, záloha,
+   Community, pomoc, ďalšie). Všetky ovládacie prvky ostávajú v DOM so svojimi id, iba sa skrývajú: CSS skrýva prvky s
+   data-sp, ktoré nepatria do stránky .modal[data-set-page] (zoznam = bez data-set-page). Cieľ, ktorý sa hľadá v Nastaveniach,
+   sa otvára cez settingsPagesShow(stránka). Späť (tlačidlo v hlavičke, Esc, Android Späť) sa vráti na zoznam. */
+const SETTINGS_PAGES = ['general', 'workout', 'backup', 'community', 'help', 'more'];
 
-function settingsPagesNode(ref) {
-  const el = ref.charAt(0) === '.' ? document.querySelector('#modal-settings ' + ref) : document.getElementById(ref);
-  return el ? (el.closest('.set-group') || el) : null;
-}
-
-/* Zoznam strán a hlavička s tlačidlom Späť sa vytvoria len raz; mimo variantu c sa celé odstráni. */
-function settingsPagesInit() {
+function settingsPageCurrent() {
   const modal = document.querySelector('#modal-settings .modal');
-  if (!modal || document.getElementById('settings-index')) return;
-  const rem = document.getElementById('btn-settings-reminders');
-  const remBlock = rem && rem.closest('.setting-block');
-  const h3 = modal.querySelector(':scope > h3');
-  if (!remBlock || !h3) return;
-  remBlock.dataset.sp = 'index';
-  for (const pg of SETTINGS_PAGES) {
-    for (const ref of pg.nodes) {
-      const node = settingsPagesNode(ref);
-      if (node) node.dataset.sp = pg.id;
-    }
-  }
-  const nav = document.createElement('nav');
-  nav.id = 'settings-index';
-  nav.dataset.sp = 'index';
-  nav.innerHTML = SETTINGS_PAGES.map((pg) => '<button type="button" class="sp-row" data-sp-go="' + pg.id + '"><span data-i18n="' + pg.key + '">' + esc(t(pg.key)) + '</span></button>').join('');
-  remBlock.after(nav);
-  const head = document.createElement('div');
-  head.id = 'settings-pagehead';
-  head.className = 'sp-head';
-  head.innerHTML = '<button type="button" class="k-x sp-back" id="settings-back" data-i18n-aria="community2.back" aria-label="' + escAttr(t('community2.back')) + '">' + bentoIcon('back') + '</button>'
-    + '<span class="sp-title" id="settings-page-title"></span>';
-  h3.after(head);
-  nav.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-sp-go]');
-    if (b) settingsPagesShow(b.dataset.spGo);
-  });
-  head.querySelector('#settings-back').addEventListener('click', () => settingsPagesShow(''));
+  return (modal && modal.dataset.setPage) || '';
 }
 
-/* Zobrazí stránku `page` (id zo SETTINGS_PAGES) alebo zoznam (''); mimo variantu c nerobí nič. */
+/* Zobrazí stránku `page` (jedna zo SETTINGS_PAGES) alebo zoznam (''). */
 function settingsPagesShow(page) {
-  if (uiVariant('settings') !== 'c') return;
-  settingsPagesInit();
   const modal = document.querySelector('#modal-settings .modal');
-  const pg = SETTINGS_PAGES.find((p) => p.id === page);
-  if (!modal || (page && !pg)) return;
+  if (!modal || (page && !SETTINGS_PAGES.includes(page))) return;
   const from = modal.dataset.setPage || '';
-  if (pg) modal.dataset.setPage = pg.id; else delete modal.dataset.setPage;
-  modal.querySelectorAll('[data-sp]').forEach((el) => {
-    const on = pg ? el.dataset.sp === pg.id : el.dataset.sp === 'index';
-    if (on) el.setAttribute('data-sp-on', ''); else el.removeAttribute('data-sp-on');
-  });
-  if (pg) {
+  if (page) modal.dataset.setPage = page; else delete modal.dataset.setPage;
+  if (page) {
+    const label = document.querySelector('#settings-index [data-sp-go="' + page + '"] [data-i18n]');
     const title = document.getElementById('settings-page-title');
-    title.dataset.i18n = pg.key;
-    title.textContent = t(pg.key);
-    if (pg.id === 'more') document.getElementById('settings-more').open = true;
+    title.dataset.i18n = label.dataset.i18n;   // názov strany sa pri zmene jazyka prekladá sám
+    title.textContent = t(label.dataset.i18n);
+    if (page === 'more') document.getElementById('settings-more').open = true;
   }
   modal.scrollTop = 0;
-  const focusEl = pg ? document.getElementById('settings-back') : modal.querySelector('[data-sp-go="' + from + '"]');
+  document.getElementById('modal-settings').scrollTop = 0;
+  const focusEl = page ? document.getElementById('settings-back') : document.querySelector('#settings-index [data-sp-go="' + from + '"]');
   if (focusEl && !document.getElementById('modal-settings').hidden) focusEl.focus({ preventScroll: true });
 }
 
-/* Začiatok: zoznam (variant c) alebo úplné odstránenie pomocných prvkov (a, b, d). */
-function settingsPagesReset() {
-  const modal = document.querySelector('#modal-settings .modal');
-  if (!modal) return;
-  if (uiVariant('settings') === 'c') {
-    settingsPagesInit();
-    delete modal.dataset.setPage;
-    settingsPagesShow('');
-    return;
-  }
-  delete modal.dataset.setPage;
-  modal.querySelectorAll('#settings-index, #settings-pagehead').forEach((el) => el.remove());
-  modal.querySelectorAll('[data-sp]').forEach((el) => { el.removeAttribute('data-sp'); el.removeAttribute('data-sp-on'); });
-}
 
 /* Vráti true, ak bol cieľ uložený; false, ak bol vstup neplatný. */
 function saveSettingsGoal() {
@@ -41927,7 +41550,6 @@ function applyStaticI18n() {
   renderTimerPresets();       // názvy predvolieb časovača sú v každom jazyku iné
   renderCustomTimer();
   applyDirGlyphs();
-  uiVariantsStaticCopy();   // UI variant copy=b (len localhost): kratšie statické texty
 }
 
 /* ---------- Kontrola prekladov ---------- */
@@ -47899,6 +47521,8 @@ function setupEvents() {
   // v80: cieľ sa uloží hneď po ťuknutí; Zavrieť ho pre istotu uloží ešte raz (zmena sa nikdy nestratí)
   on('btn-settings-close', closeSettingsSheet);
   on('btn-settings-reminders', openRemindersSheet);
+  on('settings-index', (e) => { const b = e.target.closest ? e.target.closest('[data-sp-go]') : null; if (b) settingsPagesShow(b.dataset.spGo); });
+  on('settings-back', () => settingsPagesShow(''));
   on('btn-reminders-close', closeRemindersSheet);
   on('modal-reminders', (e) => { if (e.target === e.currentTarget) closeRemindersSheet(); });
   on('reminders-body', (e) => {
@@ -48090,6 +47714,8 @@ function setupEvents() {
     if (syncModal && !syncModal.hidden) { const later = syncModal.querySelector('[data-sync-action="later"]'); if (later && !later.disabled) later.click(); return; }
     const confirmModal = document.getElementById('modal-confirm');
     if (confirmModal && !confirmModal.hidden) { document.getElementById('btn-confirm-cancel').click(); return; }
+    const settingsModal = document.getElementById('modal-settings');
+    if (settingsModal && !settingsModal.hidden && settingsPageCurrent()) { settingsPagesShow(''); return; }   // stránka Nastavení → zoznam
     if (sessionMenuOpen()) { closeSessionMenu(); return; }
     const modal = document.getElementById('modal-day');
     if (modal && !modal.hidden) { closeDay(); return; }
@@ -48099,7 +47725,7 @@ function setupEvents() {
   });
 
   /* ---------- Pokrok: podpohľady, telo a jedlo ---------- */
-  on('btn-community-settings', communityOpen);
+  on('btn-community-settings', () => { closeSettingsSheet(); communityOpen(); });   // stránka Community v Nastaveniach: Nastavenia sa zavrú, otvorí sa Community
   on('btn-photo-viewer-share', () => { const id = currentViewerPhotoId(); if (id) communityAskShare(id); });
   on('screen-komunita', (e) => {
     /* v83: hlavička Community (Nový príspevok, hľadanie, ⋯ menu) – Späť sa vráti na feed na rovnaké miesto */
@@ -48641,6 +48267,7 @@ function renderAppUpdateSetting() {
   if (!block) return;
   block.hidden = !swSupported();
   if (block.hidden) return;
+  block.dataset.sp = swUpdateReady ? 'index more' : 'more';   // čakajúca aktualizácia je vidieť hneď v zozname Nastavení
   const status = document.getElementById('app-update-status');
   const checkBtn = document.getElementById('btn-check-update');
   const updBtn = document.getElementById('btn-settings-update');
@@ -50439,6 +50066,7 @@ function nativeBack() {
     if (top.id === 'modal-rest' && ctPanel && !ctPanel.hidden) { hideCustomTimer(); return 'view'; }
     if (top.id === 'modal-rest' && presetManageMode) { setPresetManageMode(false); return 'view'; }
     if (top.id === 'modal-programs' && programsCanStepBack()) { programsBack(); return 'view'; }
+    if (top.id === 'modal-settings' && settingsPageCurrent()) { settingsPagesShow(''); return 'view'; }   // stránka Nastavení → zoznam
     if (top.id === 'modal-library') return stepBackLibrary();
     if (top.id === 'modal-cardio') return stepBackCardioSheet();
     const entry = NATIVE_BACK_CLOSE.find((e) => e[0] === top.id);
@@ -50956,309 +50584,6 @@ function nativeInit() {
   nativeRefreshPerm();
 }
 
-/* ---------- UI varianty (len localhost) ----------
-   Vývojový prepínač rozhrania: na webe (GitHub Pages) ani v Android appke sa nikdy nezapne.
-   Voľba žije len v localStorage `gymquest_ui_variants` (zariadenie; nie v state, exporte ani synchronizácii)
-   a v atribútoch <html data-ui-settings|flame|optin|card|copy>; hodnota `a` = dnešný vzhľad.
-   `?ui=settings:c,flame:b` voľbu uloží, `?ui=reset` ju zmaže. */
-const UI_VARIANTS_KEY = 'gymquest_ui_variants';
-const UI_VARIANT_AXES = {
-  settings: ['a', 'b', 'c', 'd'],
-  flame: ['a', 'b', 'c', 'd'],
-  optin: ['a', 'b', 'c'],
-  card: ['a', 'b'],
-  copy: ['a', 'b'],
-};
-const UI_VARIANT_LABELS = { settings: 'Settings', flame: 'Flame', optin: 'Opt-in', card: 'Card', copy: 'Copy' };
-
-/* Čistá funkcia: len http://localhost a http://127.0.0.1 mimo natívnej appky. Android appka beží na
-   https://localhost, preto samotné `hostname === 'localhost'` nestačí (rozhoduje aj protokol). */
-function uiVariantsGate(protocol, hostname, native) {
-  return protocol === 'http:' && /^(localhost|127\.0\.0\.1)$/.test(hostname) && !native;
-}
-
-function uiVariantsOn() {
-  return uiVariantsGate(location.protocol, location.hostname, isNativeApp());
-}
-
-/* Uložená voľba očistená od neznámych osí a hodnôt. */
-function uiVariantsClean(raw) {
-  const out = {};
-  if (!raw || typeof raw !== 'object') return out;
-  for (const axis of Object.keys(UI_VARIANT_AXES)) {
-    if (UI_VARIANT_AXES[axis].includes(raw[axis])) out[axis] = raw[axis];
-  }
-  return out;
-}
-
-function uiVariantsRead() {
-  try { return uiVariantsClean(JSON.parse(localStorage.getItem(UI_VARIANTS_KEY) || 'null')); } catch (e) { return {}; }
-}
-
-function uiVariantsWrite(cur) {
-  try {
-    if (Object.keys(cur).length) localStorage.setItem(UI_VARIANTS_KEY, JSON.stringify(cur));
-    else localStorage.removeItem(UI_VARIANTS_KEY);
-  } catch (e) {}
-}
-
-/* `?ui=reset` alebo `?ui=os:hodnota,...`; null = parameter chýba. */
-function uiVariantsQuery(search) {
-  const raw = new URLSearchParams(search).get('ui');
-  if (raw === null) return null;
-  if (raw === 'reset') return { reset: true, set: {} };
-  const set = {};
-  for (const part of raw.split(',')) {
-    const [axis, val] = part.split(':');
-    if (UI_VARIANT_AXES[axis] && UI_VARIANT_AXES[axis].includes(val)) set[axis] = val;
-  }
-  return { reset: false, set };
-}
-
-function uiVariantsApplyAttrs(cur) {
-  for (const axis of Object.keys(UI_VARIANT_AXES)) {
-    if (cur[axis]) document.documentElement.setAttribute('data-ui-' + axis, cur[axis]);
-    else document.documentElement.removeAttribute('data-ui-' + axis);
-  }
-}
-
-/* Aktuálny variant osi; mimo localhostu sa atribút nikdy nenastaví, takže vždy `a`. */
-function uiVariant(name) {
-  const v = document.documentElement.getAttribute('data-ui-' + name);
-  return UI_VARIANT_AXES[name] && UI_VARIANT_AXES[name].includes(v) ? v : 'a';
-}
-
-/* Kľúč musí existovať v aktívnom jazyku: inak by sa v ňom ukázala angličtina namiesto bežného textu. */
-function uiVariantHas(key) {
-  const dict = I18N[activeLang()];
-  return !!dict && dict[key] !== undefined;
-}
-
-/* Preklad s kratším textom `v.<kľúč>` vo variante copy=b, inak bežný text. */
-function uiT(key, vars) {
-  return uiVariant('copy') === 'b' && uiVariantHas('v.' + key) ? t('v.' + key, vars) : t(key, vars);
-}
-
-/* Koniec applyStaticI18n(): statické prvky [data-i18n] dostanú krátky text `v.<kľúč>` (len text bez HTML). */
-function uiVariantsStaticCopy() {
-  if (uiVariant('copy') !== 'b') return;
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = 'v.' + el.dataset.i18n;
-    if (!uiVariantHas(key)) return;
-    const s = t(key);
-    if (s.indexOf('<') < 0) el.textContent = s;
-  });
-}
-
-/* Po zmene variantu: texty a všetky obrazovky sa vykreslia nanovo. */
-function uiVariantsApplied() {
-  applyStaticI18n();
-  renderAll();
-  if (typeof settingsPagesReset === 'function') settingsPagesReset();
-  renderEffortSetting();
-}
-
-function uiVariantsInit() {
-  if (!uiVariantsOn()) return;
-  let cur = uiVariantsRead();
-  const q = uiVariantsQuery(location.search);
-  if (q) {
-    cur = q.reset ? {} : Object.assign(cur, q.set);
-    uiVariantsWrite(cur);
-    const u = new URL(location.href);
-    u.searchParams.delete('ui');
-    try { history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {}
-  }
-  uiVariantsApplyAttrs(cur);
-  uiVariantsMountPicker();
-}
-
-function uiVariantsMountPicker() {
-  if (document.getElementById('ui-var-btn')) return;
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'ui-var-btn';
-  btn.className = 'uiv-btn';
-  btn.textContent = 'UI';
-  btn.setAttribute('aria-haspopup', 'dialog');
-  btn.setAttribute('aria-expanded', 'false');
-  btn.setAttribute('aria-controls', 'ui-var-panel');
-  const panel = document.createElement('div');
-  panel.id = 'ui-var-panel';
-  panel.className = 'uiv-panel';
-  panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'UI variants');
-  panel.hidden = true;
-  const rows = Object.keys(UI_VARIANT_AXES).map((axis) => '<div class="uiv-row" data-axis="' + axis + '">'
-    + '<span class="uiv-label">' + UI_VARIANT_LABELS[axis] + '</span>'
-    + '<div class="uiv-pills" role="group" aria-label="' + UI_VARIANT_LABELS[axis] + '">'
-    + UI_VARIANT_AXES[axis].map((v) => '<button type="button" class="uiv-pill" data-axis="' + axis + '" data-val="' + v + '" aria-pressed="false">' + v + '</button>').join('')
-    + '</div></div>').join('');
-  panel.innerHTML = rows + '<button type="button" class="uiv-reset" id="ui-var-reset">Reset</button>';
-  document.body.appendChild(btn);
-  document.body.appendChild(panel);
-
-  const sync = () => {
-    panel.querySelectorAll('.uiv-pill').forEach((p) => p.setAttribute('aria-pressed', uiVariant(p.dataset.axis) === p.dataset.val ? 'true' : 'false'));
-  };
-  const toggle = (open) => {
-    panel.hidden = !open;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  };
-  btn.addEventListener('click', () => toggle(panel.hidden));
-  panel.addEventListener('click', (e) => {
-    const pill = e.target.closest('.uiv-pill');
-    if (pill) {
-      uiVariantsWrite(Object.assign(uiVariantsRead(), { [pill.dataset.axis]: pill.dataset.val }));
-    } else if (e.target.closest('#ui-var-reset')) {
-      uiVariantsWrite({});
-    } else return;
-    uiVariantsApplyAttrs(uiVariantsRead());
-    sync();
-    uiVariantsApplied();
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { toggle(false); btn.focus(); } });
-  document.addEventListener('click', (e) => { if (!panel.hidden && !e.target.closest('#ui-var-panel, #ui-var-btn')) toggle(false); });
-  sync();
-}
-
-/* Texty variantov: `v.*` = kratšie znenia (copy=b), `ui.*` = nové texty variantov. */
-const UIV_I18N = {
-  sk: {
-    'v.rem.settingsHint': 'Voda, jedlo, tréningy, vlastné.',
-    'v.theme.hint': 'Iba na tomto zariadení.',
-    'v.settings.goalHint': 'Počet tréningov za týždeň, 1-7.',
-    'v.settings.restSoundHint': 'Gong, keď skončí časovač oddychu.',
-    'v.settings.autoRestHint': 'Po označení série sa spustí časovač oddychu.',
-    'v.settings.effortHint': 'Ohodnoť, aká ťažká bola každá séria.',
-    'v.effort.noteOff': 'Vypnuté: bez hodnotenia.',
-    'v.effort.noteRpe': 'RPE: 6 = ľahká, 10 = nezostalo žiadne opakovanie.',
-    'v.effort.noteRir': 'RIR: opakovania v rezerve. 0 = žiadne.',
-    'v.settings.showSuggestionsHint': 'Pri každom cviku ukáže navrhovanú váhu.',
-    'v.community.settingsHint': 'Voliteľné. Predvolene vypnuté.',
-    'v.settings.autoBackupHint': 'Vždy zapnuté bez synchronizácie s účtom.',
-    'v.trening.setsDone': 'Série: <b>{done}/{total}</b>',
-    'v.trening.flameTip': 'Iba ak táto séria skončila zlyhaním.',
-    'v.community.onlineNote': 'Verejné a online. Nahrajú sa iba fotky, ktoré zdieľaš.',
-    'v.community.rules': 'Správaj sa úctivo: žiadna nahota, obťažovanie ani nenávisť. Moderátori môžu obsah odstrániť.',
-    'v.community.privacy': 'Používateľské meno je verejné, e-mail nikdy. Príspevky alebo účet môžeš kedykoľvek vymazať.',
-    'ui.optin.more': 'Pravidlá a súkromie',
-    'ui.flame.hint': 'Označ sériu iba vtedy, keď skončila zlyhaním.',
-    'ui.flame.col': 'Zlyh.',
-  },
-  en: {
-    'v.rem.settingsHint': 'Water, meals, workouts, custom.',
-    'v.theme.hint': 'This device only.',
-    'v.settings.goalHint': 'Workouts per week, 1-7.',
-    'v.settings.restSoundHint': 'Gong when the rest timer ends.',
-    'v.settings.autoRestHint': 'Starts the rest timer when you mark a set done.',
-    'v.settings.effortHint': 'Rate how hard each set felt.',
-    'v.effort.noteOff': 'Off: no rating.',
-    'v.effort.noteRpe': 'RPE: 6 = easy, 10 = no reps left.',
-    'v.effort.noteRir': 'RIR: reps left in reserve. 0 = none.',
-    'v.settings.showSuggestionsHint': 'Shows a suggested weight on each exercise.',
-    'v.community.settingsHint': 'Optional. Off by default.',
-    'v.settings.autoBackupHint': 'Always on without account sync.',
-    'v.trening.setsDone': 'Sets: <b>{done}/{total}</b>',
-    'v.trening.flameTip': 'Only if this set went to failure.',
-    'v.community.onlineNote': 'Public and online. Only photos you share are uploaded.',
-    'v.community.rules': 'Be respectful: no nudity, harassment or hate. Moderators can remove content.',
-    'v.community.privacy': 'Your username is public, your email never. Delete posts or your account any time.',
-    'ui.optin.more': 'Rules and privacy',
-    'ui.flame.hint': 'Mark a set only if you reached failure.',
-    'ui.flame.col': 'Fail',
-  },
-  es: {
-    'v.rem.settingsHint': 'Agua, comidas, entrenamientos, personalizados.',
-    'v.theme.hint': 'Solo en este dispositivo.',
-    'v.settings.goalHint': 'Entrenamientos por semana, de 1 a 7.',
-    'v.settings.restSoundHint': 'Gong cuando termina el temporizador de descanso.',
-    'v.settings.autoRestHint': 'Inicia el temporizador de descanso al marcar una serie como hecha.',
-    'v.settings.effortHint': 'Valora lo difícil que fue cada serie.',
-    'v.effort.noteOff': 'Desactivado: sin valoración.',
-    'v.effort.noteRpe': 'RPE: 6 = fácil, 10 = no queda ninguna repetición.',
-    'v.effort.noteRir': 'RIR: repeticiones en reserva. 0 = ninguna.',
-    'v.settings.showSuggestionsHint': 'Muestra un peso sugerido en cada ejercicio.',
-    'v.community.settingsHint': 'Opcional. Desactivada por defecto.',
-    'v.settings.autoBackupHint': 'Siempre activada sin sincronizar la cuenta.',
-    'v.trening.setsDone': 'Series: <b>{done}/{total}</b>',
-    'v.trening.flameTip': 'Solo si esta serie llegó al fallo.',
-    'v.community.onlineNote': 'Pública y online. Solo se suben las fotos que compartes.',
-    'v.community.rules': 'Sé respetuoso: sin desnudos, acoso ni odio. Los moderadores pueden retirar contenido.',
-    'v.community.privacy': 'Tu nombre de usuario es público, tu correo nunca. Borra publicaciones o tu cuenta cuando quieras.',
-    'ui.optin.more': 'Reglas y privacidad',
-    'ui.flame.hint': 'Marca una serie solo si llegaste al fallo.',
-    'ui.flame.col': 'Fallo',
-  },
-  'pt-BR': {
-    'v.rem.settingsHint': 'Água, refeições, treinos e personalizados.',
-    'v.theme.hint': 'Apenas neste dispositivo.',
-    'v.settings.goalHint': 'Treinos por semana, de 1 a 7.',
-    'v.settings.restSoundHint': 'Gongo quando o cronômetro de descanso termina.',
-    'v.settings.autoRestHint': 'Inicia o cronômetro de descanso ao marcar uma série como feita.',
-    'v.settings.effortHint': 'Avalie o quão difícil foi cada série.',
-    'v.effort.noteOff': 'Desativado: sem avaliação.',
-    'v.effort.noteRpe': 'RPE: 6 = fácil, 10 = nenhuma repetição sobrando.',
-    'v.effort.noteRir': 'RIR: repetições em reserva. 0 = nenhuma.',
-    'v.settings.showSuggestionsHint': 'Mostra uma carga sugerida em cada exercício.',
-    'v.community.settingsHint': 'Opcional. Desativado por padrão.',
-    'v.settings.autoBackupHint': 'Sempre ativado sem sincronização de conta.',
-    'v.trening.setsDone': 'Séries: <b>{done}/{total}</b>',
-    'v.trening.flameTip': 'Apenas se esta série foi até a falha.',
-    'v.community.onlineNote': 'Pública e online. Apenas as fotos que você compartilha são enviadas.',
-    'v.community.rules': 'Seja respeitoso: sem nudez, assédio ou ódio. Moderadores podem remover conteúdo.',
-    'v.community.privacy': 'Seu nome de usuário é público, seu e-mail nunca. Exclua posts ou sua conta a qualquer momento.',
-    'ui.optin.more': 'Regras e privacidade',
-    'ui.flame.hint': 'Marque uma série apenas se você chegou à falha.',
-    'ui.flame.col': 'Falha',
-  },
-  fr: {
-    'v.rem.settingsHint': 'Eau, repas, entraînements, personnalisés.',
-    'v.theme.hint': 'Cet appareil uniquement.',
-    'v.settings.goalHint': '1 à 7 entraînements par semaine.',
-    'v.settings.restSoundHint': 'Gong à la fin du minuteur de repos.',
-    'v.settings.autoRestHint': 'Lance le minuteur de repos quand tu valides une série.',
-    'v.settings.effortHint': 'Note la difficulté de chaque série.',
-    'v.effort.noteOff': 'Désactivé : pas de note.',
-    'v.effort.noteRpe': 'RPE : 6 = facile, 10 = plus aucune répétition.',
-    'v.effort.noteRir': 'RIR : répétitions en réserve. 0 = aucune.',
-    'v.settings.showSuggestionsHint': 'Montre une charge suggérée pour chaque exercice.',
-    'v.community.settingsHint': 'Facultatif. Désactivé par défaut.',
-    'v.settings.autoBackupHint': 'Toujours activé sans synchronisation de compte.',
-    'v.trening.setsDone': 'Séries : <b>{done}/{total}</b>',
-    'v.trening.flameTip': 'Seulement si cette série est allée jusqu’à l’échec.',
-    'v.community.onlineNote': 'Publique et en ligne. Seules les photos que tu partages sont envoyées.',
-    'v.community.rules': 'Sois respectueux : pas de nudité, de harcèlement ni de haine. Les modérateurs peuvent retirer du contenu.',
-    'v.community.privacy': 'Ton nom d’utilisateur est public, ton e-mail jamais. Supprime tes publications ou ton compte à tout moment.',
-    'ui.optin.more': 'Règles et confidentialité',
-    'ui.flame.hint': 'Marque une série seulement si tu as atteint l’échec.',
-    'ui.flame.col': 'Échec',
-  },
-  ar: {
-    'v.rem.settingsHint': 'الماء والوجبات والتمارين وتذكيرات مخصصة.',
-    'v.theme.hint': 'هذا الجهاز فقط.',
-    'v.settings.goalHint': 'من 1 إلى 7 تمارين أسبوعيًا.',
-    'v.settings.restSoundHint': 'جرس عند انتهاء مؤقت الراحة.',
-    'v.settings.autoRestHint': 'يبدأ مؤقت الراحة عند تحديد المجموعة كمكتملة.',
-    'v.settings.effortHint': 'قيّم مدى صعوبة كل مجموعة.',
-    'v.effort.noteOff': 'إيقاف: بلا تقييم.',
-    'v.effort.noteRpe': 'RPE: 6 = سهلة، 10 = لا تكرارات متبقية.',
-    'v.effort.noteRir': 'RIR: التكرارات المتبقية. 0 = لا شيء.',
-    'v.settings.showSuggestionsHint': 'يعرض وزنًا مقترحًا لكل تمرين.',
-    'v.community.settingsHint': 'اختياري. مُعطّل افتراضيًا.',
-    'v.settings.autoBackupHint': 'مُفعّل دائمًا دون مزامنة الحساب.',
-    'v.trening.setsDone': 'المجموعات: <b>{done}/{total}</b>',
-    'v.trening.flameTip': 'فقط إذا وصلت هذه المجموعة إلى الفشل.',
-    'v.community.onlineNote': 'عام وعبر الإنترنت. تُرفع فقط الصور التي تشاركها.',
-    'v.community.rules': 'احترم الآخرين: لا عُري ولا تحرّش ولا كراهية. يمكن للمشرفين حذف المحتوى.',
-    'v.community.privacy': 'اسم المستخدم علني، وبريدك لا يظهر أبدًا. احذف المنشورات أو حسابك في أي وقت.',
-    'ui.optin.more': 'القواعد والخصوصية',
-    'ui.flame.hint': 'حدّد المجموعة فقط إذا وصلت إلى الفشل.',
-    'ui.flame.col': 'فشل',
-  },
-};
-for (const lang of Object.keys(UIV_I18N)) Object.assign(I18N[lang] || (I18N[lang] = {}), UIV_I18N[lang]);
-
 function registerServiceWorker() {
   if (isNativeApp()) return;   // Android appka: súbory sú v appke, aktualizácie cez obchod
   if (!('serviceWorker' in navigator)) return;
@@ -51391,7 +50716,6 @@ function appStart() {
   if (restoredSession && getPlan(restoredSession.planId)) {
     selectedPlan = restoredSession.planId;
   }
-  uiVariantsInit();   // len localhost: prepínač variantov rozhrania
   setupEvents();
   applyStaticI18n();
   verifyI18n();
