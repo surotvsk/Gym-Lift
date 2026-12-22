@@ -5852,7 +5852,7 @@ html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings #setting
 }
 html[data-ui-settings="b"] #modal-settings #settings-goal-chips .goal-chip.active,
 html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings #settings-goal-chips .goal-chip.active { background: var(--k-acc); color: var(--k-acc-fg); }
-html:is([data-ui-settings="b"], [data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .effort-chips .len-chip { flex: 1 1 auto; padding-inline: 8px; overflow-wrap: normal; }
+html:is([data-ui-settings="b"], [data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .effort-chips .len-chip { flex: 1 1 auto; padding-inline: 8px; white-space: nowrap; }
 /* vzhľad a dĺžky: segmenty v --k-bg na povrchu skupiny */
 html[data-ui-settings="b"] #modal-settings .theme-chips,
 html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .theme-chips { background: var(--k-bg); }
