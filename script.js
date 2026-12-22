@@ -2998,6 +2998,7 @@ const I18N = {
     'community.setupSteps': 'Vlastník aplikácie musí nastaviť Supabase (pozri návod) a vyplniť community-config.js.',
     'community.offlineNote': 'Tréningy, merania a súkromné Fotky progresu ostávajú na tomto zariadení a nikdy sa nenahrávajú.',
     'community.onlineNote': 'Community je online a verejná. Nahrá sa iba fotka, ktorú výslovne zdieľaš.',
+    'msg.needCommunity': 'Správy sú súčasťou Community, ktorá je online a verejná. Zapni ju a môžeš písať.',
     'community.rules': 'Zdieľaj iba vlastné fotky a správaj sa k ostatným s rešpektom. Žiadna nahota, obťažovanie, nenávisť ani znevažovanie vzhľadu. Moderátori môžu obsah odstrániť a účty pozastaviť.',
     'community.privacy': 'Nahrá sa iba zvolená fotka (bez metadát). Používateľské meno je verejné; e-mail sa nikdy nezobrazuje. Príspevky aj účet môžeš kedykoľvek vymazať.',
     'community.enable': 'Zapnúť Community', 'community.disable': 'Vypnúť Community',
@@ -4402,6 +4403,7 @@ const I18N = {
     'community.setupSteps': 'The app owner must configure Supabase (see the setup guide) and fill in community-config.js.',
     'community.offlineNote': 'Your workouts, measurements and private Progress photos stay on this device and are never uploaded.',
     'community.onlineNote': 'Community is online and public. Only a photo you explicitly share is uploaded.',
+    'msg.needCommunity': 'Messages are part of Community, which is online and public. Turn it on to chat.',
     'community.rules': 'Share only your own photos and treat others with respect. No nudity, harassment, hate or body-shaming. Moderators may remove content and suspend accounts.',
     'community.privacy': 'Only your chosen photo is uploaded (metadata removed). Your username is public; your email is never shown. You can delete posts and your account at any time.',
     'community.enable': 'Enable Community', 'community.disable': 'Turn off Community',
@@ -5812,6 +5814,7 @@ const I18N = {
     'community.setupSteps': 'El propietario de la app debe configurar Supabase (ver la guía) y rellenar community-config.js.',
     'community.offlineNote': 'Tus entrenamientos, medidas y fotos privadas de progreso se quedan en este dispositivo y nunca se suben.',
     'community.onlineNote': 'La Comunidad es online y pública. Solo se sube la foto que compartes explícitamente.',
+    'msg.needCommunity': 'Los mensajes forman parte de la Comunidad, que es online y pública. Actívala para chatear.',
     'community.rules': 'Comparte solo tus propias fotos y trata a los demás con respeto. Nada de desnudos, acoso, odio ni comentarios sobre el cuerpo. Los moderadores pueden retirar contenido y suspender cuentas.',
     'community.privacy': 'Solo se sube la foto elegida (sin metadatos). Tu nombre de usuario es público; tu correo nunca se muestra. Puedes borrar publicaciones y tu cuenta cuando quieras.',
     'community.enable': 'Activar Comunidad', 'community.disable': 'Desactivar Comunidad',
@@ -7214,6 +7217,7 @@ const I18N = {
     'community.setupSteps': 'O dono do app precisa configurar o Supabase (veja o guia) e preencher o community-config.js.',
     'community.offlineNote': 'Seus treinos, medidas e fotos privadas de progresso ficam neste dispositivo e nunca são enviados.',
     'community.onlineNote': 'A Comunidade é online e pública. Só é enviada a foto que você compartilhar explicitamente.',
+    'msg.needCommunity': 'As mensagens fazem parte da Comunidade, que é online e pública. Ative-a para conversar.',
     'community.rules': 'Compartilhe apenas suas próprias fotos e trate os outros com respeito. Sem nudez, assédio, ódio ou comentários sobre o corpo. Moderadores podem remover conteúdo e suspender contas.',
     'community.privacy': 'Só a foto escolhida é enviada (sem metadados). Seu nome de usuário é público; seu e-mail nunca é exibido. Você pode excluir posts e sua conta quando quiser.',
     'community.enable': 'Ativar Comunidade', 'community.disable': 'Desativar Comunidade',
@@ -8616,6 +8620,7 @@ const I18N = {
     'community.setupSteps': 'Le propriétaire de l’application doit configurer Supabase (voir le guide) et remplir community-config.js.',
     'community.offlineNote': 'Tes entraînements, mesures et photos de progrès privées restent sur cet appareil et ne sont jamais envoyés.',
     'community.onlineNote': 'La Communauté est en ligne et publique. Seule la photo que tu partages explicitement est envoyée.',
+    'msg.needCommunity': 'Les messages font partie de la Communauté, qui est en ligne et publique. Active-la pour discuter.',
     'community.rules': 'Ne partage que tes propres photos et respecte les autres. Pas de nudité, harcèlement, haine ni jugement sur le corps. Les modérateurs peuvent retirer du contenu et suspendre des comptes.',
     'community.privacy': 'Seule la photo choisie est envoyée (sans métadonnées). Ton nom d’utilisateur est public ; ton e-mail n’est jamais affiché. Tu peux supprimer tes publications et ton compte à tout moment.',
     'community.enable': 'Activer la Communauté', 'community.disable': 'Désactiver la Communauté',
@@ -10037,6 +10042,7 @@ const I18N = {
     'community.setupSteps': 'على مالك التطبيق إعداد Supabase (انظر الدليل) وتعبئة ملف community-config.js.',
     'community.offlineNote': 'تبقى تمارينك وقياساتك وصور التقدّم الخاصة على هذا الجهاز ولا تُرفع أبدًا.',
     'community.onlineNote': 'المجتمع متصل وعام. لا تُرفع إلا الصورة التي تشاركها صراحةً.',
+    'msg.needCommunity': 'الرسائل جزء من المجتمع، وهو متصل وعام. فعّله لتتمكن من المراسلة.',
     'community.rules': 'شارك صورك فقط وعامل الآخرين باحترام. لا عُري ولا تحرّش ولا كراهية ولا أحكام على الأجسام. يمكن للمشرفين حذف المحتوى وإيقاف الحسابات.',
     'community.privacy': 'تُرفع الصورة المختارة فقط (بدون بيانات وصفية). اسم المستخدم علني؛ ولا يظهر بريدك أبدًا. يمكنك حذف المنشورات وحسابك في أي وقت.',
     'community.enable': 'تفعيل المجتمع', 'community.disable': 'إيقاف المجتمع',
@@ -23671,16 +23677,19 @@ function langList(map) {
 }
 
 function motivationText() {
+  if (uiVariant('copy') === 'b') return '';   // UI variant (len localhost): bez povzbudzovania
   const streak = computeStreak();
   const arr = streak >= 4 ? langList(MOTIVATION_LONG) : langList(MOTIVATION);
   return arr[dayOfYear(new Date()) % arr.length];
 }
 
 function randomEncouragement() {
+  if (uiVariant('copy') === 'b') return '';   // UI variant (len localhost): bez povzbudzovania
   return pick(langList(ENCOURAGEMENT));
 }
 
 function randomSetMessage() {
+  if (uiVariant('copy') === 'b') return '';   // UI variant (len localhost): bez povzbudzovania
   return pick(langList(SET_MESSAGES));
 }
 
@@ -23799,6 +23808,9 @@ const BENTO_ICONS = {
   edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>', chat: '<path d="M4 5.5h16v11H9l-5 4v-15Z"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.5 3.6-5 6.5-5s5.3 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.3 2.2 4 5"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5Z"/>',
+  shield: '<path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.2 7 9 4.1-1.8 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
 };
 function bentoIcon(n) { return '<svg class="kico" viewBox="0 0 24 24" aria-hidden="true">' + (BENTO_ICONS[n] || '') + '</svg>'; }
 
@@ -23959,6 +23971,7 @@ function bentoGo(where) {
   if (where === 'settings') { openSettings(); return; }
   if (where === 'goal') {
     openSettings();
+    settingsPagesShow('general');   // varianta c: cieľ je na stránke Všeobecné
     const g = document.getElementById('settings-goal-chips');
     if (g && g.scrollIntoView) g.scrollIntoView({ block: 'center' });
     return;
@@ -26954,6 +26967,7 @@ function flameTipPick() {
 }
 /* Nie pri otvorenom dialógu / liste, v editore plánu, počas návodu ani mimo karty Tréning. */
 function flameTipAllowed() {
+  if (uiVariant('flame') === 'b' || uiVariant('flame') === 'c') return false;   // varianty b/c vysvetľujú 🔥 inak (popis / stĺpec), bez bubliny
   if (activeTab !== 'trening' || editingPlan !== null || tourSuppressed()) return false;
   const screen = document.getElementById('screen-trening');
   if (!screen || screen.hidden || screen.classList.contains('sheet-open')) return false;
@@ -26965,7 +26979,11 @@ function flameTipPlace(tip, btn) {
   const sx = window.scrollX || 0, sy = window.scrollY || 0;
   const vw = document.documentElement.clientWidth || window.innerWidth;
   const w = tip.offsetWidth, h = tip.offsetHeight;
-  const below = r.top - h - 10 < 4;   // hore nie je miesto → pod tlačidlo
+  /* Bublina je prednostne POD tlačidlom (hore by zakrývala „Zmeniť cvik“ a odznak „Aktuálne“); nad ním len keď dole nie je miesto. */
+  const stickyB = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-bottom')) || 0;
+  const fitsBelow = r.bottom + h + 10 <= window.innerHeight - stickyB - 8;
+  const fitsAbove = r.top - h - 10 >= 4;
+  const below = fitsBelow || !fitsAbove;
   tip.classList.toggle('below', below);
   const cx = r.left + r.width / 2;
   const rtl = getComputedStyle(tip).direction === 'rtl';
@@ -26984,7 +27002,14 @@ function flameTipHide(mark) {
   if (mark) flameTipMarkSeen();
 }
 function flameTipDismiss() { flameTipHide(true); }
+/* Varianty b/d (len localhost): krátky popis s ikonou namiesto dlhej vety (bez úvodného emoji; ikonu kreslí CSS). */
+function flameHintVariant() {
+  const el = document.querySelector('.failure-hint[data-i18n="trening.failureHint"]');
+  const v = uiVariant('flame');
+  if (el && (v === 'b' || v === 'd')) el.textContent = t('ui.flame.hint');
+}
 function renderFlameTip(btn) {
+  flameHintVariant();
   if (!btn || flameTipSeen() || !flameTipAllowed()) { flameTipHide(false); return; }
   let tip = document.getElementById('flame-tip');
   if (tip && flameTipBtn !== btn) {   // prekreslenie vytvorilo nové tlačidlá: bublina sa presunie, časovač beží ďalej
@@ -27293,7 +27318,8 @@ function buildExerciseBlock(seg, info, plan) {
   heads.className = 'set-heads';
   /* Úzky telefón (≤ 340 px): CSS ukáže krátky popis (.cap-s); plné slovo ostáva v aria-label polí. */
   const cap = (full, short) => '<span class="set-cap"><span class="cap-f">' + esc(t(full)) + '</span><span class="cap-s">' + esc(t(short)) + '</span></span>';
-  heads.innerHTML = '<span></span>' + cap(isAssisted(ex) ? 'session.assistance' : 'session.weight', isAssisted(ex) ? 'session.assistanceShort' : 'session.weightShort') + cap('session.reps', 'session.repsShort');
+  heads.innerHTML = '<span></span>' + cap(isAssisted(ex) ? 'session.assistance' : 'session.weight', isAssisted(ex) ? 'session.assistanceShort' : 'session.weightShort') + cap('session.reps', 'session.repsShort')
+    + (uiVariant('flame') === 'c' ? cap('ui.flame.col', 'ui.flame.col') : '');   // variant c: stĺpec „Zlyh.“ namiesto vety
   sets.appendChild(heads);
   const drops = sessionDrops(ex);
   const bySet = new Map();
@@ -28619,6 +28645,12 @@ function renderEffortSetting() {
     c.classList.toggle('active', on);
     c.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  /* Varianty nastavení b/c/d: vysvetlenie len pre vybraný režim; variant a ukazuje všetky tri. */
+  const compact = uiVariant('settings') !== 'a';
+  for (const m of ['off', 'rpe', 'rir']) {
+    const help = document.getElementById('effort-help-' + m);
+    if (help) help.hidden = compact && m !== mode;
+  }
 }
 function initEffort() {
   document.querySelectorAll('#effort-chips [data-effort]').forEach((c) => c.addEventListener('click', () => setEffortMode(c.dataset.effort)));
@@ -28832,7 +28864,7 @@ function updateSummary() {
   const cardioNow = sessionCardio();
   const cardioLine = cardioNow.length ? cardioSubtotalText(cardioNow) : '';
   document.getElementById('summary-bar').innerHTML = total === 0 && cardioLine ? esc(cardioLine)
-    : t('trening.setsDone', { done, total, msg }) + (cardioLine ? ' · ' + esc(cardioLine) : '');
+    : uiT('trening.setsDone', { done, total, msg }) + (cardioLine ? ' · ' + esc(cardioLine) : '');
   setFinishDisabled(!getSession()?.cardioTimer && !hasWorkoutWork());
   const xpEl = document.getElementById('tr-finish-xp');
   if (xpEl) xpEl.textContent = ' · +' + xpForNewWorkout(done, todayISO(), phaseSnapshotForHistory(getSession())) + ' ' + t('units.xp');
@@ -35339,9 +35371,34 @@ function communitySetupHtml() {
     + '<p class="card-note">' + esc(t('community.offlineNote')) + '</p>'
     + '<div class="plan-actions"><button type="button" class="btn btn-secondary" data-community-action="close">' + esc(t('common.close')) + '</button></div></div>';
 }
+/* Zapnutie Community / Správ. V režime Správy je nadpis „Správy“ a prvý riadok vysvetľuje, že Správy bežia cez Community.
+   Varianty (len localhost): optin b = tri jednoriadkové body s ikonami, optin c = jedna veta + rozbaľovacie pravidlá a súkromie. */
 function communityIntroHtml() {
-  return '<div class="card"><h3 class="card-title">' + esc(t('community.title')) + '</h3>'
-    + '<p class="card-note">' + esc(t('community.onlineNote')) + '</p>'
+  const msgs = communityMode === 'messages';
+  const title = esc(t(msgs ? 'bento.messages' : 'community.title'));
+  const lead = t(msgs ? 'msg.needCommunity' : 'community.onlineNote');
+  const variant = uiVariant('optin');
+  if (variant === 'b') {
+    const row = (icon, key) => '<li class="optin-row">' + bentoIcon(icon) + '<span>' + esc(t(key)) + '</span></li>';
+    return '<div class="card optin-card optin-b"><span class="optin-badge">' + bentoIcon('users') + '</span>'
+      + '<h3 class="card-title">' + title + '</h3>'
+      + (msgs ? '<p class="optin-lead">' + esc(lead) + '</p>' : '')
+      + '<ul class="optin-rows">' + row('globe', 'v.community.onlineNote') + row('shield', 'v.community.rules') + row('lock', 'v.community.privacy') + '</ul>'
+      + '<button type="button" class="btn btn-primary optin-go" data-community-action="enable">' + esc(t('community.enable')) + '</button>'
+      + '<button type="button" class="optin-cancel" data-community-action="close">' + esc(t('common.cancel')) + '</button></div>';
+  }
+  if (variant === 'c') {
+    return '<div class="card optin-card optin-c"><span class="optin-badge">' + bentoIcon('users') + '</span>'
+      + '<h3 class="card-title">' + title + '</h3>'
+      + '<p class="optin-lead">' + esc(lead) + '</p>'
+      + '<details class="optin-more"><summary>' + esc(t('ui.optin.more')) + '</summary>'
+      + '<p class="card-note">' + esc(t('community.rules')) + '</p>'
+      + '<p class="card-note">' + esc(t('community.privacy')) + '</p></details>'
+      + '<button type="button" class="btn btn-primary optin-go" data-community-action="enable">' + esc(t('community.enable')) + '</button>'
+      + '<button type="button" class="optin-cancel" data-community-action="close">' + esc(t('common.cancel')) + '</button></div>';
+  }
+  return '<div class="card"><h3 class="card-title">' + title + '</h3>'
+    + '<p class="card-note">' + esc(lead) + '</p>'
     + '<p class="card-note">' + esc(t('community.rules')) + '</p>'
     + '<p class="card-note">' + esc(t('community.privacy')) + '</p>'
     + '<div class="plan-actions">'
@@ -35375,8 +35432,14 @@ function communityAuthHtml() {
    Pod ňou rovno príspevky v jednom stĺpci; staršie sa načítajú samé pri posúvaní (rovnaké stránky community_feed),
    na konci načítavanie / skúsiť znova / koniec. Skratka na Správy tu nie je (Správy = vlastná karta v menu). */
 function communityFeedReady() { return communityV2() && !!communityProfile && communityConsent !== false; }
+/* Nadpis obrazovky: v režime Správy je to „Správy“, nie „Community“ (nie je data-i18n, aby ho zmena jazyka neprepísala). */
+function renderCommunityHeadTitle() {
+  const headTitle = document.querySelector('#community-head h2');
+  if (headTitle) headTitle.textContent = communityMode === 'messages' ? t('bento.messages') : t('community.title');
+}
 function renderCommunityHead() {
   const ready = communityFeedReady();
+  renderCommunityHeadTitle();
   const nw = document.getElementById('btn-cnew'), more = document.getElementById('btn-cmore'), menu = document.getElementById('community-menu');
   if (!nw || !more || !menu) return;
   nw.hidden = !ready; more.hidden = !ready;
@@ -39104,6 +39167,7 @@ function renderAll() {
   // Kalendár sa prekresľuje len keď je otvorený – zbytočne nepočítame iné obrazovky.
   if (activeTab === 'kalendar') renderKalendar();
   if (activeTab === 'ty') renderTy();   // jazyk, cieľ, príspevky
+  renderCommunityHeadTitle();   // nadpis Community / Správy po zmene jazyka
   // Otvorený detail dňa musí zareagovať na zmenu jazyka aj na zmenu histórie.
   const dayModal = document.getElementById('modal-day');
   if (dayModal && !dayModal.hidden && selectedDayKey) renderDayDetail(selectedDayKey);
@@ -40033,8 +40097,97 @@ function openSettings() {
   if (removeBtn) {
     removeBtn.hidden = !state.demo;
   }
+  if (document.getElementById('modal-settings').hidden) settingsPagesReset();   // varianta c: vždy začne zoznamom
   document.getElementById('modal-settings').hidden = false;
   refreshUpdateBanner();   // otvorené Nastavenia skryjú lištu – aktualizácia je v nich
+}
+
+/* ---------- Nastavenia: varianta c = zoznam + stránky (len localhost, UI varianty) ----------
+   Všetky ovládacie prvky ostávajú v DOM, iba sa skrývajú (data-sp-on), takže id a obsluha sa nemenia. */
+const SETTINGS_PAGES = [
+  { id: 'general', key: 'set.general', nodes: ['set-general-t', 'health-setting', 'wear-setting'] },
+  { id: 'workout', key: 'tab.trening', nodes: ['set-timer-t', 'set-autorest-t', 'set-effort-t', 'set-sugg-t'] },
+  { id: 'backup', key: 'set.backup', nodes: ['set-backup-t'] },
+  { id: 'community', key: 'community.title', nodes: ['set-comm-t'] },
+  { id: 'help', key: 'tour.help', nodes: ['set-help-t'] },
+  { id: 'more', key: 'set.more', nodes: ['settings-more', 'app-update-block', '.about-app'] },
+];
+
+function settingsPagesNode(ref) {
+  const el = ref.charAt(0) === '.' ? document.querySelector('#modal-settings ' + ref) : document.getElementById(ref);
+  return el ? (el.closest('.set-group') || el) : null;
+}
+
+/* Zoznam strán a hlavička s tlačidlom Späť sa vytvoria len raz; mimo variantu c sa celé odstráni. */
+function settingsPagesInit() {
+  const modal = document.querySelector('#modal-settings .modal');
+  if (!modal || document.getElementById('settings-index')) return;
+  const rem = document.getElementById('btn-settings-reminders');
+  const remBlock = rem && rem.closest('.setting-block');
+  const h3 = modal.querySelector(':scope > h3');
+  if (!remBlock || !h3) return;
+  remBlock.dataset.sp = 'index';
+  for (const pg of SETTINGS_PAGES) {
+    for (const ref of pg.nodes) {
+      const node = settingsPagesNode(ref);
+      if (node) node.dataset.sp = pg.id;
+    }
+  }
+  const nav = document.createElement('nav');
+  nav.id = 'settings-index';
+  nav.dataset.sp = 'index';
+  nav.innerHTML = SETTINGS_PAGES.map((pg) => '<button type="button" class="sp-row" data-sp-go="' + pg.id + '"><span data-i18n="' + pg.key + '">' + esc(t(pg.key)) + '</span></button>').join('');
+  remBlock.after(nav);
+  const head = document.createElement('div');
+  head.id = 'settings-pagehead';
+  head.className = 'sp-head';
+  head.innerHTML = '<button type="button" class="k-x sp-back" id="settings-back" data-i18n-aria="community2.back" aria-label="' + escAttr(t('community2.back')) + '">' + bentoIcon('back') + '</button>'
+    + '<span class="sp-title" id="settings-page-title"></span>';
+  h3.after(head);
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sp-go]');
+    if (b) settingsPagesShow(b.dataset.spGo);
+  });
+  head.querySelector('#settings-back').addEventListener('click', () => settingsPagesShow(''));
+}
+
+/* Zobrazí stránku `page` (id zo SETTINGS_PAGES) alebo zoznam (''); mimo variantu c nerobí nič. */
+function settingsPagesShow(page) {
+  if (uiVariant('settings') !== 'c') return;
+  settingsPagesInit();
+  const modal = document.querySelector('#modal-settings .modal');
+  const pg = SETTINGS_PAGES.find((p) => p.id === page);
+  if (!modal || (page && !pg)) return;
+  const from = modal.dataset.setPage || '';
+  if (pg) modal.dataset.setPage = pg.id; else delete modal.dataset.setPage;
+  modal.querySelectorAll('[data-sp]').forEach((el) => {
+    const on = pg ? el.dataset.sp === pg.id : el.dataset.sp === 'index';
+    if (on) el.setAttribute('data-sp-on', ''); else el.removeAttribute('data-sp-on');
+  });
+  if (pg) {
+    const title = document.getElementById('settings-page-title');
+    title.dataset.i18n = pg.key;
+    title.textContent = t(pg.key);
+    if (pg.id === 'more') document.getElementById('settings-more').open = true;
+  }
+  modal.scrollTop = 0;
+  const focusEl = pg ? document.getElementById('settings-back') : modal.querySelector('[data-sp-go="' + from + '"]');
+  if (focusEl && !document.getElementById('modal-settings').hidden) focusEl.focus({ preventScroll: true });
+}
+
+/* Začiatok: zoznam (variant c) alebo úplné odstránenie pomocných prvkov (a, b, d). */
+function settingsPagesReset() {
+  const modal = document.querySelector('#modal-settings .modal');
+  if (!modal) return;
+  if (uiVariant('settings') === 'c') {
+    settingsPagesInit();
+    delete modal.dataset.setPage;
+    settingsPagesShow('');
+    return;
+  }
+  delete modal.dataset.setPage;
+  modal.querySelectorAll('#settings-index, #settings-pagehead').forEach((el) => el.remove());
+  modal.querySelectorAll('[data-sp]').forEach((el) => { el.removeAttribute('data-sp'); el.removeAttribute('data-sp-on'); });
 }
 
 /* Vráti true, ak bol cieľ uložený; false, ak bol vstup neplatný. */
@@ -41774,6 +41927,7 @@ function applyStaticI18n() {
   renderTimerPresets();       // názvy predvolieb časovača sú v každom jazyku iné
   renderCustomTimer();
   applyDirGlyphs();
+  uiVariantsStaticCopy();   // UI variant copy=b (len localhost): kratšie statické texty
 }
 
 /* ---------- Kontrola prekladov ---------- */
@@ -50802,6 +50956,309 @@ function nativeInit() {
   nativeRefreshPerm();
 }
 
+/* ---------- UI varianty (len localhost) ----------
+   Vývojový prepínač rozhrania: na webe (GitHub Pages) ani v Android appke sa nikdy nezapne.
+   Voľba žije len v localStorage `gymquest_ui_variants` (zariadenie; nie v state, exporte ani synchronizácii)
+   a v atribútoch <html data-ui-settings|flame|optin|card|copy>; hodnota `a` = dnešný vzhľad.
+   `?ui=settings:c,flame:b` voľbu uloží, `?ui=reset` ju zmaže. */
+const UI_VARIANTS_KEY = 'gymquest_ui_variants';
+const UI_VARIANT_AXES = {
+  settings: ['a', 'b', 'c', 'd'],
+  flame: ['a', 'b', 'c', 'd'],
+  optin: ['a', 'b', 'c'],
+  card: ['a', 'b'],
+  copy: ['a', 'b'],
+};
+const UI_VARIANT_LABELS = { settings: 'Settings', flame: 'Flame', optin: 'Opt-in', card: 'Card', copy: 'Copy' };
+
+/* Čistá funkcia: len http://localhost a http://127.0.0.1 mimo natívnej appky. Android appka beží na
+   https://localhost, preto samotné `hostname === 'localhost'` nestačí (rozhoduje aj protokol). */
+function uiVariantsGate(protocol, hostname, native) {
+  return protocol === 'http:' && /^(localhost|127\.0\.0\.1)$/.test(hostname) && !native;
+}
+
+function uiVariantsOn() {
+  return uiVariantsGate(location.protocol, location.hostname, isNativeApp());
+}
+
+/* Uložená voľba očistená od neznámych osí a hodnôt. */
+function uiVariantsClean(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const axis of Object.keys(UI_VARIANT_AXES)) {
+    if (UI_VARIANT_AXES[axis].includes(raw[axis])) out[axis] = raw[axis];
+  }
+  return out;
+}
+
+function uiVariantsRead() {
+  try { return uiVariantsClean(JSON.parse(localStorage.getItem(UI_VARIANTS_KEY) || 'null')); } catch (e) { return {}; }
+}
+
+function uiVariantsWrite(cur) {
+  try {
+    if (Object.keys(cur).length) localStorage.setItem(UI_VARIANTS_KEY, JSON.stringify(cur));
+    else localStorage.removeItem(UI_VARIANTS_KEY);
+  } catch (e) {}
+}
+
+/* `?ui=reset` alebo `?ui=os:hodnota,...`; null = parameter chýba. */
+function uiVariantsQuery(search) {
+  const raw = new URLSearchParams(search).get('ui');
+  if (raw === null) return null;
+  if (raw === 'reset') return { reset: true, set: {} };
+  const set = {};
+  for (const part of raw.split(',')) {
+    const [axis, val] = part.split(':');
+    if (UI_VARIANT_AXES[axis] && UI_VARIANT_AXES[axis].includes(val)) set[axis] = val;
+  }
+  return { reset: false, set };
+}
+
+function uiVariantsApplyAttrs(cur) {
+  for (const axis of Object.keys(UI_VARIANT_AXES)) {
+    if (cur[axis]) document.documentElement.setAttribute('data-ui-' + axis, cur[axis]);
+    else document.documentElement.removeAttribute('data-ui-' + axis);
+  }
+}
+
+/* Aktuálny variant osi; mimo localhostu sa atribút nikdy nenastaví, takže vždy `a`. */
+function uiVariant(name) {
+  const v = document.documentElement.getAttribute('data-ui-' + name);
+  return UI_VARIANT_AXES[name] && UI_VARIANT_AXES[name].includes(v) ? v : 'a';
+}
+
+/* Kľúč musí existovať v aktívnom jazyku: inak by sa v ňom ukázala angličtina namiesto bežného textu. */
+function uiVariantHas(key) {
+  const dict = I18N[activeLang()];
+  return !!dict && dict[key] !== undefined;
+}
+
+/* Preklad s kratším textom `v.<kľúč>` vo variante copy=b, inak bežný text. */
+function uiT(key, vars) {
+  return uiVariant('copy') === 'b' && uiVariantHas('v.' + key) ? t('v.' + key, vars) : t(key, vars);
+}
+
+/* Koniec applyStaticI18n(): statické prvky [data-i18n] dostanú krátky text `v.<kľúč>` (len text bez HTML). */
+function uiVariantsStaticCopy() {
+  if (uiVariant('copy') !== 'b') return;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = 'v.' + el.dataset.i18n;
+    if (!uiVariantHas(key)) return;
+    const s = t(key);
+    if (s.indexOf('<') < 0) el.textContent = s;
+  });
+}
+
+/* Po zmene variantu: texty a všetky obrazovky sa vykreslia nanovo. */
+function uiVariantsApplied() {
+  applyStaticI18n();
+  renderAll();
+  if (typeof settingsPagesReset === 'function') settingsPagesReset();
+  renderEffortSetting();
+}
+
+function uiVariantsInit() {
+  if (!uiVariantsOn()) return;
+  let cur = uiVariantsRead();
+  const q = uiVariantsQuery(location.search);
+  if (q) {
+    cur = q.reset ? {} : Object.assign(cur, q.set);
+    uiVariantsWrite(cur);
+    const u = new URL(location.href);
+    u.searchParams.delete('ui');
+    try { history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {}
+  }
+  uiVariantsApplyAttrs(cur);
+  uiVariantsMountPicker();
+}
+
+function uiVariantsMountPicker() {
+  if (document.getElementById('ui-var-btn')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'ui-var-btn';
+  btn.className = 'uiv-btn';
+  btn.textContent = 'UI';
+  btn.setAttribute('aria-haspopup', 'dialog');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'ui-var-panel');
+  const panel = document.createElement('div');
+  panel.id = 'ui-var-panel';
+  panel.className = 'uiv-panel';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'UI variants');
+  panel.hidden = true;
+  const rows = Object.keys(UI_VARIANT_AXES).map((axis) => '<div class="uiv-row" data-axis="' + axis + '">'
+    + '<span class="uiv-label">' + UI_VARIANT_LABELS[axis] + '</span>'
+    + '<div class="uiv-pills" role="group" aria-label="' + UI_VARIANT_LABELS[axis] + '">'
+    + UI_VARIANT_AXES[axis].map((v) => '<button type="button" class="uiv-pill" data-axis="' + axis + '" data-val="' + v + '" aria-pressed="false">' + v + '</button>').join('')
+    + '</div></div>').join('');
+  panel.innerHTML = rows + '<button type="button" class="uiv-reset" id="ui-var-reset">Reset</button>';
+  document.body.appendChild(btn);
+  document.body.appendChild(panel);
+
+  const sync = () => {
+    panel.querySelectorAll('.uiv-pill').forEach((p) => p.setAttribute('aria-pressed', uiVariant(p.dataset.axis) === p.dataset.val ? 'true' : 'false'));
+  };
+  const toggle = (open) => {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  btn.addEventListener('click', () => toggle(panel.hidden));
+  panel.addEventListener('click', (e) => {
+    const pill = e.target.closest('.uiv-pill');
+    if (pill) {
+      uiVariantsWrite(Object.assign(uiVariantsRead(), { [pill.dataset.axis]: pill.dataset.val }));
+    } else if (e.target.closest('#ui-var-reset')) {
+      uiVariantsWrite({});
+    } else return;
+    uiVariantsApplyAttrs(uiVariantsRead());
+    sync();
+    uiVariantsApplied();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { toggle(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!panel.hidden && !e.target.closest('#ui-var-panel, #ui-var-btn')) toggle(false); });
+  sync();
+}
+
+/* Texty variantov: `v.*` = kratšie znenia (copy=b), `ui.*` = nové texty variantov. */
+const UIV_I18N = {
+  sk: {
+    'v.rem.settingsHint': 'Voda, jedlo, tréningy, vlastné.',
+    'v.theme.hint': 'Iba na tomto zariadení.',
+    'v.settings.goalHint': 'Počet tréningov za týždeň, 1-7.',
+    'v.settings.restSoundHint': 'Gong, keď skončí časovač oddychu.',
+    'v.settings.autoRestHint': 'Po označení série sa spustí časovač oddychu.',
+    'v.settings.effortHint': 'Ohodnoť, aká ťažká bola každá séria.',
+    'v.effort.noteOff': 'Vypnuté: bez hodnotenia.',
+    'v.effort.noteRpe': 'RPE: 6 = ľahká, 10 = nezostalo žiadne opakovanie.',
+    'v.effort.noteRir': 'RIR: opakovania v rezerve. 0 = žiadne.',
+    'v.settings.showSuggestionsHint': 'Pri každom cviku ukáže navrhovanú váhu.',
+    'v.community.settingsHint': 'Voliteľné. Predvolene vypnuté.',
+    'v.settings.autoBackupHint': 'Vždy zapnuté bez synchronizácie s účtom.',
+    'v.trening.setsDone': 'Série: <b>{done}/{total}</b>',
+    'v.trening.flameTip': 'Iba ak táto séria skončila zlyhaním.',
+    'v.community.onlineNote': 'Verejné a online. Nahrajú sa iba fotky, ktoré zdieľaš.',
+    'v.community.rules': 'Správaj sa úctivo: žiadna nahota, obťažovanie ani nenávisť. Moderátori môžu obsah odstrániť.',
+    'v.community.privacy': 'Používateľské meno je verejné, e-mail nikdy. Príspevky alebo účet môžeš kedykoľvek vymazať.',
+    'ui.optin.more': 'Pravidlá a súkromie',
+    'ui.flame.hint': 'Označ sériu iba vtedy, keď skončila zlyhaním.',
+    'ui.flame.col': 'Zlyh.',
+  },
+  en: {
+    'v.rem.settingsHint': 'Water, meals, workouts, custom.',
+    'v.theme.hint': 'This device only.',
+    'v.settings.goalHint': 'Workouts per week, 1-7.',
+    'v.settings.restSoundHint': 'Gong when the rest timer ends.',
+    'v.settings.autoRestHint': 'Starts the rest timer when you mark a set done.',
+    'v.settings.effortHint': 'Rate how hard each set felt.',
+    'v.effort.noteOff': 'Off: no rating.',
+    'v.effort.noteRpe': 'RPE: 6 = easy, 10 = no reps left.',
+    'v.effort.noteRir': 'RIR: reps left in reserve. 0 = none.',
+    'v.settings.showSuggestionsHint': 'Shows a suggested weight on each exercise.',
+    'v.community.settingsHint': 'Optional. Off by default.',
+    'v.settings.autoBackupHint': 'Always on without account sync.',
+    'v.trening.setsDone': 'Sets: <b>{done}/{total}</b>',
+    'v.trening.flameTip': 'Only if this set went to failure.',
+    'v.community.onlineNote': 'Public and online. Only photos you share are uploaded.',
+    'v.community.rules': 'Be respectful: no nudity, harassment or hate. Moderators can remove content.',
+    'v.community.privacy': 'Your username is public, your email never. Delete posts or your account any time.',
+    'ui.optin.more': 'Rules and privacy',
+    'ui.flame.hint': 'Mark a set only if you reached failure.',
+    'ui.flame.col': 'Fail',
+  },
+  es: {
+    'v.rem.settingsHint': 'Agua, comidas, entrenamientos, personalizados.',
+    'v.theme.hint': 'Solo en este dispositivo.',
+    'v.settings.goalHint': 'Entrenamientos por semana, de 1 a 7.',
+    'v.settings.restSoundHint': 'Gong cuando termina el temporizador de descanso.',
+    'v.settings.autoRestHint': 'Inicia el temporizador de descanso al marcar una serie como hecha.',
+    'v.settings.effortHint': 'Valora lo difícil que fue cada serie.',
+    'v.effort.noteOff': 'Desactivado: sin valoración.',
+    'v.effort.noteRpe': 'RPE: 6 = fácil, 10 = no queda ninguna repetición.',
+    'v.effort.noteRir': 'RIR: repeticiones en reserva. 0 = ninguna.',
+    'v.settings.showSuggestionsHint': 'Muestra un peso sugerido en cada ejercicio.',
+    'v.community.settingsHint': 'Opcional. Desactivada por defecto.',
+    'v.settings.autoBackupHint': 'Siempre activada sin sincronizar la cuenta.',
+    'v.trening.setsDone': 'Series: <b>{done}/{total}</b>',
+    'v.trening.flameTip': 'Solo si esta serie llegó al fallo.',
+    'v.community.onlineNote': 'Pública y online. Solo se suben las fotos que compartes.',
+    'v.community.rules': 'Sé respetuoso: sin desnudos, acoso ni odio. Los moderadores pueden retirar contenido.',
+    'v.community.privacy': 'Tu nombre de usuario es público, tu correo nunca. Borra publicaciones o tu cuenta cuando quieras.',
+    'ui.optin.more': 'Reglas y privacidad',
+    'ui.flame.hint': 'Marca una serie solo si llegaste al fallo.',
+    'ui.flame.col': 'Fallo',
+  },
+  'pt-BR': {
+    'v.rem.settingsHint': 'Água, refeições, treinos e personalizados.',
+    'v.theme.hint': 'Apenas neste dispositivo.',
+    'v.settings.goalHint': 'Treinos por semana, de 1 a 7.',
+    'v.settings.restSoundHint': 'Gongo quando o cronômetro de descanso termina.',
+    'v.settings.autoRestHint': 'Inicia o cronômetro de descanso ao marcar uma série como feita.',
+    'v.settings.effortHint': 'Avalie o quão difícil foi cada série.',
+    'v.effort.noteOff': 'Desativado: sem avaliação.',
+    'v.effort.noteRpe': 'RPE: 6 = fácil, 10 = nenhuma repetição sobrando.',
+    'v.effort.noteRir': 'RIR: repetições em reserva. 0 = nenhuma.',
+    'v.settings.showSuggestionsHint': 'Mostra uma carga sugerida em cada exercício.',
+    'v.community.settingsHint': 'Opcional. Desativado por padrão.',
+    'v.settings.autoBackupHint': 'Sempre ativado sem sincronização de conta.',
+    'v.trening.setsDone': 'Séries: <b>{done}/{total}</b>',
+    'v.trening.flameTip': 'Apenas se esta série foi até a falha.',
+    'v.community.onlineNote': 'Pública e online. Apenas as fotos que você compartilha são enviadas.',
+    'v.community.rules': 'Seja respeitoso: sem nudez, assédio ou ódio. Moderadores podem remover conteúdo.',
+    'v.community.privacy': 'Seu nome de usuário é público, seu e-mail nunca. Exclua posts ou sua conta a qualquer momento.',
+    'ui.optin.more': 'Regras e privacidade',
+    'ui.flame.hint': 'Marque uma série apenas se você chegou à falha.',
+    'ui.flame.col': 'Falha',
+  },
+  fr: {
+    'v.rem.settingsHint': 'Eau, repas, entraînements, personnalisés.',
+    'v.theme.hint': 'Cet appareil uniquement.',
+    'v.settings.goalHint': '1 à 7 entraînements par semaine.',
+    'v.settings.restSoundHint': 'Gong à la fin du minuteur de repos.',
+    'v.settings.autoRestHint': 'Lance le minuteur de repos quand tu valides une série.',
+    'v.settings.effortHint': 'Note la difficulté de chaque série.',
+    'v.effort.noteOff': 'Désactivé : pas de note.',
+    'v.effort.noteRpe': 'RPE : 6 = facile, 10 = plus aucune répétition.',
+    'v.effort.noteRir': 'RIR : répétitions en réserve. 0 = aucune.',
+    'v.settings.showSuggestionsHint': 'Montre une charge suggérée pour chaque exercice.',
+    'v.community.settingsHint': 'Facultatif. Désactivé par défaut.',
+    'v.settings.autoBackupHint': 'Toujours activé sans synchronisation de compte.',
+    'v.trening.setsDone': 'Séries : <b>{done}/{total}</b>',
+    'v.trening.flameTip': 'Seulement si cette série est allée jusqu’à l’échec.',
+    'v.community.onlineNote': 'Publique et en ligne. Seules les photos que tu partages sont envoyées.',
+    'v.community.rules': 'Sois respectueux : pas de nudité, de harcèlement ni de haine. Les modérateurs peuvent retirer du contenu.',
+    'v.community.privacy': 'Ton nom d’utilisateur est public, ton e-mail jamais. Supprime tes publications ou ton compte à tout moment.',
+    'ui.optin.more': 'Règles et confidentialité',
+    'ui.flame.hint': 'Marque une série seulement si tu as atteint l’échec.',
+    'ui.flame.col': 'Échec',
+  },
+  ar: {
+    'v.rem.settingsHint': 'الماء والوجبات والتمارين وتذكيرات مخصصة.',
+    'v.theme.hint': 'هذا الجهاز فقط.',
+    'v.settings.goalHint': 'من 1 إلى 7 تمارين أسبوعيًا.',
+    'v.settings.restSoundHint': 'جرس عند انتهاء مؤقت الراحة.',
+    'v.settings.autoRestHint': 'يبدأ مؤقت الراحة عند تحديد المجموعة كمكتملة.',
+    'v.settings.effortHint': 'قيّم مدى صعوبة كل مجموعة.',
+    'v.effort.noteOff': 'إيقاف: بلا تقييم.',
+    'v.effort.noteRpe': 'RPE: 6 = سهلة، 10 = لا تكرارات متبقية.',
+    'v.effort.noteRir': 'RIR: التكرارات المتبقية. 0 = لا شيء.',
+    'v.settings.showSuggestionsHint': 'يعرض وزنًا مقترحًا لكل تمرين.',
+    'v.community.settingsHint': 'اختياري. مُعطّل افتراضيًا.',
+    'v.settings.autoBackupHint': 'مُفعّل دائمًا دون مزامنة الحساب.',
+    'v.trening.setsDone': 'المجموعات: <b>{done}/{total}</b>',
+    'v.trening.flameTip': 'فقط إذا وصلت هذه المجموعة إلى الفشل.',
+    'v.community.onlineNote': 'عام وعبر الإنترنت. تُرفع فقط الصور التي تشاركها.',
+    'v.community.rules': 'احترم الآخرين: لا عُري ولا تحرّش ولا كراهية. يمكن للمشرفين حذف المحتوى.',
+    'v.community.privacy': 'اسم المستخدم علني، وبريدك لا يظهر أبدًا. احذف المنشورات أو حسابك في أي وقت.',
+    'ui.optin.more': 'القواعد والخصوصية',
+    'ui.flame.hint': 'حدّد المجموعة فقط إذا وصلت إلى الفشل.',
+    'ui.flame.col': 'فشل',
+  },
+};
+for (const lang of Object.keys(UIV_I18N)) Object.assign(I18N[lang] || (I18N[lang] = {}), UIV_I18N[lang]);
+
 function registerServiceWorker() {
   if (isNativeApp()) return;   // Android appka: súbory sú v appke, aktualizácie cez obchod
   if (!('serviceWorker' in navigator)) return;
@@ -50934,6 +51391,7 @@ function appStart() {
   if (restoredSession && getPlan(restoredSession.planId)) {
     selectedPlan = restoredSession.planId;
   }
+  uiVariantsInit();   // len localhost: prepínač variantov rozhrania
   setupEvents();
   applyStaticI18n();
   verifyI18n();

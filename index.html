@@ -18,6 +18,20 @@
       if (m) m.setAttribute('content', dark ? '#0E0E0F' : '#E9E8E4');
     })();
   </script>
+  <script>
+    /* Varianty rozhrania (len localhost, vývojový prepínač): atribúty data-ui-* z localStorage ešte pred vykreslením.
+       Rovnaká podmienka ako uiVariantsGate() v script.js; na webe a v Android appke (https) sa nič nenastaví. */
+    (function () {
+      if (location.protocol !== 'http:' || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+      try {
+        var v = JSON.parse(localStorage.getItem('gymquest_ui_variants') || 'null');
+        if (!v || typeof v !== 'object') return;
+        ['settings', 'flame', 'optin', 'card', 'copy'].forEach(function (k) {
+          if (/^[a-d]$/.test(v[k])) document.documentElement.setAttribute('data-ui-' + k, v[k]);
+        });
+      } catch (e) {}
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -35,7 +49,7 @@
     }, 4000);
   </script>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=159">
+  <link rel="stylesheet" href="style.css?v=160">
 </head>
 <body data-tab="dnes">
 
@@ -488,7 +502,7 @@
     <section class="screen screen-komunita" id="screen-komunita" hidden>
       <!-- v83: Community = feed hneď pod kompaktnou (prilepenou) hlavičkou; Nový príspevok, hľadanie a ⋯ (Priatelia,
            Top 20, môj profil, moje príspevky, moderovanie). Skratka na Správy tu nie je – Správy majú vlastnú kartu. -->
-      <div class="hd chd" id="community-head"><h2 class="screen-title" data-i18n="community.title">Community</h2>
+      <div class="hd chd" id="community-head"><h2 class="screen-title">Community</h2>
         <div class="chd-actions">
           <button type="button" class="hd-icon" id="btn-csearch" data-community-view="search" data-i18n-aria="community2.navSearch" aria-label="Hľadať"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg></button>
           <button type="button" class="hd-icon chd-more" id="btn-cmore" aria-haspopup="true" aria-expanded="false" aria-controls="community-menu" data-i18n-aria="community2.menuAria" aria-label="Ďalšie možnosti" hidden><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span class="chd-dot" id="cmore-dot" hidden></span></button>
@@ -1389,7 +1403,7 @@
     <div class="modal modal-form cardio-sheet" role="dialog" aria-modal="true" aria-labelledby="cardio-title">
       <div class="sheet-head">
         <h3 id="cardio-title" data-i18n="cardio.title">Add cardio</h3>
-        <button type="button" class="btn-icon" id="btn-cardio-close" data-i18n-title="common.close" data-i18n-aria="common.close">✕</button>
+        <button type="button" class="btn-icon" id="btn-cardio-close" data-i18n-title="common.close" data-i18n-aria="common.close"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <label class="sheet-label" for="cardio-kind" data-i18n="cardio.kind">Activity</label>
       <select class="modal-input" id="cardio-kind">
@@ -1676,8 +1690,8 @@
     <button type="button" class="btn btn-sm" id="btn-csv-undo" data-i18n="csv.undo">Undo import</button>
   </div>
 
-  <script src="community-config.js?v=159"></script>
-  <script src="vendor/supabase-js.js?v=159"></script>
-  <script src="script.js?v=159"></script>
+  <script src="community-config.js?v=160"></script>
+  <script src="vendor/supabase-js.js?v=160"></script>
+  <script src="script.js?v=160"></script>
 </body>
 </html>

@@ -4076,6 +4076,8 @@ html[dir="rtl"] body, body:lang(ar) { font-family: "Noto Sans Arabic", "Geeza Pr
 .hd > div { min-width: 0; }
 .hd .screen-title, .bh-hello { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -1px; line-height: 1.15; color: inherit; overflow-wrap: anywhere; }
 .hd small, .hd .today-date { color: var(--b-hd-small); font-size: 12.5px; margin: 0; display: block; }
+#tr-hint { color: var(--b-fg); opacity: .8; font-size: 13px; }
+#btn-cardio-close .kico { width: 18px; height: 18px; }
 #screen-trening.in-session > .hd { display: none; }
 
 /* ---- mriežka a dlaždice ---- */
@@ -4108,7 +4110,12 @@ html[data-theme="dark"] .bt-dark .bt-line, html[data-theme="dark"] :is(.bt-lime,
 .bt-bg { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
 /* Ďalší tréning */
 .bt-next .bt-plan { font-size: 30px; font-weight: 700; margin-top: 6px; line-height: 1.1; overflow-wrap: anywhere; }
-.bt-next .bt-line { opacity: .75; }
+.bt-next .bt-line { opacity: .75; margin-top: 6px; }
+.bt-next #dnes-next-plan { margin-bottom: 8px; }
+.bt-next .bt-plan { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.bt-next > .bt-start { margin-top: auto; }
+.bt-next:has(.bt-bg:not([hidden]))::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, .6), rgba(0, 0, 0, .25) 65%, transparent); }
+.bt-next > :not(.bt-bg) { z-index: 1; }
 .bt-start, #bt-next #btn-start-workout {
   margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; width: auto; min-height: 0;
   background: #D6F35A; color: #121212; border: 0; border-radius: 999px; padding: 11px 18px; font: 700 16px 'Space Grotesk', system-ui, sans-serif; cursor: pointer; box-shadow: none;
@@ -4571,7 +4578,7 @@ html[data-theme="dark"] .train-card .train-cheer { background: rgba(255,255,255,
 .set-more[open] > summary::after { transform: translateY(-30%) rotate(225deg); }
 .set-more > summary:focus-visible { outline: 2px solid var(--b-lime); outline-offset: 4px; border-radius: 10px; }
 .set-more .set-label { opacity: 1; font-size: 15px; letter-spacing: 0; text-transform: none; }
-.settings-sheet .set-foot { position: sticky; bottom: 0; padding-top: 8px; background: inherit; }
+.settings-sheet .set-foot { position: sticky; bottom: calc(-22px - env(safe-area-inset-bottom, 0px)); padding: 8px 0 var(--sp-3); background: var(--k-bg); box-shadow: 0 -12px 12px -8px var(--k-bg); }
 .settings-sheet .set-group .btn-secondary, .settings-sheet .set-group .goal-chip:not(.active), .settings-sheet .set-group .len-chip:not(.active) { background: var(--b-tile); }
 .settings-sheet .set-group .setting-row { background: none; box-shadow: none; padding: 0; }
 .settings-sheet .set-group .card-sub { font-size: 12px; }
@@ -4676,7 +4683,7 @@ html[data-theme="dark"] .pf-ink { box-shadow: inset 0 0 0 1.5px #3A3A3E; }
 .ty-stats button.cstat { cursor: pointer; }
 .ty-stats button.cstat:hover { background: var(--k-card); }
 .ty-stats .cstat-n { font: 700 19px/1.1 'Space Grotesk', system-ui, sans-serif; }
-.ty-stats .cstat-l { font-size: 11.5px; color: var(--b-tline, inherit); opacity: .8; text-align: center; overflow-wrap: anywhere; line-height: 1.2; }
+.ty-stats .cstat-l { font-size: 11px; letter-spacing: -.01em; color: var(--b-tline, inherit); opacity: .8; text-align: center; overflow-wrap: break-word; hyphens: manual; min-width: 0; line-height: 1.2; }
 .ty-id { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .ty-id b { font: 700 17px/1.25 'Space Grotesk', system-ui, sans-serif; overflow-wrap: anywhere; }
 .ty-handle { font-size: 13px; opacity: .7; }
@@ -5686,3 +5693,323 @@ html[dir="rtl"] .hr-note { direction: rtl; }
     }
   }
 }
+
+/* ==== UIV:picker ==== */
+/* Varianty rozhrania (len localhost). Základ prepínača: poloha a skrývanie; vzhľad dopĺňa ďalšia vrstva. */
+.uiv-btn {
+  position: fixed;
+  inset-block-start: 45%;
+  inset-inline-end: 0;
+  z-index: 90;
+  width: 18px;
+  height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  font-size: 9px;
+}
+
+.uiv-panel {
+  position: fixed;
+  inset-block-start: 40px;
+  inset-inline-end: 6px;
+  z-index: 90;
+  width: 260px;
+  max-width: calc(100vw - 12px);
+}
+
+.uiv-panel[hidden] {
+  display: none;
+}
+
+/* Vzhľad prepínača: tmavé kolieskové tlačidlo a panel s pilulkami (aria-pressed = zvolená varianta). */
+.uiv-btn {
+  background: var(--b-dark);
+  color: var(--b-on-dark);
+  border: 0;
+  font-weight: 700;
+  font-size: 11px;
+  text-align: center;
+  cursor: pointer;
+  opacity: .85;
+}
+.uiv-btn:hover, .uiv-btn:focus-visible { opacity: 1; outline: 2px solid var(--b-lime); }
+.uiv-panel {
+  background: var(--b-tile);
+  color: var(--b-fg);
+  border-radius: 18px;
+  padding: var(--sp-3);
+  box-shadow: var(--b-tile-shadow), 0 8px 24px rgba(0, 0, 0, .25);
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--sp-2);
+}
+.uiv-row { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); }
+.uiv-label { font-size: 12px; color: var(--b-hd-small); }
+.uiv-pills { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.uiv-pill {
+  min-height: 32px;
+  min-width: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--b-sq-bd);
+  background: var(--b-sq-bg);
+  color: inherit;
+  font: 700 13px 'Space Grotesk', system-ui, sans-serif;
+  padding: 0 8px;
+  cursor: pointer;
+}
+.uiv-pill[aria-pressed="true"] { background: var(--b-sq-on-bg); color: var(--b-sq-on-fg); border-color: var(--b-sq-on-bg); }
+.uiv-reset {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--b-mini);
+  color: inherit;
+  font: 600 13px 'Space Grotesk', system-ui, sans-serif;
+  cursor: pointer;
+  margin-block-start: var(--sp-1);
+}
+
+/* ==== UIV:settings ==== */
+/* Varianty Nastavení (len localhost; atribút html[data-ui-settings] sa inde nikdy nenastaví). Povrch skupín = --k-card
+   (v tmavom režime je --b-tile rovnaký ako list), vnútorné prvky = --k-bg. Varianta a sa nemení. */
+#settings-index, #settings-pagehead { display: none; }
+
+/* ---- spoločné pre b a c: riadky s šípkou ---- */
+html[data-ui-settings="b"] #modal-settings .settings-sheet :is(#btn-community-settings, #btn-tour-help, .setting-block > a.btn-block, #btn-settings-reminders)::after,
+html[data-ui-settings="c"] #modal-settings .settings-sheet #btn-settings-reminders::after,
+html[data-ui-settings="b"] #modal-settings #btn-change-lang::after,
+html[data-ui-settings="c"] #modal-settings .sp-row::after {
+  content: ''; flex: none; width: 8px; height: 8px; margin-inline-start: auto; opacity: .5;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg);
+}
+html[data-ui-settings="b"][dir="rtl"] #modal-settings .settings-sheet :is(#btn-community-settings, #btn-tour-help, .setting-block > a.btn-block, #btn-settings-reminders)::after,
+html[data-ui-settings="c"][dir="rtl"] #modal-settings .settings-sheet #btn-settings-reminders::after,
+html[data-ui-settings="b"][dir="rtl"] #modal-settings #btn-change-lang::after,
+html[data-ui-settings="c"][dir="rtl"] #modal-settings .sp-row::after { transform: rotate(-135deg); }
+
+/* ---- b: zoskupený zoznam ---- */
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group { background: var(--k-card); padding: 0; gap: 0; margin: 36px 0 0; position: relative; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group:not(.set-more) > .set-label {
+  position: absolute; inset-inline-start: 6px; bottom: calc(100% + 6px); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; opacity: .7;
+}
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group.set-more { margin-top: 24px; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet > .setting-block { background: var(--k-card); border: 0; border-radius: 22px; padding: 12px 14px; margin: 0 0 10px; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet > .setting-block:has(> #btn-settings-reminders) { padding: 0 14px 12px; gap: 0; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet > .setting-block:has(> #btn-settings-reminders) > .card-sub { margin-top: -6px; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet > .about-app { margin-top: 24px; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > :is(.setting-block, .setting-row, .modal-actions, .set-sub, .btn-block) { margin: 0; padding: 12px 14px; border: 0; border-radius: 0; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > p.card-note { margin: 0; padding: 0 14px 10px; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > p.card-note:empty { display: none; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > :is(.setting-block, .setting-row, .modal-actions, .set-sub, .btn-block) ~ :is(.setting-block, .setting-row, .modal-actions, .set-sub, .btn-block) { border-top: 1px solid var(--k-line); }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > .set-sub { padding: 0 14px 12px; border-top: 0; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > .setting-block:has(> .btn-block:only-child) { padding-block: 0; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group.set-more > summary { padding: 12px 40px 12px 14px; }
+html[data-ui-settings="b"][dir="rtl"] #modal-settings .settings-sheet .set-group.set-more > summary { padding: 12px 14px 12px 40px; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-more > summary::after { inset-inline-end: 18px; }
+
+/* texty: vety s malými písmenami, nadpis riadku 15/600, nápoveda 13 px */
+html[data-ui-settings="b"] #modal-settings .settings-sheet .card-title { font: 600 15px/1.3 'Space Grotesk', sans-serif; text-transform: none; letter-spacing: 0; color: var(--k-fg); }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group .card-sub { font-size: 13px; line-height: 1.35; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > .modal-actions:not(:has(> :not([hidden]))) { display: none; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .card-note,
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .settings-sheet .card-note { font-size: 13px; line-height: 1.4; }
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .settings-sheet .set-group > p.card-note:empty { display: none; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .setting-state { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .setting-row { gap: 12px; }
+
+/* navigačné tlačidlá = riadky (začiatok riadka, bez pozadia); akcie bez šípky */
+html[data-ui-settings="b"] #modal-settings .settings-sheet :is(.set-group > .btn-block.btn-secondary, .set-group > .setting-block > .btn-block.btn-secondary),
+html[data-ui-settings="b"] #modal-settings .settings-sheet #btn-settings-reminders {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 48px; margin: 0;
+  background: none; border: 0; border-radius: 0; color: var(--k-fg); font: 600 15px/1.3 'Space Grotesk', sans-serif; text-align: start;
+}
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > .setting-block > .btn-block.btn-secondary,
+html[data-ui-settings="b"] #modal-settings .settings-sheet #btn-settings-reminders { width: 100%; padding: 0; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > .btn-block.btn-secondary { padding: 0 14px; width: 100%; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > .setting-block > .btn-block.btn-secondary:focus-visible,
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group > .btn-block.btn-secondary:focus-visible { outline: 2px solid var(--k-acc); outline-offset: -2px; border-radius: 14px; }
+/* Jazyk: celý riadok je tlačidlo (text tlačidla je len pre čítačky), hodnota je pred šípkou */
+html[data-ui-settings="b"] #modal-settings .settings-sheet .setting-block:has(> #btn-change-lang) { position: relative; display: flex; flex-direction: row; align-items: center; min-height: 48px; padding-block: 0; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet #lang-setting-value { margin-inline-start: auto; padding-inline-end: 22px; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet #btn-change-lang {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; justify-content: flex-end; padding-inline: 0 14px; font-size: 0; background: none; border: 0; border-radius: 22px;
+}
+html[data-ui-settings="b"][dir="rtl"] #modal-settings .settings-sheet #btn-change-lang { padding-inline: 0 14px; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet #btn-change-lang:focus-visible { outline: 2px solid var(--k-acc); outline-offset: -2px; }
+
+/* týždenný cieľ: jedna zhustená lišta 1–7 bez prázdnej bunky */
+html[data-ui-settings="b"] #modal-settings #settings-goal-chips,
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings #settings-goal-chips {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin: 10px 0 0; padding: 3px; background: var(--k-bg); border-radius: 16px; justify-content: stretch;
+}
+html[data-ui-settings="b"] #modal-settings #settings-goal-chips .goal-chip,
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings #settings-goal-chips .goal-chip {
+  min-width: 0; min-height: 42px; width: 100%; padding: 0; border: 0; border-radius: 13px; background: none; justify-content: center; font: 600 15px 'Space Grotesk', sans-serif;
+}
+html[data-ui-settings="b"] #modal-settings #settings-goal-chips .goal-chip.active,
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings #settings-goal-chips .goal-chip.active { background: var(--k-acc); color: var(--k-acc-fg); }
+html:is([data-ui-settings="b"], [data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .effort-chips .len-chip { flex: 1 1 auto; padding-inline: 8px; overflow-wrap: normal; }
+/* vzhľad a dĺžky: segmenty v --k-bg na povrchu skupiny */
+html[data-ui-settings="b"] #modal-settings .theme-chips,
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .theme-chips { background: var(--k-bg); }
+html[data-ui-settings="b"] #modal-settings .theme-chips .goal-chip:not(.active),
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .theme-chips .goal-chip:not(.active) { background: none; }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .set-group .len-chip:not(.active),
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .settings-sheet .set-group .len-chip:not(.active) { background: var(--k-bg); border-color: transparent; color: var(--k-fg); }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .len-chip.active,
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .settings-sheet .len-chip.active { background: var(--k-acc); border-color: var(--k-acc); color: var(--k-acc-fg); }
+html[data-ui-settings="b"] #modal-settings .settings-sheet .len-chip,
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .settings-sheet .len-chip { border-radius: 999px; font: 600 14px 'Space Grotesk', sans-serif; }
+
+/* ---- c: zoznam + stránky ---- */
+html[data-ui-settings="c"] #modal-settings .modal [data-sp]:not([data-sp-on]) { display: none; }
+html[data-ui-settings="c"] #modal-settings .modal[data-set-page] > h3:first-child { display: none; }
+html[data-ui-settings="c"] #modal-settings .modal[data-set-page] > #settings-pagehead {
+  display: flex; align-items: center; gap: 4px; margin: 0 -16px 12px; padding: 4px 12px; border-bottom: 1px solid var(--k-line);
+  position: sticky; top: 0; z-index: 1; background: var(--k-bg);
+}
+html[data-ui-settings="c"] #modal-settings .sp-back { margin: 0; width: 44px; height: 44px; }
+html[data-ui-settings="c"] #modal-settings .sp-title { font: 700 18px/1.2 'Space Grotesk', sans-serif; }
+html[data-ui-settings="c"] #modal-settings #settings-index[data-sp-on] { display: flex; flex-direction: column; background: var(--k-card); border-radius: 22px; overflow: hidden; margin: 0 0 10px; }
+html[data-ui-settings="c"] #modal-settings .sp-row {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 54px; padding: 0 16px; background: none; border: 0; border-bottom: 1px solid var(--k-line);
+  border-radius: 0; color: var(--k-fg); font: 600 16px/1.3 'Space Grotesk', sans-serif; text-align: start; cursor: pointer;
+}
+html[data-ui-settings="c"] #modal-settings .sp-row:last-child { border-bottom: 0; }
+html[data-ui-settings="c"] #modal-settings .sp-row:focus-visible,
+html[data-ui-settings="c"] #modal-settings .sp-back:focus-visible { outline: 2px solid var(--k-acc); outline-offset: -2px; }
+/* pripomienky: riadok v rovnakom štýle ako zoznam */
+html[data-ui-settings="c"] #modal-settings .settings-sheet > .setting-block:has(> #btn-settings-reminders) { background: var(--k-card); border: 0; border-radius: 22px; padding: 0 16px 14px; margin: 0 0 10px; gap: 0; }
+html[data-ui-settings="c"] #modal-settings .settings-sheet > .setting-block:has(> #btn-settings-reminders) > .card-sub { margin-top: -6px; font-size: 13px; }
+html[data-ui-settings="c"] #modal-settings .settings-sheet #btn-settings-reminders {
+  display: flex; align-items: center; width: 100%; min-height: 54px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; color: var(--k-fg); font: 600 16px/1.3 'Space Grotesk', sans-serif; text-align: start;
+}
+/* názov strany je v hlavičke, preto sa nadpis skupiny na stránke neopakuje */
+html[data-ui-settings="c"] #modal-settings .modal[data-set-page="general"] #set-general-t,
+html[data-ui-settings="c"] #modal-settings .modal[data-set-page="backup"] #set-backup-t,
+html[data-ui-settings="c"] #modal-settings .modal[data-set-page="community"] #set-comm-t,
+html[data-ui-settings="c"] #modal-settings .modal[data-set-page="help"] #set-help-t,
+html[data-ui-settings="c"] #modal-settings .modal[data-set-page="more"] #settings-more .set-label { display: none; }
+
+/* ---- d: dlaždice ---- */
+html[data-ui-settings="d"] #modal-settings .settings-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 8px; align-content: start; }
+html[data-ui-settings="d"] #modal-settings .settings-sheet > * { grid-column: 1 / -1; min-width: 0; }
+html[data-ui-settings="d"] #modal-settings .settings-sheet > h3:first-child { margin-bottom: 4px; }
+html[data-ui-settings="d"] #modal-settings .settings-sheet > .set-group { margin: 0; }
+html[data-ui-settings="d"] #modal-settings .settings-sheet > .setting-block { background: var(--k-card); border: 0; border-radius: 22px; padding: 14px; }
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .settings-sheet .set-group > .set-label { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: .75; }
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .settings-sheet .set-group.set-more .set-label { opacity: 1; }
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .settings-sheet .card-title { font: 600 15px/1.3 'Space Grotesk', sans-serif; text-transform: none; letter-spacing: 0; color: var(--k-fg); }
+html:is([data-ui-settings="c"], [data-ui-settings="d"]) #modal-settings .settings-sheet .setting-state { font-size: 12px; letter-spacing: 0; text-transform: none; }
+html[data-ui-settings="d"] #modal-settings .settings-sheet > section:has(#set-autorest-t),
+html[data-ui-settings="d"] #modal-settings .settings-sheet > section:has(#set-sugg-t) { grid-column: auto; gap: 6px; }
+html[data-ui-settings="d"] #modal-settings .settings-sheet > section:has(#set-autorest-t) .setting-row,
+html[data-ui-settings="d"] #modal-settings .settings-sheet > section:has(#set-sugg-t) .setting-row { flex: 1; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 10px; }
+html[data-ui-settings="d"] #modal-settings .settings-sheet > section:has(#set-autorest-t) .setting-control,
+html[data-ui-settings="d"] #modal-settings .settings-sheet > section:has(#set-sugg-t) .setting-control { justify-content: space-between; }
+
+/* ==== UIV:flame ==== */
+
+/* Varianty tlačidla 🔥 a popisu (len localhost, atribút data-ui-flame sa inde nenastaví).
+   Všetko je zúžené na živé riadky sérií (ilustrácia v návode `.tour-ex` a pilulky `.drop-item` ostávajú ako dnes). */
+html[data-ui-flame] {
+  --ico-flame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z'/%3E%3C/svg%3E");
+}
+
+/* b + c: ikona namiesto emoji (rovnaká na každom OS). Vypnuté = jasný krúžok, nie 55 % duch. */
+html:is([data-ui-flame="b"], [data-ui-flame="c"]) .exercise:not(.tour-ex) .set-item:not(.drop-item) .set-fail {
+  position: relative; font-size: 0; opacity: 1; color: inherit; background: none; border: 2px solid color-mix(in srgb, currentColor 38%, transparent);
+}
+html:is([data-ui-flame="b"], [data-ui-flame="c"]) .exercise:not(.tour-ex) .set-item:not(.drop-item) .set-fail::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 26px; height: 26px; background: currentColor; opacity: .6;
+  -webkit-mask: var(--ico-flame) center / contain no-repeat; mask: var(--ico-flame) center / contain no-repeat;
+}
+html:is([data-ui-flame="b"], [data-ui-flame="c"]) .exercise:not(.tour-ex) .set-item:not(.drop-item) .set-fail.planned {
+  border-style: dashed; border-color: var(--b-sq-on-bg);
+}
+html:is([data-ui-flame="b"], [data-ui-flame="c"]) .exercise:not(.tour-ex) .set-item:not(.drop-item) .set-fail.planned::before { opacity: .85; }
+html:is([data-ui-flame="b"], [data-ui-flame="c"]) .exercise:not(.tour-ex) .set-item:not(.drop-item) .set-fail.active {
+  border-style: solid; background: var(--b-sq-on-bg); border-color: var(--b-sq-on-bg); color: var(--b-sq-on-fg);
+}
+html:is([data-ui-flame="b"], [data-ui-flame="c"]) .exercise:not(.tour-ex) .set-item:not(.drop-item) .set-fail.active::before { opacity: 1; }
+
+/* b + d: jednoriadkový popis s malou ikonou (text dodá JS: ui.flame.hint). */
+html:is([data-ui-flame="b"], [data-ui-flame="d"]) .failure-hint {
+  display: flex; align-items: center; gap: 6px; margin: 0 4px 8px; font-size: 12px; line-height: 1.3; color: var(--b-hd-small);
+}
+html:is([data-ui-flame="b"], [data-ui-flame="d"]) .failure-hint::before {
+  content: ""; flex: none; width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: var(--ico-flame) center / contain no-repeat; mask: var(--ico-flame) center / contain no-repeat;
+}
+
+/* c: bez vety, stĺpec „Zlyh.“ v hlavičke (prvok .failure-hint ostáva v DOM) */
+html[data-ui-flame="c"] .failure-hint { display: none; }
+html[data-ui-flame="c"] .exercise:not(.tour-ex) .set-heads .set-cap:nth-child(4) { text-align: center; padding-inline-start: 0; }
+
+/* d: emoji ostáva; vypnuté = šedé a stlmené, zapnuté = farebné v ráme, naplánované = prerušovaný rám + šedé */
+html[data-ui-flame="d"] .exercise:not(.tour-ex) .set-item:not(.drop-item) .set-fail { filter: grayscale(1); opacity: .7; }
+html[data-ui-flame="d"] .exercise:not(.tour-ex) .set-item:not(.drop-item) .set-fail.planned { border-style: dashed; border-color: var(--b-sq-on-bg); opacity: .8; }
+html[data-ui-flame="d"] .exercise:not(.tour-ex) .set-item:not(.drop-item) .set-fail.active {
+  filter: none; opacity: 1; border-style: solid; border-color: var(--b-sq-on-bg); background: color-mix(in srgb, var(--b-sq-on-bg) 18%, transparent);
+}
+
+/* ==== UIV:optin ==== */
+/* Zapnutie Community (len localhost): b = tri riadky s ikonami, c = jedna veta + rozbaľovacie pravidlá. */
+.optin-card { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-3); }
+.optin-card .card-title { margin: 0; font-size: 22px; line-height: 1.2; }
+.optin-badge {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--lime); color: var(--on-lime);
+}
+.optin-badge .kico { width: 26px; height: 26px; }
+.optin-lead { margin: 0; font-size: 15px; line-height: 1.4; }
+.optin-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.optin-row { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.35; }
+.optin-row .kico { flex: none; width: 22px; height: 22px; margin-block-start: 1px; opacity: .85; }
+.optin-row > span { min-width: 0; overflow-wrap: break-word; }
+.optin-card .optin-go { width: 100%; min-height: 52px; border-radius: 999px; }
+.optin-cancel {
+  align-self: center; min-height: 44px; padding: 0 var(--sp-3); border: 0; background: none; color: inherit;
+  font: 600 14px 'Space Grotesk', system-ui, sans-serif; opacity: .75; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.optin-cancel:hover, .optin-cancel:focus-visible { opacity: 1; }
+.optin-more { border-block: 1px solid var(--k-line); }
+.optin-more summary {
+  display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; list-style: none;
+  font-size: 14px; font-weight: 600;
+}
+.optin-more summary::-webkit-details-marker { display: none; }
+.optin-more summary::after {
+  content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-inline-end: 4px; transition: transform .15s;
+}
+.optin-more[open] summary::after { transform: rotate(-135deg); }
+.optin-more .card-note { margin: 0 0 var(--sp-3); }
+
+/* ==== UIV:card ==== */
+/* Aktívny cvik b (len localhost): Zmeniť cvik ako textové tlačidlo, stav ako bodka + text, vyplnené polia, hotová séria s lištou. */
+html[data-ui-card="b"] .exercise:not(.tour-ex) .exercise-swap {
+  background: none; border: 0; box-shadow: none; padding: 0; min-height: 44px; border-radius: 0; color: inherit;
+  font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
+html[data-ui-card="b"] .exercise:not(.tour-ex) .ex-state { border: 0; padding: 0; font-size: 12px; font-weight: 600; opacity: .85; }
+html[data-ui-card="b"] .exercise:not(.tour-ex) .ex-state::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-inline-end: 6px;
+}
+html[data-ui-card="b"] .exercise.ex-done:not(.tour-ex) .ex-state::before { content: '✓'; width: auto; height: auto; border-radius: 0; background: none; margin-inline-end: 4px; }
+html[data-ui-card="b"] .exercise:not(.tour-ex) :is(input.set-weight, input.set-reps) {
+  border: 0; background: color-mix(in srgb, currentColor 12%, transparent);
+}
+html[data-ui-card="b"] .exercise:not(.tour-ex) .set-item:not(.drop-item).set-done {
+  background: none; border-color: transparent; border-inline-start: 3px solid currentColor;
+  border-start-start-radius: 4px; border-end-start-radius: 4px;
+}
+html[data-ui-card="b"] .exercise:not(.tour-ex) .set-heads .set-cap { font-size: 11px; opacity: .6; }
+
+/* ==== UIV:copy ==== */
+/* Kratšie texty bez povzbudzovania (len localhost): prázdne bloky sa skryjú. */
+html[data-ui-copy="b"] .ty-bio:not(.ty-bio-real) { display: none; }
+html[data-ui-copy="b"] #result-msg:empty { display: none; }
