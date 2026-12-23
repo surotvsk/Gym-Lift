@@ -842,6 +842,39 @@ const SNAP = `(() => {
       check('B5: open_chat was called by the DM path', await ev(`window.__rpcLog.filter(x => x === 'open_chat').length >= 6`));
     });
 
+    /* ---------- B6: rýchle prekreslenie – Páči sa hneď, zapamätaný Domov, znova použité odkazy na fotky ---------- */
+    await scenario('B6', async () => {
+      await fresh();
+      await toFeed();
+      const like = `document.querySelector('#community-feed [data-community-action="like"][data-post="p1"]')`;
+      const state6 = () => ev(`({ on: ${like}.getAttribute('aria-pressed'), n: ${like}.textContent.trim() })`);
+      await ev(`(() => { const from = window.__sb.from; window.__sb.from = (table) => table !== 'likes' ? from(table)
+        : { insert: () => new Promise(r => setTimeout(() => r({ error: { message: 'TypeError: Failed to fetch' } }), 500)) }; return true; })()`);
+      await click('#community-feed [data-community-action="like"][data-post="p1"]');
+      const during = await state6();
+      check('B6: like is shown before the server answers', during.on === 'true' && during.n === '2', during);
+      await sleep(900);
+      const after = await state6();
+      check('B6: a rejected like is rolled back', after.on === 'false' && after.n === '1', after);
+
+      await ev('(window.__feedDelay = 1500, true)');
+      await click('.tab[data-tab="dnes"]');
+      await click('.tab[data-tab="komunita"]');
+      await sleep(300);
+      const early = await ev(`({ posts: document.querySelectorAll('#community-feed .cpost:not(.cpost-skel)').length, skel: document.querySelectorAll('.cpost-skel').length })`);
+      check('B6: reopening shows the last feed while the server is still answering', early.posts === 2 && early.skel === 0, early);
+      await sleep(1600);
+      check('B6: the refreshed feed replaces it without duplicates', await ev(`document.querySelectorAll('#community-feed .cpost').length === 2`));
+
+      const links = await ev(`(async () => {
+        let calls = 0; const sb = { storage: { from: () => ({ createSignedUrls: async paths => (calls++, { data: paths.map(x => ({ path: x, signedUrl: '/u?' + x + calls })) }) }) } };
+        const a = await communitySignedUrls(sb, ['q/1.jpg']); const b = await communitySignedUrls(sb, ['q/1.jpg']); const same = a['q/1.jpg'] === b['q/1.jpg'] && calls === 1;
+        communityResetSocial2(); await communitySignedUrls(sb, ['q/1.jpg']);
+        return { same, afterSignOut: calls, memo: communityFeedMemo };
+      })()`);
+      check('B6: a photo link is reused, and sign-out forgets links and the remembered feed', links.same && links.afterSignOut === 2 && links.memo === null, links);
+    });
+
     check('no runtime exceptions in the page', p.errors.length === 0, p.errors.slice(0, 5));
   } catch (error) { check('scenario completes', false, String(error.stack || error)); }
   finally {

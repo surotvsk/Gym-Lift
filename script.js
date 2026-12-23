@@ -31989,6 +31989,7 @@ let communityClientRef = null;
 let communityProfile = null;
 let communityBlocked = new Set();
 let communityFeed = { items: [], offset: 0, done: false, loading: false };
+let communityFeedMemo = null;   // posledná prvá strana Domova: { uid, scope, items }
 let communityView = 'feed';
 let communityMessage = '';
 
@@ -32048,11 +32049,29 @@ function communityPublicUrl(sb, bucket, path) {
 }
 /* Súkromný bucket: obrázky sa čítajú cez krátkodobú podpísanú URL (RLS povolí
    iba vlastníkovi, moderátorovi alebo schválenému príspevku). */
+/* Ten istý odkaz sa použije znova, kým platí: prehliadač si fotku drží v pamäti a nesťahuje ju pri každom prekreslení.
+   Odkaz patrí prihlásenému účtu; iný účet alebo odhlásenie pamäť zahodí. */
+const communityLinks = new Map();
+let communityLinksOwner = '';
+function communityLinkOwner(uid) {
+  if (communityLinksOwner !== uid) { communityLinks.clear(); communityLinksOwner = uid; }
+}
+function communityCachedLink(path) {
+  const hit = communityLinks.get(path);
+  return hit && hit.until > Date.now() ? hit.url : '';
+}
+function communityKeepLink(path, url) {
+  communityLinks.set(path, { url, until: Date.now() + (COMMUNITY_LINK_TTL - 120) * 1000 });
+}
 async function communitySignedUrl(sb, path) {
   if (!sb || !path) return '';
+  const cached = communityCachedLink(path);
+  if (cached) return cached;
   try {
     const { data } = await sb.storage.from('community').createSignedUrl(path, COMMUNITY_LINK_TTL);
-    return (data && data.signedUrl) || '';
+    const url = (data && data.signedUrl) || '';
+    if (url) communityKeepLink(path, url);
+    return url;
   } catch (e) { return ''; }
 }
 /* Viac podpísaných odkazov jednou požiadavkou; vráti { cesta: url }. */
@@ -32060,9 +32079,11 @@ async function communitySignedUrls(sb, paths) {
   const list = Array.from(new Set((paths || []).filter(Boolean)));
   const out = {};
   if (!sb || !list.length) return out;
+  const missing = list.filter((path) => !(out[path] = communityCachedLink(path)));
+  if (!missing.length) return out;
   try {
-    const { data } = await sb.storage.from('community').createSignedUrls(list, COMMUNITY_LINK_TTL);
-    (data || []).forEach((d) => { if (d && !d.error && d.signedUrl) out[d.path] = d.signedUrl; });
+    const { data } = await sb.storage.from('community').createSignedUrls(missing, COMMUNITY_LINK_TTL);
+    (data || []).forEach((d) => { if (d && !d.error && d.signedUrl) { out[d.path] = d.signedUrl; communityKeepLink(d.path, d.signedUrl); } });
   } catch (e) {}
   return out;
 }
@@ -32605,6 +32626,7 @@ function communityStopRealtime(keepTrainPin) {
 }
 /* Po odhlásení, opustení Community či vypnutí: žiadne živé spojenie ani odznaky. */
 function communityResetSocial2() {
+  communityFeedMemo = null; communityLinkOwner('');
   communityViewingStop();
   communityStopRealtime();
   communityBadges = { chats: 0, requests: 0, mod: 0 };
@@ -34974,7 +34996,15 @@ async function renderCommunity() {
   /* Správy: posledný známy zoznam rozhovorov sa ukáže hneď a obnoví sa, keď príde odpoveď servera. */
   const cachedChats = communityView === 'chats' ? communityCachedChats() : null;
   if (cachedChats) put(communityChatsListHtml(cachedChats));
-  else if (!body.innerHTML) put(communityNote('community.loading'));
+  /* Domov: posledný prehľad tohto účtu sa ukáže hneď a obnoví sa na pozadí. */
+  const memo = communityView === 'feed' && communityFeedMemo && Date.now() - communityFeedMemo.at < (COMMUNITY_LINK_TTL - 120) * 1000
+    && communityProfile && communityFeedMemo.uid === communityProfile.id
+    && communityFeedMemo.scope === (communityV2() ? communityScope : 'everyone') ? communityFeedMemo : null;
+  if (memo) {
+    communityFeed = { items: memo.items.filter((p) => !communityBlocked.has(p.user_id)), offset: 0, done: false, loading: false, scope: memo.scope, user: null };
+  }
+  const early = !!memo && put(communityFeedShellHtml());
+  if (!cachedChats && !early && !body.innerHTML) put(communityNote('community.loading'));
   try {
     const res = await sb.auth.getSession();
     const session = res && res.data ? res.data.session : null;
@@ -35033,8 +35063,10 @@ async function renderCommunity() {
     renderCommunityHead();
     if (communityV2() && communityConsent) communityRefreshLbRank(sb);
     const scope = communityV2() ? communityScope : (communityView === 'following' ? 'following' : 'everyone');
-    communityFeed = { items: [], offset: 0, done: false, loading: false, scope, user: null };
-    if (put(communityFeedShellHtml())) { communityWatchFeedEnd(); await communityLoadFeed(sb, true); }
+    /* Už ukázaný prehľad sa neprekresľuje celý (poloha ostáva); vymenia sa len príspevky. */
+    const shown = early && memo.scope === scope && document.getElementById('community-feed');
+    communityFeed = { items: shown ? communityFeed.items : [], offset: 0, done: false, loading: false, scope, user: null };
+    if (shown || put(communityFeedShellHtml())) { communityWatchFeedEnd(); await communityLoadFeed(sb, true); }
   } catch (e) {
     put(communityNote('community.errNetwork'));
   }
@@ -35332,6 +35364,8 @@ async function communityLoadSocialFeed(sb, reset) {
   if (feed.loading || (feed.done && !reset)) return;
   feed.loading = true;
   feed.error = false;
+  const uid = communityProfile && communityProfile.id;
+  const asked = Date.now();
   if (feed === communityFeed && communityV2()) {   // ukáž načítavanie (prvá strana: kostra, ďalšie: riadok na konci)
     const foot = document.getElementById('community-foot');
     if (foot && feed.items.length) foot.outerHTML = communityFeedFootHtml();
@@ -35378,6 +35412,7 @@ async function communityLoadSocialFeed(sb, reset) {
   }
   feed.done = items.length < COMMUNITY_PAGE;
   if (feed !== communityFeed) return;
+  if (reset && !feed.grid && !feed.user && uid && communityProfile && communityProfile.id === uid) communityFeedMemo = { uid, scope: feed.scope, items, at: asked };
   const box = document.getElementById('community-feed');
   if (box && !reset && !feed.grid && communitySocial && prevCount > 0 && box.querySelector('.cpost')) {
     box.insertAdjacentHTML('beforeend', feed.items.slice(prevCount).map((p) => communitySocialCardHtml(p)).join(''));
@@ -35394,8 +35429,10 @@ async function communityFeedItemsFromRows(sb, rows) {
     likes: Number(r.likes) || 0, reposts: Number(r.reposts) || 0, liked: !!r.liked_by_me, reposted: !!r.reposted_by_me,
     comments: Number(r.comments) || 0, visibility: r.visibility || 'public', suggested: r.suggested === true,
   }));
-  const urls = await communitySignedUrls(sb, [].concat(...items.map((p) => p.photos.map((ph) => ph.thumb))));
-  await communityLoadPostShares(sb, items.map((p) => p.id));
+  const [urls] = await Promise.all([
+    communitySignedUrls(sb, [].concat(...items.map((p) => p.photos.map((ph) => ph.thumb)))),
+    communityLoadPostShares(sb, items.map((p) => p.id)),
+  ]);
   items.forEach((p) => { p.urls = urls; if (communityPostShares[p.id]) p.share = communityPostShares[p.id]; });
   return items;
 }
@@ -35404,12 +35441,19 @@ async function communityToggleLike(postId) {
   const sb = communityClient(); const p = communityFeedItem(postId);
   if (!sb || !p || p.busy || !communityProfile) return;
   p.busy = true;
-  const res = p.liked
-    ? await sb.from('likes').delete().eq('post_id', postId).eq('user_id', communityProfile.id)
-    : await sb.from('likes').insert({ post_id: postId, user_id: communityProfile.id });
+  const was = p.liked, count = p.likes;
+  /* Srdce sa zmení hneď; ak server odmietne, vráti sa späť. */
+  p.liked = !was; p.likes = Math.max(0, count + (was ? -1 : 1));
+  communityRefreshFeed();
+  let res;
+  try {
+    res = was
+      ? await sb.from('likes').delete().eq('post_id', postId).eq('user_id', communityProfile.id)
+      : await sb.from('likes').insert({ post_id: postId, user_id: communityProfile.id });
+  } catch (e) { res = { error: e }; }
   p.busy = false;
-  if (res.error) communitySetMessageText(communityErrText(res.error));
-  else { p.liked = !p.liked; p.likes = Math.max(0, p.likes + (p.liked ? 1 : -1)); communitySetMessage(''); }
+  if (res.error) { p.liked = was; p.likes = count; communitySetMessageText(communityErrText(res.error)); }
+  else communitySetMessage('');
   communityRefreshFeed();
 }
 async function communityShareNow(postId, on) {
@@ -35456,6 +35500,7 @@ async function communityLoadBlocks(sb, uid) {
 async function communityEnsureProfile(sb, user) {
   const { data } = await sb.from('profiles').select('id,username,bio,avatar_path,role,suspended').eq('id', user.id).maybeSingle();
   communityProfile = data || null;
+  communityLinkOwner(user.id);
 }
 async function communityProfileCard(sb, uid) {
   let r;
@@ -47742,6 +47787,8 @@ function setupEvents() {
     const a = e.target.closest ? e.target.closest('[data-community-action]') : null;
     if (!a) return;
     const act = a.dataset.communityAction;
+    /* Akcia, ktorá mení príspevky, ľudí alebo vzťahy, zahodí zapamätaný Domov. */
+    if (/delete|block|remove|suspend|report|edit|friend|follow|approve|reject/.test(act)) communityFeedMemo = null;
     if (act === 'close') communityClose();
     else if (act === 'enable') communityEnable();
     else if (act === 'disable') communityDisable();
