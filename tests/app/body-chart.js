@@ -48,7 +48,9 @@ const SHOTS = process.env.SHOTS || path.resolve(__dirname, '../../../claude-code
       await p.c.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: c[0], y: c[1] + (dy || 0), button: 'left', clickCount: 1 });
       await wait(30);
     };
-    const chip = (field) => ev(`(document.querySelector('#body-metric-chips [data-field="${field}"]').click(), true)`);
+    /* Miera sa vyberá jednou rozbaľovačkou; porovnanie a Nástroje sú zložené sekcie (test ich otvorí ako používateľ). */
+    const chip = (field) => ev(`(() => { const s = document.getElementById('body-metric-select'); s.value = ${JSON.stringify(field)}; s.dispatchEvent(new Event('change')); return true; })()`);
+    await ev(`(document.getElementById('body-compare-card').open = true, document.getElementById('body-tools').open = true, true)`);
     const geo = () => ev(`(() => {
       const svg = document.querySelector('#body-chart svg'); if (!svg) return null;
       const sr = svg.getBoundingClientRect(), cr = document.getElementById('body-chart-card').getBoundingClientRect();
@@ -214,7 +216,7 @@ const SHOTS = process.env.SHOTS || path.resolve(__dirname, '../../../claude-code
       const cmp = await ev(`(() => { const c = document.getElementById('body-compare-card').getBoundingClientRect(), tb = document.getElementById('cmp-table');
         const r = tb.getBoundingClientRect(); const bad = [...tb.querySelectorAll('th, td')].filter((e) => e.scrollWidth > e.clientWidth + 1).length;
         return { inside: r.left >= c.left - 0.5 && r.right <= c.right + 0.5, bad, sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth,
-          small: [...document.querySelectorAll('#body-range-chips button, #body-metric-chips button, #cmp-a, #cmp-b')].filter((e) => e.getBoundingClientRect().height < 44).length }; })()`);
+          small: [...document.querySelectorAll('#body-range-chips button, #body-metric-select, #cmp-a, #cmp-b')].filter((e) => e.getBoundingClientRect().height < 44).length }; })()`);
       check(tag + ': chart labels inside card, no overlap, no page overflow', gg.inside && gg.svgInside && !gg.overlap && gg.sw <= gg.vw, gg);
       check(tag + ': compare table inside card, cells not clipped, targets >= 44 px', cmp.inside && cmp.bad === 0 && cmp.sw <= cmp.vw && cmp.small === 0, cmp);
     };

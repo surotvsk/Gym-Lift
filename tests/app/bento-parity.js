@@ -80,7 +80,7 @@ const ENTRY = [
   ['History: back', `(switchTab('pokrok'), setPokrokView('progress'))`, '#back-progress'],
   ['Body: add measurement', `(switchTab('pokrok'), setPokrokView('body'))`, '#btn-add-measure'],
   ['Body: units', `(switchTab('pokrok'), setPokrokView('body'))`, '#body-units .unit-chip'],
-  ['Body: energy estimate', `(switchTab('pokrok'), setPokrokView('body'))`, '#btn-calorie-enable'],
+  ['Body: energy estimate', `(switchTab('pokrok'), setPokrokView('body'), document.getElementById('body-tools').open = true)`, '#btn-calorie-enable'],
   ['Food: turn on', `(switchTab('pokrok'), setPokrokView('food'))`, '#btn-food-enable'],
   ['Photos: add photos', `(switchTab('pokrok'), setPokrokView('photos'))`, '#btn-photos-add-empty'],
   ['Calendar: previous month', `openCalendarPage()`, '#btn-cal-prev'],

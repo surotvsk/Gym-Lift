@@ -11,7 +11,9 @@ const { startServer, Browser, waitFor } = require('../sync/lib');
 const HELPERS = require('../sync/helpers');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const BASE = 'http://localhost:8124/';
+const PORT = Number(process.env.GQ_TEST_PORT) || 8124;   // iný port, keď 8124 drží iný beh testov
+const CHROME_PORT = Number(process.env.GQ_CHROME_PORT) || 9871 + 30;
+const BASE = 'http://localhost:' + PORT + '/';
 const WORK = process.env.GQ_WORK || path.join(os.tmpdir(), 'gq-app-backup');
 const J = JSON.stringify;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -30,8 +32,8 @@ const settingsState = (p) => p.eval(`(() => { openSettings(); const r = { text: 
 (async () => {
   if (!process.env.GQ_COMMUNITY_CONFIG || !process.env.GQ_CREDS_DIR) throw new Error('GQ_COMMUNITY_CONFIG and GQ_CREDS_DIR required');
   const cred = JSON.parse(fs.readFileSync(path.join(process.env.GQ_CREDS_DIR, 'cred-a.json'), 'utf8'));
-  const server = await startServer(8124, { new: REPO });
-  const b = new Browser('backup-' + Date.now().toString(36), 9871 + 30, path.join(WORK, 'profiles'));
+  const server = await startServer(PORT, { new: REPO });
+  const b = new Browser('backup-' + Date.now().toString(36), CHROME_PORT, path.join(WORK, 'profiles'));
   let p = await b.launch();
   let b2 = null;
   const warns = [];
@@ -57,7 +59,7 @@ const settingsState = (p) => p.eval(`(() => { openSettings(); const r = { text: 
     console.log('== signed in with account sync');
     /* Nový prehliadač bez hosťovských údajov (inak sa appka pri prihlásení pýta, či ich pripojiť k účtu). */
     b.killHard(true);
-    b2 = new Browser('backup2-' + Date.now().toString(36), 9871 + 31, path.join(WORK, 'profiles'));
+    b2 = new Browser('backup2-' + Date.now().toString(36), CHROME_PORT + 1, path.join(WORK, 'profiles'));
     p = await b2.launch();
     p.c.on('Runtime.consoleAPICalled', (e) => { if (e.type === 'warning' || e.type === 'error') warns.push((e.args || []).map((a) => a.value).join(' ')); });
     await p.navigate(BASE);

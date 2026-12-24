@@ -35,7 +35,7 @@
     }, 4000);
   </script>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=161">
+  <link rel="stylesheet" href="style.css?v=163">
 </head>
 <body data-tab="dnes">
 
@@ -322,6 +322,7 @@
       <!-- ---- podpohľad: Telo ---- -->
       <div class="subview" id="subview-body" hidden>
         <div class="k-head"><button type="button" class="k-x" id="back-body" data-i18n-aria="community2.back" aria-label="Späť"><svg class="kico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2 data-i18n="pokrok.subBody">Telo</h2></div>
+        <p class="card-note body-intro" data-i18n="body.intro">Tu si zapisuješ váhu a telesné miery, napríklad pás či paže. Appka ukáže, ako sa menia v čase.</p>
         <p class="storage-notice" id="body-storage-notice" hidden></p>
 
         <div class="card">
@@ -332,37 +333,45 @@
               <button type="button" class="unit-chip" data-units="imperial" aria-pressed="false">lb · in</button>
             </div>
           </div>
+          <button class="btn btn-primary btn-block" id="btn-add-measure" data-i18n="body.add">+ Pridať meranie</button>
           <div class="measure-summary" id="body-summary"></div>
           <p class="card-note" data-i18n="body.unitsNote">Jednotky menia len zobrazenie. Uložené hodnoty sa nikdy neprepisujú.</p>
-          <button class="btn btn-primary btn-block" id="btn-add-measure" data-i18n="body.add">+ Pridať meranie</button>
         </div>
 
         <div class="card" id="body-chart-card" hidden>
           <h3 class="card-title" data-i18n="body.chartTitle">Vývoj</h3>
-          <div class="metric-chips" id="body-metric-chips" role="group" data-i18n-aria="body.metricAria"></div>
-          <div class="metric-chips" id="body-range-chips" role="group" data-i18n-aria="body.rangeAria"></div>
+          <div class="body-metric-pick" id="body-metric-chips" role="group" data-i18n-aria="body.metricAria"></div>
+          <div class="metric-chips seg" id="body-range-chips" role="group" data-i18n-aria="body.rangeAria"></div>
           <div class="chart-box" id="body-chart"></div>
           <p class="card-note" id="body-chart-range"></p>
         </div>
 
-        <div class="card" id="body-compare-card" hidden>
-          <h3 class="card-title" data-i18n="body.cmpTitle">Porovnanie dvoch dátumov</h3>
+        <details class="card fold" id="body-compare-card" hidden>
+          <summary class="fold-sum"><span class="card-title" data-i18n="body.cmpTitle">Porovnanie dvoch dátumov</span><svg class="kico fold-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div id="body-compare"></div>
+        </details>
+
+        <div class="card">
+          <h3 class="card-title" data-i18n="body.historyTitle">História meraní</h3>
+          <div id="body-history"></div>
         </div>
 
-        <div class="card" id="bodyfat-card">
+        <details class="card fold" id="body-tools">
+          <summary class="fold-sum"><span class="fold-text"><span class="card-title" data-i18n="body.tools">Nástroje</span><span class="fold-sub" data-i18n="body.toolsSub"></span></span><svg class="kico fold-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+
+        <div class="tool-block" id="bodyfat-card">
           <h3 class="card-title" data-i18n="bodyfat.title">Kalkulačka telesného tuku</h3>
           <p class="card-note" data-i18n="bodyfat.intro"></p>
           <div id="bodyfat-box"></div>
         </div>
 
-        <div class="card" id="calorie-off">
+        <div class="tool-block" id="calorie-off">
           <h3 class="card-title" data-i18n="calorie.title">Odhad dennej energie</h3>
           <p class="card-sub" data-i18n="calorie.offHint">Voliteľné a predvolene skryté. Gym-Lift nič neodhaduje, kým to sám nezapneš.</p>
           <button class="btn btn-secondary btn-block" id="btn-calorie-enable" data-i18n="calorie.enable">Zobraziť odhad</button>
         </div>
 
-        <div class="card" id="body-calorie-card" hidden>
+        <div class="tool-block" id="body-calorie-card" hidden>
           <h3 class="card-title" data-i18n="calorie.title">Odhad dennej energie</h3>
           <p class="card-note" data-i18n="calorie.intro">Odhad, nie predpis. Toto nie je lekárska rada.</p>
 
@@ -388,11 +397,7 @@
 
           <button class="btn btn-secondary btn-block" id="btn-calorie-disable" data-i18n="calorie.disable">Skryť odhad</button>
         </div>
-
-        <div class="card">
-          <h3 class="card-title" data-i18n="body.historyTitle">História meraní</h3>
-          <div id="body-history"></div>
-        </div>
+        </details>
 
         <div class="card">
           <button type="button" class="tips-toggle" id="btn-tips" aria-expanded="false" aria-controls="tips-body">
@@ -1368,6 +1373,7 @@
     <div class="modal">
       <h3 id="mode-title" data-i18n="mode.title">Čo chceš robiť?</h3>
       <div class="mode-grid" id="mode-grid"></div>
+      <div class="mode-custom" id="mode-custom"></div>
       <button type="button" class="btn btn-secondary btn-block" id="btn-choose-manual" data-i18n="bento.logActivity">Zapísať aktivitu</button>
       <div class="modal-actions">
         <button class="btn btn-secondary" id="btn-mode-cancel" data-i18n="common.cancel">Zrušiť</button>
@@ -1689,8 +1695,8 @@
     <button type="button" class="btn btn-sm" id="btn-csv-undo" data-i18n="csv.undo">Undo import</button>
   </div>
 
-  <script src="community-config.js?v=161"></script>
-  <script src="vendor/supabase-js.js?v=161"></script>
-  <script src="script.js?v=161"></script>
+  <script src="community-config.js?v=163"></script>
+  <script src="vendor/supabase-js.js?v=163"></script>
+  <script src="script.js?v=163"></script>
 </body>
 </html>

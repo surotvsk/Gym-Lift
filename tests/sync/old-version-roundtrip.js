@@ -19,13 +19,13 @@ const { startServer, Browser, Observer, loadCreds, readPublicConfig, waitFor } =
 const HELPERS = require('./helpers');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const NEW_PORT = 8124, OLD_PORT = 8143;
+const NEW_PORT = Number(process.env.GQ_TEST_PORT) || 8124, OLD_PORT = Number(process.env.GQ_OLD_PORT) || 8143;
 const WORK = process.env.GQ_WORK || path.join(os.tmpdir(), 'gq-old-roundtrip');
 const PROFILES = path.join(WORK, 'profiles');
 const J = JSON.stringify;
 /* Kanonický JSON (zoradené kľúče): porovnáva obsah, nie poradie kľúčov. */
 const canon = (v) => J(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, kk) => (o[kk] = x[kk], o), {}) : x));
-let nextPort = 9680;
+let nextPort = Number(process.env.GQ_CHROME_PORT) || 9680;
 let pass = 0, fail = 0;
 function check(name, ok, info) {
   if (ok) { pass++; console.log('  PASS ' + name); }

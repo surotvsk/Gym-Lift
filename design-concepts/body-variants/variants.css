@@ -1,0 +1,282 @@
+/* GymQuest — vývojárske varianty UI (iba localhost). Načíta ho script.js spolu s variants.js; nie je v PRECACHE.
+   Sekcie: 1 prepínač | 2 ikony | 3 Dnes (husté) | 4 ovládacie prvky (segmenty) | 5 Telo A/B/C.
+   Farby sú len z tokenov aplikácie (--surface*, --text*, --border, --accent, --b-*), takže platí svetlý aj tmavý režim. */
+
+/* ===================== 1. Prepínač „UI“ ===================== */
+.gqd {
+  position: fixed; top: max(4px, env(safe-area-inset-top, 0px)); inset-inline-end: 6px; z-index: 2147483000;
+  font: 600 12px/1.25 'Space Grotesk', system-ui, sans-serif; color: var(--text);
+}
+.gqd[data-pos="start"] { inset-inline-end: auto; inset-inline-start: 6px; }
+.gqd-fab {
+  display: block; min-width: 36px; height: 24px; padding: 0 8px; border: 0; border-radius: 12px;
+  background: #121212; color: #D6F35A; font: 700 12px/24px 'Space Grotesk', system-ui, sans-serif; letter-spacing: .04em;
+  opacity: .72; cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
+html[data-theme="dark"] .gqd-fab { background: #D6F35A; color: #121212; }
+.gqd-fab:hover, .gqd-fab[aria-expanded="true"], .gqd-fab:focus-visible { opacity: 1; }
+.gqd-panel {
+  position: absolute; top: 30px; inset-inline-end: 0; width: min(292px, calc(100vw - 12px)); box-sizing: border-box;
+  padding: 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-2);
+}
+.gqd[data-pos="start"] .gqd-panel { inset-inline-end: auto; inset-inline-start: 0; }
+.gqd-panel[hidden] { display: none; }
+.gqd-title { margin: 0 0 6px; font: 700 14px/1.2 'Space Grotesk', system-ui, sans-serif; }
+.gqd-row { margin-top: 8px; min-width: 0; }
+.gqd-lab { display: block; margin-bottom: 3px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-dim); }
+.gqd-seg { display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: var(--surface-3); }
+.gqd-opt {
+  flex: 1 1 0; min-width: 0; min-height: 36px; padding: 4px 6px; border: 0; border-radius: 8px; background: transparent; color: var(--text-dim);
+  font: 600 12px/1.15 'Space Grotesk', system-ui, sans-serif; cursor: pointer; overflow-wrap: anywhere;
+}
+.gqd-opt.on { background: var(--accent); color: var(--on-accent); }
+.gqd-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.gqd-btn {
+  flex: 1 1 auto; min-height: 36px; padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--text);
+  font: 600 12px/1.15 'Space Grotesk', system-ui, sans-serif; cursor: pointer;
+}
+.gqd-note { margin: 8px 0 0; font-size: 11px; color: var(--text-dim); }
+.gqd :focus-visible { outline: 2px solid var(--focus, #3550C8); outline-offset: 1px; }
+
+/* ===================== 2. Ikony: jednofarebné SVG namiesto emoji (icons:on) ===================== */
+.gq-ico { display: inline-block; width: 1.1em; height: 1.1em; margin-inline-end: .4em; vertical-align: -.18em; line-height: 1; flex: 0 0 auto; }
+.gq-ico:only-child { margin-inline-end: 0; }
+.gq-svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mode-icon .gq-ico, .achievement-icon .gq-ico { width: 26px; height: 26px; }
+.btn-icon-sm .gq-ico, .btn-icon .gq-ico, .set-fail .gq-ico { width: 18px; height: 18px; }
+.card-title .gq-ico { width: 1.25em; height: 1.25em; margin-inline-end: .55em; opacity: .7; }
+html.gq-ui-icons :is(#screen-pokrok, #screen-kalendar, .app-main) .card-title:has(> .gq-ico) { justify-content: flex-start; align-items: center; }
+html.gq-ui-icons .achievement:not(.unlocked) .achievement-icon { opacity: .35; }
+html.gq-ui-icons .mode-btn { gap: 8px; }
+
+/* ===================== 3. Dnes: hustejšia obrazovka (home:dense) ===================== */
+html.gq-ui-home-dense #screen-dnes .hd { padding-bottom: 8px; }
+html.gq-ui-home-dense #screen-dnes .bh-hello { font-size: 22px; letter-spacing: -.5px; }
+html.gq-ui-home-dense #bento-grid { grid-auto-rows: auto; gap: 6px; }
+html.gq-ui-home-dense #bento-grid > .bt {
+  grid-column: span 2; grid-row: span 1; min-height: 0; padding: 10px 12px; border-radius: 16px; order: 0;
+  background: var(--b-tile); color: var(--b-fg); box-shadow: inset 0 0 0 1px var(--border);
+}
+html.gq-ui-home-dense #bento-grid > #bt-next { grid-column: span 4; background: var(--b-dark); color: var(--b-on-dark); box-shadow: none; padding: 12px 14px; }
+html.gq-ui-home-dense #bento-grid > #bt-level { grid-column: span 4; }
+html.gq-ui-home-dense #bento-grid.more-on > #bt-photos, html.gq-ui-home-dense #bento-grid.more-on > .tile-secondary { grid-column: span 2; order: 0; }
+html.gq-ui-home-dense .bt-next .bt-plan { font-size: 22px; margin-top: 2px; }
+html.gq-ui-home-dense .bt-next .bt-line { margin-top: 2px; }
+html.gq-ui-home-dense .bt-next #dnes-next-plan { margin-bottom: 6px; }
+html.gq-ui-home-dense .bt-start, html.gq-ui-home-dense #bt-next #btn-start-workout { padding: 8px 16px; font-size: 15px; }
+html.gq-ui-home-dense .bt-v { font-size: 26px; letter-spacing: -1px; margin-top: 2px; }
+html.gq-ui-home-dense .bt-v.bt-v24, html.gq-ui-home-dense .bt-v.bt-v22 { font-size: 20px; }
+html.gq-ui-home-dense #bt-level .bt-v { font-size: 22px; }
+html.gq-ui-home-dense .bt-dots { margin-top: 6px; }
+html.gq-ui-home-dense .bt-dots i { height: 12px; border-radius: 4px; }
+html.gq-ui-home-dense .bt-bar { margin-top: 6px; }
+/* Jedno kliknutie navyše („Viac“) odpadá: všetky dlaždice sú vždy vidieť. */
+html.gq-ui-home-dense #btn-home-more { display: none; }
+html.gq-ui-home-dense #bento-grid.tiles-collapsed:not(.more-closing) .tile-secondary { display: flex; }
+/* Dlaždice s ikonou: ikona vľavo, štítok vedľa nej. */
+html.gq-ui-home-dense #bento-grid > :is(#btn-choose-mode, #bt-rest, #bt-photos, #bt-settings) {
+  flex-direction: row; align-items: center; gap: 10px; min-height: 44px;
+}
+html.gq-ui-home-dense #bento-grid > :is(#btn-choose-mode, #bt-rest, #bt-photos, #bt-settings) .bt-bottom { margin-top: 0; min-width: 0; overflow-wrap: anywhere; }
+html.gq-ui-home-dense .bt-lime, html.gq-ui-home-dense .bt-lav, html.gq-ui-home-dense .bt-peach,
+html.gq-ui-home-dense .bt-sky, html.gq-ui-home-dense .bt-sand { background: var(--b-tile); color: var(--b-fg); }
+html.gq-ui-home-dense #bt-week .bt-dots i.d { background: var(--accent); }
+html.gq-ui-home-dense .bt-badge { top: 8px; inset-inline-end: 8px; }
+
+/* ===================== 4. Ovládacie prvky (controls:seg) ===================== */
+/* Skupiny čipov = jeden segmentový prepínač (kontajner + vybraný segment), nie rad samostatných pilulek. */
+html.gq-ui-controls-seg :is(.goal-chips, .metric-chips, .unit-toggle):not(.theme-chips):not(.cscope):not(#settings-goal-chips) {
+  display: flex; flex-wrap: wrap; justify-content: stretch; gap: 2px; padding: 3px; margin-inline: 0; border-radius: 12px; background: var(--surface-2);
+}
+html.gq-ui-controls-seg :is(.goal-chips, .metric-chips, .unit-toggle):not(.theme-chips):not(.cscope):not(#settings-goal-chips) > :is(.goal-chip, .metric-chip, .unit-chip) {
+  flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 9px; background: transparent; color: var(--text-dim);
+  box-shadow: none; font: 600 13px/1.2 'Space Grotesk', system-ui, sans-serif; white-space: normal; overflow-wrap: anywhere; text-align: center;
+}
+html.gq-ui-controls-seg :is(.goal-chips, .metric-chips, .unit-toggle):not(.theme-chips):not(.cscope):not(#settings-goal-chips) > :is(.goal-chip, .metric-chip, .unit-chip):is(.active, [aria-pressed="true"]) {
+  background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .16), inset 0 0 0 1px var(--border);
+}
+html[data-theme="dark"].gq-ui-controls-seg :is(.goal-chips, .metric-chips, .unit-toggle):not(.theme-chips):not(.cscope) > :is(.goal-chip, .metric-chip, .unit-chip):is(.active, [aria-pressed="true"]) {
+  background: var(--surface-3); box-shadow: none;
+}
+html.gq-ui-controls-seg #body-range-chips.seg { gap: 2px; border-radius: 12px; background: var(--surface-2); }
+html.gq-ui-controls-seg #body-range-chips.seg .metric-chip { min-height: 36px; border-radius: 9px; color: var(--text-dim); }
+html.gq-ui-controls-seg #body-range-chips.seg .metric-chip:is(.active, [aria-pressed="true"]) {
+  background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .16), inset 0 0 0 1px var(--border);
+}
+html[data-theme="dark"].gq-ui-controls-seg #body-range-chips.seg .metric-chip:is(.active, [aria-pressed="true"]) { background: var(--surface-3); box-shadow: none; }
+/* Trio kariet so štatistikou = jeden súhrnný riadok „0 Tento týždeň · 0 Tento mesiac · 0 Celkom“. */
+html.gq-ui-controls-seg :is(#subview-progress, .app-main) .stats-row {
+  display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 8px 0; margin: 6px 0 10px; border-block: 1px solid var(--border);
+}
+html.gq-ui-controls-seg :is(#subview-progress, .app-main) .stats-row .stat-card {
+  flex: 0 1 auto; display: inline-flex; flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 6px; min-width: 0; min-height: 0;
+  padding: 0; background: none; box-shadow: none; border: 0; border-radius: 0; text-align: start;
+}
+html.gq-ui-controls-seg :is(#subview-progress, .app-main) .stats-row .stat-card .stat-value { font: 700 20px/1.2 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.02em; color: var(--text); }
+html.gq-ui-controls-seg :is(#subview-progress, .app-main) .stats-row .stat-card .stat-label {
+  margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-dim); overflow-wrap: anywhere;
+}
+
+/* ===================== 5. Telo: varianty A / B / C ===================== */
+#subview-body[data-dev-ui]:not([hidden]) { display: flex; flex-direction: column; }
+#subview-body[data-dev-ui] > * { min-width: 0; }
+#subview-body[data-dev-ui] > .k-head { order: 0; }
+#subview-body[data-dev-ui] > .storage-notice { order: 1; }
+#subview-body[data-dev-ui] > .gqb-sumcard { order: 2; }
+#subview-body[data-dev-ui] > #gq-dev-top { order: 3; }
+#subview-body[data-dev-ui] > #body-chart-card { order: 4; }
+#subview-body[data-dev-ui] > #gq-dev-bottom { order: 5; }
+#subview-body[data-dev-ui] > #body-compare-card { order: 6; }
+#subview-body[data-dev-ui] > .gqb-histcard { order: 7; }
+#subview-body[data-dev-ui] > #body-tools { order: 8; }
+#subview-body[data-dev-ui] > .gqb-tips { order: 9; }
+#subview-body[data-dev-ui] > #gq-dev-top, #subview-body[data-dev-ui] > #gq-dev-bottom { margin-bottom: 12px; }
+#subview-body[data-dev-ui] > #gq-dev-top:empty, #subview-body[data-dev-ui] > #gq-dev-bottom:empty { display: none; }
+
+/* Pôvodná karta so súhrnom: ostáva len hlavička s jednotkami a tlačidlo Pridať meranie. */
+#subview-body[data-dev-ui] .gqb-sumcard { padding: 12px 14px; margin-bottom: 12px; }
+#subview-body[data-dev-ui] .gqb-sumcard #body-summary,
+#subview-body[data-dev-ui] .gqb-sumcard > .card-note { display: none; }
+#subview-body[data-dev-ui] .gqb-sumcard .card-head { margin-bottom: 8px; flex-wrap: wrap; row-gap: 6px; }
+#subview-body[data-dev-ui] #body-chart-card > .card-title { display: none; }
+#subview-body[data-dev-ui] #body-chart-card { margin-bottom: 12px; }
+#subview-body[data-dev-ui="a"] #body-metric-chips, #subview-body[data-dev-ui="c"] #body-metric-chips { display: none; }
+/* História: skrytá, kým ju neotvorí „História“ (A, C) alebo záložka Záznam (B). */
+#subview-body[data-dev-ui] .gqb-histcard { display: none; }
+#subview-body[data-dev-ui][data-gqb-hist="1"] .gqb-histcard { display: block; }
+#subview-body[data-dev-ui="b"][data-gqb-hist="1"] .gqb-histcard { display: none; }
+#subview-body[data-dev-ui="b"][data-gqb-seg="log"] .gqb-histcard { display: block; }
+/* A a C: Porovnanie a Nástroje sa ukážu až tlačidlom v riadku akcií. */
+#subview-body:is([data-dev-ui="a"], [data-dev-ui="c"]) :is(#body-compare-card, #body-tools) { display: none; }
+#subview-body:is([data-dev-ui="a"], [data-dev-ui="c"])[data-gqb-cmp="1"] #body-compare-card,
+#subview-body:is([data-dev-ui="a"], [data-dev-ui="c"])[data-gqb-tools="1"] #body-tools { display: block; }
+#subview-body[data-dev-ui="b"][data-gqb-seg="overview"] :is(#body-chart-card, #body-compare-card),
+#subview-body[data-dev-ui="b"][data-gqb-seg="log"] :is(#body-chart-card, #body-compare-card),
+#subview-body[data-dev-ui="b"][data-gqb-seg="trends"] #body-tools,
+#subview-body[data-dev-ui="b"][data-gqb-seg="log"] #body-tools { display: none; }
+
+/* Spoločné prvky */
+.gqb { min-width: 0; }
+.gqb-k { display: block; font: 700 11px/1.3 'Space Grotesk', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); overflow-wrap: anywhere; }
+.gqb-v { display: block; font-size: 24px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.gqb-v small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--text-dim); }
+.gqb-d { display: block; font-size: 12px; line-height: 1.3; color: var(--text-dim); overflow-wrap: anywhere; }
+.gqb-empty { margin: 0; padding: 12px 0; color: var(--text-dim); font-size: 14px; text-align: center; }
+.gqb-emptybox { padding: 18px 14px; border-radius: var(--tile-r, 22px); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+
+.gqb-log { padding: 14px; border-radius: var(--tile-r, 22px); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.gqb-log-title { margin: 0 0 4px; font: 700 14px/1.25 'Space Grotesk', system-ui, sans-serif; overflow-wrap: anywhere; }
+.gqb-log-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--border); }
+.gqb-log-title + .gqb-log-row { border-top: 0; }
+.gqb-log-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.gqb-log-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-width: 0; }
+.gqb-log-when { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.gqb-log-v { flex: 0 0 auto; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gqb-log-v small { font-size: 11px; font-weight: 500; color: var(--text-dim); }
+.gqb-log-d { flex: 0 0 auto; direction: ltr; unicode-bidi: isolate; font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.gqb-log-acts { flex: 0 0 auto; display: inline-flex; gap: 4px; margin-inline-start: auto; }
+.gqb-log-acts .btn-icon-sm .kico { width: 18px; height: 18px; }
+.gqb-link { display: block; min-height: 44px; width: 100%; padding: 0; background: none; border: 0; color: var(--text); font: 600 13px 'Space Grotesk', system-ui, sans-serif; text-decoration: underline; text-align: start; cursor: pointer; }
+.gqb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.gqb-act {
+  flex: 1 1 auto; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border); font: 600 14px/1.2 'Space Grotesk', system-ui, sans-serif; cursor: pointer; overflow-wrap: anywhere;
+}
+.gqb-act[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.gqb :focus-visible, .gqb-log :focus-visible { outline: 2px solid var(--focus, #3550C8); outline-offset: 2px; }
+
+/* ---- A: dlaždice ---- */
+.gqb-hero {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 16px;
+  border: 0; border-radius: var(--tile-r, 22px); background: var(--b-dark, #121212); color: var(--b-on-dark, #F4F3EF); text-align: start; font: inherit; cursor: pointer;
+}
+.gqb-hero.on { outline: 2px solid #D6F35A; outline-offset: 2px; }
+.gqb-hero-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.gqb-hero .gqb-k, .gqb-hero .gqb-d { color: #BDBBB4; }
+.gqb-hero-v { display: block; font-size: 40px; font-weight: 700; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.gqb-hero-v small { font-size: 16px; font-weight: 500; letter-spacing: 0; color: #BDBBB4; }
+.gqb-spark { flex: 0 0 38%; width: 38%; height: 48px; }
+.gqb-spark path { fill: none; stroke: #D6F35A; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.gqb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.gqb-tile {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; box-sizing: border-box; padding: 12px 14px; border: 0; border-radius: var(--tile-r, 22px);
+  background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); text-align: start; font: inherit; cursor: pointer;
+}
+.gqb-tile.wide { grid-column: span 2; }
+.gqb-tile.on, .gqb-half.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.gqb-pair { grid-column: span 2; cursor: default; padding-bottom: 8px; }
+.gqb-halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+.gqb-half {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 10px; border: 0; border-radius: 14px; background: var(--surface-2); color: var(--text);
+  box-shadow: inset 0 0 0 1px transparent; text-align: start; font: inherit; cursor: pointer;
+}
+.gqb-side { font-size: 12px; font-weight: 700; color: var(--text-dim); }
+
+/* ---- B: zoznam v štýle Zdravie ---- */
+.gqb-seg { display: flex; gap: 2px; padding: 3px; margin-bottom: 12px; border-radius: 12px; background: rgba(0, 0, 0, .07); }
+html[data-theme="dark"] .gqb-seg { background: rgba(255, 255, 255, .08); }
+.gqb-seg-btn {
+  flex: 1 1 0; min-width: 0; min-height: 40px; padding: 6px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--text-dim);
+  font: 600 14px/1.2 'Space Grotesk', system-ui, sans-serif; cursor: pointer; overflow-wrap: anywhere;
+}
+.gqb-seg-btn.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .16); }
+html[data-theme="dark"] .gqb-seg-btn.on { background: var(--surface-3); box-shadow: none; }
+.gqb-group { margin-bottom: 14px; }
+.gqb-group-title { margin: 0 0 4px 4px; font: 700 12px/1.2 'Space Grotesk', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
+.gqb-list { border-radius: var(--tile-r, 22px); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+.gqb-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; min-height: 56px; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--border);
+  background: transparent; color: var(--text); text-align: start; font: inherit; cursor: pointer;
+}
+.gqb-list > :last-child { border-bottom: 0; }
+.gqb-row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.gqb-row-name { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.gqb-row-sub { display: block; font-size: 12px; line-height: 1.3; color: var(--text-dim); overflow-wrap: anywhere; }
+.gqb-row-v { flex: 0 0 auto; display: block; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gqb-row-v small { font-size: 12px; font-weight: 500; color: var(--text-dim); }
+.gqb-chev { flex: 0 0 auto; display: inline-flex; color: var(--text-faint); }
+.gqb-chev .kico { width: 16px; height: 16px; }
+html[dir="rtl"] .gqb-chev .kico { transform: scaleX(-1); }
+.gqb-row-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; cursor: default; }
+.gqb-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: 10px 14px; border: 0; background: transparent; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.gqb-cell + .gqb-cell { border-inline-start: 1px solid var(--border); }
+.gqb-cell .gqb-row-v { font-size: 17px; }
+
+/* ---- C: mapa tela (body-anatomy.webp) ---- */
+.gqc-overall { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.gqc-chip {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 14px; border: 0; border-radius: var(--tile-r, 22px); background: var(--surface); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border); text-align: start; font: inherit; cursor: pointer;
+}
+.gqc-chip.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.gqc-chip-v { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.gqc-chip-v small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--text-dim); }
+.gqc-stage { position: relative; width: min(100%, 260px); aspect-ratio: 572 / 1024; margin: 0 auto; border-radius: 20px; overflow: hidden; background: #ECE9DD; direction: ltr; }
+.gqc-stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+html[data-theme="dark"] .gqc-stage img { filter: brightness(.8) contrast(1.05); }
+.gqc-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gqc-lines line { stroke: rgba(18, 18, 18, .4); stroke-width: 1.2; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.gqc-lines line.on { stroke: #121212; stroke-width: 1.8; stroke-dasharray: none; }
+.gqc-dot { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gqc-pt { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #121212; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9); }
+.gqc-dot.empty .gqc-pt { background: rgba(255, 255, 255, .92); box-shadow: none; border: 2px dashed #5F5D57; box-sizing: border-box; }
+.gqc-dot.on .gqc-pt { background: #D6F35A; box-shadow: 0 0 0 3px #121212; }
+.gqc-tag {
+  position: absolute; top: 50%; transform: translateY(-50%); padding: 2px 6px; border-radius: 999px; background: #121212; color: #F4F3EF;
+  font: 700 11px/1.3 'Space Grotesk', system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.gqc-dot.r .gqc-tag { left: calc(50% + 12px); }
+.gqc-dot.l .gqc-tag { right: calc(50% + 12px); }
+.gqc-dot.on .gqc-tag { background: #D6F35A; color: #121212; }
+.gqc-dot:focus-visible { outline: 2px solid var(--focus, #3550C8); outline-offset: -4px; border-radius: 50%; }
+.gqc-hint { margin: 8px 0 0; font-size: 12px; line-height: 1.35; color: var(--text-dim); text-align: center; }
+.gqc-read {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; margin-top: 10px; padding: 10px;
+  border-radius: var(--tile-r, 22px); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border);
+}
+.gqc-info { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; text-align: center; }
+.gqc-val { display: block; font-size: 28px; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.gqc-val small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--text-dim); }
+.gqc-nav { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+html[dir="rtl"] .gqc-nav .kico { transform: scaleX(-1); }
+.gqc-upd { display: block; width: 100%; margin-top: 8px; flex: none; }

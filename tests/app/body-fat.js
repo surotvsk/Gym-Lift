@@ -38,6 +38,11 @@ const r1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
     const result = () => ev(`document.getElementById('bf-result').textContent`);
     const saveDisabled = () => ev(`document.getElementById('btn-bf-save').disabled`);
     const click = (id) => ev(`(document.getElementById(${JSON.stringify(id)}).click(), true)`);
+    /* Nástroje (kalkulačka) sú zložená sekcia; testy ju otvoria ako používateľ. */
+    const openTools = () => ev(`(document.getElementById('body-tools').open = true, true)`);
+    /* Kalkulačka výsledok len vyplní do formulára merania; uloží sa v ňom (jediné miesto uloženia). */
+    const saveCalc = async () => { await click('btn-bf-save'); await wait(100); await click('btn-measure-save'); await wait(300); };
+    await openTools();
 
     check('card is on the Body screen', await ev(`!!document.getElementById('bodyfat-card') && !document.getElementById('bodyfat-card').hidden`));
     check('empty: prompt to fill in, Save disabled', /Fill in/.test(await result()) && await saveDisabled());
@@ -73,7 +78,7 @@ const r1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
     await fill({ date: '2026-11-01', sex: 'male', height: '180', neck: '38', waist: '85' });
     check('no profile yet before Save', await ev(`state.profile.heightCm === null && state.profile.sex === null`));
     await ev(`(document.getElementById('btn-bf-save').focus(), true)`);   // ako skutočný ťuk: fokus ostane v karte, karta sa neprekreslí
-    await click('btn-bf-save'); await wait(300);
+    await saveCalc();
     let ms = JSON.parse(await ev(`JSON.stringify(state.measurements)`));
     check('Save creates one dated measurement with neck, waist and bodyFatPct', ms.length === 1 && ms[0].date === '2026-11-01' && ms[0].neckCm === 38 && ms[0].waistCm === 85 && ms[0].bodyFatPct === Math.round(m * 10) / 10 && ms[0].hipCm === null, ms);
     check('Save wrote height and sex to the profile', await ev(`state.profile.heightCm === 180 && state.profile.sex === 'male'`));
@@ -83,26 +88,26 @@ const r1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
     check('summary shows the body fat value with %', (await ev(`document.getElementById('body-summary').textContent`)).includes(r1(m) + ' %'), await ev(`document.getElementById('body-summary').textContent`));
     const hist = await ev(`document.getElementById('body-history').textContent`);
     check('history lists Body fat ' + r1(m) + ' and Neck 38.0 cm', hist.includes('Body fat ' + r1(m)) && hist.includes('Neck 38.0 cm') && hist.includes('Waist 85.0 cm'), hist);
-    check('chart chips include Neck and Body fat', await ev(`[...document.querySelectorAll('#body-metric-chips .metric-chip')].map((c) => c.textContent).join('|')`) === 'Waist|Neck|Body fat');
+    check('chart metric list includes Neck and Body fat', await ev(`[...document.querySelectorAll('#body-metric-select option')].map((c) => c.textContent).join('|')`) === 'Waist|Neck|Body fat');
 
     /* --- ďalší deň (graf potrebuje 2 body) a doplnenie existujúceho dňa --- */
     await fill({ date: '2026-11-08', sex: 'male', height: '180', neck: '37', waist: '83' });
-    await click('btn-bf-save'); await wait(300);
+    await saveCalc();
     check('a second date adds a second measurement', await ev(`state.measurements.length === 2`));
     await ev(`(setPokrokView('body'), true)`);
-    await ev(`(document.querySelector('#body-metric-chips [data-field="bodyFatPct"]').click(), true)`); await wait(200);
+    await ev(`(() => { const s = document.getElementById('body-metric-select'); s.value = 'bodyFatPct'; s.dispatchEvent(new Event('change')); return true; })()`); await wait(200);
     check('chart for Body fat draws a line with a % range', await ev(`!!document.querySelector('#body-chart svg') && /%/.test(document.getElementById('body-chart-range').textContent)`), await ev(`document.getElementById('body-chart-range').textContent`));
     await ev(`(document.activeElement && document.activeElement.blur(), renderPokrok(), true)`);
     await fill({ date: '2026-11-08', sex: 'male', height: '180', neck: '36', waist: '84' });
     check('an existing date shows the "will be updated" note', !(await ev(`document.getElementById('bf-updates').hidden`)));
-    await click('btn-bf-save'); await wait(300);
+    await saveCalc();
     ms = JSON.parse(await ev(`JSON.stringify(state.measurements)`));
     check('saving on an existing date updates that measurement (no duplicate)', ms.length === 2 && ms.filter((x) => x.date === '2026-11-08').length === 1 && ms.find((x) => x.date === '2026-11-08').neckCm === 36 && ms.find((x) => x.date === '2026-11-08').waistCm === 84, ms);
     /* doplnenie nezmaže inú hodnotu toho istého dňa */
     await ev(`(state.measurements.find((x) => x.date === '2026-11-08').weightKg = 80, saveState(), true)`);
     await ev(`(document.activeElement && document.activeElement.blur(), renderPokrok(), true)`);
     await fill({ date: '2026-11-08', sex: 'male', height: '180', neck: '36', waist: '84' });
-    await click('btn-bf-save'); await wait(300);
+    await saveCalc();
     check('saving keeps other fields of that day (weight 80)', await ev(`state.measurements.find((x) => x.date === '2026-11-08').weightKg === 80`));
 
     /* --- úprava a zmazanie cez existujúce UI --- */
@@ -129,7 +134,7 @@ const r1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
     const cm = (inches) => Math.round(inches * 2.54 * 100) / 100;
     const mi = navyMale(cm(70), cm(14.5), cm(33));
     check('imperial 70/14.5/33 in: result equals the formula on the cm values (' + r1(mi) + ')', (await result()).includes(r1(mi) + ' %'), await result());
-    await click('btn-bf-save'); await wait(300);
+    await saveCalc();
     ms = JSON.parse(await ev(`JSON.stringify(state.measurements)`));
     const sv = ms.find((x) => x.date === '2026-11-09');
     check('imperial: stored values are canonical cm', sv && sv.neckCm === cm(14.5) && sv.waistCm === cm(33) && sv.bodyFatPct === Math.round(mi * 10) / 10, sv);
@@ -154,6 +159,7 @@ const r1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
 
     /* --- persistuje po reloade --- */
     await p.reload(); await p.ready();
+    await openTools();
     check('survives a reload (fields on records + mirror)', await ev(`state.measurements.some((m) => m.bodyFatPct > 0 && m.neckCm > 0) && Object.keys(state.settings.measureExtra || {}).length === state.measurements.filter((m) => m.bodyFatPct || m.neckCm).length`));
 
     /* --- 6 jazykov, svetlý/tmavý, 320 px, ar RTL --- */

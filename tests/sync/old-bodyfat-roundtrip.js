@@ -64,10 +64,10 @@ const BF = `(() => JSON.stringify(state.measurements.map((m) => [m.id, m.date, m
     await n.p.eval(`(() => { const ok = document.getElementById('btn-setup-ok'); if (ok && !document.getElementById('modal-setup').hidden) ok.click(); setLang('en'); switchTab('pokrok'); setPokrokView('body'); return true; })()`);
     const fill = (p, o) => p.eval(`(() => { const o = ${J(o)}; for (const k of Object.keys(o)) { const el = document.getElementById('bf-' + k); el.value = o[k]; el.dispatchEvent(new Event('input', { bubbles: true })); } return true; })()`);
     await fill(n.p, { date: '2026-11-01', sex: 'male', height: '180', neck: '38', waist: '85' });
-    await n.p.eval(`(document.getElementById('btn-bf-save').click(), true)`);
+    await n.p.eval(`(document.getElementById('btn-bf-save').click(), document.getElementById('btn-measure-save').click(), true)`);   // kalkulačka vyplní formulár merania, uloží sa v ňom
     await n.p.eval(`(document.activeElement && document.activeElement.blur(), renderPokrok(), true)`);
     await fill(n.p, { date: '2026-11-08', sex: 'male', height: '180', neck: '37', waist: '83' });
-    await n.p.eval(`(document.getElementById('btn-bf-save').click(), true)`);
+    await n.p.eval(`(document.getElementById('btn-bf-save').click(), document.getElementById('btn-measure-save').click(), true)`);   // kalkulačka vyplní formulár merania, uloží sa v ňom
     await n.p.eval(`(state.measurements.find((m) => m.date === '2026-11-08').weightKg = 79.5, saveState(), true)`);
     await n.p.eval('__gq.syncNow()');
     const mine = JSON.parse(await n.p.eval(BF));
@@ -104,7 +104,7 @@ const BF = `(() => JSON.stringify(state.measurements.map((m) => [m.id, m.date, m
     const back = JSON.parse(await n.p.eval(BF));
     check('this build pulled the old device change, synced, no conflict', n1.hist.includes('old-bf-w1') && n1.status === 'sync.st.synced' && !(n1.meta && n1.meta.conflict), { st: n1.status });
     check('this build: neckCm + bodyFatPct restored exactly on the records (same ids, values, waist, weight)', J(back) === J(mine), { back, mine });
-    check('this build: values show in history and chart chips again', await n.p.eval(`/Body fat/.test(document.getElementById('body-history').textContent) && [...document.querySelectorAll('#body-metric-chips .metric-chip')].some((c) => c.dataset.field === 'bodyFatPct')`));
+    check('this build: values show in history and the chart metric list again', await n.p.eval(`/Body fat/.test(document.getElementById('body-history').textContent) && [...document.querySelectorAll('#body-metric-select option')].some((c) => c.value === 'bodyFatPct')`));
     await n.p.eval('__gq.syncNow()');
     const c2 = await obsA.row();
     check('after the restore the cloud has the fields on the records again (self-healing upload) or at least the mirror', c2.payload.measurements.every((m) => m.bodyFatPct >= 3) || !!c2.payload.settings.measureExtra, c2.revision);

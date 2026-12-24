@@ -1386,6 +1386,43 @@ function registerCustomActivity(name, type, muscle) {
   return { activity, error: null };
 }
 
+/* Premenovanie vlastného kardia (len type 'cardio'): rovnaké kontroly jednoznačnosti ako pri vytvorení, id (cx-…) ostáva.
+   Záznamy tréningov a aktivít si držia vlastný snapshot názvu, takže sa nikdy neprepisujú. Vráti { activity, error }. */
+function renameCustomActivity(id, name) {
+  const fail = (error) => ({ activity: null, error });
+  const list = savedCustomActivities();
+  const cur = list.find((a) => a.id === id);
+  if (!cur || cur.type !== 'cardio') return fail('library.customInvalid');
+  const clean = cardioCleanName(name);
+  const fold = customActivityFold(clean);
+  if (!fold) return fail('library.customInvalid');
+  if (customActivityReservedNames().has(fold)) return fail('library.customDuplicate');
+  if (list.some((a) => a.id !== id && customActivityFold(a.name) === fold)) return fail('library.customDuplicate');
+  for (const plan of Object.values(state.plans || {})) {
+    if (!plan || !Array.isArray(plan.exercises)) continue;
+    for (const row of plan.exercises) {
+      if (row && !builtinExerciseId(row) && customActivityFold(row.name) === fold) return fail('library.customDuplicate');
+    }
+  }
+  if (cur.name === clean) return { activity: cur, error: null };
+  const activity = { id: cur.id, name: clean, type: 'cardio' };
+  const prev = state.customActivities;
+  state.customActivities = list.map((a) => (a.id === id ? activity : a));
+  if (!saveState()) { state.customActivities = prev; return fail('library.customInvalid'); }
+  return { activity, error: null };
+}
+
+/* Zmazanie vlastného kardia z registra (len type 'cardio'). Záznamy ostávajú, lebo nesú vlastný názov. */
+function deleteCustomActivity(id) {
+  const list = savedCustomActivities();
+  const cur = list.find((a) => a.id === id);
+  if (!cur || cur.type !== 'cardio') return false;
+  const prev = state.customActivities;
+  state.customActivities = list.filter((a) => a.id !== id);
+  if (!saveState()) { state.customActivities = prev; return false; }
+  return true;
+}
+
 /* ---------- Knižnica: prístup a filtrovanie (jazykovo nezávislé kódy) ---------- */
 
 function libraryEntry(id) {
@@ -3804,6 +3841,7 @@ const I18N = {
     'body.summaryTitle': 'Najnovšie miery',
     'body.unitsAria': 'Jednotky merania',
     'body.unitsNote': 'Jednotky menia len zobrazenie. Uložené hodnoty sa nikdy neprepisujú.',
+    'body.intro': 'Tu si zapisuješ váhu a telesné miery, napríklad pás či paže. Appka ukáže, ako sa menia v čase.',
     'body.add': '+ Pridať meranie',
     'body.addTitle': 'Pridať meranie',
     'body.editTitle': 'Upraviť meranie',
@@ -5216,6 +5254,7 @@ const I18N = {
     'body.summaryTitle': 'Latest measurements',
     'body.unitsAria': 'Measurement units',
     'body.unitsNote': 'Units change the display only. Stored values are never rewritten.',
+    'body.intro': 'Log your weight and body measurements, like waist or arms. See how they change over time.',
     'body.add': '+ Add measurement',
     'body.addTitle': 'Add measurement',
     'body.editTitle': 'Edit measurement',
@@ -6618,6 +6657,7 @@ const I18N = {
     'body.summaryTitle': 'Últimas medidas',
     'body.unitsAria': 'Unidades de medida',
     'body.unitsNote': 'Las unidades solo cambian lo que ves. Los valores guardados nunca se reescriben.',
+    'body.intro': 'Anota tu peso y medidas corporales, como cintura o brazos. Mira cómo cambian con el tiempo.',
     'body.add': '+ Añadir medida',
     'body.addTitle': 'Añadir medida',
     'body.editTitle': 'Editar medida',
@@ -8020,6 +8060,7 @@ const I18N = {
     'body.summaryTitle': 'Últimas medidas',
     'body.unitsAria': 'Unidades de medida',
     'body.unitsNote': 'As unidades mudam só a exibição. Os valores salvos nunca são reescritos.',
+    'body.intro': 'Registre seu peso e medidas do corpo, como cintura ou braços. Veja como mudam com o tempo.',
     'body.add': '+ Adicionar medida',
     'body.addTitle': 'Adicionar medida',
     'body.editTitle': 'Editar medida',
@@ -9422,6 +9463,7 @@ const I18N = {
     'body.summaryTitle': 'Dernières mesures',
     'body.unitsAria': 'Unités de mesure',
     'body.unitsNote': 'Les unités ne changent que l’affichage. Les valeurs enregistrées ne sont jamais réécrites.',
+    'body.intro': 'Note ton poids et tes mensurations, comme la taille ou les bras. Vois comment ils évoluent.',
     'body.add': '+ Ajouter une mesure',
     'body.addTitle': 'Ajouter une mesure',
     'body.editTitle': 'Modifier la mesure',
@@ -10845,6 +10887,7 @@ const I18N = {
     'body.summaryTitle': 'أحدث القياسات',
     'body.unitsAria': 'وحدات القياس',
     'body.unitsNote': 'الوحدات تغيّر العرض فقط. القيم المحفوظة لا تُعاد كتابتها أبدًا.',
+    'body.intro': 'سجّل وزنك وقياسات جسمك مثل الخصر والذراعين، وتابع كيف تتغير مع الوقت.',
     'body.add': '+ إضافة قياس',
     'body.addTitle': 'إضافة قياس',
     'body.editTitle': 'تعديل القياس',
@@ -20901,6 +20944,58 @@ const WORKOUT_PHASE_SUGGESTIONS = [
   }
 ];
 for (const [lang, copy] of Object.entries(WORKOUT_PHASE_I18N)) Object.assign(I18N[lang], copy);
+/* Telo v2 (v162): skupiny, dátumy pri hodnotách, Nástroje, história po riadkoch (všetkých 6 jazykov). */
+const BODY_V2_I18N = {
+  "sk": {
+    "body.group.comp": "Hmotnosť a zloženie", "body.group.torso": "Trup", "body.group.arms": "Ruky", "body.group.legs": "Nohy",
+    "body.vsDate": "{delta} oproti {date}",
+    "body.tools": "Nástroje", "body.toolsSub": "Kalkulačka telesného tuku, odhad dennej energie",
+    "body.nMore": "Ďalšie ({n})", "body.less": "Menej", "body.showMore": "Zobraziť ďalšie ({n})",
+    "body.copyLast": "Skopírovať posledné hodnoty",
+    "bodyfat.use": "Použiť v meraní", "bodyfat.useNote": "Otvorí formulár merania s vyplneným výsledkom. Ulož ho tam."
+  },
+  "en": {
+    "body.group.comp": "Weight & composition", "body.group.torso": "Torso", "body.group.arms": "Arms", "body.group.legs": "Legs",
+    "body.vsDate": "{delta} vs {date}",
+    "body.tools": "Tools", "body.toolsSub": "Body fat calculator, daily energy estimate",
+    "body.nMore": "+{n} more", "body.less": "Less", "body.showMore": "Show more ({n})",
+    "body.copyLast": "Copy last values",
+    "bodyfat.use": "Use in a measurement", "bodyfat.useNote": "Opens the measurement form with the result filled in. Save it there."
+  },
+  "es": {
+    "body.group.comp": "Peso y composición", "body.group.torso": "Torso", "body.group.arms": "Brazos", "body.group.legs": "Piernas",
+    "body.vsDate": "{delta} frente al {date}",
+    "body.tools": "Herramientas", "body.toolsSub": "Calculadora de grasa corporal, estimación de energía diaria",
+    "body.nMore": "+{n} más", "body.less": "Menos", "body.showMore": "Mostrar más ({n})",
+    "body.copyLast": "Copiar últimos valores",
+    "bodyfat.use": "Usar en una medición", "bodyfat.useNote": "Abre el formulario de medición con el resultado ya rellenado. Guárdalo allí."
+  },
+  "pt-BR": {
+    "body.group.comp": "Peso e composição", "body.group.torso": "Tronco", "body.group.arms": "Braços", "body.group.legs": "Pernas",
+    "body.vsDate": "{delta} vs {date}",
+    "body.tools": "Ferramentas", "body.toolsSub": "Calculadora de gordura corporal, estimativa de energia diária",
+    "body.nMore": "+{n} mais", "body.less": "Menos", "body.showMore": "Mostrar mais ({n})",
+    "body.copyLast": "Copiar últimos valores",
+    "bodyfat.use": "Usar em uma medição", "bodyfat.useNote": "Abre o formulário de medição com o resultado preenchido. Salve lá."
+  },
+  "fr": {
+    "body.group.comp": "Poids et composition", "body.group.torso": "Tronc", "body.group.arms": "Bras", "body.group.legs": "Jambes",
+    "body.vsDate": "{delta} vs {date}",
+    "body.tools": "Outils", "body.toolsSub": "Calculateur de masse grasse, estimation de l’énergie quotidienne",
+    "body.nMore": "+{n} de plus", "body.less": "Moins", "body.showMore": "Afficher plus ({n})",
+    "body.copyLast": "Copier les dernières valeurs",
+    "bodyfat.use": "Utiliser dans une mesure", "bodyfat.useNote": "Ouvre le formulaire de mesure avec le résultat déjà rempli. Enregistre-le là."
+  },
+  "ar": {
+    "body.group.comp": "الوزن وتركيب الجسم", "body.group.torso": "الجذع", "body.group.arms": "الذراعان", "body.group.legs": "الساقان",
+    "body.vsDate": "{delta} مقابل {date}",
+    "body.tools": "أدوات", "body.toolsSub": "حاسبة دهون الجسم وتقدير الطاقة اليومية",
+    "body.nMore": "+{n} أخرى", "body.less": "أقل", "body.showMore": "عرض المزيد ({n})",
+    "body.copyLast": "نسخ آخر القيم",
+    "bodyfat.use": "استخدمه في قياس", "bodyfat.useNote": "يفتح نموذج القياس والنتيجة مُدخلة. احفظه هناك."
+  }
+};
+for (const [lang, copy] of Object.entries(BODY_V2_I18N)) Object.assign(I18N[lang], copy);
 /* Kardio v tréningu: texty listu, karty, histórie a prehľadu (všetkých 6 jazykov). */
 const WORKOUT_CARDIO_I18N = {
   "en": {
@@ -21228,6 +21323,77 @@ const WORKOUT_CARDIO_I18N = {
   }
 };
 for (const [lang, copy] of Object.entries(WORKOUT_CARDIO_I18N)) Object.assign(I18N[lang], copy);
+
+/* Tracker aktivít: plávanie a vlastné aktivity (všetkých 6 jazykov). */
+const ACTIVITY_EXT_I18N = {
+  sk: {
+    'actKind.swim': 'Plávanie', 'mode.swim': 'Plávanie',
+    'act.customTitle': 'Tvoje aktivity', 'act.customNew': 'Nová aktivita', 'act.customName': 'Názov aktivity', 'act.customAdd': 'Pridať',
+    'act.customRenameAria': 'Premenovať {name}', 'act.customDeleteAria': 'Vymazať {name}',
+    'act.customDeleteTitle': 'Vymazať túto aktivitu?',
+    'act.customDeleteConfirm': '„{name}“ sa odstráni z uložených aktivít. Už zapísané záznamy zostanú v histórii.',
+    'act.customErr.exists': 'Aktivitu s týmto názvom už máš.',
+    'act.customErr.invalid': 'Zadaj názov (najviac 40 znakov).',
+    'act.customErr.reserved': 'Tento názov už používa zabudovaná aktivita.',
+    'units.m': 'm', 'units.yd': 'yd', 'units.per100m': '/100 m', 'units.per100yd': '/100 yd',
+  },
+  en: {
+    'actKind.swim': 'Swimming', 'mode.swim': 'Swimming',
+    'act.customTitle': 'Your activities', 'act.customNew': 'New activity', 'act.customName': 'Activity name', 'act.customAdd': 'Add',
+    'act.customRenameAria': 'Rename {name}', 'act.customDeleteAria': 'Delete {name}',
+    'act.customDeleteTitle': 'Delete this activity?',
+    'act.customDeleteConfirm': '"{name}" is removed from your saved activities. Records you already logged stay in your history.',
+    'act.customErr.exists': 'You already have an activity with this name.',
+    'act.customErr.invalid': 'Enter a name of up to 40 characters.',
+    'act.customErr.reserved': 'This name is already used by a built-in activity.',
+    'units.m': 'm', 'units.yd': 'yd', 'units.per100m': '/100 m', 'units.per100yd': '/100 yd',
+  },
+  es: {
+    'actKind.swim': 'Natación', 'mode.swim': 'Natación',
+    'act.customTitle': 'Tus actividades', 'act.customNew': 'Nueva actividad', 'act.customName': 'Nombre de la actividad', 'act.customAdd': 'Añadir',
+    'act.customRenameAria': 'Renombrar {name}', 'act.customDeleteAria': 'Eliminar {name}',
+    'act.customDeleteTitle': '¿Eliminar esta actividad?',
+    'act.customDeleteConfirm': '«{name}» se quita de tus actividades guardadas. Los registros que ya guardaste se quedan en tu historial.',
+    'act.customErr.exists': 'Ya tienes una actividad con este nombre.',
+    'act.customErr.invalid': 'Escribe un nombre (máximo 40 caracteres).',
+    'act.customErr.reserved': 'Este nombre ya lo usa una actividad integrada.',
+    'units.m': 'm', 'units.yd': 'yd', 'units.per100m': '/100 m', 'units.per100yd': '/100 yd',
+  },
+  'pt-BR': {
+    'actKind.swim': 'Natação', 'mode.swim': 'Natação',
+    'act.customTitle': 'Suas atividades', 'act.customNew': 'Nova atividade', 'act.customName': 'Nome da atividade', 'act.customAdd': 'Adicionar',
+    'act.customRenameAria': 'Renomear {name}', 'act.customDeleteAria': 'Excluir {name}',
+    'act.customDeleteTitle': 'Excluir esta atividade?',
+    'act.customDeleteConfirm': '"{name}" será removida das suas atividades salvas. Os registros que você já fez continuam no histórico.',
+    'act.customErr.exists': 'Você já tem uma atividade com esse nome.',
+    'act.customErr.invalid': 'Digite um nome (no máximo 40 caracteres).',
+    'act.customErr.reserved': 'Esse nome já é usado por uma atividade integrada.',
+    'units.m': 'm', 'units.yd': 'yd', 'units.per100m': '/100 m', 'units.per100yd': '/100 yd',
+  },
+  fr: {
+    'actKind.swim': 'Natation', 'mode.swim': 'Natation',
+    'act.customTitle': 'Tes activités', 'act.customNew': 'Nouvelle activité', 'act.customName': 'Nom de l\u2019activité', 'act.customAdd': 'Ajouter',
+    'act.customRenameAria': 'Renommer {name}', 'act.customDeleteAria': 'Supprimer {name}',
+    'act.customDeleteTitle': 'Supprimer cette activité ?',
+    'act.customDeleteConfirm': '« {name} » est retirée de tes activités enregistrées. Les séances déjà saisies restent dans ton historique.',
+    'act.customErr.exists': 'Tu as déjà une activité portant ce nom.',
+    'act.customErr.invalid': 'Saisis un nom (40 caractères maximum).',
+    'act.customErr.reserved': 'Ce nom est déjà utilisé par une activité intégrée.',
+    'units.m': 'm', 'units.yd': 'yd', 'units.per100m': '/100 m', 'units.per100yd': '/100 yd',
+  },
+  ar: {
+    'actKind.swim': 'السباحة', 'mode.swim': 'السباحة',
+    'act.customTitle': 'أنشطتك', 'act.customNew': 'نشاط جديد', 'act.customName': 'اسم النشاط', 'act.customAdd': 'إضافة',
+    'act.customRenameAria': 'إعادة تسمية {name}', 'act.customDeleteAria': 'حذف {name}',
+    'act.customDeleteTitle': 'حذف هذا النشاط؟',
+    'act.customDeleteConfirm': 'سيُزال «{name}» من أنشطتك المحفوظة. تبقى السجلات التي أضفتها سابقًا في سجلك.',
+    'act.customErr.exists': 'لديك نشاط بهذا الاسم بالفعل.',
+    'act.customErr.invalid': 'أدخل اسمًا (حتى 40 حرفًا).',
+    'act.customErr.reserved': 'هذا الاسم مستخدم بالفعل في نشاط مدمج.',
+    'units.m': 'م', 'units.yd': 'ياردة', 'units.per100m': '/100 م', 'units.per100yd': '/100 ياردة',
+  },
+};
+for (const [lang, copy] of Object.entries(ACTIVITY_EXT_I18N)) Object.assign(I18N[lang], copy);
 
 const CUSTOM_LIBRARY_I18N = {
   en: {
@@ -22502,6 +22668,7 @@ function backfillState() {
      Stará záloha bez aktivít naimportuje prázdny zoznam. */
   if (!Array.isArray(state.activities)) state.activities = [];
   state.activities = state.activities.map(cleanActivity).filter(Boolean);
+  activityExtraPrune(state);   // zrkadlo plávania a vlastných aktivít: osirelé id zaniknú
   /* Zabudované štartovné plány (doma/vonku) sa doplnia RAZ – cez príznak v nastaveniach,
      aby ich používateľ mohol upraviť alebo zmazať a už sa nevracali. */
   if (state.settings.startersAdded !== true) {
@@ -26007,6 +26174,7 @@ function cardioStartSession(ctx, item, timed) {
       cardioShowError('cardio.errSave');
       return;
     }
+    if (active) { activityExtraPrune(state); saveState(); }
     if (tourOpen()) closeTour('yield');
     cardioSheetDone(ctx, item.id);
   };
@@ -36999,47 +37167,177 @@ function setBodyUnits(units) {
 }
 
 /* ---------- Telo: súhrn najnovších mier ---------- */
+/* Skupiny mier: súhrn aj formulár merania ich používajú v rovnakom poradí.
+   `pair` = ľavá a pravá strana vedľa seba. */
+const BODY_GROUPS = [
+  { id: 'comp', key: 'body.group.comp', fields: ['weightKg', 'bodyFatPct'] },
+  { id: 'torso', key: 'body.group.torso', fields: ['neckCm', 'chestCm', 'waistCm', 'hipCm'] },
+  { id: 'arms', key: 'body.group.arms', fields: ['armLeftCm', 'armRightCm'], pair: true },
+  { id: 'legs', key: 'body.group.legs', fields: ['thighLeftCm', 'thighRightCm'], pair: true },
+];
+
+/* Krátky dátum ("22 Dec"); rok len pre iný než aktuálny rok. */
+function bodyShortDate(iso) {
+  return chartShortDate(iso, String(iso).slice(0, 4) !== todayISO().slice(0, 4));
+}
+
+/* Posledná hodnota miery + zmena oproti predchádzajúcemu záznamu (s dátumom, od ktorého sa počíta). */
+function bodyLatestInfo(m) {
+  const series = measureSeries(m.field);
+  if (!series.length) return null;
+  const last = series[series.length - 1];
+  const prev = series.length > 1 ? series[series.length - 2] : null;
+  let delta = '';
+  if (prev) {
+    /* Neutrálne: nárast ani pokles nie je sám o sebe dobrý ani zlý. */
+    const diff = Math.round((measureToDisplay(last.value, m.kind) - measureToDisplay(prev.value, m.kind)) * 10) / 10;
+    delta = t('body.vsDate', {
+      delta: (diff > 0 ? '+' : (diff < 0 ? '−' : '±')) + Math.abs(diff).toFixed(1) + ' ' + measureUnit(m.kind),
+      date: bodyShortDate(prev.date),
+    });
+  }
+  return { last, delta };
+}
+
+function bodySpan(cls, text) {
+  const el = document.createElement('span');
+  el.className = cls;
+  el.textContent = text;
+  return el;
+}
+
 function renderBodySummary() {
   const box = document.getElementById('body-summary');
   if (!box) return;
   box.innerHTML = '';
-  if (!measureSeries('weightKg').length && !MEASURE_META.some((m) => measureSeries(m.field).length)) {
+  if (!MEASURE_META.some((m) => measureSeries(m.field).length)) {
     const p = document.createElement('p');
     p.className = 'empty-state';
     p.textContent = t('body.empty');
     box.appendChild(p);
     return;
   }
-  for (const m of MEASURE_META) {
-    const series = measureSeries(m.field);
-    if (!series.length) continue;
-    const last = series[series.length - 1];
-    const prev = series.length > 1 ? series[series.length - 2] : null;
-    const row = document.createElement('div');
-    row.className = 'measure-row';
-    const name = document.createElement('span');
-    name.className = 'measure-name';
-    name.textContent = t(m.key);
-    if (prev) {
-      /* Neutrálne: nárast ani pokles nie je sám o sebe dobrý ani zlý. */
-      const nowShown = measureToDisplay(last.value, m.kind);
-      const prevShown = measureToDisplay(prev.value, m.kind);
-      const diff = Math.round((nowShown - prevShown) * 10) / 10;
-      const delta = document.createElement('span');
-      delta.className = 'measure-delta';
-      delta.textContent = ' ' + (diff > 0 ? '+' : (diff < 0 ? '−' : '±'))
-        + Math.abs(diff).toFixed(1) + ' ' + measureUnit(m.kind);
-      name.appendChild(delta);
+  for (const g of BODY_GROUPS) {
+    const metas = g.fields.map((f) => measureMeta(f));
+    if (!metas.some((m) => measureSeries(m.field).length)) continue;
+    const sec = document.createElement('section');
+    sec.className = 'measure-group';
+    sec.dataset.group = g.id;
+    const title = document.createElement('h4');
+    title.className = 'measure-group-title';
+    title.textContent = t(g.key);
+    sec.appendChild(title);
+    const wrap = document.createElement('div');
+    wrap.className = g.pair ? 'measure-pair' : 'measure-list';
+    for (const m of metas) {
+      const info = bodyLatestInfo(m);
+      if (!info && !g.pair) continue;
+      const item = document.createElement('div');
+      item.className = g.pair ? 'measure-cell' : 'measure-row';
+      item.dataset.field = m.field;
+      const name = bodySpan('measure-name', t(m.key));
+      const val = bodySpan('measure-value', info ? formatMeasureValue(info.last.value, m.kind) : '—');
+      if (info) {
+        const when = bodySpan('measure-when', bodyShortDate(info.last.date));
+        name.appendChild(when);
+      }
+      if (g.pair) item.append(name, val);
+      else {
+        const fig = document.createElement('span');
+        fig.className = 'measure-figure';
+        fig.appendChild(val);
+        item.append(name, fig);
+      }
+      if (info && info.delta) (g.pair ? item : item.lastChild).appendChild(bodySpan('measure-delta', info.delta));
+      wrap.appendChild(item);
     }
-    const val = document.createElement('span');
-    val.className = 'measure-value';
-    val.textContent = formatMeasureValue(last.value, m.kind);
-    row.append(name, val);
-    box.appendChild(row);
+    sec.appendChild(wrap);
+    box.appendChild(sec);
   }
 }
 
 /* ---------- Telo: história meraní ---------- */
+const BODY_HISTORY_PAGE = 20;
+let bodyHistoryLimit = BODY_HISTORY_PAGE;   // koľko záznamov je vykreslených (dlhá história po stránkach)
+/* Hlavné hodnoty riadku: váha, tuk, pás; zvyšok sa rozbalí. */
+const BODY_HEADLINE = ['weightKg', 'bodyFatPct', 'waistCm'];
+
+function bodyIconButton(icon, cls, label, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = cls;
+  b.innerHTML = bentoIcon(icon);
+  b.title = label;
+  b.setAttribute('aria-label', label);
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+/* „Názov hodnota jednotka“ ako jeden text (aj pre čítačky a testy). */
+function bodyValueSpan(x, cls, value) {
+  const el = document.createElement('span');
+  el.className = cls;
+  el.append(bodySpan('measure-k', measureLabel(x.field)), ' ', bodySpan('measure-v', formatMeasureValue(value, x.kind)));
+  return el;
+}
+
+function buildMeasureEntry(m) {
+  const row = document.createElement('div');
+  row.className = 'measure-entry';
+
+  const head = document.createElement('div');
+  head.className = 'measure-entry-head';
+  const actions = document.createElement('span');
+  actions.className = 'measure-entry-actions';
+  actions.append(
+    bodyIconButton('edit', 'btn-icon-sm', t('body.editTitle'), () => openMeasureModal(m.id)),
+    bodyIconButton('trash', 'btn-icon-sm btn-icon-danger', t('body.deleteTitle'), () => requestDeleteMeasurement(m.id)),
+  );
+  head.append(bodySpan('measure-entry-date', formatDate(m.date)), actions);
+  row.appendChild(head);
+
+  const have = MEASURE_META.filter((x) => m[x.field] !== null && m[x.field] !== undefined);
+  const ordered = BODY_HEADLINE.map((f) => have.find((x) => x.field === f)).filter(Boolean)
+    .concat(have.filter((x) => !BODY_HEADLINE.includes(x.field)));
+  const top = ordered.slice(0, 3);
+  const values = document.createElement('div');
+  values.className = 'measure-entry-values';
+  if (!have.length) values.textContent = t('body.noValues');
+  else for (const x of top) values.appendChild(bodyValueSpan(x, 'measure-hl', m[x.field]));
+  row.appendChild(values);
+
+  if (ordered.length > top.length) {
+    const full = document.createElement('div');
+    full.className = 'measure-entry-full';
+    full.id = 'mef-' + m.id;
+    full.hidden = true;
+    for (const x of have) full.appendChild(bodyValueSpan(x, 'measure-hl', m[x.field]));
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'measure-more';
+    more.setAttribute('aria-expanded', 'false');
+    more.setAttribute('aria-controls', full.id);
+    more.textContent = t('body.nMore', { n: ordered.length - top.length });
+    more.addEventListener('click', () => {
+      const open = full.hidden;
+      full.hidden = !open;
+      values.hidden = open;
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      more.textContent = open ? t('body.less') : t('body.nMore', { n: ordered.length - top.length });
+    });
+    row.appendChild(full);
+    actions.prepend(more);
+  }
+
+  if (m.note) {
+    const note = document.createElement('div');
+    note.className = 'measure-entry-note';
+    note.textContent = '“' + m.note + '”';
+    row.appendChild(note);
+  }
+  return row;
+}
+
 function renderBodyHistory() {
   const box = document.getElementById('body-history');
   if (!box) return;
@@ -37052,49 +37350,15 @@ function renderBodyHistory() {
     box.appendChild(p);
     return;
   }
-  for (const m of list) {
-    const row = document.createElement('div');
-    row.className = 'measure-entry';
-
-    const head = document.createElement('div');
-    head.className = 'measure-entry-head';
-    const date = document.createElement('span');
-    date.className = 'measure-entry-date';
-    date.textContent = formatDate(m.date);
-    const actions = document.createElement('span');
-    actions.className = 'measure-entry-actions';
-    const edit = document.createElement('button');
-    edit.type = 'button';
-    edit.className = 'btn-icon-sm';
-    edit.textContent = '✏️';
-    edit.title = t('body.editTitle');
-    edit.setAttribute('aria-label', t('body.editTitle'));
-    edit.addEventListener('click', () => openMeasureModal(m.id));
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'btn-icon-sm btn-icon-danger';
-    del.textContent = '🗑️';
-    del.title = t('body.deleteTitle');
-    del.setAttribute('aria-label', t('body.deleteTitle'));
-    del.addEventListener('click', () => requestDeleteMeasurement(m.id));
-    actions.append(edit, del);
-    head.append(date, actions);
-    row.appendChild(head);
-
-    const values = document.createElement('div');
-    values.className = 'measure-entry-values';
-    const parts = MEASURE_META.filter((x) => m[x.field] !== null && m[x.field] !== undefined)
-      .map((x) => measureLabel(x.field) + ' ' + formatMeasureValue(m[x.field], x.kind));
-    values.textContent = parts.length ? parts.join(' · ') : t('body.noValues');
-    row.appendChild(values);
-
-    if (m.note) {
-      const note = document.createElement('div');
-      note.className = 'measure-entry-note';
-      note.textContent = '“' + m.note + '”';
-      row.appendChild(note);
-    }
-    box.appendChild(row);
+  for (const m of list.slice(0, bodyHistoryLimit)) box.appendChild(buildMeasureEntry(m));
+  if (list.length > bodyHistoryLimit) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn btn-secondary btn-block';
+    more.id = 'btn-history-more';
+    more.textContent = t('body.showMore', { n: list.length - bodyHistoryLimit });
+    more.addEventListener('click', () => { bodyHistoryLimit += BODY_HISTORY_PAGE; renderBodyHistory(); });
+    box.appendChild(more);
   }
 }
 
@@ -37311,25 +37575,35 @@ function renderBodyChart() {
   if (!withPoints.length) return;
   if (!withPoints.some((m) => m.field === chartField)) chartField = withPoints[0].field;
 
+  /* Jedna rozbaľovačka namiesto 10 čipov (v zozname sú len miery, ktoré majú dáta). */
   chips.innerHTML = '';
-  for (const m of MEASURE_META) {
-    const series = measureSeries(m.field);
-    if (!series.length) continue;
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'metric-chip' + (chartField === m.field ? ' active' : '');
-    chip.dataset.field = m.field;
-    chip.textContent = t(m.key);
-    chip.setAttribute('aria-pressed', chartField === m.field ? 'true' : 'false');
-    chip.addEventListener('click', () => { chartField = m.field; renderBodyChart(); });
-    chips.appendChild(chip);
+  const pick = document.createElement('div');
+  pick.className = 'field field-wide';
+  const sel = document.createElement('select');
+  sel.id = 'body-metric-select';
+  sel.setAttribute('aria-label', t('body.metricAria'));
+  for (const m of withPoints) {
+    const opt = document.createElement('option');
+    opt.value = m.field;
+    opt.dataset.field = m.field;
+    opt.textContent = t(m.key);
+    opt.selected = chartField === m.field;
+    sel.appendChild(opt);
   }
+  sel.addEventListener('change', () => {
+    chartField = sel.value;
+    renderBodyChart();
+    const again = document.getElementById('body-metric-select');
+    if (again) again.focus();
+  });
+  pick.appendChild(sel);
+  chips.appendChild(pick);
   if (rangeChips) {
     rangeChips.innerHTML = '';
     for (const r of BODY_CHART_RANGES) {
       const chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'metric-chip' + (chartRange === r ? ' active' : '');
+      chip.className = 'metric-chip seg-btn' + (chartRange === r ? ' active' : '');
       chip.dataset.range = r;
       chip.textContent = t('body.range.' + r);
       chip.setAttribute('aria-pressed', chartRange === r ? 'true' : 'false');
@@ -37454,33 +37728,77 @@ function renderBodyCompare() {
 }
 
 /* ---------- Telo: meranie (modal) ---------- */
+/* Zobrazovaná hodnota (zaokrúhlená na 1 desatinu) poslednej známej hodnoty miery, alebo null. */
+function lastMeasureShown(m) {
+  const s = measureSeries(m.field);
+  return s.length ? Math.round(measureToDisplay(s[s.length - 1].value, m.kind) * 10) / 10 : null;
+}
+
+/* Polia merania v rovnakých skupinách ako súhrn; ľavá / pravá strana vedľa seba,
+   posledná známa hodnota ako nápoveda (placeholder). */
 function renderMeasureFields(values) {
   const box = document.getElementById('measure-fields');
   if (!box) return;
   box.innerHTML = '';
-  const grid = document.createElement('div');
-  grid.className = 'field-grid';
-  for (const m of MEASURE_META) {
-    const current = values && values[m.field] !== null && values[m.field] !== undefined
-      ? Math.round(measureToDisplay(values[m.field], m.kind) * 10) / 10
-      : '';
-    grid.appendChild(buildField('m-' + m.field, measureLabel(m.field) + ' (' + measureUnit(m.kind) + ')', current));
+  for (const g of BODY_GROUPS) {
+    const sec = document.createElement('section');
+    sec.className = 'measure-group';
+    const title = document.createElement('h4');
+    title.className = 'measure-group-title';
+    title.textContent = t(g.key);
+    const grid = document.createElement('div');
+    grid.className = 'field-grid';
+    for (const f of g.fields) {
+      const m = measureMeta(f);
+      const current = values && values[f] !== null && values[f] !== undefined
+        ? Math.round(measureToDisplay(values[f], m.kind) * 10) / 10
+        : '';
+      const field = buildField('m-' + f, measureLabel(f) + ' (' + measureUnit(m.kind) + ')', current);
+      const last = lastMeasureShown(m);
+      if (last !== null) field.querySelector('input').placeholder = String(last);
+      grid.appendChild(field);
+    }
+    sec.append(title, grid);
+    box.appendChild(sec);
   }
+  const foot = document.createElement('div');
+  foot.className = 'measure-fields-foot';
   const hint = document.createElement('p');
-  hint.className = 'field-hint field-wide';
+  hint.className = 'field-hint';
   hint.textContent = t('body.fieldsHint');
-  grid.appendChild(hint);
-  box.appendChild(grid);
+  foot.appendChild(hint);
+  if (!measureEditId && MEASURE_META.some((m) => lastMeasureShown(m) !== null)) {
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'btn-text';
+    copy.id = 'btn-measure-copy-last';
+    copy.textContent = t('body.copyLast');
+    /* Vyplní len prázdne polia poslednými známymi hodnotami; to, čo už je napísané, nechá. */
+    copy.addEventListener('click', () => {
+      for (const m of MEASURE_META) {
+        const inp = document.getElementById('m-' + m.field);
+        const last = lastMeasureShown(m);
+        if (inp && inp.value.trim() === '' && last !== null) inp.value = String(last);
+      }
+    });
+    foot.appendChild(copy);
+  }
+  box.appendChild(foot);
 }
 
-function openMeasureModal(id) {
+/* Hodnoty z kalkulátora tuku čakajúce na uloženie cez formulár merania (výška a pohlavie idú do profilu). */
+let measureCalcPending = null;
+
+/* `fill` (voliteľné, z kalkulačky): { date, values: { pole: kanonická hodnota }, profile: { heightCm, sex } }. */
+function openMeasureModal(id, fill) {
   measureEditId = id || null;
+  measureCalcPending = fill && fill.profile ? fill.profile : null;
   const m = id ? measurementById(id) : null;
   document.getElementById('measure-title').textContent = t(m ? 'body.editTitle' : 'body.addTitle');
-  document.getElementById('measure-date').value = m ? m.date : todayISO();
+  document.getElementById('measure-date').value = m ? m.date : ((fill && fill.date) || todayISO());
   document.getElementById('measure-note').value = m ? m.note : '';
   document.getElementById('measure-error').hidden = true;
-  renderMeasureFields(m);
+  renderMeasureFields(fill ? Object.assign({}, m || {}, fill.values) : m);
   document.getElementById('modal-measure').hidden = false;
   refreshUpdateBanner();
 }
@@ -37533,12 +37851,21 @@ function saveMeasure() {
     state.measurements.push(entry);
   }
   measureEditId = null;
+  /* Merané z kalkulačky tuku: výška a pohlavie sa uložia do profilu ako pri odhade energie. */
+  const calc = measureCalcPending;
+  measureCalcPending = null;
+  if (calc) { state.profile.heightCm = calc.heightCm; state.profile.sex = calc.sex; bodyFatDraft = null; }
   measureExtraRestore(state, true);   // zrkadlo nových polí pre staré verzie appky
   reconcileAchievements();   // úspech "Telesný denník" (váha v 4 týždňoch)
   saveState();
   document.getElementById('modal-measure').hidden = true;
   renderPokrok();
   refreshUpdateBanner();
+  if (calc) {
+    bodyFatRefresh();   // poznámka „bude aktualizované“ po uložení nesmie zostať zastaraná
+    const msg = document.getElementById('bf-msg');
+    if (msg) { msg.textContent = t('bodyfat.saved', { date: formatDate(date) }); msg.hidden = false; }
+  }
 }
 
 function requestDeleteMeasurement(id) {
@@ -38078,7 +38405,9 @@ function requestDeleteFood(id) {
 }
 
 /* ---------- Telo: kalkulačka telesného tuku (US Navy, obvody v cm) ---------- */
-/* Rozpracované vstupy (zobrazované jednotky) prežijú prekreslenie; po uložení alebo zmene jednotiek sa zahodia. */
+/* Hodnoty, ktoré používateľ do kalkulačky sám napísal (kľúč = bf-<kľúč>, zobrazované jednotky), prežijú
+   prekreslenie; po uložení alebo zmene jednotiek sa zahodia. Predvyplnené hodnoty (posledné miery, profil,
+   dnešný dátum) sa do konceptu NIKDY nezapisujú, inak by prvé prázdne vykreslenie zamrzlo prázdne polia. */
 let bodyFatDraft = null;
 
 /* Vráti { pct } alebo { err: 'fill' | 'neck' | 'range', pct? }. Vstupy v cm; boky len pre ženy. */
@@ -38136,10 +38465,15 @@ function bodyFatRefresh() {
   save.disabled = !!r.err;
   const ex = isDateKey(inp.date) ? bodyFatExistingOn(inp.date) : null;
   if (upd) { upd.hidden = !ex; upd.textContent = ex ? t('bodyfat.updates', { date: formatDate(inp.date) }) : ''; }
-  const shown = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
-  bodyFatDraft = { date: inp.date, sex: inp.sex, height: shown('bf-height'), neck: shown('bf-neck'), waist: shown('bf-waist'), hip: shown('bf-hip') };
   const msg = document.getElementById('bf-msg');
   if (msg) msg.hidden = true;
+}
+
+/* Vstup od používateľa: zapamätá sa len upravené pole. */
+function bodyFatInput(e) {
+  const key = String(e.target.id).slice(3);
+  bodyFatDraft = Object.assign(bodyFatDraft || {}, { [key]: e.target.value });
+  bodyFatRefresh();
 }
 
 function renderBodyFatCard() {
@@ -38150,10 +38484,10 @@ function renderBodyFatCard() {
   const p = state.profile || {};
   const lastOf = (field) => { const s = measureSeries(field); return s.length ? s[s.length - 1].value : null; };
   const disp = (cm) => (cm === null || cm === undefined ? '' : Math.round(lengthToDisplay(cm) * 10) / 10);
-  const d = bodyFatDraft || {
+  const d = Object.assign({
     date: todayISO(), sex: p.sex || '', height: disp(p.heightCm),
     neck: disp(lastOf('neckCm')), waist: disp(lastOf('waistCm')), hip: disp(lastOf('hipCm')),
-  };
+  }, bodyFatDraft || {});
   box.innerHTML = '';
   const grid = document.createElement('div');
   grid.className = 'field-grid';
@@ -38190,17 +38524,21 @@ function renderBodyFatCard() {
   msg.hidden = true;
   const save = document.createElement('button');
   save.type = 'button'; save.className = 'btn btn-primary btn-block'; save.id = 'btn-bf-save';
-  save.textContent = t('bodyfat.save');
-  save.addEventListener('click', saveBodyFat);
-  box.append(upd, res, err, save, msg);
+  save.textContent = t('bodyfat.use');
+  save.addEventListener('click', useBodyFatResult);
+  const useNote = document.createElement('p');
+  useNote.className = 'card-note'; useNote.id = 'bf-use-note';
+  useNote.textContent = t('bodyfat.useNote');
+  box.append(upd, res, err, save, useNote, msg);
   box.querySelectorAll('input, select').forEach((el) => {
-    el.addEventListener('input', bodyFatRefresh);
-    el.addEventListener('change', bodyFatRefresh);
+    el.addEventListener('input', bodyFatInput);
+    el.addEventListener('change', bodyFatInput);
   });
   bodyFatRefresh();
 }
 
-function saveBodyFat() {
+/* Výsledok sa uloží jedným miestom: formulárom merania (pole „Telesný tuk %“). Kalkulačka ho len vyplní. */
+function useBodyFatResult() {
   const err = document.getElementById('bf-error');
   const fail = (m) => { if (err) { err.textContent = m; err.hidden = false; } };
   const inp = bodyFatReadInputs();
@@ -38210,30 +38548,48 @@ function saveBodyFat() {
   if (r.err) return;
   if (err) err.hidden = true;
 
-  /* Výška a pohlavie sa uložia do profilu ako pri kalorickom odhade. */
-  state.profile.heightCm = Math.round(inp.heightCm * 10) / 10;
-  state.profile.sex = inp.sex;
+  /* Otvorí formulár merania (existujúci záznam toho dňa sa dopĺňa) s vyplnenými obvodmi a tukom;
+     výška a pohlavie pôjdu do profilu až pri uložení merania. */
+  const values = {
+    neckCm: cleanMeasureValue('neckCm', inp.neckCm),
+    waistCm: cleanMeasureValue('waistCm', inp.waistCm),
+    bodyFatPct: r.pct,
+  };
+  if (inp.sex === 'female') values.hipCm = cleanMeasureValue('hipCm', inp.hipCm);
+  const entry = bodyFatExistingOn(inp.date);
+  openMeasureModal(entry ? entry.id : null, {
+    date: inp.date, values, profile: { heightCm: Math.round(inp.heightCm * 10) / 10, sex: inp.sex },
+  });
+}
 
-  let entry = bodyFatExistingOn(inp.date);
-  if (!entry) {
-    entry = { id: uid(), date: inp.date, note: '' };
-    for (const f of MEASURE_FIELDS) entry[f] = null;
-    state.measurements.push(entry);
+/* ---------- Vývojárske varianty UI (iba localhost, nikdy v natívnej appke ani na inom hoste) ---------- */
+/* ?ui=body:b,icons:on,home:dense,controls:seg vyberie varianty (uloží sa do localStorage gq_dev_ui, mimo `state`,
+   nikdy sa nesynchronizuje); ?ui=menu ukáže len prepínač; ?ui=0 všetko vypne. Bez ?ui= a bez uloženej hodnoty sa nič nenačíta.
+   Súbory sú v design-concepts/body-variants/ (service worker ich obchádza). */
+let devUiUrlSeen = false;   // ?ui= platí raz za načítanie stránky (potom rozhoduje prepínač a uložená hodnota)
+function devUiVariant() {
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || isNativeApp()) return null;
+  try {
+    const q = devUiUrlSeen ? null : new URLSearchParams(location.search).get('ui');
+    devUiUrlSeen = true;
+    if (q !== null) { if (/^[a-z0-9:,_-]{1,80}$/i.test(q) && q !== '0') localStorage.setItem('gq_dev_ui', q.toLowerCase()); else localStorage.removeItem('gq_dev_ui'); }
+    const v = localStorage.getItem('gq_dev_ui');
+    return v && /^[a-z0-9:,_-]{1,80}$/.test(v) ? v : null;
+  } catch (e) { return null; }
+}
+let devUiLoad = null;   // null = ešte sa nenačítalo, inak Promise
+function devUiApply() {
+  if (!devUiLoad) {
+    devUiLoad = new Promise((ok) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = 'design-concepts/body-variants/variants.css';
+      const js = document.createElement('script');
+      js.src = 'design-concepts/body-variants/variants.js';
+      js.onload = () => ok(true); js.onerror = () => ok(false);
+      document.head.append(css, js);
+    });
   }
-  entry.neckCm = cleanMeasureValue('neckCm', inp.neckCm);
-  entry.waistCm = cleanMeasureValue('waistCm', inp.waistCm);
-  if (inp.sex === 'female') entry.hipCm = cleanMeasureValue('hipCm', inp.hipCm);
-  entry.bodyFatPct = r.pct;
-  measureExtraRestore(state, true);
-  reconcileAchievements();
-  saveState();
-  bodyFatDraft = null;
-  const savedMsg = t('bodyfat.saved', { date: formatDate(inp.date) });
-  renderPokrok();
-  bodyFatRefresh();   // poznámka „bude aktualizované“ po uložení nesmie zostať zastaraná
-  bodyFatDraft = null;
-  const msg = document.getElementById('bf-msg');
-  if (msg) { msg.textContent = savedMsg; msg.hidden = false; }
+  devUiLoad.then((loaded) => { if (loaded && window.GQ_DEV_UI) window.GQ_DEV_UI.apply(); });
 }
 
 /* ---------- Telo + jedlo: jedno prekreslenie ---------- */
@@ -38247,6 +38603,7 @@ function renderBody() {
   renderBodyHistory();
   renderTips();
   renderStorageNotice('body-storage-notice');
+  if (devUiVariant()) devUiApply();
 }
 
 function renderFoodView() {
@@ -38801,12 +39158,12 @@ function activityBlock(a) {
   const div = document.createElement('div');
   div.className = 'day-workout';
   const parts = [formatClock(a.activeSeconds)];
-  if (a.distanceKm !== null) parts.push(formatDistanceValue(a.distanceKm));
+  if (a.distanceKm !== null) parts.push(formatDistanceValue(a.distanceKm, activityKindOf(a)));
   const pace = activityPaceOrSpeed(a);
   if (pace) parts.push(t(pace.type === 'speed' ? 'act.speed' : 'act.pace') + ': ' + pace.label);
   div.innerHTML = `
     <div class="day-workout-head">
-      <span class="day-workout-name">${esc(activityKindLabel(a.kind))}</span>
+      <span class="day-workout-name">${esc(activityLabel(a))}</span>
       <span class="day-workout-xp">+${activityEntryXp(a)} ${t('units.xp')}</span>
     </div>
     <div class="day-workout-date">${esc(formatDate(a.date))}</div>
@@ -41632,14 +41989,81 @@ function on(id, handler, event) {
    Bez GPS, máp, trás, živého tempa ani kalórií. Vzdialenosť je VŽDY len to, čo
    používateľ zadá. Čas sa odvodzuje z uložených časových značiek, nie z ticker-a. */
 
+/* Uložený druh záznamu je VŽDY 'run' | 'walk' | 'cycle': starší klient iný druh nepozná a záznam by zahodil.
+   Plávanie a vlastná aktivita sa ukladajú ako 'run' a pravda je v settings.activityExtra[id] = { kind, name? }
+   (zrkadlo ako settings.measureExtra). Každý čitateľ použije activityKindOf / activityNameOf / activityLabel. */
 const ACTIVITY_KINDS = ['run', 'walk', 'cycle'];
+const ACTIVITY_PICK_KINDS = ['run', 'walk', 'cycle', 'swim'];
 
-function isActivityKind(k) { return ACTIVITY_KINDS.indexOf(k) >= 0; }
+function isActivityKind(k) { return ACTIVITY_PICK_KINDS.indexOf(k) >= 0; }
 function activityKindLabel(k) { return t(isActivityKind(k) ? 'actKind.' + k : 'actKind.run'); }
+
+/* Platný záznam zrkadla alebo null (vlastná aktivita bez názvu je neplatná). */
+function cleanActivityExtraEntry(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  if (raw.kind === 'swim') return { kind: 'swim' };
+  if (raw.kind === 'custom') {
+    const name = cardioCleanName(raw.name);
+    if (!name) return null;
+    /* cid = id vlastnej aktivity z registra; nesie ho len bežiaca aktivita (rozpoznanie po premenovaní) */
+    return typeof raw.cid === 'string' && raw.cid && raw.cid.length <= 80 ? { kind: 'custom', name, cid: raw.cid } : { kind: 'custom', name };
+  }
+  return null;
+}
+function activityExtraEntry(id) {
+  const m = state.settings && state.settings.activityExtra;
+  if (!m || typeof m !== 'object' || typeof id !== 'string' || !Object.hasOwn(m, id)) return null;
+  return cleanActivityExtraEntry(m[id]);
+}
+/* Skutočný druh: 'run' | 'walk' | 'cycle' | 'swim' | 'custom'. */
+function activityKindOf(a) {
+  if (!a) return 'run';
+  const e = activityExtraEntry(a.id);
+  return e ? e.kind : a.kind;
+}
+function activityNameOf(a) {
+  const e = a ? activityExtraEntry(a.id) : null;
+  return e && e.kind === 'custom' ? e.name : '';
+}
+function activityCustomIdOf(a) {
+  const e = a ? activityExtraEntry(a.id) : null;
+  return e && e.kind === 'custom' && e.cid ? e.cid : '';
+}
+function activityLabel(a) {
+  const k = activityKindOf(a);
+  return k === 'custom' ? activityNameOf(a) : activityKindLabel(k);
+}
+/* Nastaví druh záznamu (alebo bežiacej aktivity): uložený druh ostáva legacy-platný, pravda ide do zrkadla. */
+function activityApplyKind(rec, kind, name, cid) {
+  const cleanName = kind === 'custom' ? cardioCleanName(name) : '';
+  const extra = (state.settings.activityExtra && typeof state.settings.activityExtra === 'object' && !Array.isArray(state.settings.activityExtra))
+    ? state.settings.activityExtra : {};
+  if (kind === 'swim') extra[rec.id] = { kind: 'swim' };
+  else if (kind === 'custom' && cleanName) extra[rec.id] = cid && typeof cid === 'string' ? { kind: 'custom', name: cleanName, cid } : { kind: 'custom', name: cleanName };
+  else delete extra[rec.id];
+  rec.kind = ACTIVITY_KINDS.indexOf(kind) >= 0 ? kind : 'run';
+  if (Object.keys(extra).length) state.settings.activityExtra = extra;
+  else delete state.settings.activityExtra;
+}
+/* Zrkadlo sa prepočíta zo záznamov: osirelé id (zmazaný záznam, skončená aktivita) a neplatné záznamy zaniknú. */
+function activityExtraPrune(out) {
+  const mirror = out.settings.activityExtra;
+  if (!mirror || typeof mirror !== 'object' || Array.isArray(mirror)) { delete out.settings.activityExtra; return; }
+  const live = new Set((out.activities || []).map((a) => a.id));
+  if (out.activeActivity && out.activeActivity.id) live.add(out.activeActivity.id);
+  const next = {};
+  for (const id of Object.keys(mirror)) {
+    if (!live.has(id)) continue;
+    const e = cleanActivityExtraEntry(mirror[id]);
+    if (e) next[id] = e;
+  }
+  if (Object.keys(next).length) out.settings.activityExtra = next;
+  else delete out.settings.activityExtra;
+}
 
 function cleanActivity(a) {
   if (!a || typeof a !== 'object') return null;
-  const kind = isActivityKind(a.kind) ? a.kind : null;
+  const kind = ACTIVITY_KINDS.indexOf(a.kind) >= 0 ? a.kind : null;
   const startedAt = Number(a.startedAt);
   const endedAt = Number(a.endedAt);
   const activeSeconds = Math.round(Number(a.activeSeconds));
@@ -41661,7 +42085,7 @@ function cleanActivity(a) {
 /* Rozbehnutá aktivita: activeMs = naakumulovaný aktívny čas, runningSince = beží od kedy. */
 function normalizeActiveActivity(raw) {
   if (!raw || typeof raw !== 'object') return null;
-  if (!isActivityKind(raw.kind)) return null;
+  if (ACTIVITY_KINDS.indexOf(raw.kind) < 0) return null;
   const startedAt = Number(raw.startedAt);
   if (!Number.isFinite(startedAt) || startedAt <= 0) return null;
   const activeMs = Math.max(0, Math.round(Number(raw.activeMs) || 0));
@@ -41686,20 +42110,43 @@ function activityIsRunning(a) { return !!(a && a.runningSince); }
 function distanceUnit() { return state.settings.bodyUnits === 'imperial' ? 'mi' : 'km'; }
 function kmToDisplay(km) { return state.settings.bodyUnits === 'imperial' ? km / 1.609344 : km; }
 function displayToKm(v) { return state.settings.bodyUnits === 'imperial' ? v * 1.609344 : v; }
-function formatDistanceValue(km) {
+/* Plávanie sa zadáva a zobrazuje v metroch (metrické) alebo yardoch (imperiálne); uložené je kanonicky v km. */
+const ACTIVITY_YD_PER_KM = 1093.6132983377078;
+function distanceUnitFor(kind) {
+  if (kind === 'swim') return state.settings.bodyUnits === 'imperial' ? 'yd' : 'm';
+  return distanceUnit();
+}
+function kmToDisplayFor(km, kind) {
+  if (kind === 'swim') return state.settings.bodyUnits === 'imperial' ? km * ACTIVITY_YD_PER_KM : km * 1000;
+  return kmToDisplay(km);
+}
+function displayToKmFor(v, kind) {
+  if (kind === 'swim') return state.settings.bodyUnits === 'imperial' ? v / ACTIVITY_YD_PER_KM : v / 1000;
+  return displayToKm(v);
+}
+/* Text do vstupu vzdialenosti (bez zbytočných núl). */
+function distanceInputText(km, kind, digits) {
   if (km === null || km === undefined || !Number.isFinite(km)) return '';
-  const v = kmToDisplay(km);
-  return v >= 100 ? Math.round(v) + ' ' + t('units.' + distanceUnit())
-    : v.toFixed(2).replace(/\.?0+$/, '') + ' ' + t('units.' + distanceUnit());
+  return String(Number(kmToDisplayFor(km, kind).toFixed(digits === undefined ? (kind === 'swim' ? 1 : 2) : digits)));
+}
+function activityDistanceLabel(kind) {
+  return t('act.distance') + ' (' + t('units.' + distanceUnitFor(kind)) + ')';
+}
+function formatDistanceValue(km, kind) {
+  if (km === null || km === undefined || !Number.isFinite(km)) return '';
+  const v = kmToDisplayFor(km, kind);
+  const unit = t('units.' + distanceUnitFor(kind));
+  return v >= 100 ? Math.round(v) + ' ' + unit
+    : v.toFixed(kind === 'swim' ? 1 : 2).replace(/\.?0+$/, '') + ' ' + unit;
 }
 
-/* Čistý prevod medzery alebo desatinnej čiarky na číslo; prázdne = null. */
-function parseDistanceText(text) {
+/* Čistý prevod medzery alebo desatinnej čiarky na číslo; prázdne = null. Plávanie: m / yd, ostatné: km / mi. */
+function parseDistanceText(text, kind) {
   const s = String(text == null ? '' : text).trim().replace(',', '.');
   if (!s) return { empty: true, value: null };
   const n = Number(s);
   if (!Number.isFinite(n) || n <= 0) return { invalid: true, value: null };
-  const km = displayToKm(n);
+  const km = displayToKmFor(n, kind);
   /* Rovnaký limit ako cleanActivity – kanonicky v km, aby sa hodnota nestratila po obnovení. */
   if (!Number.isFinite(km) || km <= 0 || km > 500) return { invalid: true, value: null };
   return { value: km };
@@ -41708,8 +42155,17 @@ function parseDistanceText(text) {
 /* Tempo (beh/chôdza) alebo rýchlosť (cyklistika) – LEN ak existuje platná vzdialenosť aj čas. */
 function activityPaceOrSpeed(a) {
   if (!a || a.distanceKm === null || !(a.distanceKm > 0) || !(a.activeSeconds > 0)) return null;
+  const kind = activityKindOf(a);
+  if (kind === 'custom') return null;
+  if (kind === 'swim') {
+    /* Tempo plávania na 100 m / 100 yd. */
+    const secPer100 = a.activeSeconds / (kmToDisplayFor(a.distanceKm, 'swim') / 100);
+    if (!Number.isFinite(secPer100) || secPer100 <= 0) return null;
+    const total = Math.round(secPer100);
+    return { type: 'pace', value: secPer100, label: Math.floor(total / 60) + ':' + (total % 60 < 10 ? '0' : '') + (total % 60) + ' ' + t('units.per100' + distanceUnitFor('swim')) };
+  }
   const disp = kmToDisplay(a.distanceKm);
-  if (a.kind === 'cycle') {
+  if (kind === 'cycle') {
     const speed = disp / (a.activeSeconds / 3600);
     return { type: 'speed', value: speed, label: speed.toFixed(1) + ' ' + t(state.settings.bodyUnits === 'imperial' ? 'units.mph' : 'units.kmh') };
   }
@@ -41734,8 +42190,10 @@ function formatClock(seconds) {
 let activityTicker = null;
 let activityManual = false;
 
-function startActivity(kind) {
-  state.activeActivity = { id: uid(), kind, startedAt: Date.now(), activeMs: 0, runningSince: Date.now(), distanceText: '', note: '' };
+function startActivity(kind, name, cid) {
+  state.activeActivity = { id: uid(), kind: 'run', startedAt: Date.now(), activeMs: 0, runningSince: Date.now(), distanceText: '', note: '' };
+  activityApplyKind(state.activeActivity, kind, name, cid);
+  activityExtraPrune(state);
   saveState();
 }
 
@@ -41756,8 +42214,16 @@ function resumeActivity() {
   renderActivityModal();
 }
 
+/* Zrušenie bežiacej aktivity bez dialógu (po potvrdenom konflikte): zruší aj jej záznam v zrkadle. */
+function clearActiveActivity() {
+  state.activeActivity = null;
+  activityExtraPrune(state);
+  saveState();
+}
+
 function discardActivity() {
   state.activeActivity = null;
+  activityExtraPrune(state);
   saveState();
   closeActivityModal();
   renderAll();
@@ -41768,7 +42234,7 @@ function finishActivity() {
   if (!a) return;
   const activeSeconds = activityElapsedSeconds(a);
   if (activeSeconds < 1) { showActivityStatus('act.tooShort'); return; }
-  const dist = parseDistanceText(a.distanceText);
+  const dist = parseDistanceText(a.distanceText, activityKindOf(a));
   if (dist.invalid) { showActivityStatus('act.invalidDistance'); return; }
   const distanceKm = dist.value;
   const before = Object.keys(state.achievements);
@@ -41780,6 +42246,7 @@ function finishActivity() {
     note: String(a.note || '').trim().slice(0, 500),
     xp: xpForNewActivity(Math.floor(activeSeconds / 60), todayISO()),
   };
+  activityApplyKind(record, activityKindOf(a), activityNameOf(a));
   state.activities.push(record);
   syncGoalSnapshot();
   state.demo = false;
@@ -41791,6 +42258,7 @@ function finishActivity() {
   lastLevelUp = levelForXp(totalXP()).level > beforeLevel ? levelForXp(totalXP()).level : 0;
   lastXP = activityEntryXp(record);
   state.activeActivity = null;
+  activityExtraPrune(state);
   saveState();
   closeActivityModal();
   showResultModal();
@@ -41800,7 +42268,7 @@ function finishActivity() {
 function openActivityModal() {
   const a = getActiveActivity();
   activityManual = false;
-  document.getElementById('activity-title').textContent = a ? activityKindLabel(a.kind) : t('act.title');
+  document.getElementById('activity-title').textContent = a ? activityLabel(a) : t('act.title');
   document.getElementById('modal-activity').hidden = false;
   renderActivityModal();
   startActivityTicker();
@@ -41845,6 +42313,49 @@ function showActivityStatus(key) {
   el.hidden = false;
 }
 
+/* Čipy druhu aktivity v ručnom zázname a úprave: zabudované druhy + uložené vlastné aktivity.
+   Vlastný záznam s názvom, ktorý už nie je v registri, si čip so svojím názvom ponechá. */
+function activityKindChipsHtml(selKind, selName) {
+  const chip = (kind, name, on) => '<button type="button" class="goal-chip' + (on ? ' active' : '') + '" data-act-kind="' + kind + '"'
+    + (kind === 'custom' ? ' data-act-name="' + escAttr(name) + '"' : '') + '>'
+    + esc(kind === 'custom' ? name : activityKindLabel(kind)) + '</button>';
+  const out = ACTIVITY_PICK_KINDS.map((k) => chip(k, '', k === selKind));
+  const selFold = selKind === 'custom' ? customActivityFold(selName) : '';
+  let matched = false;
+  for (const c of trackerCustomList()) {
+    const same = !!selFold && customActivityFold(c.name) === selFold;
+    if (same) matched = true;
+    out.push(chip('custom', same ? selName : c.name, same));
+  }
+  if (selFold && !matched) out.push(chip('custom', selName, true));
+  return '<div class="act-kind-row" id="act-kind-row">' + out.join('') + '</div>';
+}
+/* Vybraný druh z čipov: { kind, name } (name len pre vlastnú aktivitu). */
+function activityChosenKind() {
+  const b = document.querySelector('#act-kind-row .goal-chip.active');
+  const kind = b && b.dataset.actKind;
+  if (kind === 'custom') {
+    const name = cardioCleanName(b.dataset.actName);
+    if (name) return { kind, name };
+  }
+  return { kind: isActivityKind(kind) ? kind : 'run', name: '' };
+}
+/* Prepnutie čipu: zmení sa aj jednotka vzdialenosti (plávanie m / yd, inak km / mi); zadaná hodnota sa prepočíta. */
+function activityKindChipClicked(btn) {
+  const prev = activityChosenKind().kind;
+  const row = btn.parentNode;
+  if (row) Array.prototype.forEach.call(row.children, (c) => c.classList.toggle('active', c === btn));
+  const next = activityChosenKind().kind;
+  const input = document.getElementById('act-h-dist') || document.getElementById('act-e-dist');
+  if (!input) return;
+  if (distanceUnitFor(prev) !== distanceUnitFor(next) && input.value.trim()) {
+    const p = parseDistanceText(input.value, prev);
+    if (p.value) input.value = distanceInputText(p.value, next, next === 'swim' ? 1 : 3);
+  }
+  const label = document.querySelector('label[for="' + input.id + '"]');
+  if (label) label.textContent = activityDistanceLabel(next);
+}
+
 function renderActivityModal() {
   const body = document.getElementById('activity-body');
   if (!body) return;
@@ -41853,10 +42364,7 @@ function renderActivityModal() {
   if (activityManual) {
     /* Ručný záznam dokončenej aktivity – bez živej session. */
     h.push('<p class="card-note">' + esc(t('act.manualHint')) + '</p>');
-    h.push('<div class="act-kind-row" id="act-kind-row">'
-      + ACTIVITY_KINDS.map(k => '<button type="button" class="goal-chip' + (k === (a ? a.kind : 'run') ? ' active' : '') + '" data-act-kind="' + k + '">'
-        + esc(activityKindLabel(k)) + '</button>').join('')
-      + '</div>');
+    h.push(activityKindChipsHtml('run', ''));
     h.push('<label class="modal-label" for="act-h-date">' + esc(t('act.date')) + '</label>'
       + '<input type="date" class="modal-input" id="act-h-date" value="' + todayISO() + '">');
     h.push('<p class="modal-label">' + esc(t('act.duration')) + '</p>');
@@ -41865,7 +42373,7 @@ function renderActivityModal() {
       + '<div class="custom-field"><label for="act-h-m">' + esc(t('act.minutes')) + '</label><input type="number" min="0" max="59" inputmode="numeric" id="act-h-m" value="30"></div>'
       + '<div class="custom-field"><label for="act-h-s">' + esc(t('act.seconds')) + '</label><input type="number" min="0" max="59" inputmode="numeric" id="act-h-s" value="0"></div>'
       + '</div>');
-    h.push('<label class="modal-label" for="act-h-dist">' + esc(t('act.distance') + ' (' + t('units.' + distanceUnit()) + ')') + '</label>'
+    h.push('<label class="modal-label" for="act-h-dist">' + esc(activityDistanceLabel('run')) + '</label>'
       + '<input type="text" class="modal-input" id="act-h-dist" inputmode="decimal" placeholder="' + escAttr(t('act.optional')) + '">');
     h.push('<label class="modal-label" for="act-h-note">' + esc(t('act.note')) + '</label>'
       + '<input type="text" class="modal-input" id="act-h-note" maxlength="500" placeholder="' + escAttr(t('act.optional')) + '">');
@@ -41878,7 +42386,7 @@ function renderActivityModal() {
     /* Živý záznam. */
     h.push('<div class="act-elapsed" id="act-elapsed">' + formatClock(activityElapsedSeconds(a)) + '</div>');
     h.push('<p class="act-hint">' + esc(a.runningSince ? t('act.measured') : t('act.paused')) + '</p>');
-    h.push('<label class="modal-label" for="act-distance">' + esc(t('act.distance') + ' (' + t('units.' + distanceUnit()) + ')') + '</label>'
+    h.push('<label class="modal-label" for="act-distance">' + esc(activityDistanceLabel(activityKindOf(a))) + '</label>'
       + '<input type="text" class="modal-input" id="act-distance" inputmode="decimal" value="' + escAttr(a.distanceText) + '" placeholder="' + escAttr(t('act.optional')) + '">');
     h.push('<label class="modal-label" for="act-note">' + esc(t('act.note')) + '</label>'
       + '<input type="text" class="modal-input" id="act-note" maxlength="500" value="' + escAttr(a.note) + '" placeholder="' + escAttr(t('act.optional')) + '">');
@@ -41912,9 +42420,8 @@ function saveManualActivity() {
   const ss = Math.max(0, Math.min(59, Math.round(Number((document.getElementById('act-h-s') || {}).value) || 0)));
   const activeSeconds = hs * 3600 + ms * 60 + ss;
   if (activeSeconds < 1) { showActivityStatus('act.tooShort'); return; }
-  const kindBtn = document.querySelector('#act-kind-row .goal-chip.active');
-  const kind = isActivityKind(kindBtn && kindBtn.dataset.actKind) ? kindBtn.dataset.actKind : 'run';
-  const dist = parseDistanceText((document.getElementById('act-h-dist') || {}).value);
+  const chosen = activityChosenKind();
+  const dist = parseDistanceText((document.getElementById('act-h-dist') || {}).value, chosen.kind);
   if (dist.invalid) { showActivityStatus('act.invalidDistance'); return; }
   const dateVal = (document.getElementById('act-h-date') || {}).value;
   const date = /^\d{4}-\d{2}-\d{2}$/.test(dateVal) ? dateVal : todayISO();
@@ -41922,12 +42429,14 @@ function saveManualActivity() {
   const beforeAchXP = achievementXP();
   const beforeLevel = levelForXp(totalXP()).level;
   const now = Date.now();
-  state.activities.push({
-    id: uid(), kind, date, startedAt: now - activeSeconds * 1000, endedAt: now,
+  const record = {
+    id: uid(), kind: 'run', date, startedAt: now - activeSeconds * 1000, endedAt: now,
     activeSeconds, distanceKm: dist.value,
     note: String((document.getElementById('act-h-note') || {}).value || '').trim().slice(0, 500),
     xp: xpForNewActivity(Math.floor(activeSeconds / 60), date),
-  });
+  };
+  activityApplyKind(record, chosen.kind, chosen.name);
+  state.activities.push(record);
   syncGoalSnapshot();
   state.demo = false;
   localStorage.setItem(STORAGE_KEY + '_real', '1');
@@ -41955,14 +42464,132 @@ function renderModeGrid() {
   const items = [
     ['gym', '🏋️'], ['home', '🏠'], ['outdoor', '🌳'],
     ['run', '🏃'], ['walk', '🚶'], ['cycle', '🚴'],
+    ['swim', '🏊'],
   ];
   grid.innerHTML = items.map(([mode, icon]) =>
     '<button type="button" class="mode-btn" data-mode="' + mode + '">'
     + '<span class="mode-icon" aria-hidden="true">' + icon + '</span>'
     + '<span class="mode-label">' + esc(t('mode.' + mode)) + '</span></button>').join('');
+  renderModeCustom();
+}
+
+/* ---------- Vlastné aktivity v trackeri ----------
+   Zdieľajú zoznam uloženého kardia (state.customActivities, type 'cardio'). Tracker navyše vyhradzuje názvy
+   zabudovaných druhov (aj plávania) vo všetkých jazykoch: kontrola je len tu, nie v registri. */
+let activityTrackerReserved = null;
+let activityTrackerSwimNames = null;
+function activityTrackerNames(swimOnly) {
+  if (swimOnly ? activityTrackerSwimNames : activityTrackerReserved) return swimOnly ? activityTrackerSwimNames : activityTrackerReserved;
+  const all = new Set(), swim = new Set();
+  for (const lang of Object.keys(I18N)) {
+    const d = I18N[lang] || {};
+    for (const k of ACTIVITY_PICK_KINDS) {
+      for (const key of ['actKind.' + k, 'mode.' + k]) {
+        if (!d[key]) continue;
+        all.add(customActivityFold(d[key]));
+        if (k === 'swim') swim.add(customActivityFold(d[key]));
+      }
+    }
+  }
+  activityTrackerReserved = all;
+  activityTrackerSwimNames = swim;
+  return swimOnly ? swim : all;
+}
+/* Uložené kardio ponúkané v trackeri; existujúce vlastné „Plávanie“ sa skryje, lebo má vlastnú dlaždicu. */
+function trackerCustomList() {
+  const swim = activityTrackerNames(true);
+  return savedCustomActivities().filter((c) => c.type === 'cardio' && !swim.has(customActivityFold(c.name)));
+}
+function trackerCustomError(error) {
+  return error === 'library.customDuplicate' ? 'act.customErr.exists' : 'act.customErr.invalid';
+}
+function trackerCreateActivity(name) {
+  const fold = customActivityFold(name);
+  if (!fold) return { error: 'act.customErr.invalid' };
+  if (activityTrackerNames(false).has(fold)) return { error: 'act.customErr.reserved' };
+  if (savedCustomActivities().some((c) => customActivityFold(c.name) === fold)) return { error: 'act.customErr.exists' };
+  const res = registerCustomActivity(name, 'cardio');
+  return res.error ? { error: trackerCustomError(res.error) } : res;
+}
+function trackerRenameActivity(id, name) {
+  const fold = customActivityFold(name);
+  if (fold && activityTrackerNames(false).has(fold)) return { error: 'act.customErr.reserved' };
+  const res = renameCustomActivity(id, name);
+  return res.error ? { error: trackerCustomError(res.error) } : res;
+}
+
+/* Stav panelu: null | { mode: 'new' } | { mode: 'rename', id }; error = kľúč textu. */
+let modeCustomUi = null;
+function renderModeCustom() {
+  const box = document.getElementById('mode-custom');
+  if (!box) return;
+  const ui = modeCustomUi;
+  const h = ['<p class="modal-label mode-custom-title">' + esc(t('act.customTitle')) + '</p>'];
+  const nameForm = (value, saveAttr, saveLabel) =>
+    '<div class="mode-custom-form"><input type="text" class="modal-input" id="mode-custom-input" maxlength="40" value="' + escAttr(value)
+    + '" aria-label="' + escAttr(t('act.customName')) + '" placeholder="' + escAttr(t('act.customName')) + '">'
+    + '<button type="button" class="btn btn-primary" ' + saveAttr + '>' + esc(saveLabel) + '</button>'
+    + '<button type="button" class="btn btn-secondary" data-custom-cancel="1">' + esc(t('common.cancel')) + '</button></div>';
+  h.push('<div class="mode-custom-list">');
+  for (const c of trackerCustomList()) {
+    if (ui && ui.mode === 'rename' && ui.id === c.id) { h.push(nameForm(ui.value !== undefined ? ui.value : c.name, 'data-custom-save="' + escAttr(c.id) + '"', t('common.save'))); continue; }
+    h.push('<div class="mode-custom-row">'
+      + '<button type="button" class="mode-custom-start" data-custom-start="' + escAttr(c.id) + '">' + bentoIcon('timer') + '<span class="mode-label">' + esc(c.name) + '</span></button>'
+      + '<button type="button" class="btn-icon-sm" data-custom-rename="' + escAttr(c.id) + '" title="' + escAttr(t('act.customRenameAria', { name: c.name })) + '" aria-label="' + escAttr(t('act.customRenameAria', { name: c.name })) + '">' + bentoIcon('edit') + '</button>'
+      + '<button type="button" class="btn-icon-sm btn-icon-danger" data-custom-delete="' + escAttr(c.id) + '" title="' + escAttr(t('act.customDeleteAria', { name: c.name })) + '" aria-label="' + escAttr(t('act.customDeleteAria', { name: c.name })) + '">' + bentoIcon('trash') + '</button>'
+      + '</div>');
+  }
+  h.push('</div>');
+  if (ui && ui.mode === 'new') h.push(nameForm(ui.value || '', 'data-custom-create="1"', t('act.customAdd')));
+  else h.push('<button type="button" class="btn btn-secondary btn-block" id="btn-custom-new">' + bentoIcon('plus') + ' ' + esc(t('act.customNew')) + '</button>');
+  if (ui && ui.error) h.push('<p class="media-status" id="mode-custom-status" role="status">' + esc(t(ui.error)) + '</p>');
+  box.innerHTML = h.join('');
+  if (ui && (ui.mode === 'new' || ui.mode === 'rename')) {
+    const input = document.getElementById('mode-custom-input');
+    if (input) input.focus();
+  }
+}
+
+function modeCustomClick(e) {
+  const el = e.target.closest ? e.target.closest('button') : null;
+  if (!el) return;
+  const input = document.getElementById('mode-custom-input');
+  if (el.id === 'btn-custom-new') { modeCustomUi = { mode: 'new' }; renderModeCustom(); return; }
+  if (el.dataset.customCancel) { modeCustomUi = null; renderModeCustom(); return; }
+  if (el.dataset.customCreate) {
+    const res = trackerCreateActivity(input ? input.value : '');
+    modeCustomUi = res.error ? { mode: 'new', value: input ? input.value : '', error: res.error } : null;
+    renderModeCustom();
+    return;
+  }
+  if (el.dataset.customSave) {
+    const res = trackerRenameActivity(el.dataset.customSave, input ? input.value : '');
+    modeCustomUi = res.error ? { mode: 'rename', id: el.dataset.customSave, value: input ? input.value : '', error: res.error } : null;
+    renderModeCustom();
+    return;
+  }
+  if (el.dataset.customRename) { modeCustomUi = { mode: 'rename', id: el.dataset.customRename }; renderModeCustom(); return; }
+  if (el.dataset.customDelete) {
+    const cur = savedCustomActivities().find((c) => c.id === el.dataset.customDelete);
+    if (!cur) return;
+    const id = cur.id;
+    showGeneric(t('act.customDeleteTitle'), t('common.delete'), () => {
+      deleteCustomActivity(id);
+      modeCustomUi = null;
+      renderModeCustom();
+    }, esc(t('act.customDeleteConfirm', { name: cur.name })));
+    return;
+  }
+  if (el.dataset.customStart) {
+    const cur = trackerCustomList().find((c) => c.id === el.dataset.customStart);
+    if (!cur) return;
+    closeModeModal();
+    chooseActivity('custom', cur.name, cur.id);
+  }
 }
 
 function openActivityChoice() {
+  modeCustomUi = null;
   renderModeGrid();
   document.getElementById('modal-mode').hidden = false;
 }
@@ -41978,24 +42605,32 @@ function chooseMode(mode) {
 /* Konflikt: nikdy potichu nezruší rozbehnutú session. */
 function showActivityConflict(existing, onDiscard, returnFocus) {
   showGeneric(t('conflict.title'), t('conflict.discard'), onDiscard,
-    esc(t('conflict.text', { activity: activityKindLabel(existing.kind) })), undefined, returnFocus);
+    esc(t('conflict.text', { activity: activityLabel(existing) })), undefined, returnFocus);
 }
 function showWorkoutConflict(onDiscard) {
   showGeneric(t('conflict.title'), t('conflict.discard'), onDiscard, esc(t('conflict.textWorkout')));
 }
 
-function chooseActivity(kind) {
+/* Tá istá bežiaca aktivita? Vlastná sa spozná podľa id z registra (prežije premenovanie), staršia podľa názvu. */
+function activityIsRunning(active, kind, name, cid) {
+  if (!active || activityKindOf(active) !== kind) return false;
+  if (kind !== 'custom') return true;
+  const runCid = activityCustomIdOf(active);
+  if (cid && runCid) return cid === runCid;
+  return customActivityFold(activityNameOf(active)) === customActivityFold(name);
+}
+function chooseActivity(kind, name, cid) {
   const active = getActiveActivity();
-  if (active && active.kind === kind) { openActivityModal(); return; }
+  if (activityIsRunning(active, kind, name, cid)) { openActivityModal(); return; }
   if (active) {
-    showActivityConflict(active, () => { state.activeActivity = null; saveState(); startActivity(kind); openActivityModal(); });
+    showActivityConflict(active, () => { clearActiveActivity(); startActivity(kind, name, cid); openActivityModal(); });
     return;
   }
   if (getSession()) {
-    showWorkoutConflict(() => { clearSession(); stopTimer(); startActivity(kind); openActivityModal(); });
+    showWorkoutConflict(() => { clearSession(); stopTimer(); startActivity(kind, name, cid); openActivityModal(); });
     return;
   }
-  startActivity(kind);
+  startActivity(kind, name, cid);
   openActivityModal();
 }
 
@@ -42053,7 +42688,7 @@ function startQuickWorkout(id) {
   }
   const active = getActiveActivity();
   if (active) {
-    showActivityConflict(active, () => { state.activeActivity = null; saveState(); startQuickWorkout(id); });
+    showActivityConflict(active, () => { clearActiveActivity(); startQuickWorkout(id); });
     return;
   }
   state.activeSession = {
@@ -42094,7 +42729,7 @@ function addExerciseToSession(id) {
 function startWorkoutNow() {
   if (getActiveActivity()) {
     showActivityConflict(getActiveActivity(), () => {
-      state.activeActivity = null; saveState(); startWorkoutNow();
+      clearActiveActivity(); startWorkoutNow();
     });
     return;
   }
@@ -42156,7 +42791,7 @@ function pickLocationPlan(id) {
   if (!getPlan(id)) return;
   /* Rozbehnutá aktivita sa nikdy nezruší potichu – rovnaký konfliktný dialóg ako inde. */
   if (getActiveActivity()) {
-    showActivityConflict(getActiveActivity(), () => { state.activeActivity = null; saveState(); pickLocationPlan(id); });
+    showActivityConflict(getActiveActivity(), () => { clearActiveActivity(); pickLocationPlan(id); });
     return;
   }
   if (!keepSessionPlan()) selectedPlan = id;
@@ -45834,12 +46469,12 @@ function renderActivities() {
     const row = document.createElement('div');
     row.className = 'history-row';
     const parts = [formatDate(a.date)];
-    if (a.distanceKm !== null) parts.push(formatDistanceValue(a.distanceKm));
+    if (a.distanceKm !== null) parts.push(formatDistanceValue(a.distanceKm, activityKindOf(a)));
     parts.push(formatClock(a.activeSeconds));
     if (pace) parts.push(t(pace.type === 'speed' ? 'act.speed' : 'act.pace') + ': ' + pace.label);
     row.innerHTML = `
       <div class="history-main">
-        <div class="history-name">${esc(activityKindLabel(a.kind))}</div>
+        <div class="history-name">${esc(activityLabel(a))}</div>
         <div class="history-detail">${esc(parts.join(' · '))}</div>
         ${a.note ? `<div class="history-note">“${esc(a.note)}”</div>` : ''}
       </div>
@@ -45859,6 +46494,7 @@ function renderActivities() {
 function requestDeleteActivity(id) {
   showGeneric(t('act.deleteTitle'), t('common.delete'), () => {
     state.activities = (state.activities || []).filter(a => a.id !== id);
+    activityExtraPrune(state);
     recalculateAll();
     saveState();
     renderPokrok();
@@ -45882,9 +46518,7 @@ function renderActivityEditForm(a) {
   const body = document.getElementById('activity-body');
   const h = [];
   h.push('<p class="card-note">' + esc(t('act.editHint')) + '</p>');
-  h.push('<div class="act-kind-row">' + ACTIVITY_KINDS.map(k =>
-    '<button type="button" class="goal-chip' + (k === a.kind ? ' active' : '') + '" data-act-kind="' + k + '">'
-    + esc(activityKindLabel(k)) + '</button>').join('') + '</div>');
+  h.push(activityKindChipsHtml(activityKindOf(a), activityNameOf(a)));
   h.push('<label class="modal-label" for="act-e-date">' + esc(t('act.date')) + '</label>'
     + '<input type="date" class="modal-input" id="act-e-date" value="' + escAttr(a.date) + '">');
   h.push('<p class="modal-label">' + esc(t('act.duration')) + '</p>');
@@ -45894,8 +46528,8 @@ function renderActivityEditForm(a) {
     + '<div class="custom-field"><label for="act-e-m">' + esc(t('act.minutes')) + '</label><input type="number" min="0" max="59" inputmode="numeric" id="act-e-m" value="' + mm + '"></div>'
     + '<div class="custom-field"><label for="act-e-s">' + esc(t('act.seconds')) + '</label><input type="number" min="0" max="59" inputmode="numeric" id="act-e-s" value="' + ss + '"></div>'
     + '</div>');
-  h.push('<label class="modal-label" for="act-e-dist">' + esc(t('act.distance') + ' (' + t('units.' + distanceUnit()) + ')') + '</label>'
-    + '<input type="text" class="modal-input" id="act-e-dist" inputmode="decimal" value="' + escAttr(a.distanceKm === null ? '' : String(Number(kmToDisplay(a.distanceKm).toFixed(2)))) + '" placeholder="' + escAttr(t('act.optional')) + '">');
+  h.push('<label class="modal-label" for="act-e-dist">' + esc(activityDistanceLabel(activityKindOf(a))) + '</label>'
+    + '<input type="text" class="modal-input" id="act-e-dist" inputmode="decimal" value="' + escAttr(distanceInputText(a.distanceKm, activityKindOf(a))) + '" placeholder="' + escAttr(t('act.optional')) + '">');
   h.push('<label class="modal-label" for="act-e-note">' + esc(t('act.note')) + '</label>'
     + '<input type="text" class="modal-input" id="act-e-note" maxlength="500" value="' + escAttr(a.note) + '">');
   h.push('<p class="media-status" id="act-status" role="status" hidden></p>');
@@ -45913,10 +46547,11 @@ function saveActivityEdit() {
   const ss = Math.max(0, Math.min(59, Math.round(Number((document.getElementById('act-e-s') || {}).value) || 0)));
   const activeSeconds = hs * 3600 + ms * 60 + ss;
   if (activeSeconds < 1) { showActivityStatus('act.tooShort'); return; }
-  const kindBtn = document.querySelector('#activity-body .goal-chip.active');
-  if (kindBtn && isActivityKind(kindBtn.dataset.actKind)) a.kind = kindBtn.dataset.actKind;
-  const dist = parseDistanceText((document.getElementById('act-e-dist') || {}).value);
+  const chosen = activityChosenKind();
+  const dist = parseDistanceText((document.getElementById('act-e-dist') || {}).value, chosen.kind);
   if (dist.invalid) { showActivityStatus('act.invalidDistance'); return; }
+  activityApplyKind(a, chosen.kind, chosen.name);
+  activityExtraPrune(state);
   a.distanceKm = dist.value;
   const dateVal = (document.getElementById('act-e-date') || {}).value;
   if (/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) a.date = dateVal;
@@ -46442,6 +47077,15 @@ function syncScope(s) {
   if (out.settings && typeof out.settings === 'object') {
     const st = Object.assign({}, out.settings);
     for (const k of DEVICE_SETTING_KEYS) delete st[k];
+    /* Druh bežiacej aktivity (plávanie / vlastná) patrí len tomuto zariadeniu ako ona sama: nenahráva sa */
+    const runId = s.activeActivity && s.activeActivity.id;
+    const ax = st.activityExtra;
+    if (typeof runId === 'string' && ax && typeof ax === 'object' && !Array.isArray(ax) && Object.hasOwn(ax, runId)) {
+      const rest = Object.assign({}, ax);
+      delete rest[runId];
+      if (Object.keys(rest).length) st.activityExtra = rest;
+      else delete st.activityExtra;
+    }
     out.settings = st;
   }
   return out;
@@ -46882,6 +47526,9 @@ async function syncApply(payload, o) {
   const next = syncNormalize(incoming);
   for (const k of DEVICE_STATE_KEYS) next[k] = state[k];
   for (const k of DEVICE_SETTING_KEYS) next.settings[k] = state.settings[k];
+  /* Cloud o bežiacej aktivite nevie: jej druh (plávanie / vlastná) ostáva z lokálneho zrkadla */
+  const runEntry = state.activeActivity ? activityExtraEntry(state.activeActivity.id) : null;
+  if (runEntry) next.settings.activityExtra = Object.assign({}, next.settings.activityExtra, { [state.activeActivity.id]: runEntry });
   delete next._applyId;
 
   const meta = syncMetaRead();
@@ -47411,6 +48058,13 @@ function setupEvents() {
     const b = e.target.closest ? e.target.closest('[data-mode]') : null;
     if (b) chooseMode(b.dataset.mode);
   });
+  on('mode-custom', modeCustomClick);
+  on('mode-custom', (e) => {
+    if (e.key !== 'Enter' || !e.target || e.target.id !== 'mode-custom-input') return;
+    e.preventDefault();
+    const go = document.querySelector('#mode-custom [data-custom-create], #mode-custom [data-custom-save]');
+    if (go) go.click();
+  }, 'keydown');
 
   /* Domáci a vonkajší tréning: vybavenie, výber plánu, nový plán. */
   on('location-body', (e) => {
@@ -47436,8 +48090,7 @@ function setupEvents() {
     else if (b.id === 'btn-act-edit-cancel') { actEditId = null; closeActivityModal(); }
     else if (b.dataset && b.dataset.actKind) {
       syncActivityInputs();
-      const row = b.parentNode;
-      if (row) Array.prototype.forEach.call(row.children, (c) => c.classList.toggle('active', c === b));
+      activityKindChipClicked(b);
     }
   });
   on('activity-body', (e) => {

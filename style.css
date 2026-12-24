@@ -3233,7 +3233,28 @@ body.has-backup-banner .app-main {
 }
 .mode-btn:active { border-color: var(--accent); }
 .mode-icon { font-size: 22px; line-height: 1; }
+.mode-icon .kico { width: 24px; height: 24px; }
 .mode-label { font-size: var(--fs-sm); text-align: center; overflow-wrap: break-word; }
+.mode-grid .mode-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Vlastné aktivity pod mriežkou: riadok = spustiť + premenovať + zmazať. */
+.mode-custom { margin: 0 0 var(--sp-3); }
+.mode-custom-title { margin: 0 0 var(--sp-1); }
+.mode-custom-list { display: flex; flex-direction: column; gap: var(--sp-1); margin-bottom: var(--sp-2); }
+.mode-custom-row { display: flex; align-items: center; gap: var(--sp-1); }
+.mode-custom-start {
+  flex: 1 1 auto; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r-md); color: var(--text); font: inherit; cursor: pointer; text-align: start;
+}
+.mode-custom-start:active { border-color: var(--accent); }
+.mode-custom-start .kico { width: 20px; height: 20px; }
+.mode-custom-start .mode-label { flex: 1 1 auto; min-width: 0; text-align: start; }
+.mode-custom .btn-icon-sm { flex: 0 0 auto; min-width: 44px; min-height: 44px; }
+.mode-custom .btn-icon-sm .kico, #btn-custom-new .kico { width: 18px; height: 18px; }
+#btn-custom-new { display: flex; align-items: center; justify-content: center; gap: var(--sp-1); }
+.mode-custom-form { display: flex; align-items: center; gap: var(--sp-1); flex-wrap: wrap; margin-bottom: var(--sp-2); }
+.mode-custom-form .modal-input { flex: 1 1 140px; min-width: 0; width: auto; }
+.mode-custom .media-status { margin: var(--sp-1) 0 0; }
 .loc-list { display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-2) 0; }
 .loc-row {
   display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2);
@@ -5459,6 +5480,63 @@ html.nav-buttons .update-banner { bottom: 72px; }
 .cmp-diff { font-weight: var(--fw-black); color: var(--text); }
 .cmp-good { color: var(--ok); }
 .cmp-bad { color: var(--danger); }
+
+/* ===== Telo v2 (v162): skupiny mier, výber v grafe, zložené sekcie, kompaktná história ===== */
+.measure-summary { margin-top: var(--sp-3); margin-bottom: 0; }
+.measure-group { margin-top: var(--sp-3); }
+.measure-group:first-child { margin-top: 0; }
+.measure-group-title {
+  margin: 0 0 4px; font: 700 12px/1.2 'Space Grotesk', sans-serif; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--k-mute, var(--text-faint));
+}
+.measure-row { align-items: flex-start; gap: var(--sp-3); padding: 8px 0; border-bottom: 1px solid var(--k-line, var(--border)); }
+.measure-name { display: flex; flex-direction: column; gap: 1px; }
+.measure-when { display: block; font-size: var(--fs-xs); color: var(--k-mute, var(--text-dim)); font-variant-numeric: tabular-nums; }
+.measure-figure { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; text-align: end; }
+.measure-delta { display: block; white-space: normal; overflow-wrap: anywhere; text-align: end; color: var(--k-mute, var(--text-dim)); }
+.measure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.measure-cell {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: var(--sp-2) var(--sp-3);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm);
+}
+.measure-cell .measure-delta { text-align: start; }
+.body-metric-pick .field { margin: 0 0 var(--sp-2); }
+#body-metric-select { font-size: 16px; }
+#body-range-chips.seg {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 3px;
+  background: var(--surface-3); border-radius: var(--r-full);
+}
+#body-range-chips.seg .metric-chip { border: 0; background: transparent; min-height: 44px; border-radius: var(--r-full); padding: 6px 4px; }
+#body-range-chips.seg .metric-chip.active, #body-range-chips.seg .metric-chip[aria-pressed="true"] { background: var(--k-acc, var(--accent)); color: var(--k-acc-fg, var(--on-accent, #fff)); }
+.fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 44px; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+#screen-pokrok.sheet-open > .subview .fold-sum .card-title { margin: 0; }
+.fold-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fold-sub { font-size: 13px; color: var(--k-mute, var(--text-faint)); overflow-wrap: anywhere; }
+.fold-caret { width: 20px; height: 20px; color: var(--k-mute, var(--text-faint)); transition: transform 0.15s ease; }
+.fold[open] > summary .fold-caret { transform: rotate(180deg); }
+.fold[open] > summary { margin-bottom: var(--sp-2); }
+.tool-block + .tool-block { margin-top: var(--sp-4); padding-top: var(--sp-2); border-top: 1px solid var(--k-line, var(--border)); }
+.measure-entry { padding: var(--sp-2) var(--sp-3); }
+.measure-entry-head { flex-wrap: wrap; align-items: center; row-gap: 0; }
+.measure-entry-actions { align-items: center; flex-wrap: wrap; }
+.measure-entry-actions .kico { width: 18px; height: 18px; }
+.measure-entry-values { display: flex; flex-wrap: wrap; gap: 2px var(--sp-3); margin-top: 0; }
+.measure-entry-values[hidden], .measure-entry-full[hidden] { display: none; }
+.measure-entry-full { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px var(--sp-3); font-size: var(--fs-sm); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.measure-hl { overflow-wrap: anywhere; }
+.measure-k { color: var(--text-dim); }
+.measure-v { color: var(--text); font-weight: var(--fw-bold); }
+.measure-more, .btn-text {
+  min-height: 44px; padding: 0 var(--sp-2); background: none; border: 0; color: var(--text-dim);
+  font-family: inherit; font-size: var(--fs-xs); font-weight: var(--fw-bold); text-decoration: underline; cursor: pointer;
+}
+.measure-fields-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-top: var(--sp-2); }
+.measure-fields-foot .field-hint { margin: 0; flex: 1 1 140px; }
+.modal .measure-group { margin-top: var(--sp-3); }
+.modal .measure-group:first-child { margin-top: var(--sp-2); }
+.modal .btn-text { color: var(--k-fg, var(--text)); }
+#btn-history-more { margin-top: var(--sp-2); }
 
 /* ===== Graf tepu v detaile tréningu (Health Connect) ===== */
 .hr-chart { direction: ltr; position: relative; margin: var(--sp-1) 0; }

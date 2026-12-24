@@ -176,7 +176,8 @@ testers for 14 days. Join in two minutes: https://surotvsk.github.io/Gym-Lift/te
   interfaces, chosen in ⚙️ Settings and switched instantly. Arabic is a complete right-to-left mode.
 - **Body measurements** — log body weight, waist, chest, both upper arms, both thighs and hips with
   a date and an optional note, see the latest value and the change since the previous entry, and follow
-  the trend on a small built-in chart. kg/lb and cm/in, with every value stored safely in one canonical
+  the trend on a small built-in chart. The latest values are grouped (weight, torso, arms, legs, left
+  and right side by side) with their dates; history, date comparison and tools stay compact. kg/lb and cm/in, with every value stored safely in one canonical
   unit. Purely optional, and kept separate from your exercise weights.
 - **Optional calorie estimate** — an adult-only, clearly labelled *estimate* based on the published
   Mifflin-St Jeor equation, shown as a range, with its formula, source and limits spelled out. Hidden
@@ -547,7 +548,7 @@ grid. Every tile shows live numbers from your own data and opens the feature it 
 | **Best lift** | your heaviest record and its exercise | Records |
 | **Food today** (peach) | today's calories (or *Off*) | Food |
 | **Rest** (sand) | the running rest timer | the rest timer |
-| **Activity** | | run, walk, cycle, home or outdoor workout — and *Log activity* for a past one |
+| **Activity** | | run, walk, cycle, swim, your own activities, home or outdoor workout — and *Log activity* for a past one |
 | **Friends** (lavender) | your friends' avatars and the number of unread messages and requests | the Messages tab |
 | **Photos** | | Progress photos |
 | **Settings** (dark) | | Settings |
@@ -725,7 +726,7 @@ older list (**Earlier badges**).
 - **XP and levels** (v101 rules) — a finished workout gives **30 XP** if it has at least 3 completed
   sets, **plus 2 XP for each completed set** (counted up to 24 sets), so a workout is
   worth at most **78 XP**. Only the **first 2 finished workouts of a calendar day** give XP; further ones
-  are saved normally with 0 XP. **Activities** (run/walk/cycle) give 1 XP per 2 active minutes from
+  are saved normally with 0 XP. **Activities** (run, walk, cycle, swim and your own) give 1 XP per 2 active minutes from
   10 minutes, up to 30 XP, also only for the first 2 per day. The cost of the next level is
   **80 + 20 × your current level** (L0→1: 80 XP, L1→2: 100 XP, …; level 10 = 1,700 XP, level 29 = 10,440 XP).
   **Recalculation:** with v101 everyone's XP and level are recalculated with these rules from the saved
@@ -1217,14 +1218,16 @@ app's data. Photos (JPG, PNG, WebP, GIF) up to 15 MB and videos (MP4, WebM, MOV)
 accepted, up to 12 of your own items per exercise.
 
 **Beyond the gym.** From **Today**, *What do you want to do?* lets you choose a **gym**, **home** or
-**outdoor** workout, or a **run**, **walk** or **cycle**. Home and outdoor training reuse the same
+**outdoor** workout, a **run**, **walk**, **cycle** or **swim**, or an activity you named yourself. Home and outdoor training reuse the same
 exercise library, filtered by place and by the equipment you have (the outdoors assumes none), and
 ship with two optional, editable **starter workouts** — `for example` *Home starter* and *Outdoor
-starter* — that you can rename, edit or delete. Runs, walks and cycles are recorded with
+starter* — that you can rename, edit or delete. Activities are recorded with
 **start / pause / resume / finish / discard**, or logged **manually** after the fact: the timer
 measures **active time only** (pauses excluded, derived from saved timestamps), **distance is only
 ever what you type**, and **pace** (run/walk) or **average speed** (cycle) is **calculated** from the
-two and shown only when both are valid. There is **no GPS, map, route, live speed or calorie
+two and shown only when both are valid. Swimming uses metres or yards and pace per 100. Your own
+activities can be created, renamed and deleted (past records keep their name); the list is shared with
+workout cardio and the watch. Older app versions show swim and own activities as *Run* and keep them. There is **no GPS, map, route, live speed or calorie
 estimate**. Every activity appears in **Progress** and the **Calendar** with a clear label, and —
 conservatively — counts toward your weekly goal, streak and XP (each completed activity gives the
 XP from its duration once, within the daily limit; editing never re-awards). Silo strength statistics are unchanged.
@@ -1524,12 +1527,12 @@ empty entry is rejected, and a date that does not exist (say `2026-02-31`) is re
 
 Body measurements are kept in their own collection and are never mixed with the weights you lift.
 
-**Body fat calculator.** The Body screen has a *Body fat calculator* (US Navy tape method: height, neck,
+**Body fat calculator.** The Body screen has a *Body fat calculator* under *Tools* (US Navy tape method: height, neck,
 waist and, for women, hip). The result is an estimate, usually within ±3–4 %, shown live; impossible input
-(waist not larger than neck, a result outside 3–60 %) gets a clear message and cannot be saved. *Save as
-measurement* writes neck, waist, hip and the body fat % into the measurement of the chosen date (an existing
-measurement of that day is updated, not duplicated) and stores your height and sex in the profile, like the
-calorie estimate. Neck and body fat % appear in the history, the summary and the chart chips, and can also be
+(waist not larger than neck, a result outside 3–60 %) gets a clear message and cannot be saved. *Use in a
+measurement* opens the measurement form with neck, waist, hip and the body fat % filled in for the chosen
+date (an existing measurement of that day is updated, not duplicated); saving there also stores your height
+and sex in the profile. Neck and body fat % appear in the history, the summary and the chart, and can also be
 edited by hand. There is no age gate: it gives no targets. Older app versions (v105 and earlier) drop
 the two new fields when they load a record, so they are also mirrored in `settings.measureExtra`, which old
 versions leave untouched; the current app restores them from there (`tests/sync/old-bodyfat-roundtrip.js`).
