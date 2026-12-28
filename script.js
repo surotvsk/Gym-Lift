@@ -2856,7 +2856,7 @@ const I18N = {
     'settings.demoConfirm': 'Nahradí aktuálnu históriu ukážkovými dátami.',
     'settings.demoRemoveConfirm': 'Odstráni ukážkové dáta a začneš od nuly.',
     'settings.demoNone': 'Žiadne ukážkové dáta.',
-    'units.kg': 'kg', 'units.xp': 'XP', 'units.sets': 'série', 'units.reps': 'op',
+    'units.kg': 'kg', 'units.xp': 'XP', 'units.sets': 'série', 'units.setsOne': 'séria', 'units.setsFew': 'série', 'units.setsMany': 'série', 'units.setsOther': 'sérií', 'units.reps': 'op',
     'settings.importTitle': 'Importovať dáta?',
     'settings.importConfirm': 'Týmto sa nahradia všetky aktuálne dáta ({n} tréningov).',
     'settings.importError': 'Neplatný súbor zálohy.',
@@ -4261,7 +4261,7 @@ const I18N = {
     'settings.demoConfirm': 'This will replace the current history with demo data.',
     'settings.demoRemoveConfirm': 'This will remove demo data and start you fresh.',
     'settings.demoNone': 'No demo data.',
-    'units.kg': 'kg', 'units.xp': 'XP', 'units.sets': 'sets', 'units.reps': 'reps',
+    'units.kg': 'kg', 'units.xp': 'XP', 'units.sets': 'sets', 'units.setsOne': 'set', 'units.setsOther': 'sets', 'units.reps': 'reps',
     'settings.importTitle': 'Import data?',
     'settings.importConfirm': 'This will replace all current data ({n} workouts).',
     'settings.importError': 'Invalid backup file.',
@@ -5672,7 +5672,7 @@ const I18N = {
     'settings.demoConfirm': 'Esto reemplazará el historial actual por datos de ejemplo.',
     'settings.demoRemoveConfirm': 'Esto quitará los datos de ejemplo y empezarás de cero.',
     'settings.demoNone': 'No hay datos de ejemplo.',
-    'units.kg': 'kg', 'units.xp': 'XP', 'units.sets': 'series', 'units.reps': 'reps',
+    'units.kg': 'kg', 'units.xp': 'XP', 'units.sets': 'series', 'units.setsOne': 'serie', 'units.setsOther': 'series', 'units.reps': 'reps',
     'settings.importTitle': '¿Importar datos?',
     'settings.importConfirm': 'Esto reemplazará todos los datos actuales ({n} entrenamientos).',
     'settings.importError': 'Archivo de copia no válido.',
@@ -7075,7 +7075,7 @@ const I18N = {
     'settings.demoConfirm': 'Isto substituirá o histórico atual por dados de exemplo.',
     'settings.demoRemoveConfirm': 'Isto removerá os dados de exemplo e você começará do zero.',
     'settings.demoNone': 'Não há dados de exemplo.',
-    'units.kg': 'kg', 'units.xp': 'XP', 'units.sets': 'séries', 'units.reps': 'reps',
+    'units.kg': 'kg', 'units.xp': 'XP', 'units.sets': 'séries', 'units.setsOne': 'série', 'units.setsOther': 'séries', 'units.reps': 'reps',
     'settings.importTitle': 'Importar dados?',
     'settings.importConfirm': 'Isto substituirá todos os dados atuais ({n} treinos).',
     'settings.importError': 'Arquivo de backup inválido.',
@@ -8478,7 +8478,7 @@ const I18N = {
     'settings.demoConfirm': 'Cela remplacera l’historique actuel par des données de démo.',
     'settings.demoRemoveConfirm': 'Cela retirera les données de démo et tu repartiras de zéro.',
     'settings.demoNone': 'Pas de données de démo.',
-    'units.kg': 'kg', 'units.xp': 'XP', 'units.sets': 'séries', 'units.reps': 'reps',
+    'units.kg': 'kg', 'units.xp': 'XP', 'units.sets': 'séries', 'units.setsOne': 'série', 'units.setsOther': 'séries', 'units.reps': 'reps',
     'settings.importTitle': 'Importer les données ?',
     'settings.importConfirm': 'Cela remplacera toutes les données actuelles ({n} entraînements).',
     'settings.importError': 'Fichier de sauvegarde invalide.',
@@ -9900,7 +9900,7 @@ const I18N = {
     'settings.demoConfirm': 'سيستبدل هذا السجل الحالي ببيانات تجريبية.',
     'settings.demoRemoveConfirm': 'ستُزال البيانات التجريبية وتبدأ من الصفر.',
     'settings.demoNone': 'لا توجد بيانات تجريبية.',
-    'units.kg': 'كغ', 'units.xp': 'XP', 'units.sets': 'سلاسل', 'units.reps': 'تكرار',
+    'units.kg': 'كغ', 'units.xp': 'XP', 'units.sets': 'سلاسل', 'units.setsZero': 'مجموعة', 'units.setsOne': 'مجموعة', 'units.setsTwo': 'مجموعتان', 'units.setsFew': 'مجموعات', 'units.setsMany': 'مجموعة', 'units.setsOther': 'مجموعة', 'units.reps': 'تكرار',
     'settings.importTitle': 'استيراد البيانات؟',
     'settings.importConfirm': 'سيستبدل هذا جميع البيانات الحالية ({n} تمرين).',
     'settings.importError': 'ملف نسخة احتياطية غير صالح.',
@@ -21324,6 +21324,106 @@ const WORKOUT_CARDIO_I18N = {
 };
 for (const [lang, copy] of Object.entries(WORKOUT_CARDIO_I18N)) Object.assign(I18N[lang], copy);
 
+/* Kardio v pláne (editor plánu, karta plánovaného kardia v tréningu, zdieľanie); všetkých 6 jazykov.
+   `cardio.kind.swim` sa zhoduje s `actKind.swim`, aby sa názov plávania rozpoznal ako plávanie. */
+const PLAN_CARDIO_I18N = {
+  sk: {
+    'plancardio.add': '+ Pridať kardio', 'plancardio.tag': 'Kardio', 'plancardio.target': 'Cieľ: {target}', 'plancardio.noTarget': 'Bez cieľa',
+    'plancardio.minutes': 'Cieľové minúty (voliteľné)', 'plancardio.distance': 'Cieľová vzdialenosť ({unit}, voliteľné)',
+    'plancardio.position': 'Poloha v tréningu', 'plancardio.positionEnd': 'Na konci', 'plancardio.positionBefore': 'Pred cvikom {name}',
+    'plancardio.ownName': 'Vlastné kardio…', 'plancardio.removeConfirm': 'Odstrániť {name} z tohto plánu?',
+    'plancardio.errMinutes': 'Zadaj celé minúty od 1 do 1440 alebo nechaj pole prázdne.',
+    'plancardio.errDistance': 'Zadaj vzdialenosť väčšiu ako 0 alebo nechaj pole prázdne.',
+    'plancardio.errName': 'Zadaj názov vlastného kardia.', 'plancardio.errLimit': 'Plán môže mať najviac {n} kardio položiek.',
+    'plancardio.needStrength': 'Pridaj aspoň jeden silový cvik. Plán nemôže byť len kardio.',
+    'plancardio.log': 'Zapísať', 'plancardio.skip': 'Preskočiť', 'plancardio.skipConfirm': 'Preskočiť {name} v tomto tréningu? Plán zostane nezmenený.',
+    'plancardio.pendingOne': '{n} plánované kardio ešte nie je zapísané.', 'plancardio.pendingFew': '{n} plánované kardiá ešte nie sú zapísané.',
+    'plancardio.pendingOther': '{n} plánovaných kardií ešte nie je zapísaných.',
+    'plancardio.startTimerAria': 'Spustiť časovač: {name}',
+    'plancardio.countOne': '{n} kardio', 'plancardio.countFew': '{n} kardiá', 'plancardio.countOther': '{n} kardií',
+    'cardio.kind.swim': 'Plávanie',
+  },
+  en: {
+    'plancardio.add': '+ Add cardio', 'plancardio.tag': 'Cardio', 'plancardio.target': 'Target: {target}', 'plancardio.noTarget': 'No target',
+    'plancardio.minutes': 'Target minutes (optional)', 'plancardio.distance': 'Target distance ({unit}, optional)',
+    'plancardio.position': 'Position in the workout', 'plancardio.positionEnd': 'At the end', 'plancardio.positionBefore': 'Before {name}',
+    'plancardio.ownName': 'Own cardio…', 'plancardio.removeConfirm': 'Remove {name} from this plan?',
+    'plancardio.errMinutes': 'Enter whole minutes from 1 to 1440, or leave it empty.',
+    'plancardio.errDistance': 'Enter a distance greater than 0, or leave it empty.',
+    'plancardio.errName': 'Enter a name for your own cardio.', 'plancardio.errLimit': 'A plan can hold up to {n} cardio items.',
+    'plancardio.needStrength': 'Add at least one strength exercise. A plan cannot be only cardio.',
+    'plancardio.log': 'Log', 'plancardio.skip': 'Skip', 'plancardio.skipConfirm': 'Skip {name} in this workout? Your plan stays unchanged.',
+    'plancardio.pendingOne': '{n} planned cardio not logged yet.', 'plancardio.pendingOther': '{n} planned cardio not logged yet.',
+    'plancardio.startTimerAria': 'Start timer: {name}',
+    'plancardio.countOne': '{n} cardio', 'plancardio.countOther': '{n} cardio',
+    'cardio.kind.swim': 'Swimming',
+  },
+  es: {
+    'plancardio.add': '+ Añadir cardio', 'plancardio.tag': 'Cardio', 'plancardio.target': 'Objetivo: {target}', 'plancardio.noTarget': 'Sin objetivo',
+    'plancardio.minutes': 'Minutos objetivo (opcional)', 'plancardio.distance': 'Distancia objetivo ({unit}, opcional)',
+    'plancardio.position': 'Posición en el entrenamiento', 'plancardio.positionEnd': 'Al final', 'plancardio.positionBefore': 'Antes de {name}',
+    'plancardio.ownName': 'Cardio propio…', 'plancardio.removeConfirm': '¿Quitar {name} de este plan?',
+    'plancardio.errMinutes': 'Introduce minutos enteros del 1 al 1440 o déjalo vacío.',
+    'plancardio.errDistance': 'Introduce una distancia mayor que 0 o déjalo vacío.',
+    'plancardio.errName': 'Introduce un nombre para tu cardio propio.', 'plancardio.errLimit': 'Un plan puede tener hasta {n} elementos de cardio.',
+    'plancardio.needStrength': 'Añade al menos un ejercicio de fuerza. Un plan no puede ser solo cardio.',
+    'plancardio.log': 'Registrar', 'plancardio.skip': 'Omitir', 'plancardio.skipConfirm': '¿Omitir {name} en este entrenamiento? Tu plan no cambia.',
+    'plancardio.pendingOne': '{n} cardio planificado aún sin registrar.', 'plancardio.pendingOther': '{n} cardios planificados aún sin registrar.',
+    'plancardio.startTimerAria': 'Iniciar cronómetro: {name}',
+    'plancardio.countOne': '{n} cardio', 'plancardio.countOther': '{n} cardios',
+    'cardio.kind.swim': 'Natación',
+  },
+  'pt-BR': {
+    'plancardio.add': '+ Adicionar cardio', 'plancardio.tag': 'Cardio', 'plancardio.target': 'Meta: {target}', 'plancardio.noTarget': 'Sem meta',
+    'plancardio.minutes': 'Minutos da meta (opcional)', 'plancardio.distance': 'Distância da meta ({unit}, opcional)',
+    'plancardio.position': 'Posição no treino', 'plancardio.positionEnd': 'No final', 'plancardio.positionBefore': 'Antes de {name}',
+    'plancardio.ownName': 'Cardio próprio…', 'plancardio.removeConfirm': 'Remover {name} deste plano?',
+    'plancardio.errMinutes': 'Digite minutos inteiros de 1 a 1440 ou deixe vazio.',
+    'plancardio.errDistance': 'Digite uma distância maior que 0 ou deixe vazio.',
+    'plancardio.errName': 'Digite um nome para o seu cardio próprio.', 'plancardio.errLimit': 'Um plano pode ter até {n} itens de cardio.',
+    'plancardio.needStrength': 'Adicione pelo menos um exercício de força. Um plano não pode ser só cardio.',
+    'plancardio.log': 'Registrar', 'plancardio.skip': 'Pular', 'plancardio.skipConfirm': 'Pular {name} neste treino? Seu plano continua igual.',
+    'plancardio.pendingOne': '{n} cardio planejado ainda não registrado.', 'plancardio.pendingOther': '{n} cardios planejados ainda não registrados.',
+    'plancardio.startTimerAria': 'Iniciar cronômetro: {name}',
+    'plancardio.countOne': '{n} cardio', 'plancardio.countOther': '{n} cardios',
+    'cardio.kind.swim': 'Natação',
+  },
+  fr: {
+    'plancardio.add': '+ Ajouter du cardio', 'plancardio.tag': 'Cardio', 'plancardio.target': 'Objectif : {target}', 'plancardio.noTarget': 'Sans objectif',
+    'plancardio.minutes': 'Minutes visées (facultatif)', 'plancardio.distance': 'Distance visée ({unit}, facultatif)',
+    'plancardio.position': 'Position dans l’entraînement', 'plancardio.positionEnd': 'À la fin', 'plancardio.positionBefore': 'Avant {name}',
+    'plancardio.ownName': 'Cardio personnalisé…', 'plancardio.removeConfirm': 'Retirer {name} de ce plan ?',
+    'plancardio.errMinutes': 'Saisis des minutes entières de 1 à 1440 ou laisse vide.',
+    'plancardio.errDistance': 'Saisis une distance supérieure à 0 ou laisse vide.',
+    'plancardio.errName': 'Saisis un nom pour ton cardio personnalisé.', 'plancardio.errLimit': 'Un plan peut contenir jusqu’à {n} éléments de cardio.',
+    'plancardio.needStrength': 'Ajoute au moins un exercice de musculation. Un plan ne peut pas être uniquement du cardio.',
+    'plancardio.log': 'Enregistrer', 'plancardio.skip': 'Passer', 'plancardio.skipConfirm': 'Passer {name} dans cet entraînement ? Ton plan reste inchangé.',
+    'plancardio.pendingOne': '{n} cardio prévu pas encore enregistré.', 'plancardio.pendingOther': '{n} cardios prévus pas encore enregistrés.',
+    'plancardio.startTimerAria': 'Lancer le chrono : {name}',
+    'plancardio.countOne': '{n} cardio', 'plancardio.countOther': '{n} cardios',
+    'cardio.kind.swim': 'Natation',
+  },
+  ar: {
+    'plancardio.add': '+ إضافة كارديو', 'plancardio.tag': 'كارديو', 'plancardio.target': 'الهدف: {target}', 'plancardio.noTarget': 'بلا هدف',
+    'plancardio.minutes': 'الدقائق المستهدفة (اختياري)', 'plancardio.distance': 'المسافة المستهدفة ({unit}، اختياري)',
+    'plancardio.position': 'الموضع في التمرين', 'plancardio.positionEnd': 'في النهاية', 'plancardio.positionBefore': 'قبل {name}',
+    'plancardio.ownName': 'كارديو خاص بك…', 'plancardio.removeConfirm': 'إزالة {name} من هذه الخطة؟',
+    'plancardio.errMinutes': 'أدخل دقائق صحيحة من 1 إلى 1440، أو اتركه فارغًا.',
+    'plancardio.errDistance': 'أدخل مسافة أكبر من 0، أو اتركه فارغًا.',
+    'plancardio.errName': 'أدخل اسمًا للكارديو الخاص بك.', 'plancardio.errLimit': 'يمكن أن تحتوي الخطة على {n} عناصر كارديو على الأكثر.',
+    'plancardio.needStrength': 'أضف تمرين قوة واحدًا على الأقل. لا يمكن أن تكون الخطة كارديو فقط.',
+    'plancardio.log': 'تسجيل', 'plancardio.skip': 'تخطّي', 'plancardio.skipConfirm': 'تخطّي {name} في هذا التمرين؟ ستبقى خطتك دون تغيير.',
+    'plancardio.pendingZero': 'لا يوجد كارديو مخطط غير مسجّل.', 'plancardio.pendingOne': 'كارديو مخطط واحد لم يُسجَّل بعد.',
+    'plancardio.pendingTwo': 'كارديو مخططان لم يُسجَّلا بعد.', 'plancardio.pendingFew': '{n} عناصر كارديو مخططة لم تُسجَّل بعد.',
+    'plancardio.pendingMany': '{n} عنصر كارديو مخطط لم يُسجَّل بعد.', 'plancardio.pendingOther': '{n} عنصر كارديو مخطط لم يُسجَّل بعد.',
+    'plancardio.startTimerAria': 'ابدأ المؤقت: {name}',
+    'plancardio.countZero': 'بلا كارديو', 'plancardio.countOne': 'كارديو واحد', 'plancardio.countTwo': 'كارديوان',
+    'plancardio.countFew': '{n} كارديو', 'plancardio.countMany': '{n} كارديو', 'plancardio.countOther': '{n} كارديو',
+    'cardio.kind.swim': 'السباحة',
+  },
+};
+for (const [lang, copy] of Object.entries(PLAN_CARDIO_I18N)) Object.assign(I18N[lang], copy);
+
 /* Tracker aktivít: plávanie a vlastné aktivity (všetkých 6 jazykov). */
 const ACTIVITY_EXT_I18N = {
   sk: {
@@ -21801,6 +21901,7 @@ let lastWorkoutId = null;    // id posledného dokončeného tréningu (pre Undo
 let editingPlan = null;      // id plánu v editačnom móde
 let newPlanId = null;        // id práve vytvoreného plánu (zrušenie ho zahodí); neukladá sa
 let editDraft = null;        // kópia cvikov počas editácie
+let editCardioDraft = null;  // kópia kardia plánu počas editácie: [{ id, kind, name, minutesText, distText, anchor }]; anchor = riadok v editDraft (alebo null = na konci)
 /* Režim úprav plánov: prepínač pod selektorom. Zámerne sa NEukladá –
    aplikácia vždy otvorí čistý výber plánu. */
 let planManageMode = false;
@@ -22558,8 +22659,11 @@ function normalizeActiveSession(raw) {
   if (extras.length) out.extraExercises = extras;
   const programPlan = cleanProgramSessionPlan(raw.programPlan, planId, out.planName);
   if (programPlan) out.programPlan = programPlan;
-  const cardio = cleanWorkoutCardio(raw.cardio, CARDIO_SESSION_MAX_BEFORE);
+  const cardio = cleanWorkoutCardio(raw.cardio, CARDIO_SESSION_MAX_BEFORE, true);
   if (cardio.length) out.cardio = cardio;
+  /* Snímka kardia z plánu v čase štartu: zmena či zmazanie plánu počas tréningu ju nemení. */
+  const cardioPlan = cleanPlanCardio(raw.cardioPlan, CARDIO_SESSION_MAX_BEFORE);
+  if (cardioPlan.length) out.cardioPlan = cardioPlan;
   const cardioTimer = cleanCardioTimer(raw.cardioTimer);
   if (cardioTimer && !cardio.some(c => c.id === cardioTimer.id)) out.cardioTimer = cardioTimer;
   if (planId === 'quick') {
@@ -22620,6 +22724,11 @@ function normalizePlans() {
     /* Miesto tréningu (gym/home/outdoor) – voliteľné; neznáma hodnota sa vyprázdni. */
     normalizeGroups(plan.exercises);   // neplatné `group` (osamotené / nesusedné) sa odstráni
     plan.location = (plan.location === 'gym' || plan.location === 'home' || plan.location === 'outdoor') ? plan.location : null;
+    /* Kardio v pláne: pole sa nikdy nepridá prázdne, plán bez kardia zostáva bajt po bajte rovnaký. */
+    if (plan.cardio !== undefined) {
+      const cardio = cleanPlanCardio(plan.cardio, plan.exercises.length);
+      if (cardio.length) plan.cardio = cardio; else delete plan.cardio;
+    }
   }
   const ids = Object.keys(state.plans);
   const order = Array.isArray(state.planOrder) ? state.planOrder.filter(id => ids.includes(id)) : [];
@@ -23733,7 +23842,7 @@ function bentoPlanStats(plan) {
   const list = (plan && Array.isArray(plan.exercises)) ? plan.exercises : [];
   let sets = 0;
   for (const ex of list) sets += Math.max(0, Number(ex.sets) || 0);
-  return { exercises: list.length, sets, first: list[0] || null };
+  return { exercises: list.length, sets, first: list[0] || null, cardio: plan && Array.isArray(plan.cardio) ? plan.cardio.length : 0 };
 }
 
 function bentoExerciseImage(plan) {
@@ -25053,6 +25162,12 @@ function ensureSession(plan) {
     snapshot[key] = e;
   }
   state.activeSession.snapshot = snapshot;
+  /* Kardio z plánu: snímka položiek; položka na konci dostane veľkú hranicu, takže zostane za cvikmi pridanými v tréningu. */
+  if (Array.isArray(p.cardio) && p.cardio.length) {
+    const rows = (p.exercises || []).length;
+    const cardioPlan = cleanPlanCardio(p.cardio.map((c) => (c.before >= rows ? Object.assign({}, c, { before: CARDIO_SESSION_MAX_BEFORE }) : c)), CARDIO_SESSION_MAX_BEFORE);
+    if (cardioPlan.length) state.activeSession.cardioPlan = cardioPlan;
+  }
   /* Program drží aj identity a poradie: premenovanie či zmazanie plánu nesmie zmeniť už odcvičený cvik.
      Výmeny a pridané cviky zostávajú v pôvodných session mapách, nie v tejto snímke. */
   if (Object.values(snapshot).some(e => e.program)) {
@@ -25437,7 +25552,7 @@ const CARDIO_KIND_FIELDS = {
   stairs: [], custom: ['distanceKm', 'speedKmh', 'incline'],
 };
 /* [pole, min, max, desatinné miesta] v poradí, v akom sa zapisujú do záznamu. */
-const CARDIO_METRICS = [['distanceKm', 0.001, 500, 3], ['calories', 1, 20000, 0], ['heartRate', 30, 250, 0],
+const CARDIO_METRICS = [['distanceKm', 0.001, 500, 4], ['calories', 1, 20000, 0], ['heartRate', 30, 250, 0],
   ['speedKmh', 0.1, 100, 2], ['incline', 0.1, 40, 1]];
 
 function cardioHasField(kind, field) {
@@ -25465,6 +25580,8 @@ function cleanCardioTimer(raw) {
     runningSince: raw.runningSince, before: Math.max(0, Math.min(CARDIO_SESSION_MAX_BEFORE, raw.before)) };
   const name = raw.kind === 'custom' && cardioCleanName(raw.name);
   if (name) timer.name = name;
+  /* Odkaz na položku plánu (len v rozbehnutom tréningu): podľa neho sa plánované kardio berie ako splnené. */
+  if (typeof raw.ref === 'string' && /^[A-Za-z0-9_.:-]{1,64}$/.test(raw.ref)) timer.ref = raw.ref;
   return timer;
 }
 
@@ -25488,8 +25605,9 @@ function cardioSetTimer(sess, next) {
 
 /* Platné záznamy kardia (najviac CARDIO_MAX_ENTRIES), vždy nové pole, nikdy null. Neplatný záznam sa zahodí, neplatná
    hranica sa orezá na 0..maxBefore (chýbajúca = na koniec), chýbajúce alebo opakované id sa odvodí deterministicky.
-   Výsledok je stabilne zoradený podľa `before` a čistenie je idempotentné. */
-function cleanWorkoutCardio(raw, maxBefore) {
+   Výsledok je stabilne zoradený podľa `before` a čistenie je idempotentné. `keepRef` (len rozbehnutý tréning) zachová
+   odkaz `ref` na položku plánu; do histórie sa nikdy nedostane. */
+function cleanWorkoutCardio(raw, maxBefore, keepRef) {
   if (!Array.isArray(raw)) return [];
   const max = Number.isInteger(maxBefore) && maxBefore > 0 ? maxBefore : 0;
   const used = new Set();
@@ -25511,6 +25629,7 @@ function cleanWorkoutCardio(raw, maxBefore) {
       if (v !== null) e[field] = v;
     }
     e.before = typeof r.before === 'number' && Number.isFinite(r.before) ? Math.min(max, Math.max(0, Math.round(r.before))) : max;
+    if (keepRef === true && typeof r.ref === 'string' && /^[A-Za-z0-9_.:-]{1,64}$/.test(r.ref)) e.ref = r.ref;
     let id = typeof r.id === 'string' && /^[A-Za-z0-9_.:-]{1,64}$/.test(r.id) ? r.id : '';
     if (!id || used.has(id)) {
       const seed = 'c' + stableHash(JSON.stringify([i, e.kind, e.name || '', e.seconds, e.before]));
@@ -25522,6 +25641,92 @@ function cleanWorkoutCardio(raw, maxBefore) {
     out.push(e);
   }
   return out.map((e, i) => [e, i]).sort((a, b) => a[0].before - b[0].before || a[1] - b[1]).map((x) => x[0]);
+}
+
+/* ---------- Kardio v pláne ----------
+   Plán drží kardio v samostatnom voliteľnom poli plan.cardio, nikdy v plan.exercises (starší klient by z neho urobil
+   silový cvik). Položka: { id, kind, name?, minutes?, distanceKm?, before }. Cieľ (minúty a/alebo vzdialenosť) je
+   voliteľný. `before` = index cviku, PRED ktorým kardio stojí (dĺžka zoznamu = na konci). Plánované kardio je len cieľ:
+   do histórie ide až ako bežný záznam kardia, keď ho používateľ zapíše. Plávanie sa v pláne ukladá ako 'swim',
+   do záznamu ako { kind: 'custom', name: <Plávanie> } (starší klient neznámy druh zahodí, vlastný názov prežije). */
+const PLAN_CARDIO_KINDS = ['run', 'walk', 'cycle', 'row', 'elliptical', 'stairs', 'swim', 'custom'];
+const PLAN_CARDIO_MAX = 10;
+
+/* Vlastný záznam s názvom plávania v ľubovoľnom jazyku sa berie ako plávanie (jednotky m / yd). */
+function cardioIsSwim(c) {
+  return !!c && c.kind === 'custom' && typeof c.name === 'string' && !!c.name
+    && activityTrackerNames(true).has(customActivityFold(c.name));
+}
+/* Skutočný druh pre jednotky: 'swim' alebo uložený druh. */
+function cardioEffKind(c) {
+  return c && (c.kind === 'swim' || cardioIsSwim(c)) ? 'swim' : (c ? c.kind : 'custom');
+}
+
+/* Platné položky plánu (najviac PLAN_CARDIO_MAX), vždy nové pole. Neplatná položka sa zahodí, `before` sa orežie na
+   0..maxBefore (chýbajúci = na koniec), id sa odvodí deterministicky. Zoradené podľa `before`, čistenie je idempotentné. */
+function cleanPlanCardio(raw, maxBefore) {
+  if (!Array.isArray(raw)) return [];
+  const max = Number.isInteger(maxBefore) && maxBefore > 0 ? maxBefore : 0;
+  const used = new Set();
+  const out = [];
+  for (let i = 0; i < raw.length && out.length < PLAN_CARDIO_MAX; i++) {
+    const r = raw[i];
+    if (!r || typeof r !== 'object' || Array.isArray(r) || PLAN_CARDIO_KINDS.indexOf(r.kind) < 0) continue;
+    let kind = r.kind, name = '';
+    if (kind === 'custom') {
+      name = cardioCleanName(r.name);
+      if (!name) continue;
+      if (cardioIsSwim({ kind, name })) { kind = 'swim'; name = ''; }
+    }
+    const e = { id: '', kind };
+    if (name) e.name = name;
+    const minutes = cardioMetric(r.minutes, 1, 1440, 0);
+    if (minutes !== null) e.minutes = minutes;
+    if (cardioHasField(kind === 'swim' ? 'custom' : kind, 'distanceKm')) {
+      const km = cardioMetric(r.distanceKm, 0.001, 500, 4);
+      if (km !== null) e.distanceKm = km;
+    }
+    e.before = typeof r.before === 'number' && Number.isFinite(r.before) ? Math.min(max, Math.max(0, Math.round(r.before))) : max;
+    let id = typeof r.id === 'string' && /^[A-Za-z0-9_.:-]{1,64}$/.test(r.id) ? r.id : '';
+    if (!id || used.has(id)) {
+      const seed = 'pc' + stableHash(JSON.stringify([i, e.kind, e.name || '', e.minutes || 0, e.distanceKm || 0, e.before]));
+      id = seed;
+      for (let n = 2; used.has(id); n++) id = seed + '-' + n;
+    }
+    used.add(id);
+    e.id = id;
+    out.push(e);
+  }
+  return out.map((e, i) => [e, i]).sort((a, b) => a[0].before - b[0].before || a[1] - b[1]).map((x) => x[0]);
+}
+
+/* Položka plánu -> predvyplnený záznam kardia (druh, názov, cieľové trvanie a vzdialenosť). */
+function planCardioToEntry(item) {
+  const swim = item.kind === 'swim';
+  const e = { kind: swim ? 'custom' : item.kind };
+  if (swim) e.name = t('cardio.kind.swim');
+  else if (item.kind === 'custom') e.name = item.name;
+  e.seconds = (item.minutes || 0) * 60;
+  if (item.distanceKm > 0) e.distanceKm = item.distanceKm;
+  return e;
+}
+
+/* "30 min · 5 km" alebo "Bez cieľa". */
+function cardioPlanTargetText(item) {
+  const parts = [];
+  if (item.minutes > 0) parts.push(formatDurationNatural(item.minutes * 60));
+  if (item.distanceKm > 0) parts.push(formatDistanceValue(item.distanceKm, cardioEffKind(item)));
+  return parts.length ? parts.join(' · ') : t('plancardio.noTarget');
+}
+
+/* Položky plánu rozbehnutého tréningu, ktoré ešte nemajú záznam ani bežiaci časovač. */
+function pendingPlanCardio(sess) {
+  const plan = sess && Array.isArray(sess.cardioPlan) ? sess.cardioPlan : [];
+  if (!plan.length) return [];
+  const done = new Set();
+  for (const c of Array.isArray(sess.cardio) ? sess.cardio : []) if (c.ref) done.add(c.ref);
+  if (sess.cardioTimer && sess.cardioTimer.ref) done.add(sess.cardioTimer.ref);
+  return plan.filter((item) => !done.has(item.id));
 }
 
 /* Súčet trvania platných záznamov v sekundách (aj nad nečisteným zoznamom). */
@@ -25611,7 +25816,7 @@ function cardioSpeedText(kmh) {
 /* Trvanie a vzdialenosť (hlavička karty). */
 function cardioHeadParts(c) {
   const out = [cardioClock(c.seconds)];
-  if (c.distanceKm > 0) out.push(formatDistanceValue(c.distanceKm));
+  if (c.distanceKm > 0) out.push(formatDistanceValue(c.distanceKm, cardioEffKind(c)));
   return out;
 }
 /* Ostatné údaje: rýchlosť (zadaná, inak tempo z času a vzdialenosti), sklon, tep, kalórie. */
@@ -25767,8 +25972,103 @@ function buildCardioTimerBlock(sess) {
       esc(t('cardio.timerDiscardBody')), undefined, cardioEl('cardio-timer-discard'));
     restoreSheetFocus(cardioEl('btn-generic-cancel'));
   });
+  /* Časovač spustený z plánu ukazuje cieľ z plánu. */
+  const planned = timer.ref && Array.isArray(sess.cardioPlan) ? sess.cardioPlan.find((i) => i.id === timer.ref) : null;
+  if (planned) {
+    const note = document.createElement('p');
+    note.className = 'exercise-side-note cardio-extra';
+    note.textContent = t('plancardio.target', { target: cardioPlanTargetText(planned) });
+    card.append(title, head, note, actions);
+    return card;
+  }
   card.append(title, head, actions);
   return card;
+}
+
+/* Plánované kardio (z plánu): karta so Štart časovača / Zapísať / Preskočiť. Nie je to `.cardio-exercise`, lebo nie je
+   zapísané; po zápise (alebo spustení časovača) karta zmizne a nahradí ju bežná karta záznamu. */
+function buildPlannedCardioBlock(item, sess) {
+  const div = document.createElement('div');
+  div.className = 'exercise cardio-planned';
+  div.dataset.planCardio = item.id;
+  const hint = document.createElement('div');
+  hint.className = 'compare-hint bt-l';
+  hint.textContent = t('cardio.label');
+  div.appendChild(hint);
+  const head = document.createElement('div');
+  head.className = 'exercise-head';
+  const name = document.createElement('span');
+  name.className = 'exercise-name';
+  name.textContent = cardioDisplayName(item);
+  const meta = document.createElement('span');
+  meta.className = 'exercise-meta';
+  meta.textContent = cardioPlanTargetText(item);
+  head.append(name, meta);
+  div.appendChild(head);
+  const actions = document.createElement('div');
+  actions.className = 'mini set-count-row cardio-actions';
+  const mk = (cls, text, label, onClick, disabled) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'set-count-btn ' + cls;
+    b.textContent = text;
+    b.setAttribute('aria-label', label);
+    b.disabled = !!disabled;
+    b.addEventListener('click', onClick);
+    actions.appendChild(b);
+    return b;
+  };
+  const label = cardioDisplayName(item);
+  const timerBtn = mk('cardio-plan-timer', t('cardio.timerStart'), t('plancardio.startTimerAria', { name: label }),
+    () => cardioStartPlanned(item.id, sess.id), !!sess.cardioTimer);
+  const logBtn = mk('cardio-plan-log', t('plancardio.log'), t('plancardio.log') + ': ' + label,
+    () => { if (!cardioSheetOpen() && !isOpen('modal-generic')) openCardioSheet({ mode: 'add', plan: item, opener: logBtn }); });
+  mk('cardio-plan-skip', t('plancardio.skip'), t('plancardio.skip') + ': ' + label, () => requestSkipPlannedCardio(item.id, sess.id));
+  div.appendChild(actions);
+  return div;
+}
+
+function plannedCardioCardFor(id) {
+  return Array.from(document.querySelectorAll('#exercise-list .cardio-planned')).find((el) => el.dataset.planCardio === id) || null;
+}
+
+/* Spustí časovač z položky plánu; záznam vznikne až po Dokončiť časovača (rovnako ako pri ručnom časovači). */
+function cardioStartPlanned(id, sessionId) {
+  const sess = getSession();
+  if (!sess || appYielded || sess.id !== sessionId || sess.cardioTimer || cardioSheetOpen() || isOpen('modal-generic')) return;
+  const item = pendingPlanCardio(sess).find((i) => i.id === id);
+  if (!item) return;
+  const list = sessionCardio();
+  if (list.length >= CARDIO_MAX_ENTRIES) {
+    showGeneric(t('cardio.title'), t('common.ok'), null, esc(t('cardio.errLimit', { n: CARDIO_MAX_ENTRIES })));
+    return;
+  }
+  const base = planCardioToEntry(item);
+  const timer = { id: cardioNewId(list), kind: base.kind, activeMs: 0, runningSince: Date.now(),
+    before: cardioSafeBoundary(cardioLayout(currentPlan()), item.before), ref: item.id };
+  if (base.name) timer.name = base.name;
+  if (!cardioSetTimer(sess, timer)) return;
+  renderTrening();
+  restoreSheetFocus(cardioEl('cardio-timer-toggle'));
+}
+
+function requestSkipPlannedCardio(id, sessionId) {
+  const sess = getSession();
+  const item = sess && sess.id === sessionId ? pendingPlanCardio(sess).find((i) => i.id === id) : null;
+  if (!item || cardioSheetOpen() || isOpen('modal-generic')) return;
+  showGeneric(t('plancardio.skip'), t('plancardio.skip'), () => skipPlannedCardio(id, sessionId),
+    esc(t('plancardio.skipConfirm', { name: cardioDisplayName(item) })));
+}
+/* Preskočenie vyradí položku len zo snímky rozbehnutého tréningu; plán zostáva nedotknutý. */
+function skipPlannedCardio(id, sessionId) {
+  const sess = getSession();
+  if (!sess || sess.id !== sessionId || !Array.isArray(sess.cardioPlan) || !sess.cardioPlan.some((i) => i.id === id)) return;
+  const prev = sess.cardioPlan;
+  const next = prev.filter((i) => i.id !== id);
+  if (next.length) sess.cardioPlan = next; else delete sess.cardioPlan;
+  if (!saveState()) { sess.cardioPlan = prev; return; }
+  renderTrening();
+  restoreSheetFocus(document.querySelector('#exercise-list .cardio-plan-log') || document.getElementById('btn-add-cardio'));
 }
 
 function finishCardioTimer(sessionId, timerId, finishWorkoutAfter) {
@@ -25881,7 +26181,7 @@ function cardioShowError(key, vars, fieldId) {
   try { field.focus({ preventScroll: true }); } catch (e) { field.focus(); }
 }
 
-/* Podľa druhu sa ukážu len použiteľné polia; popisky nesú aktuálne jednotky (km / mi, km/h / mph). */
+/* Podľa druhu sa ukážu len použiteľné polia; popisky nesú aktuálne jednotky (km / mi, km/h / mph; plávanie m / yd). */
 function cardioSheetSync() {
   const sel = cardioEl('cardio-kind').value;
   const kind = cardioKindChoice().kind || 'custom';
@@ -25889,7 +26189,7 @@ function cardioSheetSync() {
     const field = wrap.dataset.cardioField;
     wrap.hidden = field === 'custom' ? sel !== 'custom' : !cardioHasField(kind, field);
   }
-  cardioEl('cardio-distance-label').textContent = t('act.distance') + ' (' + t('units.' + distanceUnit()) + ')';
+  cardioEl('cardio-distance-label').textContent = activityDistanceLabel(cardioSheetEffKind());
   cardioEl('cardio-speed-label').textContent = t('cardio.speed', { unit: t(state.settings.bodyUnits === 'imperial' ? 'units.mph' : 'units.kmh') });
   const ctx = cardioSheetCtx;
   const details = !!ctx?.details;
@@ -25908,7 +26208,15 @@ function cardioKindChoice() {
     const a = savedCustomActivities().find((x) => x.type === 'cardio' && 'saved:' + x.id === v);
     return a ? { kind: 'custom', name: a.name } : { kind: null };
   }
+  /* Plávanie sa zapisuje ako vlastné kardio s názvom plávania (starší klient ho tak zachová); pri úprave záznamu zostane pôvodný názov. */
+  if (v === 'swim') return { kind: 'custom', name: (cardioSheetCtx && cardioSheetCtx.swimName) || t('cardio.kind.swim') };
   return { kind: v };
+}
+/* Druh pre jednotky vzdialenosti v liste: 'swim' pre plávanie (aj vlastný názov plávania), inak zvolený druh. */
+function cardioSheetEffKind() {
+  const choice = cardioKindChoice();
+  if (choice.kind !== 'custom') return choice.kind;
+  return cardioEffKind({ kind: 'custom', name: cardioCleanName(choice.name !== undefined ? choice.name : cardioEl('cardio-custom').value) });
 }
 
 /* Uložené aktivity sa vložia pred jednorazovú voľbu „Vlastné kardio“; vybraná hodnota zostane, ak ešte existuje. */
@@ -25917,8 +26225,9 @@ function cardioRenderKindOptions() {
   const keep = sel.value;
   for (const o of Array.from(sel.options)) if (o.dataset.saved) o.remove();
   const anchor = Array.from(sel.options).find((o) => o.value === 'custom') || null;
+  const swim = activityTrackerNames(true);
   for (const a of savedCustomActivities()) {
-    if (a.type !== 'cardio') continue;
+    if (a.type !== 'cardio' || swim.has(customActivityFold(a.name))) continue;   // uložené „Plávanie“ nahrádza voľba Plávanie
     const o = document.createElement('option');
     o.value = 'saved:' + a.id;
     o.dataset.saved = '1';
@@ -25962,13 +26271,16 @@ function cardioFillSheet(c) {
   const shown = (km) => String(Number(kmToDisplay(km).toFixed(6)));
   cardioRenderKindOptions();
   cardioNewReset();
+  const swim = !!c && cardioIsSwim(c);
+  if (cardioSheetCtx) cardioSheetCtx.swimName = swim ? c.name : '';
   /* Záznam s názvom zhodným s uloženou aktivitou ukáže uloženú voľbu; iný názov zostáva jednorazový. */
-  const saved = c && c.kind === 'custom' && c.name ? savedCustomActivities().find((a) => a.type === 'cardio' && a.name === c.name) : null;
-  cardioEl('cardio-kind').value = saved ? 'saved:' + saved.id : c ? c.kind : 'run';
-  cardioEl('cardio-custom').value = c && c.name && !saved ? c.name : '';
-  cardioEl('cardio-minutes').value = c ? String(Math.floor(c.seconds / 60)) : '';
-  cardioEl('cardio-seconds').value = c ? String(c.seconds % 60) : '';
-  cardioEl('cardio-distance').value = c && c.distanceKm > 0 ? shown(c.distanceKm) : '';
+  const saved = !swim && c && c.kind === 'custom' && c.name ? savedCustomActivities().find((a) => a.type === 'cardio' && a.name === c.name) : null;
+  cardioEl('cardio-kind').value = swim ? 'swim' : saved ? 'saved:' + saved.id : c ? c.kind : 'run';
+  cardioEl('cardio-custom').value = c && c.name && !saved && !swim ? c.name : '';
+  /* Predvyplnený záznam z plánu bez cieľového času nechá minúty prázdne. */
+  cardioEl('cardio-minutes').value = c && c.seconds > 0 ? String(Math.floor(c.seconds / 60)) : '';
+  cardioEl('cardio-seconds').value = c && c.seconds > 0 ? String(c.seconds % 60) : '';
+  cardioEl('cardio-distance').value = c && c.distanceKm > 0 ? String(Number(kmToDisplayFor(c.distanceKm, swim ? 'swim' : undefined).toFixed(6))) : '';
   cardioEl('cardio-calories').value = c && c.calories > 0 ? String(c.calories) : '';
   cardioEl('cardio-hr').value = c && c.heartRate > 0 ? String(c.heartRate) : '';
   cardioEl('cardio-speed').value = c && c.speedKmh > 0 ? shown(c.speedKmh) : '';
@@ -25991,6 +26303,12 @@ function openCardioSheet(ctx) {
   if (c.mode === 'edit') {
     entry = sessionCardio().find((x) => x.id === c.id) || null;
     if (!entry) return false;
+  } else if (c.mode === 'add' && c.plan) {
+    /* Zápis plánovaného kardia: predvyplnený druh a cieľ, všetko sa dá zmeniť. */
+    const item = pendingPlanCardio(getSession()).find((i) => i.id === c.plan.id);
+    if (!item) return false;
+    c.plan = item;
+    entry = planCardioToEntry(item);
   } else if (c.mode === 'timer') {
     const timer = cardioTimerSession(c.sessionId, c.id)?.cardioTimer;
     if (!timer || timer.runningSince !== null) return false;
@@ -26003,7 +26321,7 @@ function openCardioSheet(ctx) {
   c.details = !!entry;
   closeSetWeightEditor();
   cardioSheetCtx = c;
-  cardioEl('cardio-title').textContent = t(c.mode === 'timer' ? 'cardio.timerTitle' : entry ? 'cardio.editTitle' : 'cardio.title');
+  cardioEl('cardio-title').textContent = t(c.mode === 'timer' ? 'cardio.timerTitle' : entry && !c.plan ? 'cardio.editTitle' : 'cardio.title');
   cardioFillSheet(entry);
   if (!entry && c.preselect) {
     const sel = cardioEl('cardio-kind'), want = 'saved:' + c.preselect;
@@ -26059,8 +26377,9 @@ function cardioParseSheet() {
   if (total < 1 || total > CARDIO_MAX_SECONDS) return fail('cardio.errDuration', 'cardio-minutes');
   const raw = { id: 'draft', kind, seconds: total, before: 0 };
   if (kind === 'custom') raw.name = choice.name !== undefined ? choice.name : cardioEl('cardio-custom').value;
+  const effKind = cardioSheetEffKind();
   const specs = [
-    ['distanceKm', 'cardio-distance', 'act.invalidDistance', displayToKm, false],
+    ['distanceKm', 'cardio-distance', 'act.invalidDistance', (v) => displayToKmFor(v, effKind), false],
     ['calories', 'cardio-calories', 'cardio.errCalories', (v) => v, true],
     ['heartRate', 'cardio-hr', 'cardio.errHr', (v) => v, true],
     ['speedKmh', 'cardio-speed', 'cardio.errSpeed', displayToKm, false],
@@ -26123,7 +26442,7 @@ function cardioSaveSession(ctx, entry) {
   const i = prev.findIndex((c) => c.id === ctx.id);
   if (i < 0) { closeCardioSheet(); return; }
   const next = prev.slice();
-  next[i] = Object.assign(entry, { id: prev[i].id, before: prev[i].before });
+  next[i] = Object.assign(entry, { id: prev[i].id, before: prev[i].before }, prev[i].ref ? { ref: prev[i].ref } : null);
   sess.cardio = next;
   if (!saveState()) { sess.cardio = prev; cardioShowError('cardio.errSave'); return; }
   cardioSheetDone(ctx, prev[i].id);
@@ -26134,12 +26453,17 @@ function cardioAppendToSession(ctx, entry, sess) {
   if (timed && (timer?.id !== ctx.id || timer.runningSince !== null)) { cardioShowError('cardio.workoutChanged'); return; }
   const had = Array.isArray(sess.cardio);
   const prev = had ? sess.cardio : [];
-  const n = cardioLayout(currentPlan()).n;
+  const layout = cardioLayout(currentPlan()), n = layout.n;
   if (prev.length + (!timed && timer ? 1 : 0) >= CARDIO_MAX_ENTRIES) {
     cardioShowError('cardio.errLimit', { n: CARDIO_MAX_ENTRIES }); return;
   }
+  /* Zápis z plánu: položka ešte musí čakať (nebola zapísaná ani preskočená) a záznam stojí na jej mieste. */
+  const planItem = ctx.plan ? pendingPlanCardio(sess).find((i) => i.id === ctx.plan.id) : null;
+  if (ctx.plan && !planItem) { cardioShowError('cardio.workoutChanged'); return; }
   const added = Object.assign(entry, { id: timed ? timer.id : cardioNewId(prev, timer?.id),
-    before: timed ? Math.min(n, timer.before) : n });
+    before: timed ? Math.min(n, timer.before) : planItem ? cardioSafeBoundary(layout, planItem.before) : n });
+  const ref = timed ? timer.ref : planItem && planItem.id;
+  if (ref) added.ref = ref;
   if (timed && prev.some(c => c.id === timer.id)) { cardioShowError('cardio.workoutChanged'); return; }
   sess.cardio = prev.concat(added);
   if (timed) delete sess.cardioTimer;
@@ -26244,6 +26568,7 @@ function initCardioSheet() {
     discardCardioTimer(ctx.sessionId, ctx.id, true);
   });
   on('cardio-kind', cardioSheetSync, 'change');
+  on('cardio-custom', cardioSheetSync, 'input');   // názov plávania v jednorazovom kardiu prepne jednotky na m / yd
   on('cardio-create-btn', () => {
     cardioEl('cardio-new-field').hidden = false;
     cardioEl('cardio-create-btn').hidden = true;
@@ -26815,7 +27140,8 @@ function renderTrening() {
     const stats = bentoPlanStats(p);
     btn.innerHTML = '<span class="chip-l" aria-hidden="true">' + String(order + 1).padStart(2, '0') + '</span>'
       + '<span class="chip-copy"><b class="chip-name">' + esc(planDisplayName(p)) + '</b>'
-      + '<span class="chip-meta">' + esc(bentoCountsText(stats.exercises, stats.sets) + (id === rec ? ' · ' + t('bento.nextMark') : '')) + '</span></span>'
+      + '<span class="chip-meta">' + esc(bentoCountsText(stats.exercises, stats.sets) + (stats.cardio ? ' · ' + tPlural('plancardio.count', stats.cardio) : '')
+        + (id === rec ? ' · ' + t('bento.nextMark') : '')) + '</span></span>'
       + '<span class="chip-arrow" aria-hidden="true">›</span>';
     btn.setAttribute('aria-pressed', id === selectedPlan ? 'true' : 'false');
     btn.addEventListener('click', (event) => {
@@ -26884,9 +27210,11 @@ function renderTrening() {
   const cardioAt = cardioGroupByBoundary(cardioList, cardioLay);
   const sess = getSession(), timer = sess?.cardioTimer;
   const timerBoundary = timer ? cardioSafeBoundary(cardioLay, timer.before) : -1;
+  const plannedAt = cardioGroupByBoundary(pendingPlanCardio(sess), cardioLay);
   const placeCardio = (b) => {
     for (const c of cardioAt[b] || []) list.appendChild(buildCardioBlock(c, cardioList, cardioLay));
     if (timerBoundary === b) list.appendChild(buildCardioTimerBlock(sess));
+    for (const item of plannedAt[b] || []) list.appendChild(buildPlannedCardioBlock(item, sess));
   };
   slots.forEach((info, si) => {
     const gi = groups.get(si);
@@ -27047,10 +27375,17 @@ function renderTrainDetail(plan) {
   const box = document.getElementById('tr-detail-rows');
   if (!box) return;
   const list = plan && Array.isArray(plan.exercises) ? plan.exercises : [];
-  box.innerHTML = list.map((ex) => {
+  const cardio = plan && Array.isArray(plan.cardio) ? plan.cardio : [];
+  const cardioRow = (c) => '<div class="tr-row tr-row-cardio" data-detail-cardio="' + escAttr(c.id) + '"><span>' + esc(cardioDisplayName(c))
+    + ' <i class="tr-tag">' + esc(t('plancardio.tag')) + '</i></span><b>' + esc(cardioPlanTargetText(c)) + '</b></div>';
+  const rows = [];
+  list.forEach((ex, i) => {
+    for (const c of cardio) if (Math.min(list.length, c.before) === i) rows.push(cardioRow(c));
     const w = Number(ex.weight) || 0;
-    return '<div class="tr-row"><span>' + esc(exerciseDisplayName(ex)) + '</span><b>' + ex.sets + '×' + ex.reps + ' ' + (w > 0 ? esc(exerciseLoadText(ex, w)) : esc(t('bento.bw'))) + '</b></div>';
-  }).join('') || '<p class="bt-line">' + esc(t('bento.noExercises')) + '</p>';
+    rows.push('<div class="tr-row"><span>' + esc(exerciseDisplayName(ex)) + '</span><b>' + ex.sets + '×' + ex.reps + ' ' + (w > 0 ? esc(exerciseLoadText(ex, w)) : esc(t('bento.bw'))) + '</b></div>');
+  });
+  for (const c of cardio) if (list.length && c.before >= list.length) rows.push(cardioRow(c));
+  box.innerHTML = rows.join('') || '<p class="bt-line">' + esc(t('bento.noExercises')) + '</p>';
 }
 
 /* „Aktuálny“ cvik = ten, na ktorom naposledy zapísali sériu (aj mimo poradia). Platí len v rámci jedného
@@ -28754,6 +29089,7 @@ function startEditPlan(id) {
   editingPlan = id;
   selectedPlan = id;
   editDraft = JSON.parse(JSON.stringify(plan.exercises));
+  editCardioDraft = (Array.isArray(plan.cardio) ? plan.cardio : []).map(draftCardioFromPlan);
   /* Východiskové spoločné hodnoty riadku: pri uložení sa ďalej do plánov šíri len to, čo používateľ skutočne zmenil. */
   editDraft.forEach((d) => {
     const muscles = !builtinExerciseId(d) && assignedExerciseMuscles(d);
@@ -28772,6 +29108,7 @@ function closeEditor() {
   const discard = id !== null && id === newPlanId;
   editingPlan = null;
   editDraft = null;
+  editCardioDraft = null;
   newPlanId = null;
   if (discard) removePlan(id);
   keepSessionPlan();   // úprava iného plánu nesmie počas tréningu zmeniť plán session
@@ -29319,7 +29656,9 @@ function applyExercisePicker() {
     added.push(copy);
   }
 
+  const before = editDraft;
   editDraft = kept.concat(added);
+  reanchorDraftCardio(before, editDraft);
   closeFullBodyBuilder();
   renderEditPanel();
 }
@@ -29477,7 +29816,7 @@ function removePlan(id) {
   if (Array.isArray(state.planOrder)) {
     state.planOrder = state.planOrder.filter(x => x !== id);
   }
-  if (editingPlan === id) { editingPlan = null; editDraft = null; }
+  if (editingPlan === id) { editingPlan = null; editDraft = null; editCardioDraft = null; }
   if (newPlanId === id) newPlanId = null;
 }
 
@@ -29759,6 +30098,7 @@ function renderEditPanel() {
       syncMuscles();
       refreshSharedNotes();
       row.classList.remove('invalid');
+      renderEditCardio();   // popisy „Pred …“ v polohe kardia nesú názov cviku
     });
     numInputs[0].addEventListener('input', () => {
       editDraft[idx].sets = num(numInputs[0].value);
@@ -29792,7 +30132,9 @@ function renderEditPanel() {
       }
       const name = editDraft[idx].name || '?';
       showGeneric(t('trening.deleteExercise', { name }), t('common.ok'), () => {
+        const before = editDraft.slice();
         editDraft.splice(idx, 1);
+        reanchorDraftCardio(before, editDraft);
         renderEditPanel();
       });
     });
@@ -29801,6 +30143,239 @@ function renderEditPanel() {
   });
   refreshSharedNotes();
   renderEditWarmupRampPrefs();
+  renderEditCardio();
+}
+
+/* ---------- Kardio v editore plánu ----------
+   Riadky kardia (.edit-cardio-row) sú mimo #edit-rows: ťahanie a poznámky cvikov ich indexujú podľa návrhu cvikov.
+   Poloha kardia = odkaz na riadok návrhu (anchor), takže presun, pridanie aj ťahanie cvikov ostanú správne; pri uložení sa
+   zmení na index. Zmazaný riadok sa nahradí nasledujúcim zostávajúcim (alebo koncom). */
+function draftCardioFromPlan(item) {
+  const eff = cardioEffKind(item);
+  return { id: item.id, kind: item.kind, name: item.name || '', minutesText: item.minutes > 0 ? String(item.minutes) : '',
+    distText: item.distanceKm > 0 ? distanceInputText(item.distanceKm, eff, eff === 'swim' ? 2 : 4) : '',
+    anchor: (editDraft && editDraft[item.before]) || null };
+}
+
+/* Index cviku, pred ktorým kardio stojí; riadok, ktorý v návrhu už nie je, znamená koniec. */
+function cardioDraftIndex(cd) {
+  const i = cd.anchor && Array.isArray(editDraft) ? editDraft.indexOf(cd.anchor) : -1;
+  return i >= 0 ? i : (editDraft ? editDraft.length : 0);
+}
+
+/* Po zmene zoznamu cvikov (zmazanie, Full Body builder): kardio zmazaného riadku sa posunie na najbližší zostávajúci za ním. */
+function reanchorDraftCardio(oldRows, newRows) {
+  if (!Array.isArray(editCardioDraft)) return;
+  for (const cd of editCardioDraft) {
+    if (!cd.anchor || newRows.indexOf(cd.anchor) >= 0) continue;
+    let next = null;
+    for (let j = oldRows.indexOf(cd.anchor) + 1; j > 0 && j < oldRows.length; j++) {
+      if (newRows.indexOf(oldRows[j]) >= 0) { next = oldRows[j]; break; }
+    }
+    cd.anchor = next;
+  }
+}
+
+function draftCardioEffKind(cd) {
+  return cardioEffKind({ kind: cd.kind, name: cardioCleanName(cd.name) });
+}
+
+/* Pridá do návrhu kardio daného druhu (alebo vlastné s názvom); vráti true, ak sa pridalo. */
+function addDraftCardio(init) {
+  if (editingPlan === null || !Array.isArray(editDraft) || !Array.isArray(editCardioDraft) || !init) return false;
+  const errEl = document.getElementById('edit-error');
+  if (editCardioDraft.length >= PLAN_CARDIO_MAX) {
+    errEl.hidden = false;
+    errEl.textContent = t('plancardio.errLimit', { n: PLAN_CARDIO_MAX });
+    return false;
+  }
+  errEl.hidden = true;
+  let kind = init.kind, name = init.kind === 'custom' ? cardioCleanName(init.name) : '';
+  if (kind === 'custom' && cardioIsSwim({ kind, name })) { kind = 'swim'; name = ''; }
+  if (PLAN_CARDIO_KINDS.indexOf(kind) < 0) return false;
+  editCardioDraft.push({ id: 'pc-' + uid(), kind, name, minutesText: '', distText: '', anchor: null });
+  renderEditCardio();
+  const row = document.querySelector('#edit-cardio-rows .edit-cardio-row:last-child');
+  const focus = row && (row.querySelector('.ecr-name:not([hidden]) input') || row.querySelector('.ecr-minutes input'));
+  if (focus) { try { focus.focus({ preventScroll: true }); } catch (e) { focus.focus(); } focus.scrollIntoView({ block: 'nearest' }); }
+  return true;
+}
+
+function renderEditCardio() {
+  const box = document.getElementById('edit-cardio-rows');
+  const head = document.getElementById('edit-cardio-head');
+  if (!box || !head) return;
+  box.textContent = '';
+  const list = Array.isArray(editCardioDraft) && Array.isArray(editDraft) ? editCardioDraft : [];
+  head.hidden = !list.length;
+  if (!list.length) return;
+  const groups = groupInfoOf(editDraft);
+  const safe = (i) => i >= editDraft.length || !groups.get(i) || groups.get(i).pos === 0;   // kardio nerozdelí supersériu
+  const swimNames = activityTrackerNames(true);
+  const saved = savedCustomActivities().filter((a) => a.type === 'cardio' && !swimNames.has(customActivityFold(a.name)));
+  for (const cd of list) {
+    let at = cardioDraftIndex(cd);
+    while (at < editDraft.length && !safe(at)) at++;
+    cd.anchor = editDraft[at] || null;
+    box.appendChild(buildEditCardioRow(cd, saved, safe));
+  }
+}
+
+function buildEditCardioRow(cd, saved, safe) {
+  const row = document.createElement('div');
+  row.className = 'edit-cardio-row';
+  row.dataset.cardioDraft = cd.id;
+  const field = (cls, labelText, control) => {
+    const wrap = document.createElement('label');
+    wrap.className = 'ecr-field ' + cls;
+    const span = document.createElement('span');
+    span.className = 'ecr-label';
+    span.textContent = labelText;
+    wrap.append(span, control);
+    row.appendChild(wrap);
+    return { wrap, span };
+  };
+  const option = (value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; return o; };
+  /* Druh */
+  const kindSel = document.createElement('select');
+  for (const k of PLAN_CARDIO_KINDS) if (k !== 'custom') kindSel.appendChild(option(k, t('cardio.kind.' + k)));
+  for (const a of saved) kindSel.appendChild(option('saved:' + a.id, a.name));
+  kindSel.appendChild(option('custom', t('plancardio.ownName')));
+  const savedMatch = cd.kind === 'custom' ? saved.find((a) => customActivityFold(a.name) === customActivityFold(cd.name)) : null;
+  kindSel.value = cd.kind !== 'custom' ? cd.kind : savedMatch ? 'saved:' + savedMatch.id : 'custom';
+  field('ecr-kind', t('cardio.kind'), kindSel);
+  const tag = document.createElement('span');
+  tag.className = 'tr-tag ecr-tag';
+  tag.textContent = t('plancardio.tag');
+  row.appendChild(tag);
+  /* Vlastný názov */
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.maxLength = 40;
+  nameInput.autocomplete = 'off';
+  nameInput.value = cd.name;
+  const nameField = field('ecr-name', t('cardio.customName'), nameInput);
+  /* Cieľ */
+  const minInput = document.createElement('input');
+  minInput.type = 'text';
+  minInput.inputMode = 'numeric';
+  minInput.autocomplete = 'off';
+  minInput.value = cd.minutesText;
+  field('ecr-minutes', t('plancardio.minutes'), minInput);
+  const distInput = document.createElement('input');
+  distInput.type = 'text';
+  distInput.inputMode = 'decimal';
+  distInput.autocomplete = 'off';
+  distInput.value = cd.distText;
+  const distField = field('ecr-dist', '', distInput);
+  /* Poloha */
+  const posSel = document.createElement('select');
+  posSel.appendChild(option('end', t('plancardio.positionEnd')));
+  editDraft.forEach((ex, i) => {
+    if (!safe(i)) return;
+    const label = String(ex.name || '').trim() ? exerciseDisplayName(ex) : '#' + (i + 1);
+    posSel.appendChild(option(String(i), t('plancardio.positionBefore', { name: label })));
+  });
+  const at = cardioDraftIndex(cd);
+  posSel.value = at >= editDraft.length ? 'end' : String(at);
+  field('ecr-pos', t('plancardio.position'), posSel);
+  /* Zmazanie s potvrdením */
+  const del = document.createElement('button');
+  del.type = 'button';
+  del.className = 'btn-icon btn-icon-danger ecr-remove';
+  del.textContent = '🗑️';
+  del.title = t('cardio.remove');
+  del.setAttribute('aria-label', t('cardio.remove') + ': ' + cardioDisplayName({ kind: cd.kind, name: cd.name }));
+  row.appendChild(del);
+
+  const sync = () => {
+    const eff = draftCardioEffKind(cd);
+    nameField.wrap.hidden = kindSel.value !== 'custom';
+    distField.span.textContent = t('plancardio.distance', { unit: t('units.' + distanceUnitFor(eff)) });
+    distField.wrap.hidden = !cardioHasField(cd.kind === 'swim' ? 'custom' : cd.kind, 'distanceKm');
+    row.classList.remove('invalid');
+  };
+  kindSel.addEventListener('change', () => {
+    const from = draftCardioEffKind(cd);
+    const v = kindSel.value;
+    if (v.indexOf('saved:') === 0) {
+      const a = saved.find((x) => 'saved:' + x.id === v);
+      cd.kind = 'custom';
+      cd.name = a ? a.name : '';
+    } else if (v === 'custom') {
+      cd.kind = 'custom';
+      cd.name = nameInput.value;
+    } else {
+      cd.kind = v;
+      cd.name = '';
+    }
+    /* Plávanie sa zadáva v m / yd, ostatné v km / mi: zadaná hodnota sa prepočíta, aby zostala tá istá vzdialenosť. */
+    const to = draftCardioEffKind(cd);
+    if ((from === 'swim') !== (to === 'swim')) {
+      const p = parseDistanceText(distInput.value, from);
+      if (p.value) { cd.distText = distanceInputText(p.value, to, to === 'swim' ? 2 : 4); distInput.value = cd.distText; }
+    }
+    sync();
+    if (v === 'custom') nameInput.focus();
+  });
+  nameInput.addEventListener('input', () => {
+    const from = draftCardioEffKind(cd);
+    cd.name = nameInput.value;
+    /* Napísaný názov „Plávanie“ prepne jednotku na m / yd: zadaná vzdialenosť sa prepočíta rovnako ako pri výbere druhu. */
+    const to = draftCardioEffKind(cd);
+    if ((from === 'swim') !== (to === 'swim')) {
+      const p = parseDistanceText(distInput.value, from);
+      if (p.value) { cd.distText = distanceInputText(p.value, to, to === 'swim' ? 2 : 4); distInput.value = cd.distText; }
+    }
+    sync();
+  });
+  minInput.addEventListener('input', () => { cd.minutesText = minInput.value; row.classList.remove('invalid'); });
+  distInput.addEventListener('input', () => { cd.distText = distInput.value; row.classList.remove('invalid'); });
+  posSel.addEventListener('change', () => { cd.anchor = posSel.value === 'end' ? null : (editDraft[Number(posSel.value)] || null); });
+  del.addEventListener('click', () => {
+    const label = cardioDisplayName({ kind: cd.kind, name: cd.name }) || t('cardio.label');
+    showGeneric(t('cardio.remove'), t('cardio.remove'), () => {
+      if (!Array.isArray(editCardioDraft)) return;
+      editCardioDraft = editCardioDraft.filter((x) => x !== cd);
+      renderEditCardio();
+      restoreSheetFocus(document.getElementById('btn-edit-add-cardio'));
+    }, esc(t('plancardio.removeConfirm', { name: label })));
+  });
+  sync();
+  return row;
+}
+
+/* Overí kardio návrhu pred uložením; vráti { items } (položky plánu) alebo { error: [kľúč, vars, riadok] }. Nič nemení. */
+function validateDraftCardio() {
+  const items = [];
+  const rows = Array.isArray(editCardioDraft) ? editCardioDraft : [];
+  const rowEls = Array.from(document.querySelectorAll('#edit-cardio-rows .edit-cardio-row'));
+  for (const [i, cd] of rows.entries()) {
+    const fail = (key, vars) => ({ error: [key, vars, rowEls[i] || null] });
+    let kind = cd.kind, name = '';
+    if (kind === 'custom') {
+      name = cardioCleanName(cd.name);
+      if (!name) return fail('plancardio.errName');
+      if (cardioIsSwim({ kind, name })) { kind = 'swim'; name = ''; }
+    }
+    const item = { id: cd.id, kind, before: cardioDraftIndex(cd) };
+    if (name) item.name = name;
+    const mt = String(cd.minutesText).trim();
+    if (mt) {
+      if (!/^\d+$/.test(mt) || Number(mt) < 1 || Number(mt) > 1440) return fail('plancardio.errMinutes');
+      item.minutes = Number(mt);
+    }
+    const eff = kind === 'swim' ? 'swim' : kind;
+    if (cardioHasField(kind === 'swim' ? 'custom' : kind, 'distanceKm') && String(cd.distText).trim()) {
+      const p = parseDistanceText(cd.distText, eff);
+      const km = p.value === null ? null : cardioMetric(p.value, 0.001, 500, 4);
+      if (km === null) return fail('plancardio.errDistance');
+      item.distanceKm = km;
+    }
+    items.push(item);
+  }
+  if (items.length > PLAN_CARDIO_MAX) return { error: ['plancardio.errLimit', { n: PLAN_CARDIO_MAX }, null] };
+  return { items };
 }
 
 /* Prvý riadok rovnakej identity v inom pláne než v upravovanom (null, ak žiadny). */
@@ -30001,9 +30576,23 @@ function saveEditPlan() {
     ex.reps >= 1 && ex.reps <= 99 &&
     ex.weight >= 0 && ex.weight <= 999
   );
+  /* Plán potrebuje aspoň jeden silový cvik; samotné kardio sa spúšťa cez „Spustiť kardio tréning“. */
+  if (editDraft.length === 0 && Array.isArray(editCardioDraft) && editCardioDraft.length) {
+    errEl.hidden = false;
+    errEl.textContent = t('plancardio.needStrength');
+    return;
+  }
   if (!valid || editDraft.length === 0) {
     errEl.hidden = false;
     errEl.textContent = t('trening.editInvalid');
+    return;
+  }
+  const cardioCheck = validateDraftCardio();
+  if (cardioCheck.error) {
+    const [key, vars, rowEl] = cardioCheck.error;
+    errEl.hidden = false;
+    errEl.textContent = t(key, vars);
+    if (rowEl) { rowEl.classList.add('invalid'); rowEl.scrollIntoView({ block: 'nearest' }); }
     return;
   }
   const savedByName = new Map(savedCustomActivities().map(a => [customActivityFold(a.name), a]));
@@ -30016,6 +30605,19 @@ function saveEditPlan() {
     errEl.hidden = false;
     errEl.textContent = t('library.customDuplicate');
     return;
+  }
+  /* Nové vlastné názvy kardia do registra (posledný krok overenia: zápis registra zlyhá skôr, než sa zmení plán). */
+  const namesBefore = savedCustomActivities().slice();
+  for (const item of cardioCheck.items) {
+    if (item.kind !== 'custom') continue;
+    const res = registerCustomActivity(item.name, 'cardio');
+    if (!res.activity) {
+      state.customActivities = namesBefore;   // neuložený plán nezanechá v registri žiadne nové názvy
+      saveState();
+      errEl.hidden = false;
+      errEl.textContent = t(res.error || 'library.customInvalid');
+      return;
+    }
   }
   errEl.hidden = true;
 
@@ -30066,6 +30668,8 @@ function saveEditPlan() {
   });
   normalizeGroups(plan.exercises);
   dedupeExerciseIdentities();
+  const savedCardio = cleanPlanCardio(cardioCheck.items, plan.exercises.length);
+  if (savedCardio.length) plan.cardio = savedCardio; else delete plan.cardio;
   /* Zmenená strana / asistencia sa premietne do rovnakého cviku v ostatných plánoch; váha, série a opakovania nikdy
      (váha ide len do pamäte ako predvoľba pre nový riadok).
      Len PRVÝ riadok danej identity v pláne je zdroj (neskorší duplikát zostáva lokálny). */
@@ -30097,6 +30701,7 @@ function saveEditPlan() {
   newPlanId = null;
   editingPlan = null;
   editDraft = null;
+  editCardioDraft = null;
   /* Priebeh rozbehnutého tréningu zostáva nedotknutý – mení sa len plán, nie session.
      Rozbehnutý tréning si drží štartovacie hodnoty (snímka); nové váhy platia od ďalšieho tréningu. */
   if (getSession()) setSessionNote('trening.planSaved', 8000);
@@ -30290,6 +30895,44 @@ function libraryOwnRow(row) {
     + esc(row.name) + '</span><span class="lib-row-meta">' + esc(tag) + '</span></span></button>';
 }
 
+/* Kardio v knižnici pri úprave plánu: skupina „Cardio“ (druhy, uložené vlastné, Vlastné kardio…). Strojové cviky
+   (bežecký pás, rotoped, veslovací trenažér, eliptický trenažér, schodolez) majú nad sebou zodpovedajúci riadok kardia. */
+const LIBRARY_CARDIO_MACHINES = { 'treadmill-running': 'run', 'treadmill-walking': 'walk', 'upright-stationary-cycling': 'cycle',
+  'rowing-ergometer': 'row', 'elliptical-trainer': 'elliptical', 'stair-stepper': 'stairs' };
+const LIBRARY_CARDIO_OWN = 'cardio:own';
+function libraryCardioKindText(kind) {
+  const parts = ['cardio', kind];
+  for (const lang of LANG_CODES) {
+    const d = I18N[lang] || {};
+    if (d['cardio.kind.' + kind]) parts.push(d['cardio.kind.' + kind]);
+    if (d['cardio.label']) parts.push(d['cardio.label']);
+  }
+  return librarySearchKey(parts.join(' '));
+}
+function libraryCardioRowHtml(kind) {
+  return '<button type="button" class="lib-row lib-row-cardio" data-exercise-id="cardio:' + escAttr(kind) + '" data-library-cardio>'
+    + '<span class="lib-row-main"><span class="lib-row-name">' + esc(t('cardio.kind.' + kind)) + '</span></span>'
+    + '<span class="lib-row-tags"><span class="lib-tag">' + esc(t('plancardio.tag')) + '</span></span></button>';
+}
+function libraryCardioOwnRowHtml() {
+  return '<button type="button" class="lib-row lib-row-cardio" data-exercise-id="' + LIBRARY_CARDIO_OWN + '" data-library-cardio>'
+    + '<span class="lib-row-main"><span class="lib-row-name">' + esc(t('plancardio.ownName')) + '</span></span>'
+    + '<span class="lib-row-tags"><span class="lib-tag">' + esc(t('plancardio.tag')) + '</span></span></button>';
+}
+/* Kliknutie na riadok kardia v editore plánu: pridá kardio do návrhu a zavrie knižnicu. */
+function libraryAddCardioToDraft(id) {
+  let init = null;
+  if (id === LIBRARY_CARDIO_OWN) init = { kind: 'custom', name: libQuery.trim() };
+  else if (id.indexOf('cardio:') === 0 && PLAN_CARDIO_KINDS.indexOf(id.slice(7)) >= 0 && id.slice(7) !== 'custom') init = { kind: id.slice(7) };
+  else {
+    const saved = savedCustomActivities().find((a) => a.id === id && a.type === 'cardio');
+    if (saved) init = { kind: 'custom', name: saved.name };
+  }
+  if (!init) return false;
+  closeLibrary();
+  return addDraftCardio(init);
+}
+
 function renderLibrary() {
   const el = id => document.getElementById(id);
   const root = el('library-body');
@@ -30324,6 +30967,21 @@ function renderLibrary() {
       if (entry.type === 'cardio' && (!q || librarySearchKey(entry.name).includes(q))) own.push(entry);
     }
   }
+  /* Skupina kardia (len pri úprave plánu; kardio nemá sval, náročnosť ani vzor, takže ho tie filtre skryjú). */
+  const cardioGroup = [], cardioInline = new Set();
+  if (editing && !libFacets.muscle && !libFacets.difficulty && !libFacets.pattern && !libFacets.category) {
+    const swimNames = activityTrackerNames(true);
+    const kinds = PLAN_CARDIO_KINDS.filter((k) => k !== 'custom' && (!q || libraryCardioKindText(k).includes(q)));
+    for (const k of kinds) cardioGroup.push(libraryCardioRowHtml(k));
+    for (const a of savedCustomActivities()) {
+      if (a.type === 'cardio' && !swimNames.has(customActivityFold(a.name)) && (!q || librarySearchKey(a.name).includes(q))) cardioGroup.push(libraryOwnRow(a));
+    }
+    if (q) for (const entry of entries) {
+      const kind = LIBRARY_CARDIO_MACHINES[entry.id];
+      if (kind && !kinds.includes(kind)) cardioInline.add(kind);
+    }
+    if (!q || (!cardioGroup.length && !cardioInline.size)) cardioGroup.push(libraryCardioOwnRowHtml());
+  }
   const n = entries.length + own.length;
   if (isFilters) {
     root.innerHTML = renderLibraryFilters();
@@ -30347,6 +31005,7 @@ function renderLibrary() {
   const h = [];
   if (context) h.push('<p class="sheet-note lib-context">' + esc(context) + '</p>');
   if (libNotice) h.push('<p class="sheet-note" role="status">' + esc(t(libNotice)) + '</p>');
+  if (cardioGroup.length) h.push('<h4 class="sheet-label">' + esc(t('cardio.label')) + '</h4><div class="lib-list lib-cardio-group">' + cardioGroup.join('') + '</div>');
   if (!n) {
     h.push('<div class="lib-empty"><p class="empty-state" role="status">' + esc(q ? t('library.noSearch', { term: libQuery.trim() }) : t('library.empty')) + '</p>'
       + '<button type="button" class="btn btn-primary" data-lib-action="create">' + esc(t('library.createCustom')) + '</button>'
@@ -30365,7 +31024,8 @@ function renderLibrary() {
     }
     h.push('<div class="lib-list">'
       + own.filter(row => !recent?.has(row.identity)).map(libraryOwnRow).join('')
-      + entries.filter(entry => !recent?.has(entry.id)).map(libraryRowHtml).join('')
+      + entries.filter(entry => !recent?.has(entry.id)).map((entry) => (cardioInline.has(LIBRARY_CARDIO_MACHINES[entry.id])
+        ? (() => { const kind = LIBRARY_CARDIO_MACHINES[entry.id]; cardioInline.delete(kind); return libraryCardioRowHtml(kind); })() : '') + libraryRowHtml(entry)).join('')
       + '</div>');
     if (libFacets.muscle === 'fullBody') h.push('<p class="sheet-note">' + esc(t('library.fullBodyHint')) + '</p>');
   }
@@ -32179,7 +32839,7 @@ let communityDraft = { text: '', photos: [] };   // rozpísaný príspevok – l
 let communityDraftUrls = [];
 let communityPickerOpen = false;   // výber z fotiek pokroku ostane otvorený aj po prekreslení
 let communityPosting = false;
-let communityAge16 = false;              // zaškrtávacie políčko 16+ pri registrácii
+let communityAge16 = null;               // políčko 16+ pri prihlásení/registrácii: null = nedotknuté (predvyplní sa z potvrdenia na tomto zariadení)
 let communityModCaptions = {};           // text, ktorý moderátor videl (schválenie len bez zmeny)
 
 function communityCfg() { return (typeof window !== 'undefined' && window.GYMQUEST_COMMUNITY) || {}; }
@@ -34527,7 +35187,16 @@ const SHARE_PAYLOAD_SOFT_BYTES = 11500;   // server (share_attachment_valid) odm
 function shareFromPlan(plan) {
   if (!plan || !Array.isArray(plan.exercises) || !plan.exercises.length) return null;
   const rows = plan.exercises.slice(0, SHARE_MAX_EXERCISES);
-  const build = (withMuscle) => ({
+  /* Kardio plánu ide v nepovinnom kľúči `c` (k druh, n názov, m minúty, d km, b poloha); starší príjemca ho ignoruje. */
+  const cardioShare = (Array.isArray(plan.cardio) ? plan.cardio : []).slice(0, PLAN_CARDIO_MAX).map((i) => {
+    const o = { k: i.kind };
+    if (i.name) o.n = String(i.name).slice(0, 40);
+    if (i.minutes > 0) o.m = i.minutes;
+    if (i.distanceKm > 0) o.d = i.distanceKm;
+    o.b = Math.min(i.before, rows.length);
+    return o;
+  });
+  const build = (withMuscle, withCardio) => Object.assign({
     kind: 'plan',
     name: String(planDisplayName(plan)).slice(0, 80) || 'Plan',
     exercises: rows.map((ex) => {
@@ -34541,10 +35210,19 @@ function shareFromPlan(plan) {
       if (withMuscle && !id) { const m = assignedExerciseMuscles(ex); if (m && m.primary) out.m = String(m.primary).slice(0, 24); }
       return out;
     }),
-  });
-  const full = build(true);
-  /* Server meria text jsonb (za každým „:“ a „,“ medzera) – na riadok sa pripočíta rezerva ~20 B. */
-  return new TextEncoder().encode(JSON.stringify(full)).length + 20 * rows.length <= SHARE_PAYLOAD_SOFT_BYTES ? full : build(false);
+  }, withCardio && cardioShare.length ? { c: cardioShare } : null);
+  /* Server meria text jsonb (za každým „:“ a „,“ medzera) – na riadok sa pripočíta rezerva ~20 B. Najprv sa vynechá kardio, potom svaly. */
+  const fits = (a) => new TextEncoder().encode(JSON.stringify(a)).length + 20 * (rows.length + (a.c ? a.c.length : 0)) <= SHARE_PAYLOAD_SOFT_BYTES;
+  const full = build(true, true);
+  if (fits(full)) return full;
+  const noCardio = build(true, false);
+  return fits(noCardio) ? noCardio : build(false, false);
+}
+/* Kardio zo zdieľanej položky (cudzie dáta): len platné položky, `before` v rámci `rows` cvikov. */
+function shareCardioItems(a, rows) {
+  if (!a || !Array.isArray(a.c)) return [];
+  return cleanPlanCardio(a.c.slice(0, PLAN_CARDIO_MAX).map((x) => (x && typeof x === 'object' && !Array.isArray(x)
+    ? { kind: x.k, name: x.n, minutes: x.m, distanceKm: x.d, before: x.b } : null)), rows);
 }
 /* Dokončený tréning z histórie -> zdieľaná položka (aj váhy jednotlivých sérií). */
 function shareFromWorkout(w) {
@@ -34628,7 +35306,9 @@ function shareCardHtml(a, src, ref, noSave) {
     const dr = Array.isArray(e.dr) ? e.dr.slice(0, DROP_MAX).filter((d) => Array.isArray(d) && Number.isFinite(Number(d[0])) && Number(d[1]) >= 1) : [];
     const drops = dr.length ? '<span class="cshare-ex-drop">⬇ ' + esc(t('drop.history', { list: dr.map((d) => Number(d[0]) + ' ' + t('units.kg') + ' × ' + Math.round(Number(d[1]))).join(' · ') })) + '</span>' : '';
     return '<li><span class="cshare-ex">' + esc(shareExerciseName(e)) + '</span><span class="cshare-ex-meta">' + esc(parts.join(' · ')) + '</span>' + drops + '</li>';
-  }).join('');
+  }).join('') + (workout ? '' : shareCardioItems(a, Math.min(a.exercises.length, SHARE_MAX_EXERCISES)).map((c) =>
+    '<li class="cshare-cardio"><span class="cshare-ex">' + esc(cardioDisplayName(c)) + ' <i class="tr-tag">' + esc(t('plancardio.tag')) + '</i></span>'
+    + '<span class="cshare-ex-meta">' + esc(cardioPlanTargetText(c)) + '</span></li>').join(''));
   return '<div class="cshare-card" data-kind="' + (workout ? 'workout' : 'plan') + '">'
     + '<p class="cshare-kind">' + esc(t(workout ? 'share.kindWorkout' : 'share.kindPlan')) + '</p>'
     + '<p class="cshare-name">' + esc(a.name || '') + '</p>'
@@ -34675,6 +35355,8 @@ function shareSaveAsPlan(a, source) {
   const name = uniquePlanName(a.name);
   const id = 'p-' + uid();
   state.plans[id] = { id, builtin: false, customName: name, exercises };
+  const sharedCardio = shareCardioItems(a, exercises.length);
+  if (sharedCardio.length) state.plans[id].cardio = sharedCardio;
   /* Vlastné cviky do „Moje cviky“; existujúci cvik s rovnakým názvom sa použije tak, ako je (svaly sa nikdy neprepíšu). */
   customRows.forEach(([row, m]) => { try { registerCustomActivity(row.name, 'strength', m || 'other'); } catch (e) {} });
   /* Pôvod kópie (príspevok / správa / spoločný tréning, len id a čas) – aby sa dalo vždy dohľadať, odkiaľ plán prišiel. */
@@ -35289,14 +35971,14 @@ function communityIntroHtml() {
 }
 function communityAuthHtml() {
   return '<div class="card"><h3 class="card-title">' + esc(t('community.signInTitle')) + '</h3>'
+    + '<label class="community-check" for="community-age16"><input type="checkbox" id="community-age16"' + (communityAgeTicked() ? ' checked' : '') + '>'
+    + '<span>' + esc(t('auth.age16Label')) + '</span></label>'
+    + '<p class="card-note">' + esc(t('auth.age16Note')) + '</p>'
     + googleSignInHtml()
     + '<label class="modal-label" for="community-email">' + esc(t('community.email')) + '</label>'
     + '<input type="email" class="modal-input" id="community-email" autocomplete="email" value="' + escAttr(authLastEmail) + '">'
     + '<label class="modal-label" for="community-password">' + esc(t('community.password')) + '</label>'
     + '<input type="password" class="modal-input" id="community-password" autocomplete="current-password">'
-    + '<label class="community-check" for="community-age16"><input type="checkbox" id="community-age16"' + (communityAge16 ? ' checked' : '') + '>'
-    + '<span>' + esc(t('auth.age16Label')) + '</span></label>'
-    + '<p class="card-note">' + esc(t('auth.age16Note')) + '</p>'
     + '<p class="media-status" id="community-status" role="status" ' + (communityMessage ? '' : 'hidden') + '>' + esc(communityMessage) + '</p>'
     + '<div class="plan-actions">'
     + '<button type="button" class="btn btn-primary" data-community-action="signin">' + esc(t('community.signIn')) + '</button>'
@@ -36273,20 +36955,44 @@ async function communitySignIn() {
   const { error } = await sb.auth.signInWithPassword({ email: c.email, password: c.password });
   syncResume();
   if (error) { communitySetMessage('community.errSignIn'); renderCommunity(); return; }
+  deviceAge16Remember();   // existujúci účet = vek už potvrdený
   renderCommunity();
   await wsBindSession(true);   // vlastný priestor účtu + automatické načítanie
 }
+/* ---------- Potvrdenie veku 16+ na tomto zariadení ----------
+   Iba localStorage 'gymquest_age16' (rovnako ako téma): nikdy v `state`, nesynchronizuje sa a nie je v zálohe.
+   Nastaví sa po úspešnom prihlásení / registrácii a pre zariadenie, ktoré účet už má alebo malo (vlastník
+   priestoru v registri), aby existujúci používateľ nemusel nič robiť. Odhlásenie ho nemaže. */
+const AGE16_KEY = 'gymquest_age16';
+function deviceAge16() {
+  try { return localStorage.getItem(AGE16_KEY) === '1'; } catch (e) { return false; }
+}
+function deviceAge16Remember() {
+  try { if (localStorage.getItem(AGE16_KEY) !== '1') localStorage.setItem(AGE16_KEY, '1'); } catch (e) {}
+}
+function deviceAge16Backfill() {
+  if (deviceAge16()) return;
+  const slots = wsRegistry && wsRegistry.slots;
+  if (slots && Object.keys(slots).some(id => slots[id] && slots[id].owner)) deviceAge16Remember();
+}
+/* Stav políčka: kým sa ho používateľ nedotkol, platí potvrdenie zo zariadenia (a dá sa odznačiť). */
+function communityAgeTicked() { return communityAge16 === null ? deviceAge16() : communityAge16; }
+/* Pri už vykreslenej karte rozhoduje samotné políčko. */
+function communityAgeBoxTicked() {
+  const box = document.getElementById('community-age16');
+  return box ? !!box.checked : communityAgeTicked();
+}
 /* ---------- Google účet (Android): tokeny iba v pamäti, existujúca izolácia účtov ---------- */
 let googleAuthBusy = false;
-const GOOGLE_AUTH_I18N = {
-  en: ['Sign in with Google', 'Connect Google', 'Google sign-in is not available yet. Use email and password.', 'Connect Google to this account. Your workouts and account stay the same.', 'New here? Create and verify your account by email first, then connect Google in Settings.', 'Sign in with your password first, then connect Google in Settings.', 'Google is connected to this account.', 'Google sign-in failed. Try again or use email and password.', 'No Google account is available. Add one in Android settings, then try again.', 'Your account changed while Google was open. Please try again.', 'You are offline. Connect to the internet and try again.', 'New here? Tick “I am 16 or older” above, then continue with Google.', 'To create an account with Google, first tick “I am 16 or older”.'],
-  sk: ['Prihlásiť sa cez Google', 'Prepojiť Google', 'Prihlásenie cez Google zatiaľ nie je dostupné. Použi e-mail a heslo.', 'Prepoj Google s týmto účtom. Tréningy aj účet zostanú rovnaké.', 'Si tu nový? Najprv vytvor a over účet e-mailom, potom prepoj Google v Nastaveniach.', 'Najprv sa prihlás heslom, potom prepoj Google v Nastaveniach.', 'Google je prepojený s týmto účtom.', 'Prihlásenie cez Google zlyhalo. Skús znova alebo použi e-mail a heslo.', 'Nie je dostupný účet Google. Pridaj ho v nastaveniach Androidu a skús znova.', 'Počas výberu Google sa účet zmenil. Skús to znova.', 'Si offline. Pripoj sa na internet a skús znova.', 'Si tu nový? Zaškrtni vyššie „Mám 16 alebo viac rokov“ a pokračuj cez Google.', 'Ak chceš vytvoriť účet cez Google, najprv zaškrtni „Mám 16 alebo viac rokov“.'],
-  es: ['Iniciar sesión con Google', 'Conectar Google', 'El acceso con Google aún no está disponible. Usa tu correo y contraseña.', 'Conecta Google a esta cuenta. Tu cuenta y tus entrenamientos no cambian.', '¿Eres nuevo? Primero crea y verifica tu cuenta por correo; después conecta Google en Ajustes.', 'Primero inicia sesión con tu contraseña y después conecta Google en Ajustes.', 'Google está conectado a esta cuenta.', 'No se pudo iniciar sesión con Google. Inténtalo de nuevo o usa tu correo y contraseña.', 'No hay ninguna cuenta de Google disponible. Añade una en los ajustes de Android y vuelve a intentarlo.', 'Tu cuenta cambió mientras Google estaba abierto. Inténtalo de nuevo.', 'Sin conexión. Conéctate a internet e inténtalo de nuevo.', '¿Eres nuevo? Marca arriba «Tengo 16 años o más» y continúa con Google.', 'Para crear una cuenta con Google, primero marca «Tengo 16 años o más».'],
-  'pt-BR': ['Entrar com o Google', 'Conectar Google', 'O acesso com o Google ainda não está disponível. Use e-mail e senha.', 'Conecte o Google a esta conta. Sua conta e seus treinos continuam iguais.', 'É novo aqui? Primeiro crie e confirme sua conta por e-mail; depois conecte o Google em Configurações.', 'Entre primeiro com sua senha e depois conecte o Google em Configurações.', 'O Google está conectado a esta conta.', 'Não foi possível entrar com o Google. Tente novamente ou use e-mail e senha.', 'Nenhuma conta do Google disponível. Adicione uma nas configurações do Android e tente novamente.', 'Sua conta mudou enquanto o Google estava aberto. Tente novamente.', 'Você está offline. Conecte-se à internet e tente novamente.', 'É novo aqui? Marque acima «Tenho 16 anos ou mais» e continue com o Google.', 'Para criar uma conta com o Google, primeiro marque «Tenho 16 anos ou mais».'],
-  fr: ['Se connecter avec Google', 'Associer Google', 'La connexion Google n’est pas encore disponible. Utilise ton e-mail et ton mot de passe.', 'Associe Google à ce compte. Ton compte et tes entraînements restent les mêmes.', 'Nouveau ici ? Crée et confirme d’abord ton compte par e-mail, puis associe Google dans les paramètres.', 'Connecte-toi d’abord avec ton mot de passe, puis associe Google dans les paramètres.', 'Google est associé à ce compte.', 'La connexion Google a échoué. Réessaie ou utilise ton e-mail et ton mot de passe.', 'Aucun compte Google disponible. Ajoute-en un dans les paramètres Android, puis réessaie.', 'Ton compte a changé pendant que Google était ouvert. Réessaie.', 'Tu es hors ligne. Connecte-toi à Internet et réessaie.', 'Nouveau ici ? Coche ci-dessus « J’ai 16 ans ou plus », puis continue avec Google.', 'Pour créer un compte avec Google, coche d’abord « J’ai 16 ans ou plus ».'],
-  ar: ['تسجيل الدخول باستخدام Google', 'ربط Google', 'تسجيل الدخول باستخدام Google غير متاح بعد. استخدم البريد الإلكتروني وكلمة المرور.', 'اربط Google بهذا الحساب. سيبقى حسابك وتمارينك كما هي.', 'هل أنت جديد؟ أنشئ حسابك وأكّده بالبريد الإلكتروني أولًا، ثم اربط Google من الإعدادات.', 'سجّل الدخول بكلمة المرور أولًا، ثم اربط Google من الإعدادات.', 'تم ربط Google بهذا الحساب.', 'تعذّر تسجيل الدخول باستخدام Google. حاول مجددًا أو استخدم البريد الإلكتروني وكلمة المرور.', 'لا يوجد حساب Google متاح. أضف حسابًا في إعدادات أندرويد ثم حاول مجددًا.', 'تغيّر حسابك أثناء فتح Google. حاول مجددًا.', 'أنت غير متصل. اتصل بالإنترنت وحاول مجددًا.', 'هل أنت جديد؟ فعّل أعلاه «عمري 16 عامًا أو أكثر» ثم تابع باستخدام Google.', 'لإنشاء حساب باستخدام Google، فعّل أولًا «عمري 16 عامًا أو أكثر».']
+const GOOGLE_AUTH_I18N = {   // posledné dva kľúče: ageFirst, tickFirst
+  en: ['Sign in with Google', 'Connect Google', 'Google sign-in is not available yet. Use email and password.', 'Connect Google to this account. Your workouts and account stay the same.', 'New here? Create and verify your account by email first, then connect Google in Settings.', 'Sign in with your password first, then connect Google in Settings.', 'Google is connected to this account.', 'Google sign-in failed. Try again or use email and password.', 'No Google account is available. Add one in Android settings, then try again.', 'Your account changed while Google was open. Please try again.', 'You are offline. Connect to the internet and try again.', 'New here? Tick “I am 16 or older” above, then continue with Google.', 'Tick “I am 16 or older” above, then continue with Google.', 'Tick “I am 16 or older” above to continue with Google.'],
+  sk: ['Prihlásiť sa cez Google', 'Prepojiť Google', 'Prihlásenie cez Google zatiaľ nie je dostupné. Použi e-mail a heslo.', 'Prepoj Google s týmto účtom. Tréningy aj účet zostanú rovnaké.', 'Si tu nový? Najprv vytvor a over účet e-mailom, potom prepoj Google v Nastaveniach.', 'Najprv sa prihlás heslom, potom prepoj Google v Nastaveniach.', 'Google je prepojený s týmto účtom.', 'Prihlásenie cez Google zlyhalo. Skús znova alebo použi e-mail a heslo.', 'Nie je dostupný účet Google. Pridaj ho v nastaveniach Androidu a skús znova.', 'Počas výberu Google sa účet zmenil. Skús to znova.', 'Si offline. Pripoj sa na internet a skús znova.', 'Si tu nový? Zaškrtni vyššie „Mám 16 alebo viac rokov“ a pokračuj cez Google.', 'Zaškrtni vyššie „Mám 16 alebo viac rokov“ a potom pokračuj cez Google.', 'Na pokračovanie cez Google zaškrtni vyššie „Mám 16 alebo viac rokov“.'],
+  es: ['Iniciar sesión con Google', 'Conectar Google', 'El acceso con Google aún no está disponible. Usa tu correo y contraseña.', 'Conecta Google a esta cuenta. Tu cuenta y tus entrenamientos no cambian.', '¿Eres nuevo? Primero crea y verifica tu cuenta por correo; después conecta Google en Ajustes.', 'Primero inicia sesión con tu contraseña y después conecta Google en Ajustes.', 'Google está conectado a esta cuenta.', 'No se pudo iniciar sesión con Google. Inténtalo de nuevo o usa tu correo y contraseña.', 'No hay ninguna cuenta de Google disponible. Añade una en los ajustes de Android y vuelve a intentarlo.', 'Tu cuenta cambió mientras Google estaba abierto. Inténtalo de nuevo.', 'Sin conexión. Conéctate a internet e inténtalo de nuevo.', '¿Eres nuevo? Marca arriba «Tengo 16 años o más» y continúa con Google.', 'Marca arriba «Tengo 16 años o más» y luego continúa con Google.', 'Marca arriba «Tengo 16 años o más» para continuar con Google.'],
+  'pt-BR': ['Entrar com o Google', 'Conectar Google', 'O acesso com o Google ainda não está disponível. Use e-mail e senha.', 'Conecte o Google a esta conta. Sua conta e seus treinos continuam iguais.', 'É novo aqui? Primeiro crie e confirme sua conta por e-mail; depois conecte o Google em Configurações.', 'Entre primeiro com sua senha e depois conecte o Google em Configurações.', 'O Google está conectado a esta conta.', 'Não foi possível entrar com o Google. Tente novamente ou use e-mail e senha.', 'Nenhuma conta do Google disponível. Adicione uma nas configurações do Android e tente novamente.', 'Sua conta mudou enquanto o Google estava aberto. Tente novamente.', 'Você está offline. Conecte-se à internet e tente novamente.', 'É novo aqui? Marque acima «Tenho 16 anos ou mais» e continue com o Google.', 'Marque acima «Tenho 16 anos ou mais» e depois continue com o Google.', 'Marque acima «Tenho 16 anos ou mais» para continuar com o Google.'],
+  fr: ['Se connecter avec Google', 'Associer Google', 'La connexion Google n’est pas encore disponible. Utilise ton e-mail et ton mot de passe.', 'Associe Google à ce compte. Ton compte et tes entraînements restent les mêmes.', 'Nouveau ici ? Crée et confirme d’abord ton compte par e-mail, puis associe Google dans les paramètres.', 'Connecte-toi d’abord avec ton mot de passe, puis associe Google dans les paramètres.', 'Google est associé à ce compte.', 'La connexion Google a échoué. Réessaie ou utilise ton e-mail et ton mot de passe.', 'Aucun compte Google disponible. Ajoute-en un dans les paramètres Android, puis réessaie.', 'Ton compte a changé pendant que Google était ouvert. Réessaie.', 'Tu es hors ligne. Connecte-toi à Internet et réessaie.', 'Nouveau ici ? Coche ci-dessus « J’ai 16 ans ou plus », puis continue avec Google.', 'Coche ci-dessus « J’ai 16 ans ou plus », puis continue avec Google.', 'Coche ci-dessus « J’ai 16 ans ou plus » pour continuer avec Google.'],
+  ar: ['تسجيل الدخول باستخدام Google', 'ربط Google', 'تسجيل الدخول باستخدام Google غير متاح بعد. استخدم البريد الإلكتروني وكلمة المرور.', 'اربط Google بهذا الحساب. سيبقى حسابك وتمارينك كما هي.', 'هل أنت جديد؟ أنشئ حسابك وأكّده بالبريد الإلكتروني أولًا، ثم اربط Google من الإعدادات.', 'سجّل الدخول بكلمة المرور أولًا، ثم اربط Google من الإعدادات.', 'تم ربط Google بهذا الحساب.', 'تعذّر تسجيل الدخول باستخدام Google. حاول مجددًا أو استخدم البريد الإلكتروني وكلمة المرور.', 'لا يوجد حساب Google متاح. أضف حسابًا في إعدادات أندرويد ثم حاول مجددًا.', 'تغيّر حسابك أثناء فتح Google. حاول مجددًا.', 'أنت غير متصل. اتصل بالإنترنت وحاول مجددًا.', 'هل أنت جديد؟ فعّل أعلاه «عمري 16 عامًا أو أكثر» ثم تابع باستخدام Google.', 'فعّل أعلاه «عمري 16 عامًا أو أكثر» ثم تابع باستخدام Google.', 'فعّل أعلاه «عمري 16 عامًا أو أكثر» للمتابعة باستخدام Google.']
 };
-Object.keys(GOOGLE_AUTH_I18N).forEach(lang => ['signin', 'connect', 'unavailable', 'linkHint', 'newAccount', 'passwordFirst', 'linked', 'error', 'noCredential', 'changed', 'offline', 'newAccountAge', 'ageFirst'].forEach((key, i) => {
+Object.keys(GOOGLE_AUTH_I18N).forEach(lang => ['signin', 'connect', 'unavailable', 'linkHint', 'newAccount', 'passwordFirst', 'linked', 'error', 'noCredential', 'changed', 'offline', 'newAccountAge', 'ageFirst', 'tickFirst'].forEach((key, i) => {
   I18N[lang]['google.' + key] = GOOGLE_AUTH_I18N[lang][i];
 }));
 function googleReady() {
@@ -36317,10 +37023,16 @@ function googleSignInHtml() {
     + '<path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/>'
     + '<path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/>'
     + '<path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
-  return '<div class="plan-actions"><button type="button" class="btn btn-google" data-community-action="google-signin"'
-    + (!googleReady() || googleAuthBusy ? ' disabled' : '') + '>' + gLogo + esc(t('google.signin')) + '</button></div>'
-    + '<p class="card-note">' + esc(t(googleReady() ? (googleAgeTicketOk() ? 'google.newAccountAge' : 'google.newAccount') : 'google.unavailable')) + '</p>'
+  return '<div class="plan-actions"><button type="button" class="btn btn-google" data-community-action="google-signin" aria-describedby="google-age-hint"'
+    + (googleSignInDisabled(communityAgeTicked()) ? ' disabled' : '') + '>' + gLogo + esc(t('google.signin')) + '</button></div>'
+    + '<p class="card-note" id="google-age-hint">' + esc(t(googleSignInNoteKey(communityAgeTicked()))) + '</p>'
     + '<div class="auth-divider" aria-hidden="true"></div>';
+}
+/* Tlačidlo Google je vypnuté, kým nie je zaškrtnuté 16+ (pre všetkých); nápoveda vysvetľuje prečo. */
+function googleSignInDisabled(ticked) { return !googleReady() || googleAuthBusy || !ticked; }
+function googleSignInNoteKey(ticked) {
+  if (!googleReady()) return 'google.unavailable';
+  return ticked ? (googleAgeTicketOk() ? 'google.newAccountAge' : 'google.newAccount') : 'google.tickFirst';
 }
 function renderGoogleAccount() {
   const row = document.getElementById('google-account-row'), b = document.getElementById('btn-google-connect');
@@ -36340,7 +37052,10 @@ function googleAuthMessage(key, link) {
   }
 }
 function googleAuthControls() {
-  document.querySelectorAll('[data-community-action="google-signin"]').forEach(b => { b.disabled = googleAuthBusy || !googleReady(); });
+  const ticked = communityAgeBoxTicked();
+  document.querySelectorAll('[data-community-action="google-signin"]').forEach(b => { b.disabled = googleSignInDisabled(ticked); });
+  const hint = document.getElementById('google-age-hint');
+  if (hint) hint.textContent = t(googleSignInNoteKey(ticked));
   renderGoogleAccount();
 }
 /* E-mail z payloadu Google ID tokenu (base64url JSON; podpis overuje až server, tu ho netreba). */
@@ -36356,6 +37071,8 @@ async function communityGoogleSignIn(link) {
   if (googleAuthBusy || syncStopping || authBusy.size) return;
   if (!googleReady()) { googleAuthMessage('google.unavailable', link); return; }
   if (navigator.onLine === false) { googleAuthMessage('google.offline', link); return; }
+  /* Prihlásenie cez Google (nie prepojenie v Nastaveniach) vyžaduje zaškrtnuté 16+ aj mimo tlačidla. */
+  if (!link && !communityAgeBoxTicked()) { googleAuthMessage('google.ageFirst', false); return; }
   const sb = communitySb(), plugin = nativePlugin('GymGoogle');
   const slot = wsSlot && wsSlot.id, owner = wsSlot && wsSlot.owner;
   let paused = false;
@@ -36379,8 +37096,7 @@ async function communityGoogleSignIn(link) {
        sa vydá po zaškrtnutí „Mám 16 alebo viac rokov“. Token ani e-mail sa nikde nelogujú ani neukladajú. */
     if (!link) await googleAgeProbe();
     const ageServer = !link && googleAgeTicketOk();
-    const ageTicked = !!(document.getElementById('community-age16')?.checked) || (!document.getElementById('community-age16') && communityAge16);
-    if (ageServer && ageTicked) {
+    if (ageServer) {   // 16+ je tu vždy zaškrtnuté (brána hore)
       const email = googleTokenEmail(credential.token);
       if (email) { try { await sb.rpc('age_ticket_create', { p_email: email }); } catch (e) {} }
       // Chyba tiketu (napr. rate_limited) nesmie zablokovať existujúceho používateľa: prihlásenie sa skúsi aj tak,
@@ -36389,13 +37105,10 @@ async function communityGoogleSignIn(link) {
     const result = link ? await sb.auth.linkIdentity(input) : await sb.auth.signInWithIdToken(input);
     if (result.error) {
       const code = String(result.error.code || '');
-      /* Bez zaškrtnutého 16+ server nového používateľa odmietne. GoTrue to hlási ako unexpected_failure,
+      /* Server nového používateľa bez platného tiketu odmietne. GoTrue to hlási ako unexpected_failure,
          pribalená knižnica však kód nemusí preniesť – vtedy len stav 500 a "Database error saving new user". */
       const refused = code === 'unexpected_failure' || Number(result.error.status) === 500
         || /age_confirmation_required|database error saving new user/i.test(String(result.error.message || ''));
-      if (ageServer && !ageTicked && refused) {
-        googleAuthMessage('google.ageFirst', link); return;
-      }
       googleAuthMessage(refused || /identity|email.*confirm|user_already_exists/.test(code) ? 'google.passwordFirst' : 'google.error', link);
       return;
     }
@@ -36411,6 +37124,7 @@ async function communityGoogleSignIn(link) {
       googleAuthMessage('google.linked', true); // rovnaký účet a priestor, žiadne kopírovanie tréningov
     } else {
       communitySetMessage('');
+      deviceAge16Remember();
       await wsBindSession(true); // ten istý bezpečný tok ako e-mailové prihlásenie
       renderCommunity();
     }
@@ -36522,6 +37236,7 @@ async function communitySignUpNow() {
     communitySetMessageText(ageRefused ? t('auth.errAge16') : authErrorText(res.error, 'community.errSignUp'));
     renderCommunity(); return;
   }
+  deviceAge16Remember();   // registrácia prijatá (aj čakajúca na potvrdenie e-mailu): vek je potvrdený
   if (res.data && res.data.session) {   // potvrdenie vypnuté na serveri: už prihlásený
     renderCommunity();
     await wsBindSession(true);
@@ -39337,7 +40052,9 @@ function finishWorkout() {
   const strengthText = !doneCount && cardioLine ? esc(planDisplayName(plan))
     : t('trening.confirmText', { plan: esc(planDisplayName(plan)), done: doneCount, total: totalSets, xp })
       + (limited ? '<br>' + esc(t('xp.dailyLimit')) : '');
-  confirmText.innerHTML = strengthText + (cardioLine ? '<br>' + esc(cardioLine) : '');
+  const pendingCardio = pendingPlanCardio(sess).length;
+  confirmText.innerHTML = strengthText + (cardioLine ? '<br>' + esc(cardioLine) : '')
+    + (pendingCardio ? '<br>' + esc(tPlural('plancardio.pending', pendingCardio)) : '');
   document.getElementById('confirm-note').value = '';
   document.getElementById('confirm-error').hidden = true;
   finishSessionId = sess.id;
@@ -45984,7 +46701,7 @@ function muscleRanked(sets) {
 function muscleTileLine() {
   const sets = muscleWeek(currentWeekKey()).sets;
   const top = muscleRanked(sets)[0];
-  return top ? esc(muscleLabel(top)) + ' · <bdi>' + esc(xpNum(sets[top])) + '</bdi> ' + esc(t('units.sets')) : esc(t('muscles.empty'));
+  return top ? esc(muscleLabel(top)) + ' · <bdi>' + esc(xpNum(sets[top])) + '</bdi> ' + esc(tPluralWord('units.sets', sets[top])) : esc(t('muscles.empty'));
 }
 
 let muState = null;          // { off, maxOff, trend, opener }
@@ -46041,7 +46758,7 @@ function renderUnassignedMuscles() {
     title.textContent = group.name;
     const count = document.createElement('p');
     count.className = 'card-note';
-    count.textContent = xpNum(group.sets) + ' ' + t('units.sets');
+    count.textContent = xpNum(group.sets) + ' ' + tPluralWord('units.sets', group.sets);
     const note = document.createElement('p');
     note.className = 'card-note';
     const matched = libraryEntry(matchExercise(group.name).exId);
@@ -46154,7 +46871,7 @@ function renderMuscles() {
   const list = document.getElementById('muscles-list');
   list.innerHTML = ranked.length ? ranked.map((m) => {
     const pts = s.trend.map((x, i) => ({ x: i, y: x.sets[m] || 0 }));
-    return '<div class="mu-row"><div class="mu-head"><span class="mu-name">' + esc(muscleLabel(m)) + '</span><span class="mu-val"><bdi dir="ltr">' + esc(xpNum(wk.sets[m])) + '</bdi> ' + esc(t('units.sets')) + '</span></div>'
+    return '<div class="mu-row"><div class="mu-head"><span class="mu-name">' + esc(muscleLabel(m)) + '</span><span class="mu-val"><bdi dir="ltr">' + esc(xpNum(wk.sets[m])) + '</bdi> ' + esc(tPluralWord('units.sets', wk.sets[m])) + '</span></div>'
       + '<div class="mu-line"><span class="mu-bar"><i style="width:' + (Math.round(wk.sets[m] / max * 1000) / 10) + '%"></i></span>'
       + '<span class="mu-spark" role="img" aria-label="' + escAttr(t('muscles.trend', { name: muscleLabel(m) })) + '">' + lineChartSvg(pts, { compact: true }) + '</span></div></div>';
   }).join('') : '<div class="xp-empty">' + esc(t('muscles.empty')) + '</div>';
@@ -46771,6 +47488,7 @@ function wsLinkLegacy(user) {
 async function wsBindSession(explicit) {
   const user = await syncSessionUser();
   if (!user) { syncRender(); return; }
+  deviceAge16Remember();   // prihlásený účet na tomto zariadení = vek už potvrdený
   const own = wsFindSlotByOwner(user.id);
   if (own) {
     if (own.id !== wsSlot.id) { if (explicit || !isBusy()) await wsSwitchTo(own.id); else syncRender(); return; }
@@ -48125,6 +48843,10 @@ function setupEvents() {
     editDraft.push(row);
     renderEditPanel();
   });
+  on('btn-edit-add-cardio', () => {
+    if (editingPlan === null) return;
+    addDraftCardio({ kind: 'run' });
+  });
   on('btn-edit-save', saveEditPlan);
   on('btn-edit-cancel', cancelEditPlan);
 
@@ -48531,7 +49253,7 @@ function setupEvents() {
       e.target.value = '';
       communityDraftAddFiles(files);
     }
-    if (e.target && e.target.id === 'community-age16') communityAge16 = !!e.target.checked;
+    if (e.target && e.target.id === 'community-age16') { communityAge16 = !!e.target.checked; googleAuthControls(); }   // bez renderCommunity(): zachová napísaný e-mail a heslo
     if (e.target && e.target.id === 'community-mod-notify-switch') communityModNotifySet(!!e.target.checked);
     if (e.target && e.target.id === 'community-searchable') communitySetSearchable(!!e.target.checked);
     if (e.target && e.target.id === 'community-leaderboard') communitySetLeaderboard(!!e.target.checked);
@@ -48749,7 +49471,10 @@ function setupEvents() {
       showGeneric(t('library.title'), t('common.ok'), null, esc(t('library.workoutChanged')));
       return;
     }
-    if (row.hasAttribute('data-library-cardio')) openLibraryCardio({ id });
+    if (row.hasAttribute('data-library-cardio')) {
+      if (libraryMode === 'browse' && libraryContext() === 'editor') libraryAddCardioToDraft(id);
+      else openLibraryCardio({ id });
+    }
     else if (libraryMode === 'replace') pickReplacement(id);
     else openExerciseSheet(id, libraryMode === 'add' ? 'add' : libraryContext());
   });
@@ -49973,7 +50698,14 @@ function wearSessionRevision(sess) {
   const copy = normalizeActiveSession(sess); delete copy.wearJournal;
   return wearStable(copy);
 }
-function wearPlanFingerprint(plan) { return wearStable(plan || null); }
+/* Hodinky o kardiu v pláne nevedia: úprava jeho cieľov nesmie zmeniť odtlačok plánu ani šablónu pre hodinky. */
+function wearPlanWithoutCardio(plan) {
+  if (!plan || plan.cardio === undefined) return plan || null;
+  const copy = Object.assign({}, plan);
+  delete copy.cardio;
+  return copy;
+}
+function wearPlanFingerprint(plan) { return wearStable(wearPlanWithoutCardio(plan)); }
 function wearTemplate(plan, active) {
   const baseline = active ? wearCopy(getSession()) : null;
   const rows = [], slots = [], seen = {};
@@ -50030,7 +50762,7 @@ function wearTemplate(plan, active) {
     }
   }
   if (active) starts.push(rows.length);
-  const template = { v: 1, plan: wearCopy(plan), planName: recordedPlanName(plan),
+  const template = { v: 1, plan: wearCopy(wearPlanWithoutCardio(plan)), planName: recordedPlanName(plan),
     planFingerprint: wearPlanFingerprint(getPlan(plan.id)), programFingerprint: wearStable(state.program || null), baseline,
     baselineRevision: baseline ? wearSessionRevision(baseline) : null, rows, slots };
   /* Kardio nie je v slotoch hodiniek; šablóna nesie len hranice, aby dokončenie z hodiniek zachovalo kardio a poradie. */
@@ -51409,6 +52141,7 @@ function appBoot() {
 /* ---------- Štart ---------- */
 function appStart() {
   wsInit();        // aktívny pracovný priestor (účet / hosť) → jeho úložiská
+  deviceAge16Backfill();   // zariadenie s účtom (aj odhláseným) už vek potvrdilo
   loadState();
   if (!getPlan(selectedPlan)) selectedPlan = activePlanIds()[0] || null;
   /* Obnovený rozbehnutý tréning: previažeme ho na jeho plán a dáme používateľovi vedieť. */

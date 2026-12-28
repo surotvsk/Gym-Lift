@@ -1,6 +1,6 @@
 'use strict';
 /* Google nový účet + 16+ tiket (v109): syntetický token, mock RPC/auth, reálny prehliadač, žiadny server. */
-const { counter, startServerOnce, openApp, closeAll } = require('./lib-native');
+const { counter, startServerOnce, openApp, closeAll, nativeCalls, clearNativeCalls } = require('./lib-native');
 const fs = require('fs');
 const work = '/tmp/gq-native-google-age';
 fs.mkdirSync(work, { recursive: true });
@@ -38,16 +38,17 @@ const TOKEN = 'h.' + b64u({ email: 'Nova.Osoba@Example.test', sub: '1' }) + '.s'
 
     await card(false, 12); await checkbox(false);
     await ev(`__ga.session = null; true`);
+    await clearNativeCalls(p);
     await ev(`communityGoogleSignIn(false)`);
-    t.check('unticked existing user: signs in, no ticket', await ev(`__ga.calls.join(',') === 'signin,bind'`), await ev('__ga.calls'));
+    t.check('unticked (v12): no sign-in, no ticket RPC, no Google chooser, the age message', await ev(`__ga.calls.length === 0`) && (await msg()) === await ev(`t('google.ageFirst')`) && !(await nativeCalls(p, 'GymGoogle', 'signIn')).length, await ev('__ga.calls'));
 
-    await card(false, 12); await checkbox(false);
+    await card(true, 12); await checkbox(true);
     await ev(`__ga.signinError = { code: 'unexpected_failure', message: 'Database error saving new user' }; communityGoogleSignIn(false)`);
     await new Promise(r => setTimeout(r, 200));
-    t.check('unticked new user: the new age message, no ticket', (await msg()) === await ev(`t('google.ageFirst')`) && await ev(`!__ga.calls.some(c => c.startsWith('rpc'))`), await msg());
+    t.check('ticked, server still refuses the new user: sign-in text, ticket was created', (await msg()) === await ev(`t('google.passwordFirst')`) && await ev(`__ga.calls.some(c => c.startsWith('rpc:age_ticket_create'))`), await msg());
     await ev(`__ga.calls = []; __ga.signinError = { status: 500, message: 'Database error saving new user' }; communityGoogleSignIn(false)`);
     await new Promise((r) => setTimeout(r, 400));
-    t.check('unticked new user, error without a code (status 500 only): still the age message', (await msg()) === await ev(`t('google.ageFirst')`), await msg());
+    t.check('ticked, refusal without a code (status 500 only): same sign-in text', (await msg()) === await ev(`t('google.passwordFirst')`), await msg());
 
     t.check('signed-out v12: probe (not community_social_version) opens the gate, calls before sign-in', await ev(`communityVersion === 0 && googleAgeSupported === true`));
     await card(true, 12); await checkbox(true);
@@ -62,17 +63,22 @@ const TOKEN = 'h.' + b64u({ email: 'Nova.Osoba@Example.test', sub: '1' }) + '.s'
     await ev(`communityGoogleSignIn(false)`);
     t.check('v11 server: old behaviour (no ticket, direct sign-in)', await ev(`__ga.calls.join(',') === 'signin,bind'`));
     await card(false, 11); await checkbox(false);
+    await ev(`communityGoogleSignIn(false)`);
+    t.check('v11 server, unticked: the gate applies too (no sign-in)', await ev(`__ga.calls.length === 0`) && (await msg()) === await ev(`t('google.ageFirst')`));
+    await card(true, 11); await checkbox(true);
     await ev(`__ga.signinError = { code: 'unexpected_failure', message: 'x' }; communityGoogleSignIn(false)`);
     await new Promise(r => setTimeout(r, 200));
     t.check('v11 server: old text for refused new user', (await msg()) === await ev(`t('google.passwordFirst')`));
-    await card(false, 11);
-    t.check('v11 server: old hint under the button', await ev(`googleSignInHtml().includes(t('google.newAccount'))`));
+    await card(true, 11);
+    t.check('v11 server, ticked: old hint under the button', await ev(`googleSignInHtml().includes(esc(t('google.newAccount')))`));
+    await card(true, 12);
+    t.check('v12 server, ticked: age hint under the button', await ev(`googleSignInHtml().includes(esc(t('google.newAccountAge')))`));
     await card(false, 12);
-    t.check('v12 server: age hint under the button', await ev(`googleSignInHtml().includes(escAttr(t('google.newAccountAge'))) || googleSignInHtml().includes(esc(t('google.newAccountAge')))`));
+    t.check('unticked: the tick-first hint under a disabled button', await ev(`(() => { const h = googleSignInHtml(); return h.includes(esc(t('google.tickFirst'))) && /btn-google[^>]*disabled/.test(h); })()`));
 
     for (const lang of ['sk', 'en', 'es', 'pt-BR', 'fr', 'ar']) {
       await ev(`setLang(${JSON.stringify(lang)}); communityVersion = 12; renderCommunity(); true`);
-      t.check(lang + ': new strings exist and differ from key', await ev(`['newAccountAge','ageFirst'].every(k => I18N[${JSON.stringify(lang)}]['google.'+k] && !/^google\\./.test(t('google.'+k)))`));
+      t.check(lang + ': new strings exist and differ from key', await ev(`['newAccountAge','ageFirst','tickFirst'].every(k => I18N[${JSON.stringify(lang)}]['google.'+k] && !/^google\\./.test(t('google.'+k)))`));
     }
     t.check('no token or e-mail in console or storage', await ev(`(() => { const all = __con.join('\\n') + JSON.stringify(Object.keys(localStorage).map(k => localStorage.getItem(k))); return !all.includes(${JSON.stringify(TOKEN)}) && !/nova\\.osoba/i.test(all); })()`));
     t.check('no page errors', !errors.length, errors);

@@ -35,7 +35,7 @@
     }, 4000);
   </script>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=163">
+  <link rel="stylesheet" href="style.css?v=164">
 </head>
 <body data-tab="dnes">
 
@@ -208,8 +208,11 @@
           <button class="btn-icon btn-icon-danger" id="btn-plan-delete" data-i18n-title="trening.deletePlan" data-i18n-aria="trening.deletePlan">🗑️</button>
         </div>
         <div class="edit-rows" id="edit-rows"></div>
+        <h4 class="sheet-label edit-cardio-head" id="edit-cardio-head" data-i18n="cardio.label" hidden>Cardio</h4>
+        <div class="edit-cardio" id="edit-cardio-rows"></div>
         <details class="edit-ramp-prefs" id="edit-warmup-ramp" hidden></details>
         <button class="btn btn-secondary btn-block" id="btn-add-exercise" data-i18n="trening.addExercise">+ Pridať cvik</button>
+        <button class="btn btn-secondary btn-block" id="btn-edit-add-cardio" data-i18n="plancardio.add">+ Add cardio</button>
         <button class="btn btn-secondary btn-block" id="btn-edit-add-library" data-i18n="library.title">Knižnica cvikov</button>
         <button class="btn btn-secondary btn-block btn-from-plans" id="btn-edit-add-from-plans" data-i18n="trening.addFromPlans">Pridať cviky z existujúcich plánov</button>
         <p class="edit-hint" data-i18n="trening.failureHintEdit">Voliteľné: vyber série, ktoré plánuješ ísť do zlyhania. Skutočný výsledok môžeš zmeniť počas tréningu.</p>
@@ -1418,6 +1421,7 @@
         <option value="row" data-i18n="cardio.kind.row">Rowing</option>
         <option value="elliptical" data-i18n="cardio.kind.elliptical">Elliptical</option>
         <option value="stairs" data-i18n="cardio.kind.stairs">Stair climber</option>
+        <option value="swim" data-i18n="cardio.kind.swim">Swimming</option>
         <option value="custom" data-i18n="cardio.oneOff">Custom cardio (one time)</option>
       </select>
       <button type="button" class="btn btn-secondary cardio-create" id="cardio-create-btn" data-i18n="cardio.createCustom">Create custom cardio</button>
@@ -1695,8 +1699,8 @@
     <button type="button" class="btn btn-sm" id="btn-csv-undo" data-i18n="csv.undo">Undo import</button>
   </div>
 
-  <script src="community-config.js?v=163"></script>
-  <script src="vendor/supabase-js.js?v=163"></script>
-  <script src="script.js?v=163"></script>
+  <script src="community-config.js?v=164"></script>
+  <script src="vendor/supabase-js.js?v=164"></script>
+  <script src="script.js?v=164"></script>
 </body>
 </html>

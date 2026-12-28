@@ -34,6 +34,7 @@ const J = JSON.stringify;
         };
         return true;
       })()`);
+      await ev('communityAge16 = true');   // brána 16+ (Google sa bez zaškrtnutia neotvorí)
       await navigating('communityGoogleSignIn(false)');
       if (await ev('!!wsLinkUser')) {
         t.check('guest data requires explicit ownership choice', await ev('!wsSlot.owner'));

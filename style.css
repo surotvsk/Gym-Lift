@@ -5870,3 +5870,33 @@ html[dir="rtl"] .hr-note { direction: rtl; }
   border-start-start-radius: 4px; border-end-start-radius: 4px;
 }
 .exercise:not(.tour-ex) .set-heads .set-cap { font-size: 11px; opacity: .6; }
+
+/* Kardio v pláne: štítok, riadky v editore plánu a karta plánovaného kardia v tréningu. */
+.tr-tag, .cshare-cardio .tr-tag {
+  font-style: normal; font-size: 10px; font-weight: var(--fw-bold); color: var(--text-faint); background: var(--surface-3);
+  border-radius: var(--r-full); padding: 2px 7px; white-space: nowrap; vertical-align: middle;
+}
+.edit-cardio-head { margin: var(--sp-3) 0 var(--sp-1); }
+.edit-cardio { display: flex; flex-direction: column; gap: var(--sp-2); }
+.edit-cardio-row {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-2);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: var(--sp-2);
+}
+.edit-cardio-row.invalid { border-color: var(--danger); }
+.edit-cardio-row .ecr-field { display: flex; flex-direction: column; gap: 2px; flex: 1 1 130px; min-width: 0; }
+.edit-cardio-row .ecr-field[hidden] { display: none; }
+.edit-cardio-row .ecr-label { font-size: var(--fs-xs); color: var(--text-dim); overflow-wrap: anywhere; }
+.edit-cardio-row select, .edit-cardio-row input {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text);
+  font-family: inherit; font-size: 16px; padding: 8px 10px; min-height: 40px; min-width: 0; width: 100%; box-sizing: border-box;
+}
+.edit-cardio-row input[inputmode] { font-variant-numeric: tabular-nums; }
+.edit-cardio-row .ecr-tag { align-self: center; }
+.edit-cardio-row .ecr-remove { flex: 0 0 auto; }
+.exercise.cardio-planned { min-height: 0; gap: 2px; border-style: dashed; }
+.cardio-planned .exercise-name { min-width: 0; overflow-wrap: anywhere; }
+.cardio-planned .exercise-meta { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cardio-planned .cardio-actions { margin-block-start: var(--sp-2, 8px); display: flex; flex-wrap: wrap; }
+.cardio-planned .cardio-actions .set-count-btn { min-width: 44px; justify-content: center; white-space: normal; }
+.cardio-planned .cardio-actions .set-count-btn:disabled { opacity: .45; cursor: default; }
+.lib-cardio-group .lib-row-cardio .lib-tag { color: var(--text); }

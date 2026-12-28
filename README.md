@@ -93,6 +93,20 @@ testers for 14 days. Join in two minutes: https://surotvsk.github.io/Gym-Lift/te
   activity. Only duration is required; the stopwatch does not measure distance, GPS, or heart rate.
   History and Calendar keep the entry order, and **Cardio in workouts** under Stats shows time
   and distance by activity. Use JSON backup for cardio; Strong / Hevy CSV remains for strength.
+  The activity list also has **Swimming**: its distance is in metres (yards with imperial units), and a custom
+  cardio or older entry named Swimming (in any app language) now shows and edits its distance the same way;
+  the stored distance is not changed.
+- **Cardio in a plan** — a plan can include cardio next to its strength exercises: in the plan editor tap
+  **Add cardio** (or open **Library** and pick one from the **Cardio** group, which also shows saved cardio and
+  **Own cardio…**; searching a machine such as *treadmill* shows the matching cardio row above it). Choose run,
+  walk, cycling, rowing, elliptical, stairs, swimming or your own named cardio, optionally set target minutes and/or
+  distance (both optional), and choose where it goes (at the end or before an exercise; never inside a superset).
+  Cardio is shown with a **Cardio** tag in the plan, and a plan still needs at least one strength exercise.
+  During the workout it appears as a planned card with **Start timer**, **Log** (prefilled from the plan, all fields
+  editable) and **Skip** (this workout only; the plan stays as it is). Logging creates an ordinary cardio entry, so
+  it never changes XP, sets, records or achievements; finishing with planned cardio still open just mentions it.
+  Cardio is sent along with plans shared with friends (older apps show only the strength part), and it is not
+  shown on the watch. Existing strength rows such as *Treadmill running* stay as they are.
 - **Exercise progress** — open **Progress** from the ⋯ sheet, or tap a record, an exercise in your history, or
   the exercise library page. A chart shows the **estimated 1RM**, the heaviest weight, the volume, or (for
   assisted exercises) the help you used, over 3 months, 1 year or all time, with your best sets and sessions
@@ -1310,10 +1324,13 @@ signed-out, offline and unavailable states are explained in the sheet rather tha
 **Create an account with Google (v109, Android app, needs migration 0020 on the server).** A new user can tick
 "I am 16 or older" on the sign-in card and continue with Google; the server still refuses any account without
 that confirmation (it accepts a Google sign-up only after the tick, for exactly that e-mail, once, within 10
-minutes, and stores only a hash of the e-mail for that). Existing users sign in with Google without ticking.
-Without the tick a new Google user sees "To create an account with Google, first tick I am 16 or older."
-Since v143 the **Google** button is the first option in the sign-in card on Android (white button with the Google
-logo, above the e-mail fields).
+minutes, and stores only a hash of the e-mail for that). Since v164 the **Google** button is disabled until
+"I am 16 or older" is ticked, for everyone, and the box sits directly above it with a hint ("Tick I am 16 or older
+above to continue with Google."). Existing users do not have to do anything: after any successful sign-in or
+sign-up, or when the device already has (or had) an account, the confirmation is remembered and the box is
+pre-ticked (it can still be unticked). This flag stays on this device only: it is not synced and not in a backup,
+so a fresh install or a new device asks you to tick once. Signing out does not clear it. Since v143 the **Google**
+button is the first button in the sign-in card on Android (white button with the Google logo, above the e-mail fields).
 Before the server has the migration the old flow stays (register by e-mail, then Connect Google in Settings).
 
 **Moderator notifications (v143, needs migration 0023 on the server).** Moderators get an in-app badge/dot and a push
@@ -1341,7 +1358,7 @@ message, which lights up briefly; if it is older than the loaded part of the cha
 note says so. Only the two people in the chat see reactions; reactions in an open chat refresh every few
 seconds.
 
-**Sharing workout plans and workouts.** In a chat, **Share a plan or workout** sends one of your plans
+**Sharing workout plans and workouts.** A shared plan also carries its cardio (optional extra data that older apps ignore). In a chat, **Share a plan or workout** sends one of your plans
 or one of your last five workouts as a card (exercises, sets × reps, weights; a workout also shows the
 date, duration, XP and each set's weight and reps). An exercise done one side at a time shows as
 *2 sets per side* (not as *4/2 sets*), and **Save to my plans** keeps it one side at a time. In a new post you can **attach your current plan**, your

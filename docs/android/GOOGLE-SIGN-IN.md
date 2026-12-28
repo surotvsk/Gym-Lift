@@ -20,9 +20,11 @@ the app reads the e-mail from the ID token payload, calls `age_ticket_create(p_e
 stores only `sha256(lower(trim(email)))`, valid 10 minutes, global cap 30 per minute) and then
 `signInWithIdToken`. `handle_new_user()` accepts a Google sign-up only when it finds and deletes
 (single use) that ticket; the consent row gets source `google_signup`. Without a ticket the
-server still raises `age_confirmation_required`, so an unticked new user sees "To create an
-account with Google, first tick I am 16 or older." Existing users sign in with Google without
-the tick. The app uses the ticket only when `community_social_version()` is 12 or more; on an
+server still raises `age_confirmation_required`. Since v164 the Google button is disabled until the box (now above it)
+is ticked, for everyone, and `communityGoogleSignIn(false)` refuses without it. Existing users do not need to do anything:
+the confirmation is remembered on the device (`localStorage['gymquest_age16']`, never in `state`, not synced, not in a
+backup) after any successful sign-in or sign-up and for a device that already has or had an account (registry owner), so the
+box is pre-ticked; a fresh install ticks once. Settings → Connect Google is for signed-in users and is not gated. The app uses the ticket only when `community_social_version()` is 12 or more; on an
 older server it keeps the previous behaviour (register by e-mail, then Connect Google in Settings).
 Settings → Connect Google (linking) is unchanged. Existing accounts with the same verified email
 use Supabase's identity-linking rules; for a different email, sign in with the existing password

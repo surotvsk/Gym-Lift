@@ -6,7 +6,7 @@
    so no update would ever be offered.
    Bump it and the new worker installs, re-fetches everything and deletes the old cache. */
 
-const CACHE_VERSION = 'v163';
+const CACHE_VERSION = 'v164';
 const CACHE_PREFIX = 'gymquest-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -23,10 +23,10 @@ const mediaKey = (url) => url.origin + url.pathname;
    Cache kľúč je celá URL, takže "style.css" a "style.css?v=27" sú dve rôzne položky. */
 const PRECACHE = [
   'index.html',
-  'style.css?v=163',
-  'script.js?v=163',
-  'community-config.js?v=163',
-  'vendor/supabase-js.js?v=163',
+  'style.css?v=164',
+  'script.js?v=164',
+  'community-config.js?v=164',
+  'vendor/supabase-js.js?v=164',
   'body-anatomy.webp',
   'body-anatomy-rear.jpg',
   'manifest.json',

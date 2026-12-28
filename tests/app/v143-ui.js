@@ -45,9 +45,10 @@ const PLAN = `(() => {
       const email = document.getElementById('community-email');
       const card = email.closest('.card');
       const first = card.querySelector('button, input, select, textarea, a[href]');
+      const age = card.querySelector('#community-age16');
       const g = card.querySelector('.btn-google'), div = card.querySelector('.auth-divider');
       const pos = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-      return { native: isNativeApp(), firstIsGoogle: first === g, g: !!g, svg: !!(g && g.querySelector('svg.google-g')), text: g && g.textContent, want: t('google.signin'),
+      return { native: isNativeApp(), firstIsGoogle: first === g, ageFirst: first === age, firstButtonIsGoogle: card.querySelector('button') === g, ageBeforeGoogle: !!(age && g && pos(age, g)), g: !!g, svg: !!(g && g.querySelector('svg.google-g')), text: g && g.textContent, want: t('google.signin'),
         action: g && g.dataset.communityAction, count: card.querySelectorAll('.btn-google').length, divider: !!div,
         googleBeforeDivider: !!(g && div && pos(g, div)), dividerBeforeEmail: !!(div && pos(div, email)), googleBeforeEmail: !!(g && pos(g, email)),
         svgHidden: !!(g && g.querySelector('svg.google-g').getAttribute('aria-hidden') === 'true'), titleFirst: card.firstElementChild.classList.contains('card-title') };
@@ -56,11 +57,11 @@ const PLAN = `(() => {
       await np.eval(`(setLang(${J(lang)}), renderCommunity().then(() => true))`);
       await waitFor(() => np.eval(`!!document.getElementById('community-email')`), 10000, lang + ' card');
       const r = await np.eval(probe);
-      check('native ' + lang + ': the first control in the sign-in card is the Google button (.btn-google) with svg.google-g', r.native && r.firstIsGoogle && r.g && r.svg && r.count === 1 && r.action === 'google-signin', r);
+      check('native ' + lang + ': the first control is the 16+ checkbox, directly followed by the Google button (.btn-google) with svg.google-g', r.native && r.ageFirst && r.ageBeforeGoogle && r.firstButtonIsGoogle && r.g && r.svg && r.count === 1 && r.action === 'google-signin', r);
       check('native ' + lang + ': its textContent is exactly t("google.signin") = "' + r.want + '" (logo adds no text, svg aria-hidden)', r.text === r.want && r.want && !/google\.signin/.test(r.text) && r.svgHidden, r);
       check('native ' + lang + ': .auth-divider sits after the button and before #community-email', r.divider && r.googleBeforeDivider && r.dividerBeforeEmail && r.googleBeforeEmail, r);
     }
-    check('native: card title still comes first, Google block directly below it', (await np.eval(probe)).titleFirst);
+    check('native: card title still comes first, then the 16+ checkbox above the Google block', (await np.eval(probe)).titleFirst);
     check('native: no console errors / exceptions', nat.errors.length === 0, nat.errors.slice(0, 5));
     closeAll();
 
@@ -77,8 +78,9 @@ const PLAN = `(() => {
       const r = await wp.eval(`(() => { const body = document.getElementById('community-body'); const email = document.getElementById('community-email'); const card = email.closest('.card');
         const first = card.querySelector('button, input, select, textarea, a[href]');
         return { native: isNativeApp(), btn: body.querySelectorAll('.btn-google').length, svg: body.querySelectorAll('svg.google-g, .google-g').length, div: body.querySelectorAll('.auth-divider').length,
-          act: body.querySelectorAll('[data-community-action="google-signin"]').length, firstIsEmail: first === email }; })()`);
-      check('web ' + lang + ': no Google button, no G logo, no .auth-divider, no google-signin action; e-mail is the first control', !r.native && r.btn === 0 && r.svg === 0 && r.div === 0 && r.act === 0 && r.firstIsEmail, r);
+          act: body.querySelectorAll('[data-community-action="google-signin"]').length, firstIsAge: first === card.querySelector('#community-age16'),
+          ageBeforeEmail: !!(first.compareDocumentPosition(email) & Node.DOCUMENT_POSITION_FOLLOWING) }; })()`);
+      check('web ' + lang + ': no Google button, no G logo, no .auth-divider, no google-signin action; the 16+ checkbox comes before the e-mail field', !r.native && r.btn === 0 && r.svg === 0 && r.div === 0 && r.act === 0 && r.firstIsAge && r.ageBeforeEmail, r);
     }
     await wp.eval(`(setLang('en'), true)`);
     await wp.eval(PLAN);
