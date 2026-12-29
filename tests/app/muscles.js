@@ -158,7 +158,7 @@ const near = (a, b) => typeof a === 'number' && Math.abs(a - b) < 1e-9;
       renderMuscles(); return true;
     })()`);
     const fallbackTrace = await ev(`document.getElementById('muscles-breakdown-body').innerText`);
-    check('missing side arrays are labelled unknown rather than falsely reporting left 0 + right 0', /no side-by-side record/.test(fallbackTrace) && /3 completed sides ÷ 2 = 1.5/.test(fallbackTrace) && !/Left 0, right 0/.test(fallbackTrace), fallbackTrace);
+    check('missing side arrays are labelled unknown rather than falsely reporting left 0 + right 0', /no side-by-side record/.test(fallbackTrace) && /Completed sides: 3\. Working sets \(sides ÷ 2\): 1\.5\./.test(fallbackTrace) && !/Left 0, right 0/.test(fallbackTrace), fallbackTrace);
     check('missing metrics explanation is displayed for counted completed sets', /counted/.test(fallbackTrace) && await ev(`document.querySelectorAll('#muscles-breakdown-body .mu-trace-row .card-note').length >= 3`), fallbackTrace);
     await ev(`(document.querySelector('#muscles-breakdown > summary').click(), true)`);
     await esc(); await wait(60);
